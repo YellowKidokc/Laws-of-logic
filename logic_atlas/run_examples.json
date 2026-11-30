@@ -1,0 +1,13 @@
+[
+ {"section":1,"operation":"stable_models","args":[[["flies",["bird"],["exception"]],["bird",[],[]],["exception",[],[]]]]},
+ {"section":2,"operation":"revise_ranked_models","args":[{"old":0,"near":1,"far":2},["near","far"]]},
+ {"section":3,"operation":"explaining_candidates","args":[["observation"],{"A":["observation"],"B":["observation","new prediction"],"C":[]}]},
+ {"section":4,"operation":"test_prediction","args":[10,11,0.5]},
+ {"section":5,"operation":"reachability","args":["s0",{"s0":["s1"],"s1":["bad"],"bad":[]},["bad"]]},
+ {"section":6,"operation":"fault_tree","args":[["and","surge",["or","relay","breaker"]],{"surge":true,"breaker":false,"relay":true}]},
+ {"section":7,"operation":"extensions","args":[["A","B"],[["A","B"],["B","A"]]]},
+ {"section":8,"operation":"supported_closure","args":[["A","B"],[["C",["A"]],["C",["B"]]],["A"]]},
+ {"section":9,"operation":"scalar_dynamics","args":[0,0.5,1,3]},
+ {"section":10,"operation":"expected_utilities","args":[{"A":[5,1],"B":[3,3]},[0.25,0.75]]},
+ {"section":11,"operation":"brier_score","args":[[0.2,0.8],[false,true]]}
+]

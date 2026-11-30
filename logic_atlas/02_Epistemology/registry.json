@@ -1,0 +1,133 @@
+[
+  {
+    "id": "02.01",
+    "folder": "02_Epistemology",
+    "entry": "Foundationalism",
+    "input_description": "Knowledge built upon foundational beliefs",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "name the proposed basic beliefs and independently justify the stopping rule",
+    "github_map": "02_Epistemology/GITHUB.md"
+  },
+  {
+    "id": "02.02",
+    "folder": "02_Epistemology",
+    "entry": "Coherentism",
+    "input_description": "Justification through mutually supporting beliefs",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define coherence and test incompatible coherent rivals; coherence alone does not establish truth",
+    "github_map": "02_Epistemology/GITHUB.md"
+  },
+  {
+    "id": "02.03",
+    "folder": "02_Epistemology",
+    "entry": "Reliabilism",
+    "input_description": "Justification through reliable belief-forming processes",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define the belief-forming process, reference class and independent error measurements",
+    "github_map": "02_Epistemology/GITHUB.md"
+  },
+  {
+    "id": "02.04",
+    "folder": "02_Epistemology",
+    "entry": "Evidentialism",
+    "input_description": "Beliefs justified by evidence",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify admissible evidence, contrary evidence and the justification standard",
+    "github_map": "02_Epistemology/GITHUB.md"
+  },
+  {
+    "id": "02.05",
+    "folder": "02_Epistemology",
+    "entry": "Bayesian Epistemology",
+    "input_description": "Updating degrees of belief",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "conditional_probability"
+    ],
+    "guard": "finite conditionalization; not prior selection",
+    "github_map": "02_Epistemology/GITHUB.md"
+  },
+  {
+    "id": "02.06",
+    "folder": "02_Epistemology",
+    "entry": "Critical Rationalism",
+    "input_description": "Knowledge through conjecture and criticism",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "supply risky conjectures, tests, auxiliaries and revision history",
+    "github_map": "02_Epistemology/GITHUB.md"
+  },
+  {
+    "id": "02.07",
+    "folder": "02_Epistemology",
+    "entry": "Fallibilism",
+    "input_description": "Recognition that justified beliefs may be mistaken",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "track revisability and known defeaters; fallible does not mean currently false",
+    "github_map": "02_Epistemology/GITHUB.md"
+  },
+  {
+    "id": "02.08",
+    "folder": "02_Epistemology",
+    "entry": "Formal Epistemology",
+    "input_description": "Mathematical treatment of knowledge and belief",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "conditional_probability",
+      "02.11",
+      "02.12"
+    ],
+    "guard": "umbrella, not an additional truth operation",
+    "github_map": "02_Epistemology/GITHUB.md"
+  },
+  {
+    "id": "02.09",
+    "folder": "02_Epistemology",
+    "entry": "Social Epistemology",
+    "input_description": "Evaluation of testimony and collective knowledge",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "track testimony provenance and shared sources before treating agreement as independent",
+    "github_map": "02_Epistemology/GITHUB.md"
+  },
+  {
+    "id": "02.10",
+    "folder": "02_Epistemology",
+    "entry": "Virtue Epistemology",
+    "input_description": "Intellectual responsibility and reasoning competence",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "operationalize the proposed virtue; ratings alone cannot establish epistemic justification",
+    "github_map": "02_Epistemology/GITHUB.md"
+  },
+  {
+    "id": "02.11",
+    "folder": "02_Epistemology",
+    "entry": "Belief Revision Theory (AGM)",
+    "input_description": "Rational modification of existing beliefs",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "revise_ranked_models"
+    ],
+    "guard": "fixed total preorder over finite models; no arbitrary or iterated AGM claim",
+    "github_map": "02_Epistemology/GITHUB.md"
+  },
+  {
+    "id": "02.12",
+    "folder": "02_Epistemology",
+    "entry": "Dempster–Shafer Theory",
+    "input_description": "Representing evidence, uncertainty and ignorance",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:belief_bounds",
+      "ref:dempster_combine"
+    ],
+    "guard": "exact masses; total conflict and source-distinctness assumptions visible",
+    "github_map": "02_Epistemology/GITHUB.md"
+  }
+]

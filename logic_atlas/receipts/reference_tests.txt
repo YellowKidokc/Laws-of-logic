@@ -1,0 +1,36 @@
+test_box_diamond_dead_end (test_atlas.Alternatives.test_box_diamond_dead_end) ... ok
+test_contradiction_does_not_explode_fde (test_atlas.Alternatives.test_contradiction_does_not_explode_fde) ... ok
+test_fde_invalid_classical_conditional (test_atlas.Alternatives.test_fde_invalid_classical_conditional) ... ok
+test_fde_neither_is_not_false_only (test_atlas.Alternatives.test_fde_neither_is_not_false_only) ... ok
+test_intuitionistic_lem_not_forced_at_root (test_atlas.Alternatives.test_intuitionistic_lem_not_forced_at_root) ... ok
+test_intuitionistic_nonmonotone_model_rejected (test_atlas.Alternatives.test_intuitionistic_nonmonotone_model_rejected) ... ok
+test_temporal_terminal_rules (test_atlas.Alternatives.test_temporal_terminal_rules) ... ok
+test_temporal_until_right_now_even_without_left (test_atlas.Alternatives.test_temporal_until_right_now_even_without_left) ... ok
+test_affirming_consequent (test_atlas.Classical.test_affirming_consequent) ... ok
+test_atom_limit (test_atlas.Classical.test_atom_limit) ... ok
+test_bad_formula_not_ignored (test_atlas.Classical.test_bad_formula_not_ignored) ... ok
+test_modus_ponens (test_atlas.Classical.test_modus_ponens) ... ok
+test_no_unassigned_defaults (test_atlas.Classical.test_no_unassigned_defaults) ... ok
+test_two_laws (test_atlas.Classical.test_two_laws) ... ok
+test_vacuity_visible (test_atlas.Classical.test_vacuity_visible) ... ok
+test_full_cli_demo (test_atlas.EntryPoint.test_full_cli_demo) ... ok
+test_ds_bad_mass (test_atlas.Methods.test_ds_bad_mass) ... ok
+test_ds_exact_bounds (test_atlas.Methods.test_ds_exact_bounds) ... ok
+test_ds_requires_distinctness_and_surfaces_conflict (test_atlas.Methods.test_ds_requires_distinctness_and_surfaces_conflict) ... ok
+test_ds_total_conflict (test_atlas.Methods.test_ds_total_conflict) ... ok
+test_dung_defense_trace (test_atlas.Methods.test_dung_defense_trace) ... ok
+test_dung_loop_or_mutual_attack (test_atlas.Methods.test_dung_loop_or_mutual_attack) ... ok
+test_dung_unknown_nodes (test_atlas.Methods.test_dung_unknown_nodes) ... ok
+test_fca_closure_laws (test_atlas.Methods.test_fca_closure_laws) ... ok
+test_fca_empty_extent_closes_to_all_attributes (test_atlas.Methods.test_fca_empty_extent_closes_to_all_attributes) ... ok
+test_bad_relation_arity_rejected (test_atlas.Predicate.test_bad_relation_arity_rejected) ... ok
+test_constants_may_corefer (test_atlas.Predicate.test_constants_may_corefer) ... ok
+test_empty_domain_rejected (test_atlas.Predicate.test_empty_domain_rejected) ... ok
+test_open_formula_rejected (test_atlas.Predicate.test_open_formula_rejected) ... ok
+test_quantifiers (test_atlas.Predicate.test_quantifiers) ... ok
+test_reflexivity (test_atlas.Predicate.test_reflexivity) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.040s
+
+OK

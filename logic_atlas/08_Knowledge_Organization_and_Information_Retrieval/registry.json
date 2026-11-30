@@ -1,0 +1,164 @@
+[
+  {
+    "id": "08.01",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Taxonomy",
+    "input_description": "Hierarchical classification",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "taxonomy_ancestors"
+    ],
+    "guard": "narrower-to-broader DAG closure, not a classifier",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  },
+  {
+    "id": "08.02",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Ontology",
+    "input_description": "Formal concepts and relationships",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define vocabulary and axioms, distinguish open- and closed-world semantics",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  },
+  {
+    "id": "08.03",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Mereology",
+    "input_description": "Part-to-whole relationships",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "choose axioms for parthood; do not equate membership, class subsumption and part-of",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  },
+  {
+    "id": "08.04",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Knowledge Graphs",
+    "input_description": "Interconnected knowledge representation",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "name edge semantics, schema, and provenance before graph traversal",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  },
+  {
+    "id": "08.05",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Semantic Networks",
+    "input_description": "Meaning-based relationships",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define relation types and inheritance logic",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  },
+  {
+    "id": "08.06",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Faceted Classification",
+    "input_description": "Classification across multiple dimensions",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define independent facets and controlled values",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  },
+  {
+    "id": "08.07",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Formal Concept Analysis",
+    "input_description": "Mathematical extraction of conceptual hierarchies",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:fca"
+    ],
+    "guard": "attribute closure on supplied complete incidence matrix, not a causal result",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  },
+  {
+    "id": "08.08",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Description Logic",
+    "input_description": "Formal reasoning over ontologies",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "select expressive fragment and an inference regime",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  },
+  {
+    "id": "08.09",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "RDF / OWL",
+    "input_description": "Machine-readable knowledge representation",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify RDF syntax vs entailment and OWL profile; parsing alone is not reasoning",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  },
+  {
+    "id": "08.10",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Zettelkasten",
+    "input_description": "Networked atomic knowledge",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "choose atomic notes, stable identifiers and traceable links",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  },
+  {
+    "id": "08.11",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Provenance Graphs",
+    "input_description": "Tracking information ancestry",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "11.11"
+    ],
+    "guard": "checksum primitive only; provenance graph and origin attestation not implemented",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  },
+  {
+    "id": "08.12",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Truth Maintenance Systems",
+    "input_description": "Tracking dependencies and revising conclusions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "supported_closure"
+    ],
+    "guard": "positive rule support and withdrawal; narrower than full JTMS/ATMS",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  },
+  {
+    "id": "08.13",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Information Retrieval Theory",
+    "input_description": "Finding and ranking relevant information",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "08.14"
+    ],
+    "guard": "BM25 is one retrieval model, never evidence by itself",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  },
+  {
+    "id": "08.14",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "BM25",
+    "input_description": "Statistical document relevance",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "bm25"
+    ],
+    "guard": "explicit tokenization, positive IDF variant",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  },
+  {
+    "id": "08.15",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Semantic Retrieval",
+    "input_description": "Meaning-based information discovery",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "measure retrieval against judgments; embedding rank is not entailment",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md"
+  }
+]

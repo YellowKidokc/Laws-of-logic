@@ -1,0 +1,2598 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper A: Lowe Knowledge Construction Methodology v1.0 &amp; 104 Mental Models Engine</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f1f5f9;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .cycle-node {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    .cycle-node:hover {
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
+    }
+    @keyframes pulseFlow {
+      0% { stroke-dashoffset: 48; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .flow-path {
+      stroke-dasharray: 8 6;
+      animation: pulseFlow 2.2s linear infinite;
+    }
+    .tier-badge-1 { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; }
+    .tier-badge-2 { background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.45); color: #38bdf8; }
+    .tier-badge-3 { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.45); color: #34d399; }
+    .tier-badge-4 { background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.45); color: #c084fc; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
+
+  <!-- Top Header & Navigation -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 via-sky-500 to-emerald-500 flex items-center justify-center font-extrabold text-slate-950 text-sm shadow-lg mono">
+          v1.0
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Lowe Knowledge Construction Methodology — Paper A</h1>
+          <p class="text-xs text-slate-400">LOWE FACTS Narrative • CLEAR-8 Collapsible Audit Trail • 104 Mental Models &amp; Scaling Laws</p>
+        </div>
+      </div>
+
+      <!-- Primary View Switcher -->
+      <nav class="flex flex-wrap items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800" aria-label="Main Views">
+        <button id="tab-btn-papera" data-view="papera" class="view-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-sky-500 text-slate-950 shadow">
+          Paper A: Formal Methodology
+        </button>
+        <button id="tab-btn-cycle" data-view="cycle" class="view-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white hover:bg-slate-800">
+          1. Loop &amp; 4-Tier Formula
+        </button>
+        <button id="tab-btn-builder" data-view="builder" class="view-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white hover:bg-slate-800">
+          2. Paper Scorecard &amp; Builder
+        </button>
+        <button id="tab-btn-matrix" data-view="matrix" class="view-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white hover:bg-slate-800">
+          3. All 100 Models Explorer
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+    <!-- ==================== VIEW 0: FORMAL PAPER A (SELF-INSTANTIATED METHODOLOGY) ==================== -->
+    <section id="view-papera" class="space-y-6">
+      <!-- Paper A Header Banner -->
+      <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold mono">PAPER A • FOUNDATIONAL METHODOLOGY</span>
+            <span class="px-2.5 py-1 rounded-md bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-semibold">Mode: Philosophy / Systems / Science</span>
+            <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Rigor Standard: Tier 4 → Tier 5 Gold</span>
+          </div>
+          <div class="text-xs text-slate-400 mono">Nov 4, 2026 · @David · Template v1.0</div>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+            Paper A: The Lowe Methodology for Knowledge Construction &amp; Epistemic Verification
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 italic border-l-4 border-sky-500 pl-4 py-1 bg-slate-950/50 rounded-r-xl">
+            "A claim should be no harder to understand than its subject requires, no easier to accept than its evidence permits, and no harder to challenge than its author can reasonably make it."
+          </p>
+        </div>
+
+        <!-- 9-Stage Flow Ribbon + LOWE FACTS Mapping -->
+        <div class="bg-slate-950 border border-slate-800/90 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">The 9-Stage Self-Closing Spine (CLEAR-8 + Return Loop)</span>
+            <span class="text-xs text-sky-400 font-semibold">Reader sees the LOWE FACTS Story • Reviewer opens the [!audit]- Blocks</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">1. Disclosure (Page Zero)</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">2. Discovery</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">3. Hypothesis</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">4. Intake</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">5. Formalization</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">6. Inference</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">7–9. Testing (Causality / Math / Science)</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">10. Adversarial (Snap)</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">11. Verdict &amp; Return Audit ↺</span>
+          </div>
+        </div>
+
+        <!-- Reader Mode vs. Reviewer Mode Controls + Export Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-reader-mode" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700 transition">
+              Reader Mode (Collapse All [!audit]- Blocks)
+            </button>
+            <button id="btn-reviewer-mode" type="button" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-xs font-bold text-sky-300 border border-sky-500/40 transition">
+              Reviewer Mode (Open All 11 [!audit]- Receipts)
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-copy-clean-paper" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-emerald-300 border border-emerald-500/30 transition">
+              Copy Output 1: Clean Readable Paper (.MD)
+            </button>
+            <button id="btn-copy-full-workbook" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 transition shadow">
+              Copy Output 2: Full Paper A + [!audit]- Blocks (.MD)
+            </button>
+            <span id="papera-copy-toast" class="text-xs font-bold text-emerald-400 opacity-0 transition">Copied!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- The 11 Narrative Sections + Collapsible [!audit]- Blocks of Paper A -->
+      <div id="paper-a-sections-container" class="space-y-4">
+      </div>
+
+      <!-- Three Layers, Four Modes & Five Rigor Tiers Reference Card -->
+      <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-6 space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Appendix to Paper A • Structural Standards</span>
+          <h3 class="text-xl font-extrabold text-white mt-0.5">The 4 Publication Modes &amp; 5-Tier Rigor Rubric</h3>
+          <p class="text-xs text-slate-400 mt-1">Every paper written under this methodology selects one of four modes. The 11-stage reasoning spine underneath is identical; the visible surface emphasis adapts to the domain.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-amber-300">1. Narrative / History Mode</span>
+              <span class="text-[11px] text-slate-400">Chronology, primary sources, competing accounts</span>
+            </div>
+            <ul class="space-y-1 text-slate-300">
+              <li><strong class="text-amber-400">Tier 5 (Gold):</strong> Primary sources corroborated across independent accounts; competing interpretations addressed.</li>
+              <li><strong class="text-white">Tier 4:</strong> Primary sources with attribution; one competing narrative addressed.</li>
+              <li><strong class="text-white">Tier 3 (Publishable):</strong> Mix of primary and secondary sources; chronology verified.</li>
+              <li><strong class="text-slate-400">Tier 2:</strong> Secondary sources, coherent but not independently verified.</li>
+              <li><strong class="text-slate-500">Tier 1:</strong> Retelling without sourcing.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-sky-300">2. Business / Systems Mode</span>
+              <span class="text-[11px] text-slate-400">Mechanism, incentives, trade-offs, feedback loops</span>
+            </div>
+            <ul class="space-y-1 text-slate-300">
+              <li><strong class="text-sky-400">Tier 5 (Gold):</strong> Controlled or natural experiment with measured outcomes and confounders isolated.</li>
+              <li><strong class="text-white">Tier 4:</strong> Before/after data with confounders identified.</li>
+              <li><strong class="text-white">Tier 3 (Publishable):</strong> Case study with quantitative metrics.</li>
+              <li><strong class="text-slate-400">Tier 2:</strong> Qualitative analysis with cited examples.</li>
+              <li><strong class="text-slate-500">Tier 1:</strong> Opinion with anecdotes.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-emerald-300">3. Math / Science Mode</span>
+              <span class="text-[11px] text-slate-400">Derivation, dimensional analysis, sigma verification</span>
+            </div>
+            <ul class="space-y-1 text-slate-300">
+              <li><strong class="text-emerald-400">Tier 5 (Gold):</strong> Machine-verified proof (Lean 4) + empirical confirmation (&gt;5σ).</li>
+              <li><strong class="text-white">Tier 4:</strong> Formal derivation + computational verification (Wolfram/Mathematica/Python).</li>
+              <li><strong class="text-white">Tier 3 (Publishable):</strong> Derivation with dimensional consistency + peer review.</li>
+              <li><strong class="text-slate-400">Tier 2:</strong> Equations presented but not independently verified.</li>
+              <li><strong class="text-slate-500">Tier 1:</strong> Analogy presented as proof.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-purple-300">4. Philosophy / Theology Mode</span>
+              <span class="text-[11px] text-slate-400">Premises, logical validity, tradition, Scripture</span>
+            </div>
+            <ul class="space-y-1 text-slate-300">
+              <li><strong class="text-purple-400">Tier 5 (Gold):</strong> Formally valid + sound + survives the best living critic's strongest version.</li>
+              <li><strong class="text-white">Tier 4:</strong> Valid deductive argument + all major objections addressed.</li>
+              <li><strong class="text-white">Tier 3 (Publishable):</strong> Structured argument with explicit premises + strongest objection engaged.</li>
+              <li><strong class="text-slate-400">Tier 2:</strong> Argument from authority or tradition with some reasoning.</li>
+              <li><strong class="text-slate-500">Tier 1:</strong> Assertion without argument.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: THE CLOSED-LOOP MIND MAP & 4-TIER FORMULA ==================== -->
+    <section id="view-cycle" class="hidden space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold">
+              <span>LOWE FACTS + CLEAR-8 + 104 Mental Models</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white leading-tight">
+              How the Self-Closing Loop &amp; 4-Tier Substantiation Stack Work Together
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Every stage of your <strong class="text-white">Knowledge Construction Workbook</strong> maps directly into this self-closing loop:
+              <strong class="text-amber-300">Phase I (Page Zero + Discovery + Intake)</strong> feeds into
+              <strong class="text-sky-300">Phase II (Formalization + Inference + Causality/Math/Science)</strong>, which outputs
+              <strong class="text-emerald-300">Phase III (LOWE FACTS Narrative Outtake)</strong>, and closes via
+              <strong class="text-purple-300">Phase IV (Adversarial Snap + Verdict + Return Audit back to Page Zero)</strong>.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+              <div class="p-2.5 rounded-xl bg-slate-950/80 border border-amber-500/30">
+                <div class="text-xs font-bold text-amber-400">1st Best (Tier 1)</div>
+                <div class="text-xs text-slate-300 mt-0.5">Hard Laws &amp; Base Truths</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-950/80 border border-sky-500/30">
+                <div class="text-xs font-bold text-sky-400">2nd Best (Tier 2)</div>
+                <div class="text-xs text-slate-300 mt-0.5">Systems &amp; Scaling Loops</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-500/30">
+                <div class="text-xs font-bold text-emerald-400">3rd Best (Tier 3)</div>
+                <div class="text-xs text-slate-300 mt-0.5">Incentives &amp; Evolution</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-950/80 border border-purple-500/30">
+                <div class="text-xs font-bold text-purple-400">4th Best (Tier 4)</div>
+                <div class="text-xs text-slate-300 mt-0.5">Bias Filter &amp; Framing</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Closed-Loop Diagram -->
+          <div class="lg:col-span-5 bg-slate-950 border border-slate-800/90 rounded-2xl p-4 flex flex-col items-center">
+            <div class="text-xs font-semibold text-slate-400 mb-2 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+              Click any Phase in the Loop to Inspect Its 4-Tier Stack
+            </div>
+            <svg id="loop-svg" viewBox="0 0 420 340" class="w-full max-w-md h-auto select-none">
+              <defs>
+                <marker id="arrow-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+                </marker>
+                <marker id="arrow-sky" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                </marker>
+                <marker id="arrow-emerald" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+                </marker>
+                <marker id="arrow-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7" />
+                </marker>
+              </defs>
+
+              <circle cx="210" cy="170" r="115" fill="none" stroke="#1e293b" stroke-width="16" />
+
+              <path d="M 275 72 A 115 115 0 0 1 322 130" fill="none" stroke="#f59e0b" stroke-width="3" class="flow-path" marker-end="url(#arrow-amber)" />
+              <path d="M 322 212 A 115 115 0 0 1 275 268" fill="none" stroke="#38bdf8" stroke-width="3" class="flow-path" marker-end="url(#arrow-sky)" />
+              <path d="M 145 268 A 115 115 0 0 1 98 212" fill="none" stroke="#10b981" stroke-width="3" class="flow-path" marker-end="url(#arrow-emerald)" />
+              <path d="M 98 130 A 115 115 0 0 1 145 72" fill="none" stroke="#a855f7" stroke-width="3" class="flow-path" marker-end="url(#arrow-purple)" />
+
+              <circle cx="210" cy="170" r="46" fill="#0f172a" stroke="#334155" stroke-width="2" />
+              <text x="210" y="164" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">LOWE FACTS</text>
+              <text x="210" y="180" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="600">CLEAR-8 LOOP</text>
+
+              <g id="svg-node-intake" class="cycle-node" data-phase="intake">
+                <rect x="135" y="18" width="150" height="54" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" />
+                <text x="210" y="41" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="800">I. FIND &amp; ADMIT</text>
+                <text x="210" y="57" text-anchor="middle" fill="#cbd5e1" font-size="9">Page Zero, Discovery, Intake</text>
+              </g>
+
+              <g id="svg-node-process" class="cycle-node" data-phase="process">
+                <rect x="276" y="143" width="136" height="54" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+                <text x="344" y="166" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="800">II. FORMAL &amp; TEST</text>
+                <text x="344" y="182" text-anchor="middle" fill="#cbd5e1" font-size="9">Premises, Inference, Math</text>
+              </g>
+
+              <g id="svg-node-outtake" class="cycle-node" data-phase="outtake">
+                <rect x="135" y="268" width="150" height="54" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+                <text x="210" y="291" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="800">III. CLAIM &amp; STORY</text>
+                <text x="210" y="307" text-anchor="middle" fill="#cbd5e1" font-size="9">Narrative + Mode Surface</text>
+              </g>
+
+              <g id="svg-node-loop" class="cycle-node" data-phase="loop">
+                <rect x="8" y="143" width="136" height="54" rx="12" fill="#0f172a" stroke="#a855f7" stroke-width="2" />
+                <text x="76" y="166" text-anchor="middle" fill="#c084fc" font-size="10.5" font-weight="800">IV. SNAP &amp; RETURN</text>
+                <text x="76" y="182" text-anchor="middle" fill="#cbd5e1" font-size="9">Adversarial &amp; Return Audit</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase Selector Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button id="phase-btn-intake" data-phase="intake" class="phase-selector text-left p-4 rounded-xl border transition bg-slate-900 border-amber-500 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Phase I • Find &amp; Admit</span>
+            <span class="text-xs mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">28 Models</span>
+          </div>
+          <div class="text-base font-bold text-white mt-1">1. INTAKE &amp; PAGE ZERO</div>
+          <p class="text-xs text-slate-400 mt-1">Calibrate Page Zero biases, log Discovery triggers, and trace all 14 Intake evidence types.</p>
+        </button>
+
+        <button id="phase-btn-process" data-phase="process" class="phase-selector text-left p-4 rounded-xl border transition bg-slate-900/60 border-slate-800 hover:border-slate-700">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Phase II • Claim &amp; Test</span>
+            <span class="text-xs mono px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">33 Models</span>
+          </div>
+          <div class="text-base font-bold text-white mt-1">2. FORMALIZE &amp; TEST</div>
+          <p class="text-xs text-slate-400 mt-1">Formalize premises, apply Deductive/Abductive Inference, Causality, Math &amp; Isomorphisms.</p>
+        </button>
+
+        <button id="phase-btn-outtake" data-phase="outtake" class="phase-selector text-left p-4 rounded-xl border transition bg-slate-900/60 border-slate-800 hover:border-slate-700">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Phase III • Narrative</span>
+            <span class="text-xs mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">28 Models</span>
+          </div>
+          <div class="text-base font-bold text-white mt-1">3. OUTTAKE (LOWE FACTS)</div>
+          <p class="text-xs text-slate-400 mt-1">Write the clean reader story in your chosen Publication Mode while keeping checklists in [!audit]-.</p>
+        </button>
+
+        <button id="phase-btn-loop" data-phase="loop" class="phase-selector text-left p-4 rounded-xl border transition bg-slate-900/60 border-slate-800 hover:border-slate-700">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Phase IV • Snap &amp; Loop</span>
+            <span class="text-xs mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">15 Models</span>
+          </div>
+          <div class="text-base font-bold text-white mt-1">4. ADVERSARIAL &amp; RETURN</div>
+          <p class="text-xs text-slate-400 mt-1">Run the 13 Adversarial Attacks, issue the calibrated Verdict, and loop back to Page Zero.</p>
+        </button>
+      </div>
+
+      <!-- Active Phase 4-Tier Breakdown Display -->
+      <div id="phase-detail-container" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
+          <div>
+            <div id="active-phase-subtitle" class="text-xs font-bold uppercase tracking-wider text-amber-400">PHASE I: INTAKE ENGINE</div>
+            <h3 id="active-phase-title" class="text-xl font-extrabold text-white mt-0.5">How to Take In Information &amp; Strip Out Academic / Media Noise</h3>
+          </div>
+          <div class="text-xs text-slate-400">
+            Click any model badge below to view its <strong class="text-slate-200">Workbook Stage</strong>, <strong class="text-slate-200">Intake/Outtake Rules</strong>, and <strong class="text-slate-200">Gate Question</strong>.
+          </div>
+        </div>
+
+        <div id="phase-tiers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PAPER SCORECARD & FORMAL ARGUMENT BUILDER ==================== -->
+    <section id="view-builder" class="hidden space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+          <div class="space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Knowledge Construction Workbook Generator</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Interactive Paper &amp; [!audit]- Workbook Builder</h2>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Draft a new paper using your 4×4 / CLEAR-8 framework and export it with collapsible Obsidian <code>&gt; [!audit]-</code> blocks.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-slate-950 border border-slate-800 px-4 py-3 rounded-xl shrink-0">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Substantiation Bar</div>
+              <div id="builder-rating-label" class="text-sm font-bold text-amber-400">Tier 0: Unsubstantiated Draft</div>
+            </div>
+            <div class="text-right">
+              <div id="builder-score-pct" class="text-2xl font-extrabold mono text-white">0%</div>
+              <div id="builder-checked-count" class="text-[11px] text-slate-400">0 / 16 Checkpoints</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-5">
+          <div>
+            <label for="paper-title-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Paper Title / Core Topic</label>
+            <input id="paper-title-input" type="text" placeholder="e.g., Paper A: The Lowe Knowledge Construction Methodology" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="paper-melody-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">1-Sentence Claim ("The Claim")</label>
+            <input id="paper-melody-input" type="text" placeholder="e.g., Separating LOWE FACTS narrative from collapsible CLEAR-8 audit blocks..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-load-example" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300 transition">
+              Load Sample 4-Tier Paper
+            </button>
+            <button id="btn-reset-builder" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800/60 hover:bg-slate-800 text-xs font-semibold text-slate-400 hover:text-slate-200 transition">
+              Reset Scorecard
+            </button>
+          </div>
+          <button id="btn-export-markdown" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow">
+            Copy Formal Paper Blueprint (.MD)
+          </button>
+        </div>
+      </div>
+
+      <div id="builder-phases-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      </div>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">Live Formal Paper &amp; [!audit]- Callout Preview (Markdown)</h3>
+          <span id="copy-toast" class="text-xs font-semibold text-emerald-400 opacity-0 transition">Copied to clipboard!</span>
+        </div>
+        <pre id="markdown-preview" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs mono text-slate-300 overflow-x-auto whitespace-pre-wrap max-h-96"></pre>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ALL 104 MENTAL MODELS & SCALING LAWS EXPLORER ==================== -->
+    <section id="view-matrix" class="hidden space-y-5">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-white">Complete 104 Mental Models &amp; Scaling Laws — Mapped to Workbook Stages</h2>
+            <p class="text-xs text-slate-400">Every model from the Farnam Street compendium + Empirical Scaling Laws (Wright's, Metcalfe's, S-Curve, Bell Curve) mapped to LOWE FACTS and CLEAR-8 stages.</p>
+          </div>
+          <div class="text-xs mono text-sky-400 font-semibold" id="matrix-count-label">Showing 104 of 104 models</div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="filter-search" class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Search Models or Rules</label>
+            <input id="filter-search" type="text" placeholder="Search e.g. wright, metcalfe, entropy, inversion..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="filter-phase" class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Filter by Loop / FACTS Phase</label>
+            <select id="filter-phase" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+              <option value="all">All 4 Phases (104)</option>
+              <option value="intake">Phase I: FIND &amp; ADMIT (Page Zero &amp; Intake)</option>
+              <option value="process">Phase II: CLAIM &amp; TEST (Formalize, Inference, Math)</option>
+              <option value="outtake">Phase III: OUTTAKE (Narrative &amp; Mode Surface)</option>
+              <option value="loop">Phase IV: SNAP &amp; RETURN (Adversarial &amp; Verdict)</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-tier" class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Filter by System Hierarchy Tier</label>
+            <select id="filter-tier" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+              <option value="all">All 4 System Tiers</option>
+              <option value="1">Tier 1 (Best): Bedrock Laws &amp; Base Truths</option>
+              <option value="2">Tier 2 (2nd Best): Systems &amp; Scaling Loops</option>
+              <option value="3">Tier 3 (3rd Best): Incentives &amp; Evolution</option>
+              <option value="4">Tier 4 (4th Best): Cognitive Hygiene &amp; Framing</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-discipline" class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Filter by Source Discipline</label>
+            <select id="filter-discipline" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+              <option value="all">All 8 Disciplines</option>
+              <option value="General Thinking">General Thinking Tools</option>
+              <option value="Physics, Chem & Bio">Physics, Chemistry &amp; Biology</option>
+              <option value="Systems Thinking">Systems Thinking</option>
+              <option value="Mathematics">Mathematics &amp; Scaling Laws</option>
+              <option value="Economics">Economics</option>
+              <option value="Art & Rhetoric">Art &amp; Rhetoric</option>
+              <option value="Military & Strategy">Military &amp; Strategy</option>
+              <option value="Human Nature & Judgment">Human Nature &amp; Judgment</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="models-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Drawer for Inspecting Any Single Model -->
+  <div id="model-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="modal-tier-badge" class="text-xs font-bold px-2.5 py-0.5 rounded">Tier 1</span>
+            <span id="modal-phase-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded bg-slate-800 text-slate-300">Phase I</span>
+            <span id="modal-discipline-badge" class="text-xs text-slate-400">Discipline</span>
+          </div>
+          <h3 id="modal-title" class="text-xl font-extrabold text-white">Model Name</h3>
+        </div>
+        <button id="modal-close-btn" type="button" class="text-slate-400 hover:text-white px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-bold">
+          ESC / Close
+        </button>
+      </div>
+
+      <p id="modal-summary" class="text-sm text-slate-300 leading-relaxed bg-slate-950/70 p-3.5 rounded-xl border border-slate-800"></p>
+
+      <div class="space-y-3">
+        <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Intake / Audit Rule (How to Verify Sources)</div>
+          <p id="modal-intake" class="text-xs sm:text-sm text-slate-200"></p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Outtake / Writing Rule (How to Deploy in Your Paper)</div>
+          <p id="modal-outtake" class="text-xs sm:text-sm text-slate-200"></p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/30">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1">Gate / Falsification Question</div>
+          <p id="modal-diagnostic" class="text-xs sm:text-sm font-semibold text-white italic"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MODELS = [
+  {
+    "id": "wrights-law",
+    "name": "Wright's Law (Experience Curve)",
+    "discipline": "Mathematics",
+    "phase": "process",
+    "tier": 1,
+    "workbook_stage": "The Mathematics / How It Works",
+    "facts_stage": "Test",
+    "summary": "Every cumulative doubling of production volume yields a fixed percentage cost reduction (typically 15%\u201325%): C(X) = C_1 * X^(-b).",
+    "intake_rule": "Check cumulative production doublings rather than time-based extrapolations when forecasting technology cost.",
+    "outtake_rule": "Use Wright's Law in the Math Translation Layer to prove why unit costs drop predictably with cumulative scale.",
+    "diagnostic": "What is the learning rate (b) per cumulative doubling of volume for this system?"
+  },
+  {
+    "id": "metcalfes-law",
+    "name": "Metcalfe's Law (Network Effects)",
+    "discipline": "Systems Thinking",
+    "phase": "process",
+    "tier": 2,
+    "workbook_stage": "How It Works / The Mathematics",
+    "facts_stage": "Test",
+    "summary": "The systemic value of a connected network scales proportionally to the square of its connected nodes: V ~ n(n - 1)/2 ~ n^2.",
+    "intake_rule": "Distinguish between raw node count and actual active, high-trust interconnections.",
+    "outtake_rule": "Demonstrate how cross-domain corroboration creates n^2 epistemic reinforcement across independent witnesses.",
+    "diagnostic": "Does each additional node/witness add linear value (n) or quadratic network value (n^2)?"
+  },
+  {
+    "id": "logistic-s-curve",
+    "name": "The S-Curve (Logistic Growth)",
+    "discipline": "Systems Thinking",
+    "phase": "process",
+    "tier": 2,
+    "workbook_stage": "How It Works / Does Reality Agree",
+    "facts_stage": "Test",
+    "summary": "Growth starts slowly (ignition), accelerates exponentially (inflection), and plateaus into saturation as physical constraints bind: f(t) = L / (1 + e^(-k(t - t_0))).",
+    "intake_rule": "Never extrapolate an exponential middle phase to infinity; identify the carrying capacity ceiling (L).",
+    "outtake_rule": "Locate where the system sits on its S-Curve (ignition, exponential climb, or diminishing-return saturation).",
+    "diagnostic": "Where is the inflection point (t_0) and what physical constraint sets the upper ceiling (L)?"
+  },
+  {
+    "id": "bellwether-diffusion",
+    "name": "Bell Curve & Diffusion of Innovations",
+    "discipline": "Mathematics",
+    "phase": "intake",
+    "tier": 2,
+    "workbook_stage": "The Evidence / Does Reality Agree",
+    "facts_stage": "Find / Test",
+    "summary": "Populations and natural traits distribute across Gaussian bell curves (or fat-tailed Pareto distributions), with adoption moving from innovators (2.5%) to laggards.",
+    "intake_rule": "Determine whether the phenomenon lives in a thin-tailed Gaussian bell curve or a fat-tailed power-law regime.",
+    "outtake_rule": "Classify whether your evidence measures median bell-curve behavior or extreme tail events.",
+    "diagnostic": "Is this domain governed by a normal bell curve (thin tails) or a power law where one tail event dominates?"
+  },
+  {
+    "id": "map-territory",
+    "name": "The Map is Not the Territory",
+    "discipline": "General Thinking",
+    "phase": "intake",
+    "tier": 1,
+    "summary": "Abstractions, models, and summaries are simplified representations\u2014never the messy reality itself.",
+    "intake_rule": "Separate raw primary data (territory) from the author's summary, credentials, or model (map).",
+    "outtake_rule": "Explicitly state the boundaries of your model and where the real world is messier than your abstraction.",
+    "diagnostic": "Am I arguing from a secondhand abstraction or from direct contact with the underlying reality?",
+    "workbook_stage": "The Evidence (Intake) & Page Zero",
+    "facts_stage": "Find / Admit"
+  },
+  {
+    "id": "circle-competence",
+    "name": "Circle of Competence",
+    "discipline": "General Thinking",
+    "phase": "intake",
+    "tier": 2,
+    "summary": "Judgment is only reliable inside the strict perimeter of what you have deeply mastered and tested.",
+    "intake_rule": "Verify whether the source author is writing inside their proven domain or speculating outside it.",
+    "outtake_rule": "Draw a hard perimeter in your paper: state exactly what you know cold and what lies outside your scope.",
+    "diagnostic": "Where does my earned expertise end and my speculation begin in this paper?",
+    "workbook_stage": "The Evidence (Intake) & Page Zero",
+    "facts_stage": "Find / Admit"
+  },
+  {
+    "id": "first-principles",
+    "name": "First Principles Thinking",
+    "discipline": "General Thinking",
+    "phase": "process",
+    "tier": 1,
+    "summary": "Strip away inherited assumptions and conventions until only undeniable, foundational truths remain, then build up.",
+    "intake_rule": "Deconstruct every claim into its base axioms; discard 'best practices' that rest on analogy.",
+    "outtake_rule": "Anchor the opening of your argument on 2\u20133 irreducible truths that no rational reader can deny.",
+    "diagnostic": "What are the non-negotiable bedrock facts this entire argument rests on if all convention is stripped away?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "thought-experiment",
+    "name": "Thought Experiment",
+    "discipline": "General Thinking",
+    "phase": "process",
+    "tier": 2,
+    "summary": "Controlled mental sandbox that strips away confounding noise to test the extreme implications of a rule.",
+    "intake_rule": "Test an author's claim by running it to its logical extreme in a simplified sandbox.",
+    "outtake_rule": "Use a crisp 'What if?' isolation scenario to prove why a mechanism works before reintroducing real-world noise.",
+    "diagnostic": "If we isolate this single mechanism in a vacuum and push it to 100%, what breaks?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "second-order",
+    "name": "Second-Order Thinking",
+    "discipline": "General Thinking",
+    "phase": "process",
+    "tier": 2,
+    "summary": "Trace the ripple effects beyond immediate first-order gains by repeatedly asking: 'And then what?'",
+    "intake_rule": "Reject arguments that only measure immediate 1st-order effects while ignoring downstream blowback.",
+    "outtake_rule": "Map at least 2nd- and 3rd-order consequences over time (T+1, T+2, T+3) to prove long-term viability.",
+    "diagnostic": "Once the immediate effect happens, what is the inevitable counter-reaction?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "probabilistic",
+    "name": "Probabilistic Thinking",
+    "discipline": "General Thinking",
+    "phase": "loop",
+    "tier": 2,
+    "summary": "Replace binary certainty with calibrated odds that update continuously as new evidence arrives.",
+    "intake_rule": "Translate dogmatic 'will happen' claims into confidence intervals and base-rate odds.",
+    "outtake_rule": "State explicit probability weights (e.g., 75% confidence) and specify what data would shift those odds.",
+    "diagnostic": "What are the honest odds I am wrong, and what new evidence would move my probability by 20%?",
+    "workbook_stage": "How to Destroy This Argument & Return Audit",
+    "facts_stage": "Snap / Admit"
+  },
+  {
+    "id": "inversion",
+    "name": "Inversion",
+    "discipline": "General Thinking",
+    "phase": "process",
+    "tier": 1,
+    "summary": "Flip the problem backward: instead of asking how to succeed, ask what would guarantee failure and eliminate it.",
+    "intake_rule": "Read every proposal backward: what would make this fail catastrophically?",
+    "outtake_rule": "Include a dedicated 'Failure Mode / Inversion' section proving your thesis survives its strongest counter-case.",
+    "diagnostic": "If I wanted to guarantee this thesis fails in practice, what exact conditions would do it?",
+    "workbook_stage": "How to Destroy This Argument (Adversarial)",
+    "facts_stage": "Snap"
+  },
+  {
+    "id": "occams-razor",
+    "name": "Occam's Razor",
+    "discipline": "General Thinking",
+    "phase": "intake",
+    "tier": 1,
+    "summary": "Prefer the explanation that accounts for all the facts with the fewest invented assumptions.",
+    "intake_rule": "Count how many unverified assumptions an author must stack together for their theory to hold.",
+    "outtake_rule": "Cut every redundant moving part in your argument; show why your explanation requires fewer leaps than rivals.",
+    "diagnostic": "Which explanation accounts for all observed facts with the fewest stacked assumptions?",
+    "workbook_stage": "The Evidence (Intake) & Page Zero",
+    "facts_stage": "Find / Admit"
+  },
+  {
+    "id": "hanlons-razor",
+    "name": "Hanlon's Razor",
+    "discipline": "General Thinking",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "Never attribute to coordinated malice what is adequately explained by incompetence, friction, or blind spots.",
+    "intake_rule": "Filter out conspiratorial or moralizing explanations when systemic incentives or human error explain the outcome.",
+    "outtake_rule": "Steelman opposing actors: explain failures through structural incentives and constraints rather than villainy.",
+    "diagnostic": "Does this outcome require a malicious conspiracy, or just ordinary people following broken incentives?",
+    "workbook_stage": "The Evidence (Intake) & Page Zero",
+    "facts_stage": "Find / Admit"
+  },
+  {
+    "id": "relativity",
+    "name": "Relativity",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "intake",
+    "tier": 3,
+    "summary": "Observations depend on the observer's frame of reference; multiple vantage points reveal blind spots without implying all views are equal.",
+    "intake_rule": "Identify the observer's position, incentives, and vantage point before accepting their measurement.",
+    "outtake_rule": "Triangulate your thesis from at least two distinct frames of reference (e.g., operator vs. user).",
+    "diagnostic": "How does this system look to someone standing on the opposite side of the transaction?",
+    "workbook_stage": "The Evidence (Intake) & Page Zero",
+    "facts_stage": "Find / Admit"
+  },
+  {
+    "id": "reciprocity",
+    "name": "Reciprocity",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "outtake",
+    "tier": 3,
+    "summary": "Action triggers equal and opposite social/systemic return; going positive and giving value first unlocks compounding cooperation.",
+    "intake_rule": "Track what a system gives back to participants versus what it extracts.",
+    "outtake_rule": "Give the reader undeniable utility and honesty upfront so they engage with your argument in good faith.",
+    "diagnostic": "Does this proposal extract value one-way, or create a self-reinforcing reciprocal exchange?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "thermodynamics",
+    "name": "Thermodynamics & Entropy",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "process",
+    "tier": 1,
+    "summary": "Energy cannot be created out of nothing (1st Law), and every closed system decays toward disorder without continuous energy input (2nd Law).",
+    "intake_rule": "Flag any proposal that promises a 'free lunch' or assumes order will maintain itself without ongoing maintenance cost.",
+    "outtake_rule": "Account for the energy/resource budget required to build and continuously fight entropy in your proposed system.",
+    "diagnostic": "Where does the energy come from to maintain order here when entropy tries to tear it down?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "inertia",
+    "name": "Inertia & Momentum",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "process",
+    "tier": 1,
+    "summary": "Mass resists changes to its state of motion; the larger and older a system or habit, the greater the force needed to redirect it.",
+    "intake_rule": "Assess the entrenched mass of the status quo before believing a small intervention will change it.",
+    "outtake_rule": "Show how your solution overcomes initial static inertia through small, compounding flywheel steps.",
+    "diagnostic": "How much entrenched mass is resisting this change, and what specific force overcomes it?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "friction-viscosity",
+    "name": "Friction and Viscosity",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "outtake",
+    "tier": 2,
+    "summary": "Surface grip (friction) and internal thickness (viscosity) slow motion; removing resistance is often more effective than adding raw force.",
+    "intake_rule": "Look for hidden bureaucratic, cognitive, or physical drag that slows a system down.",
+    "outtake_rule": "In both your solution and your prose, strip out unnecessary friction rather than just demanding harder effort.",
+    "diagnostic": "Instead of pushing harder, what friction or internal viscosity can we remove so the system flows?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "velocity",
+    "name": "Velocity (Speed + Direction)",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "process",
+    "tier": 1,
+    "summary": "Speed is scalar; velocity is a vector (speed in a specific direction). Moving fast in circles produces zero net displacement.",
+    "intake_rule": "Distinguish between frantic activity (speed) and net movement toward a defined objective (velocity).",
+    "outtake_rule": "Define the exact vector of your thesis so every section advances toward a single measurable coordinate.",
+    "diagnostic": "Is this system actually advancing along a clear vector, or just burning energy at high speed in circles?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "leverage",
+    "name": "Leverage",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "outtake",
+    "tier": 2,
+    "summary": "Force multiplication where a small, precisely placed input yields nonlinear output\u2014amplifying both upside gains and downside fragility.",
+    "intake_rule": "Locate the fulcrum: where does a small input produce outsized output, and where does leverage create ruin risk?",
+    "outtake_rule": "Focus your argument on the 1\u20132 highest-leverage fulcrums rather than listing 20 low-impact tweaks.",
+    "diagnostic": "Where is the fulcrum where 1 unit of input yields 10x output\u2014and what is the downside if it snaps?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "activation-energy",
+    "name": "Activation Energy",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "process",
+    "tier": 2,
+    "summary": "The minimum upfront energy threshold required to break existing bonds and ignite a self-sustaining reaction.",
+    "intake_rule": "Check whether a plan provides enough initial spark to cross the ignition threshold, not just steady-state maintenance.",
+    "outtake_rule": "Specify the exact upfront threshold cost required to transition from the old state to the new reaction.",
+    "diagnostic": "What is the minimum upfront ignition cost required before this process becomes self-sustaining?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "catalysts",
+    "name": "Catalysts",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "outtake",
+    "tier": 3,
+    "summary": "Agents that lower the activation energy barrier and accelerate transformations without being consumed themselves.",
+    "intake_rule": "Identify what external catalyst lowered the barrier for a historical or systemic shift.",
+    "outtake_rule": "Propose a specific catalyst that lowers the activation energy for adopting your conclusion.",
+    "diagnostic": "What catalyst can lower the barrier so this transformation happens in months instead of decades?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "alloying",
+    "name": "Alloying",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "outtake",
+    "tier": 2,
+    "summary": "Combining distinct elements in precise proportions creates composite strength (1 + 1 = 10) that no pure element possesses alone.",
+    "intake_rule": "Look for where cross-disciplinary synthesis outperforms single-domain purity.",
+    "outtake_rule": "Alloy evidence from at least two independent disciplines (e.g., physics + economics) to make your argument unbreakable.",
+    "diagnostic": "What two separate disciplines, when combined here, create structural strength neither has alone?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "natural-selection",
+    "name": "Natural Selection & Extinction",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "process",
+    "tier": 3,
+    "summary": "Environments ruthlessly preserve traits that fit reality and extinguish variants that fail to adapt.",
+    "intake_rule": "Examine what environmental selection pressure keeps a practice alive or dooms it to extinction.",
+    "outtake_rule": "Show why your thesis aligns with real-world selection pressures while alternatives face extinction.",
+    "diagnostic": "What selection pressure in the environment rewards this trait and punishes its absence?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "red-queen",
+    "name": "Adaptation & The Red Queen Effect",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "loop",
+    "tier": 3,
+    "summary": "In co-evolving competitive systems, you must continuously adapt just to maintain your relative position; standing still is extinction.",
+    "intake_rule": "Never assume a static competitive advantage; check how rivals co-evolve countermeasures.",
+    "outtake_rule": "Build continuous adaptation into your conclusion so your framework evolves as rivals respond.",
+    "diagnostic": "When competitors adapt to this move, how does the system evolve on turn two?",
+    "workbook_stage": "How to Destroy This Argument & Return Audit",
+    "facts_stage": "Snap / Admit"
+  },
+  {
+    "id": "ecosystems",
+    "name": "Ecosystems",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "process",
+    "tier": 2,
+    "summary": "Interconnected webs where every actor affects the whole and heavy-handed interventions trigger cascading unintended consequences.",
+    "intake_rule": "Zoom out from the isolated part to see the predator-prey and nutrient web it depends on.",
+    "outtake_rule": "Map the surrounding ecosystem and apply 'First, do no harm' before proposing blunt interventions.",
+    "diagnostic": "If we alter this node, what breaks three links away in the surrounding ecosystem?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "niches",
+    "name": "Niches",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "outtake",
+    "tier": 3,
+    "summary": "Specialized habitats reward deep fit during stability, whereas generalist flexibility survives environmental shocks.",
+    "intake_rule": "Identify whether a model only works inside a narrow, protected niche or across changing environments.",
+    "outtake_rule": "Define the exact niche where your argument dominates\u2014and where a generalist approach is safer.",
+    "diagnostic": "What specific niche is this built for, and how fragile is it if the environment shifts?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "self-preservation",
+    "name": "Self-Preservation",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "intake",
+    "tier": 3,
+    "summary": "Organisms and institutions prioritize their own survival, status, and identity above stated missions.",
+    "intake_rule": "When evaluating institutional reports or bureaucracy, remember its #1 unwritten rule is preserving itself.",
+    "outtake_rule": "Account for how incumbent institutions will fight to preserve their status quo against your proposal.",
+    "diagnostic": "Whose survival, status, or identity is threatened by this truth, and how will they defend themselves?",
+    "workbook_stage": "The Evidence (Intake) & Page Zero",
+    "facts_stage": "Find / Admit"
+  },
+  {
+    "id": "replication",
+    "name": "Replication",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "outtake",
+    "tier": 2,
+    "summary": "Exponential spread requires a faithful copying mechanism paired with enough flexibility for beneficial mutation.",
+    "intake_rule": "Check whether a successful result can actually be replicated outside its original lab or founder.",
+    "outtake_rule": "Write your methodology as a clean, replicable blueprint that others can copy, test, and adapt.",
+    "diagnostic": "Can an independent operator replicate this exact process without me in the room?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "cooperation",
+    "name": "Cooperation",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "outtake",
+    "tier": 3,
+    "summary": "Repeated interactions, aligned shared benefits, and cheat-detection mechanisms unlock non-zero-sum scale.",
+    "intake_rule": "Look for whether a system enforces repeated games (rewarding cooperation) or one-shot games (rewarding defection).",
+    "outtake_rule": "Design rules that turn zero-sum conflict into repeated, verifiable cooperative gains.",
+    "diagnostic": "What mechanism here rewards long-term cooperation and penalizes short-term defectors?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "hierarchy",
+    "name": "Hierarchical Organization",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "process",
+    "tier": 3,
+    "summary": "Nested scaffolding enables specialization and scale, but fails when status-climbing eclipses the system's mission.",
+    "intake_rule": "Distinguish between functional hierarchy (division of labor) and status hierarchy (political rent-seeking).",
+    "outtake_rule": "Structure your paper in clear hierarchical tiers: Bedrock Law -> System Mechanism -> Practical Application.",
+    "diagnostic": "Is this hierarchy serving functional coordination, or has status-fighting hijacked the mission?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "incentives",
+    "name": "Incentives",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "process",
+    "tier": 3,
+    "summary": "People and systems optimize for what is rewarded, not what is requested; show me the incentive and I'll show you the outcome.",
+    "intake_rule": "Follow the money, status, and career rewards behind any study or policy before trusting its conclusions.",
+    "outtake_rule": "Never propose a solution that relies on 'good intentions'; align the immediate incentives with the desired long-term outcome.",
+    "diagnostic": "What behavior does the current reward structure actually pay people to do?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "minimize-energy",
+    "name": "Tendency to Minimize Energy Output",
+    "discipline": "Physics, Chem & Bio",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "Minds and physical systems default to the path of least resistance, skipping reflection unless deliberate effort is applied.",
+    "intake_rule": "Watch out for lazy mental shortcuts\u2014both in the authors you read and in your own first impressions.",
+    "outtake_rule": "Make your writing effortless to scan and verify so the reader's brain doesn't bounce off unnecessary cognitive load.",
+    "diagnostic": "Where am I taking the lazy mental shortcut instead of expending the energy to verify?",
+    "workbook_stage": "The Evidence (Intake) & Page Zero",
+    "facts_stage": "Find / Admit"
+  },
+  {
+    "id": "feedback-loops",
+    "name": "Feedback Loops",
+    "discipline": "Systems Thinking",
+    "phase": "loop",
+    "tier": 2,
+    "summary": "System outputs route back as inputs\u2014either amplifying change (positive/reinforcing loop) or stabilizing it (negative/balancing loop).",
+    "intake_rule": "Trace how the output of a process feeds back into the next cycle's input.",
+    "outtake_rule": "Explicitly diagram the closed feedback loop of your thesis and how errors trigger corrective balancing.",
+    "diagnostic": "Does the output of this system dampen errors (balancing) or compound them into a runaway spiral (reinforcing)?",
+    "workbook_stage": "How to Destroy This Argument & Return Audit",
+    "facts_stage": "Snap / Admit"
+  },
+  {
+    "id": "equilibrium",
+    "name": "Equilibrium",
+    "discipline": "Systems Thinking",
+    "phase": "process",
+    "tier": 2,
+    "summary": "Dynamic balance where opposing forces cancel out\u2014offering temporary stability before external flux forces readjustment.",
+    "intake_rule": "Recognize that apparent stability is a dynamic tug-of-war between opposing forces, never a permanent rest state.",
+    "outtake_rule": "Identify the opposing forces holding the current system in equilibrium and what force breaks that balance.",
+    "diagnostic": "What opposing forces are holding this system in place, and what tips it out of equilibrium?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "bottlenecks",
+    "name": "Bottlenecks (Theory of Constraints)",
+    "discipline": "Systems Thinking",
+    "phase": "process",
+    "tier": 2,
+    "summary": "Total system throughput is governed entirely by its narrowest choke point; optimizing non-bottlenecks wastes effort.",
+    "intake_rule": "Ignore improvements to fast sub-components; find the single limiting constraint holding the whole chain back.",
+    "outtake_rule": "Pinpoint the exact limiting bottleneck in the problem and direct 100% of your proposed intervention there.",
+    "diagnostic": "What is the single narrowest choke point limiting the throughput of this entire system?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "scale",
+    "name": "Scale",
+    "discipline": "Systems Thinking",
+    "phase": "process",
+    "tier": 2,
+    "summary": "As systems grow 10x or 100x, their underlying properties and failure modes mutate nonlinearly.",
+    "intake_rule": "Never assume a prototype that worked for 10 people will work at 10,000 without structural redesign.",
+    "outtake_rule": "Specify the scale thresholds of your argument: what works at 1x, what breaks at 10x, and what changes at 100x.",
+    "diagnostic": "When this scales by 10x or 100x, which component snaps first?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "margin-of-safety",
+    "name": "Margin of Safety",
+    "discipline": "Systems Thinking",
+    "phase": "loop",
+    "tier": 2,
+    "summary": "Deliberate structural buffer and redundancy built to absorb unforeseen shocks and model error without catastrophic ruin.",
+    "intake_rule": "Check whether a model requires perfection to survive or includes a buffer for being wrong.",
+    "outtake_rule": "Build an explicit Margin of Safety into your recommendations so the conclusion holds even if estimates are 30% off.",
+    "diagnostic": "If my core assumptions are off by 30%, does this system bend or does it shatter?",
+    "workbook_stage": "How to Destroy This Argument & Return Audit",
+    "facts_stage": "Snap / Admit"
+  },
+  {
+    "id": "churn",
+    "name": "Churn",
+    "discipline": "Systems Thinking",
+    "phase": "loop",
+    "tier": 3,
+    "summary": "Continuous background attrition and component turnover\u2014a silent leak if ignored, but a source of renewal when managed.",
+    "intake_rule": "Look past gross growth numbers to inspect the underlying attrition and replacement rate.",
+    "outtake_rule": "Account for natural attrition and show how old assumptions or components are systematically refreshed.",
+    "diagnostic": "What is leaking out the back door while we measure what comes in the front?",
+    "workbook_stage": "How to Destroy This Argument & Return Audit",
+    "facts_stage": "Snap / Admit"
+  },
+  {
+    "id": "algorithms",
+    "name": "Algorithms",
+    "discipline": "Systems Thinking",
+    "phase": "outtake",
+    "tier": 2,
+    "summary": "Crisp, unambiguous if-then decision rules that reliably convert inputs into verifiable outputs without guesswork.",
+    "intake_rule": "Test whether a framework can be expressed as a clear, repeatable if-then algorithm or is just vague prose.",
+    "outtake_rule": "Distill your paper's core logic into a step-by-step algorithmic decision rule the reader can execute.",
+    "diagnostic": "Can I state this thesis as an unambiguous 'If X, then Y; else Z' algorithm?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "critical-mass",
+    "name": "Critical Mass",
+    "discipline": "Systems Thinking",
+    "phase": "process",
+    "tier": 2,
+    "summary": "Systems accumulate input quietly until crossing a phase-transition threshold where growth becomes explosive and self-sustaining.",
+    "intake_rule": "Measure how close a trend is to its phase-transition tipping point rather than extrapolating a flat line.",
+    "outtake_rule": "Define the exact threshold metrics where your proposed effect hits critical mass.",
+    "diagnostic": "What is the exact tipping point where this shifts from linear effort to a self-sustaining chain reaction?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "emergence",
+    "name": "Emergence",
+    "discipline": "Systems Thinking",
+    "phase": "process",
+    "tier": 2,
+    "summary": "Higher-level system behaviors arise from component interactions that cannot be predicted by inspecting the parts in isolation.",
+    "intake_rule": "Watch for macro properties (markets, consciousness, culture) that emerge only when parts interact.",
+    "outtake_rule": "Show how the interaction of your lower-tier mechanisms produces a higher-order emergent outcome.",
+    "diagnostic": "What behavior emerges when these parts interact that cannot be seen in any single part alone?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "irreducibility",
+    "name": "Irreducibility",
+    "discipline": "Systems Thinking",
+    "phase": "intake",
+    "tier": 1,
+    "summary": "Minimum wholeness: certain systems cannot be dissected further without destroying the very property that makes them work.",
+    "intake_rule": "Identify when reductionism goes too far and destroys the whole picture.",
+    "outtake_rule": "Preserve the irreducible core of the phenomenon without chopping it into meaningless fragments.",
+    "diagnostic": "If I simplify this one step further, do I destroy the essential property that makes it work?",
+    "workbook_stage": "The Evidence (Intake) & Page Zero",
+    "facts_stage": "Find / Admit"
+  },
+  {
+    "id": "diminishing-returns",
+    "name": "Law of Diminishing Returns",
+    "discipline": "Systems Thinking",
+    "phase": "process",
+    "tier": 2,
+    "summary": "Early optimizations yield huge gains, after which each additional unit of input produces progressively smaller marginal output.",
+    "intake_rule": "Identify where an existing field has hit the flat top of its S-curve and is fighting for marginal scraps.",
+    "outtake_rule": "Show where additional effort hits diminishing returns so resources can pivot to a new curve.",
+    "diagnostic": "At what point does adding more input yield less than 1 unit of marginal return?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "sampling",
+    "name": "Sampling & Sample Size",
+    "discipline": "Mathematics",
+    "phase": "intake",
+    "tier": 1,
+    "summary": "Small or biased samples masquerade as truth; statistical confidence scales with sample size and representative selection.",
+    "intake_rule": "Audit the sample size (N) and selection method of every study before accepting its headline claim.",
+    "outtake_rule": "Ground your claims in broad, representative sample sizes and explicitly disclose any small-N limitations.",
+    "diagnostic": "How large and unbiased is the sample size (N) backing this claim?",
+    "workbook_stage": "The Mathematics & Intake",
+    "facts_stage": "Test"
+  },
+  {
+    "id": "randomness",
+    "name": "Randomness",
+    "discipline": "Mathematics",
+    "phase": "intake",
+    "tier": 1,
+    "summary": "Stochastic noise clusters in ways that fool pattern-seeking human brains into inventing false causal stories.",
+    "intake_rule": "Ask whether an observed pattern is genuine signal or could easily be produced by random variance.",
+    "outtake_rule": "Separate deterministic causal mechanisms from stochastic background noise in your analysis.",
+    "diagnostic": "Could this observed pattern be explained by pure random variance rather than my theory?",
+    "workbook_stage": "The Mathematics & Intake",
+    "facts_stage": "Test"
+  },
+  {
+    "id": "regression-to-mean",
+    "name": "Regression to the Mean",
+    "discipline": "Mathematics",
+    "phase": "intake",
+    "tier": 1,
+    "summary": "Extreme outlier performances are naturally followed by results closer to the long-run average.",
+    "intake_rule": "Don't mistake a natural reversion from an extreme high/low for the causal success of an intervention.",
+    "outtake_rule": "Measure performance across full cycles rather than cherry-picking an extreme peak or trough.",
+    "diagnostic": "Did the intervention actually work, or did an extreme outlier simply revert toward the historical mean?",
+    "workbook_stage": "The Mathematics & Intake",
+    "facts_stage": "Test"
+  },
+  {
+    "id": "multiply-by-zero",
+    "name": "Multiply by Zero",
+    "discipline": "Mathematics",
+    "phase": "process",
+    "tier": 1,
+    "summary": "In a multiplicative chain, a single zero factor wipes out the entire product regardless of how strong the other links are.",
+    "intake_rule": "Scan any complex plan for a single fatal zero (a single point of total failure).",
+    "outtake_rule": "Prove that your argument is additive/redundant and contains zero single-point failure multipliers.",
+    "diagnostic": "Is there a single weak link in this chain that, if it hits zero, multiplies the whole outcome by zero?",
+    "workbook_stage": "The Mathematics & Intake",
+    "facts_stage": "Test"
+  },
+  {
+    "id": "equivalence",
+    "name": "Equivalence",
+    "discipline": "Mathematics",
+    "phase": "process",
+    "tier": 2,
+    "summary": "Different surface configurations can be structurally isomorphic and produce identical functional outcomes.",
+    "intake_rule": "Look past superficial terminology differences to see when two fields are describing the exact same equation.",
+    "outtake_rule": "Demonstrate functional equivalence across domains to prove your law is universal.",
+    "diagnostic": "What seemingly unrelated problem is mathematically equivalent to this one?",
+    "workbook_stage": "The Mathematics & Intake",
+    "facts_stage": "Test"
+  },
+  {
+    "id": "surface-area",
+    "name": "Surface Area",
+    "discipline": "Mathematics",
+    "phase": "outtake",
+    "tier": 3,
+    "summary": "The boundary area exposed to the outside world governs both serendipitous opportunity capture and attack vulnerability.",
+    "intake_rule": "Assess where a system has too much exposed attack surface or too little contact with new information.",
+    "outtake_rule": "Maximize your paper's intellectual surface area (testable touchpoints) while minimizing unsubstantiated flank exposure.",
+    "diagnostic": "Where should we expand surface area for discovery, and where should we shrink it to reduce vulnerability?",
+    "workbook_stage": "The Mathematics & Intake",
+    "facts_stage": "Test"
+  },
+  {
+    "id": "maxima",
+    "name": "Global and Local Maxima",
+    "discipline": "Mathematics",
+    "phase": "process",
+    "tier": 2,
+    "summary": "Incremental hill-climbing traps you on a small local peak; reaching the highest global peak requires temporarily descending into a valley.",
+    "intake_rule": "Recognize when an institution is trapped on a local maximum because it refuses to tolerate short-term decline.",
+    "outtake_rule": "Show why incremental tweaks fail on a local peak and chart the path across the valley to the global maximum.",
+    "diagnostic": "Are we polishing a capped local peak when a much higher global peak requires stepping down first?",
+    "workbook_stage": "The Mathematics & Intake",
+    "facts_stage": "Test"
+  },
+  {
+    "id": "scarcity",
+    "name": "Scarcity",
+    "discipline": "Economics",
+    "phase": "process",
+    "tier": 3,
+    "summary": "Finite resources meeting boundless desires force allocation choices and confer disproportionate value on rare combinations.",
+    "intake_rule": "Ask what is truly scarce in the system (time, trust, attention, compute, energy).",
+    "outtake_rule": "Ground your argument in the true scarce constraint rather than treating resources as infinite.",
+    "diagnostic": "What is the ultimate scarce resource here that cannot be easily printed or replicated?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "supply-demand",
+    "name": "Supply and Demand",
+    "discipline": "Economics",
+    "phase": "process",
+    "tier": 3,
+    "summary": "Dynamic clearing mechanism where scarcity and utility set price signals, triggering capital inflows or exits.",
+    "intake_rule": "Trace how price or supply shifts trigger self-correcting supply creation or demand substitution.",
+    "outtake_rule": "Account for dynamic supply-and-demand elasticity rather than assuming static behavior.",
+    "diagnostic": "As demand rises or supply tightens, how will actors substitute or create new supply?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "optimization",
+    "name": "Optimization",
+    "discipline": "Economics",
+    "phase": "process",
+    "tier": 3,
+    "summary": "Maximizing output per unit of input under known rules\u2014powerful in stable regimes, brittle when the game changes.",
+    "intake_rule": "Check what variable a system is optimizing for, and what it is sacrificing to get there.",
+    "outtake_rule": "Specify the exact objective function your proposal optimizes\u2014and bound it so it doesn't erode resilience.",
+    "diagnostic": "What single metric is being optimized here, and what hidden variable is being starved to pay for it?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "trade-offs",
+    "name": "Trade-offs & Opportunity Cost",
+    "discipline": "Economics",
+    "phase": "outtake",
+    "tier": 3,
+    "summary": "There are no solutions, only trade-offs; the true cost of any choice is the best foregone alternative.",
+    "intake_rule": "Never trust an author who claims their proposal has only upside and zero opportunity cost.",
+    "outtake_rule": "State your trade-offs upfront: explicitly name what your thesis sacrifices and why the exchange is worth it.",
+    "diagnostic": "What is the exact opportunity cost of choosing this path over the next-best alternative?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "specialization",
+    "name": "Specialization",
+    "discipline": "Economics",
+    "phase": "outtake",
+    "tier": 3,
+    "summary": "Narrowing focus deepens mastery and output efficiency, best paired with broad cross-disciplinary bridges at the edges.",
+    "intake_rule": "Watch for where hyper-specialization has blinded experts to obvious truths outside their silo.",
+    "outtake_rule": "Go deep on your specific mechanism while connecting its edges to universal laws across fields.",
+    "diagnostic": "Where has narrow silo specialization created a blind spot at the boundary between disciplines?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "interdependence",
+    "name": "Interdependence",
+    "discipline": "Economics",
+    "phase": "process",
+    "tier": 2,
+    "summary": "No actor is self-sufficient; mutual reliance unlocks specialization synergy while creating counterparty fragility in crises.",
+    "intake_rule": "Map the hidden supply chains and dependencies an apparently standalone system relies on.",
+    "outtake_rule": "Acknowledge the upstream dependencies your thesis relies on and how to harden them under stress.",
+    "diagnostic": "Who or what does this system silently depend on that could fail during a crisis?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "efficiency",
+    "name": "Efficiency vs. Fragility",
+    "discipline": "Economics",
+    "phase": "process",
+    "tier": 2,
+    "summary": "Stripping out all slack maximizes short-term output but makes the system brittle to the slightest shock.",
+    "intake_rule": "Distinguish between true waste removal and dangerous stripping of shock absorbers.",
+    "outtake_rule": "Balance short-term operational efficiency against long-term survivability and slack.",
+    "diagnostic": "Have we optimized away the spare tire in the name of short-term efficiency?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "debt",
+    "name": "Debt (Financial, Technical & Cognitive)",
+    "discipline": "Economics",
+    "phase": "process",
+    "tier": 3,
+    "summary": "Borrowing from the future amplifies present speed at the cost of compounding future obligations and reduced margin for error.",
+    "intake_rule": "Spot unacknowledged technical, intellectual, or financial debt disguised as fast progress.",
+    "outtake_rule": "Pay down intellectual debt in your paper: never borrow an unproven premise without proving it first.",
+    "diagnostic": "What future obligation or fragility are we borrowing today to make the present look good?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "monopoly-competition",
+    "name": "Monopoly and Competition",
+    "discipline": "Economics",
+    "phase": "process",
+    "tier": 3,
+    "summary": "Competition drives efficiency and lowers margins; monopoly captures surplus to fund long-horizon bets until complacency breeds disruption.",
+    "intake_rule": "Analyze whether an arena is governed by cutthroat commodity competition or protected monopoly moats.",
+    "outtake_rule": "Explain the structural moat or competitive dynamic that sustains the phenomenon you are analyzing.",
+    "diagnostic": "What structural moat prevents competition from competing this advantage down to zero?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "creative-destruction",
+    "name": "Creative Destruction",
+    "discipline": "Economics",
+    "phase": "loop",
+    "tier": 3,
+    "summary": "Progress operates by dismantling outdated paradigms and reallocating their trapped resources to superior architectures.",
+    "intake_rule": "Recognize when an old paradigm cannot be reformed incrementally and must be replaced.",
+    "outtake_rule": "Show clearly what legacy assumptions your thesis renders obsolete and what replaces them.",
+    "diagnostic": "What legacy structure must be dismantled for this higher-order system to emerge?",
+    "workbook_stage": "How to Destroy This Argument & Return Audit",
+    "facts_stage": "Snap / Admit"
+  },
+  {
+    "id": "greshams-law",
+    "name": "Gresham's Law",
+    "discipline": "Economics",
+    "phase": "intake",
+    "tier": 3,
+    "summary": "When quality isn't enforced or priced, bad currency (and low-effort slop) drives out high-integrity work.",
+    "intake_rule": "Filter out high-volume, low-rigor academic/content slop that floods uncurated channels.",
+    "outtake_rule": "Establish a strict verification standard (the 4-Tier Bar) so bad arguments cannot masquerade as equal to rigorous ones.",
+    "diagnostic": "What quality gate prevents low-effort slop from drowning out high-rigor signal here?",
+    "workbook_stage": "The Evidence (Intake) & Page Zero",
+    "facts_stage": "Find / Admit"
+  },
+  {
+    "id": "bubbles",
+    "name": "Bubbles",
+    "discipline": "Economics",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "Mimetic FOMO detaches price/hype from fundamental reality until gravity inevitably snaps it back.",
+    "intake_rule": "Separate consensus hype and narrative mania ('this time is different') from fundamental unit reality.",
+    "outtake_rule": "Anchor your claims in fundamental value and durable mechanics rather than trendy buzzwords.",
+    "diagnostic": "If all the hype and narrative excitement evaporated tomorrow, what fundamental value remains?",
+    "workbook_stage": "The Evidence (Intake) & Page Zero",
+    "facts_stage": "Find / Admit"
+  },
+  {
+    "id": "audience",
+    "name": "Audience",
+    "discipline": "Art & Rhetoric",
+    "phase": "outtake",
+    "tier": 4,
+    "summary": "The reader is the co-creator who completes the work; write for sharp, honest minds without pandering.",
+    "intake_rule": "Identify who the author was performing for\u2014tenure committees, peers, or truth-seekers.",
+    "outtake_rule": "Write directly for a sharp, skeptical peer who values clarity and proof over academic posturing.",
+    "diagnostic": "Am I writing to impress an institution, or to transfer crystal-clear truth to a capable reader?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "genre",
+    "name": "Genre",
+    "discipline": "Art & Rhetoric",
+    "phase": "outtake",
+    "tier": 4,
+    "summary": "Structural conventions create a shared contract with the reader\u2014use structure for clarity while breaking dead academic formulas.",
+    "intake_rule": "Separate the ritual conventions of a paper's genre from its actual substantive contribution.",
+    "outtake_rule": "Use clean, predictable structural scaffolding (Thesis -> 4-Tier Proof -> Inversion -> Loop) without academic bloat.",
+    "diagnostic": "Does my structure help the reader navigate faster, or is it just ritual academic padding?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "contrast",
+    "name": "Contrast",
+    "discipline": "Art & Rhetoric",
+    "phase": "outtake",
+    "tier": 4,
+    "summary": "The brain snaps to attention at sharp boundaries between opposites; without contrast, truth blurs into grey noise.",
+    "intake_rule": "Clarify what a claim actually means by contrasting it with what it explicitly rules out.",
+    "outtake_rule": "Place conventional wisdom side-by-side against your first-principles model so the difference is unmistakable.",
+    "diagnostic": "Have I drawn a sharp enough contrast between the old broken model and the new mechanism?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "framing",
+    "name": "Framing",
+    "discipline": "Art & Rhetoric",
+    "phase": "outtake",
+    "tier": 4,
+    "summary": "What you place inside the border\u2014and the lens you view it through\u2014determines what becomes visible and intuitive.",
+    "intake_rule": "Strip away the author's emotional packaging and re-examine the raw facts in a neutral frame.",
+    "outtake_rule": "Frame your thesis around concrete cause-and-effect reality so the conclusion feels inevitable.",
+    "diagnostic": "If I strip away the emotional framing and restate the raw numbers in plain English, does the point still stand?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "rhythm",
+    "name": "Rhythm",
+    "discipline": "Art & Rhetoric",
+    "phase": "outtake",
+    "tier": 4,
+    "summary": "Alternating cadence\u2014short punchy truths paired with deep structural proofs\u2014carries the reader effortlessly across complex terrain.",
+    "intake_rule": "Don't let hypnotic rhetorical cadence lull you into skipping a missing logical step.",
+    "outtake_rule": "Alternate dense empirical proof with crisp, one-sentence takeaways to maintain cognitive momentum.",
+    "diagnostic": "Does the pacing of my writing carry the reader forward or bog them down in wall-of-text sludge?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "melody",
+    "name": "Melody",
+    "discipline": "Art & Rhetoric",
+    "phase": "outtake",
+    "tier": 4,
+    "summary": "The central memorable thread that the reader carries in their head long after finishing the paper.",
+    "intake_rule": "Extract the single core 'melody' (the 1-sentence thesis) of any paper before getting lost in sub-clauses.",
+    "outtake_rule": "Ensure your core thesis is a clear, memorable line that echoes through every section of the paper.",
+    "diagnostic": "Can a reader state the core thesis of this paper in one unforgettable sentence?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "representation",
+    "name": "Representation",
+    "discipline": "Art & Rhetoric",
+    "phase": "outtake",
+    "tier": 2,
+    "summary": "Good visual or symbolic shorthand illuminates hidden structure; bad representation distorts reality.",
+    "intake_rule": "Audit charts, definitions, and symbols to see what reality they highlight and what they hide.",
+    "outtake_rule": "Pair prose arguments with clean diagrams, equations, or tables that compress complexity honestly.",
+    "diagnostic": "Does my diagram or notation reveal the underlying structure, or obscure it behind jargon?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "plot",
+    "name": "Plot (Causal Chain)",
+    "discipline": "Art & Rhetoric",
+    "phase": "outtake",
+    "tier": 3,
+    "summary": "A sequence of events bound by strict cause and effect (Because A -> therefore B -> therefore C), driven by a central tension.",
+    "intake_rule": "Replace 'and then' chronological storytelling with strict 'because of X' causal verification.",
+    "outtake_rule": "Structure your paper as a tight causal chain: Problem Anomaly -> Bedrock Law -> Mechanism -> Resolution.",
+    "diagnostic": "Is every section connected by 'Because of A, therefore B', or is it just a disconnected list of points?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "character",
+    "name": "Character",
+    "discipline": "Art & Rhetoric",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "Revealed through repeated choices under pressure rather than stated intentions or credentials.",
+    "intake_rule": "Judge sources and actors by their track record under costly pressure, not their credentials or titles.",
+    "outtake_rule": "Demonstrate intellectual character in your writing by confronting hard counter-evidence head-on.",
+    "diagnostic": "What do the repeated actions under pressure reveal when we ignore the stated words?",
+    "workbook_stage": "The Evidence (Intake) & Page Zero",
+    "facts_stage": "Find / Admit"
+  },
+  {
+    "id": "setting",
+    "name": "Setting (Context & Boundary Conditions)",
+    "discipline": "Art & Rhetoric",
+    "phase": "intake",
+    "tier": 3,
+    "summary": "The surrounding physical, historical, and institutional environment dictates what behaviors are possible or fatal.",
+    "intake_rule": "Never divorce a finding from the historical or environmental setting in which it was measured.",
+    "outtake_rule": "Explicitly state the environmental boundary conditions required for your thesis to hold.",
+    "diagnostic": "What environmental boundary conditions must be present for this law to operate?",
+    "workbook_stage": "The Evidence (Intake) & Page Zero",
+    "facts_stage": "Find / Admit"
+  },
+  {
+    "id": "performance",
+    "name": "Performance (Live Execution)",
+    "discipline": "Art & Rhetoric",
+    "phase": "loop",
+    "tier": 4,
+    "summary": "Theory meets live, unedited reality where contingency and real-time response test every assumption.",
+    "intake_rule": "Prioritize systems that have survived live, unedited execution over untested ivory-tower theories.",
+    "outtake_rule": "End your paper with a live, actionable test or implementation protocol that meets the real world.",
+    "diagnostic": "How does this framework perform when put into live, unedited action outside the lab?",
+    "workbook_stage": "How to Destroy This Argument & Return Audit",
+    "facts_stage": "Snap / Admit"
+  },
+  {
+    "id": "seeing-the-front",
+    "name": "Seeing the Front",
+    "discipline": "Military & Strategy",
+    "phase": "intake",
+    "tier": 1,
+    "summary": "Bypass filtered reports, pundits, and intermediaries to inspect the raw frontline reality firsthand.",
+    "intake_rule": "Always go to primary sources, raw datasets, and frontline observations rather than secondary citations.",
+    "outtake_rule": "Ground your paper in firsthand empirical observation and raw data rather than appeals to authority.",
+    "diagnostic": "Have I personally inspected the raw data/frontline, or am I relying on filtered secondhand reports?",
+    "workbook_stage": "The Evidence (Intake) & Page Zero",
+    "facts_stage": "Find / Admit"
+  },
+  {
+    "id": "asymmetric-warfare",
+    "name": "Asymmetric Warfare",
+    "discipline": "Military & Strategy",
+    "phase": "outtake",
+    "tier": 3,
+    "summary": "Never fight an entrenched giant on its own rules; shift the terrain where its massive size becomes a liability.",
+    "intake_rule": "Watch how nimble challengers bypass institutional orthodoxy using asymmetric rules.",
+    "outtake_rule": "Bypass academic gatekeeping by using rigorous cross-disciplinary synthesis and interactive proof.",
+    "diagnostic": "Where does the incumbent orthodoxy's size and rigidity become its greatest weakness?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "two-front-war",
+    "name": "Two-Front War",
+    "discipline": "Military & Strategy",
+    "phase": "outtake",
+    "tier": 3,
+    "summary": "Splitting force across multiple disconnected fronts dilutes impact; concentrate overwhelming proof on one decisive thesis at a time.",
+    "intake_rule": "Notice when a paper fails because it tries to fight five separate battles at once.",
+    "outtake_rule": "Refuse to open unnecessary side-battles in your paper; concentrate 100% of your firepower on the core thesis.",
+    "diagnostic": "Am I diluting my argument by fighting on two unnecessary fronts at once?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "counterinsurgency",
+    "name": "Counterinsurgency",
+    "discipline": "Military & Strategy",
+    "phase": "loop",
+    "tier": 3,
+    "summary": "Brute force often creates more resistance; winning requires addressing root incentives and building legitimate trust.",
+    "intake_rule": "Evaluate whether a policy solves the root grievance or manufactures more backlash.",
+    "outtake_rule": "Win over skeptical readers not by bludgeoning them, but by resolving their legitimate objections better than they can.",
+    "diagnostic": "Does my response to critics resolve their core concern, or just harden their resistance?",
+    "workbook_stage": "How to Destroy This Argument & Return Audit",
+    "facts_stage": "Snap / Admit"
+  },
+  {
+    "id": "mad",
+    "name": "Mutually Assured Destruction (Tail Risk)",
+    "discipline": "Military & Strategy",
+    "phase": "loop",
+    "tier": 3,
+    "summary": "Symmetric deterrence prevents small skirmishes but pushes catastrophic ruin into the fat tails if a mistake occurs.",
+    "intake_rule": "Check whether apparent stability is masking a catastrophic fat-tail blowup risk.",
+    "outtake_rule": "Account for fat-tail black-swan scenarios so your system doesn't trade small stability for total tail ruin.",
+    "diagnostic": "Does this equilibrium eliminate risk, or just compress it into a rare, catastrophic tail event?",
+    "workbook_stage": "How to Destroy This Argument & Return Audit",
+    "facts_stage": "Snap / Admit"
+  },
+  {
+    "id": "trust",
+    "name": "1. Trust",
+    "discipline": "Human Nature & Judgment",
+    "phase": "outtake",
+    "tier": 3,
+    "summary": "High-trust systems operate with minimal friction; trust is earned through radical transparency and showing your work.",
+    "intake_rule": "Verify before trusting; once a source falsifies or hides data, discount its trust weight.",
+    "outtake_rule": "Show your full raw logic, assumptions, and uncertainties openly to build high-efficiency trust with the reader.",
+    "diagnostic": "Have I shown my work transparently enough that a skeptic can verify every step?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "bias-incentives",
+    "name": "2. Bias from Incentives",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "Humans sincerely talk themselves into believing whatever aligns with their paycheck, grant funding, or status.",
+    "intake_rule": "Ask: 'Who funded this study, and what conclusion keeps their grant or career alive?'",
+    "outtake_rule": "Audit your own personal incentives: why do you *want* this thesis to be true?",
+    "diagnostic": "How is the author's (or my own) paycheck, status, or ego benefiting from this conclusion?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "pavlovian",
+    "name": "3. Pavlovian Association",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "Minds attach positive or negative emotional reflexes to buzzwords and symbols based on past associations rather than causal truth.",
+    "intake_rule": "Strip out prestige buzzwords and emotionally loaded labels to inspect the naked mechanism.",
+    "outtake_rule": "Avoid tribal trigger words that cause readers to salivate or shut down before reading your logic.",
+    "diagnostic": "Am I reacting to the actual mechanism, or to a conditioned buzzword attached to it?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "envy-jealousy",
+    "name": "4. Tendency to Feel Envy & Jealousy",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "Relative status comparison drives irrational self-destructive behavior; systems that ignore envy eventually self-immolate.",
+    "intake_rule": "Recognize when critiques or policies are driven by status envy rather than net utility.",
+    "outtake_rule": "Design systems that account for human status comparison rather than assuming purely rational actors.",
+    "diagnostic": "How much of the opposition or behavior here is driven by relative status envy?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "liking-disliking",
+    "name": "5. Distortion from Liking/Loving or Disliking/Hating",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "We overrate evidence from people/tribes we admire and blind ourselves to valid points made by people we dislike.",
+    "intake_rule": "Evaluate the argument blind\u2014as if you didn't know whether your hero or your rival wrote it.",
+    "outtake_rule": "Give credit to accurate observations even when they come from opposing camps.",
+    "diagnostic": "If someone I strongly dislike made this exact argument, would I still find the evidence compelling?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "denial",
+    "name": "6. Denial",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "When reality is too painful to face, minds and institutions refuse to register facts sitting in plain sight.",
+    "intake_rule": "Look for the uncomfortable elephant in the room that existing literature refuses to acknowledge.",
+    "outtake_rule": "State the uncomfortable reality plainly in paragraph one without euphemism.",
+    "diagnostic": "What painful fact is everyone in this field pretending not to see?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "availability",
+    "name": "7. Availability Heuristic",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "We overweight what is vivid, recent, or easily recalled (including Anchoring and Sunk Cost) over comprehensive data.",
+    "intake_rule": "Replace vivid recent anecdotes with historical base-rate tables.",
+    "outtake_rule": "Pair memorable examples with comprehensive dataset distributions so you don't argue from anecdote alone.",
+    "diagnostic": "Am I overweighting this because it is statistically dominant, or just because it is vivid and recent?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "base-rates",
+    "name": "8a. Failure to Account for Base Rates",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 1,
+    "summary": "Ignoring prior historical probabilities (the base rate) when evaluating a specific new case.",
+    "intake_rule": "Before evaluating any special case, ask: 'What is the historical base rate of success for this class of things?'",
+    "outtake_rule": "Anchor every claim by stating the prior base rate first, then showing the specific evidence that shifts it.",
+    "diagnostic": "What is the outside-view historical base rate before we look at the special inside story?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "stereotyping",
+    "name": "8b. Tendency to Stereotype",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "Broad-brush categorization saves mental energy but blinds us to crucial variance and within-group nuance.",
+    "intake_rule": "Check the variance inside a category rather than treating a broad label as uniform.",
+    "outtake_rule": "Define precise mechanistic subtypes rather than relying on lazy umbrella labels.",
+    "diagnostic": "What crucial variance inside this category is being hidden by the broad label?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "false-conjunctions",
+    "name": "8c. Failure to See False Conjunctions",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 1,
+    "summary": "The Linda Paradox: a vivid, multi-condition story feels more plausible than a simpler general condition, even though P(A and B) <= P(A).",
+    "intake_rule": "Remember that every extra condition added to a scenario *lowers* its total probability, no matter how plausible the story sounds.",
+    "outtake_rule": "Keep your core thesis contingent on as few conjunct conditions as possible.",
+    "diagnostic": "How many separate conditions must all go right simultaneously for this conclusion to hold?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "social-proof",
+    "name": "9. Social Proof (Safety in Numbers)",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "Herd instinct mistakes consensus agreement ('everyone cites this') for independent verification.",
+    "intake_rule": "Trace whether 50 citations are 50 independent tests or 50 people copying the same flawed paper.",
+    "outtake_rule": "Never use 'consensus agrees' as proof; show the independent mechanistic and empirical evidence.",
+    "diagnostic": "Is this backed by 10 independent verifications, or 10 people repeating the same single source?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "narrative-instinct",
+    "name": "10. Narrative Instinct",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "Humans are storytelling animals who reflexively stitch disconnected facts into a neat, moralized story arc.",
+    "intake_rule": "Suspicion check: the neater and more emotionally satisfying a story is, the harder you must check the raw data.",
+    "outtake_rule": "Use narrative structure to aid comprehension, but never let story smoothness override messy data.",
+    "diagnostic": "Where am I smoothing over messy, contradictory data just to keep the story clean?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "curiosity-instinct",
+    "name": "11. Curiosity Instinct",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "Intrinsic drive to pull on anomalies and unexplained threads before external incentives even exist.",
+    "intake_rule": "Pay special attention to anomalies\u2014the weird data points that don't fit the prevailing model.",
+    "outtake_rule": "Open your paper with the genuine anomaly or puzzle that sparked the investigation.",
+    "diagnostic": "What unexplained anomaly in the data is everyone else brushing past?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "language-instinct",
+    "name": "12. Language Instinct",
+    "discipline": "Human Nature & Judgment",
+    "phase": "outtake",
+    "tier": 4,
+    "summary": "Grammatical language carries infinite meaning, but vague syntax hides muddled cause-and-effect thinking.",
+    "intake_rule": "Translate dense academic jargon into plain, concrete nouns and active verbs to see if anything is actually being said.",
+    "outtake_rule": "Write in concrete, active, everyday language; if a concept is real, you can explain it without hide-and-seek jargon.",
+    "diagnostic": "If I translate this sentence into plain 8th-grade nouns and verbs, does it still say something substantive?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "first-conclusion",
+    "name": "13. First-Conclusion Bias",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "The mind latches onto the first plausible hypothesis that enters and locks the door against better alternatives.",
+    "intake_rule": "Never stop at the first explanation that fits; force yourself to generate at least 3 competing hypotheses.",
+    "outtake_rule": "Lay out the top 3 competing explanations in your paper and prove systematically why yours outperforms the other two.",
+    "diagnostic": "What are the two strongest alternative explanations I haven't seriously tested yet?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "small-samples",
+    "name": "14. Overgeneralizing from Small Samples",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "Forgetting the Law of Large Numbers by turning 2 or 3 personal anecdotes into a universal law.",
+    "intake_rule": "Flag any sweeping generalization built on a handful of case studies.",
+    "outtake_rule": "Use case studies for illustration, but rely on large-N data or hard physical laws for proof.",
+    "diagnostic": "Am I mistaking a vivid N=3 anecdote for a universal law?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "relative-satisfaction",
+    "name": "15. Relative Satisfaction / Misery Tendencies",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "Humans judge well-being relative to their recent past or their immediate neighbors, not on an absolute scale.",
+    "intake_rule": "Check whether reported satisfaction/dissatisfaction reflects objective change or shifting reference points.",
+    "outtake_rule": "Measure outcomes against objective absolute baselines alongside relative comparisons.",
+    "diagnostic": "Is this measured against an objective baseline, or against a shifting relative expectation?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "commitment-consistency",
+    "name": "16. Commitment & Consistency Bias",
+    "discipline": "Human Nature & Judgment",
+    "phase": "loop",
+    "tier": 4,
+    "summary": "Once we publicly take a stand, ego locks us into defending our past self even when new evidence proves us wrong.",
+    "intake_rule": "Discount entrenched experts who have spent 30 years publicly wedded to a single theory.",
+    "outtake_rule": "Separate your identity from your hypothesis so you can update your paper the moment reality contradicts it.",
+    "diagnostic": "Am I defending this point because the evidence demands it, or because I already committed to it?",
+    "workbook_stage": "How to Destroy This Argument & Return Audit",
+    "facts_stage": "Snap / Admit"
+  },
+  {
+    "id": "hindsight-bias",
+    "name": "17. Hindsight Bias",
+    "discipline": "Human Nature & Judgment",
+    "phase": "loop",
+    "tier": 4,
+    "summary": "Once an outcome is known, the mind rewrites memory to pretend the result was obvious all along.",
+    "intake_rule": "Evaluate past decisions based ONLY on the information available at the time the decision was made.",
+    "outtake_rule": "Timestamp your predictions in writing beforehand so your framework can be audited honestly without post-hoc spin.",
+    "diagnostic": "What concrete, timestamped prediction does my thesis make *before* the outcome is known?",
+    "workbook_stage": "How to Destroy This Argument & Return Audit",
+    "facts_stage": "Snap / Admit"
+  },
+  {
+    "id": "fairness",
+    "name": "18. Sensitivity to Fairness",
+    "discipline": "Human Nature & Judgment",
+    "phase": "outtake",
+    "tier": 3,
+    "summary": "Deeply wired norm where perceived violations of fairness trigger retaliation and systemic breakdown, even at personal cost.",
+    "intake_rule": "Analyze how perceived unfairness destabilizes otherwise efficient economic or social rules.",
+    "outtake_rule": "Ensure your proposed system satisfies basic procedural fairness so participants don't sabotage it.",
+    "diagnostic": "Will participants perceive the rules of this system as fair enough to sustain voluntary compliance?",
+    "workbook_stage": "Narrative Flow & Publication Mode",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "attribution-error",
+    "name": "19. Fundamental Attribution Error",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 4,
+    "summary": "Over-attributing others' behavior to their fixed personality while ignoring the situational environment and incentives driving them.",
+    "intake_rule": "Look at the situation, environment, and incentives before blaming or praising an individual's character.",
+    "outtake_rule": "Focus your analysis on changing the situational system and rules rather than demanding 'better people'.",
+    "diagnostic": "If we swapped different people into this exact same situation and incentive structure, would they behave the same way?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "stress",
+    "name": "20. Influence of Stress & Breaking Points",
+    "discipline": "Human Nature & Judgment",
+    "phase": "process",
+    "tier": 2,
+    "summary": "Under acute stress, slow deliberative reasoning shuts down and systems revert to raw habit and structural training.",
+    "intake_rule": "Never judge a system by how it performs in calm weather; test how it behaves at its breaking point.",
+    "outtake_rule": "Stress-test your argument under crisis conditions where participants are panicked and resources are scarce.",
+    "diagnostic": "How does this system behave at 3 AM during a crisis when stress amplifies every bias?",
+    "workbook_stage": "Making It Precise, The Reasoning & How It Works",
+    "facts_stage": "Claim / Test"
+  },
+  {
+    "id": "survivorship-bias",
+    "name": "21. Survivorship Bias",
+    "discipline": "Human Nature & Judgment",
+    "phase": "intake",
+    "tier": 1,
+    "summary": "Studying only visible winners while ignoring the silent graveyard of failures who used the exact same strategy.",
+    "intake_rule": "Always ask to see the 'silent graveyard'\u2014how many tried this exact method and failed?",
+    "outtake_rule": "Compare winners against the full denominator of failures to isolate true causal factors from luck.",
+    "diagnostic": "Have I inspected the graveyard of failures who did this exact same thing and lost?",
+    "workbook_stage": "Page Zero Discipline (Bias Audit)",
+    "facts_stage": "Admit"
+  },
+  {
+    "id": "do-something",
+    "name": "22. Tendency to Want to Do Something (Intervention Bias)",
+    "discipline": "Human Nature & Judgment",
+    "phase": "loop",
+    "tier": 4,
+    "summary": "Action bias drives humans to meddle in self-correcting systems just to look busy, often making things worse.",
+    "intake_rule": "Compare the outcome of an intervention against the baseline of doing nothing.",
+    "outtake_rule": "Always include 'deliberate non-intervention' as a benchmark option in your paper.",
+    "diagnostic": "What happens if we do nothing and let the system's natural balancing loops work?",
+    "workbook_stage": "How to Destroy This Argument & Return Audit",
+    "facts_stage": "Snap / Admit"
+  },
+  {
+    "id": "falsification",
+    "name": "23. Falsification vs. Confirmation Bias",
+    "discipline": "Human Nature & Judgment",
+    "phase": "loop",
+    "tier": 1,
+    "summary": "Confirmation bias hunts for supporting anecdotes; true science hunts for disproof and states the exact condition that would prove the theory false.",
+    "intake_rule": "Immediately reject any claim that is unfalsifiable (where no possible evidence could ever prove it wrong).",
+    "outtake_rule": "Close the loop of every paper with an explicit Falsification Clause: 'This thesis is proven false if X occurs.'",
+    "diagnostic": "What specific, observable evidence would force me to admit this thesis is wrong?",
+    "workbook_stage": "How to Destroy This Argument (Adversarial)",
+    "facts_stage": "Snap"
+  }
+];
+    const PAPER_A_SECTIONS = [
+  {
+    "num": "01",
+    "facts": "ADMIT",
+    "facts_color": "amber",
+    "stage": "Disclosure (Page Zero)",
+    "title": "1. Who Is Writing This, and What Do They Bring?",
+    "narrative": [
+      "Every argument carries its author into the room. Before examining any claim about physics, theology, history, or systems, a rigorous methodology must first calibrate the instrument making the measurement: the human investigator. Modern academic writing conceals the author behind passive-voice prose and institutional credentials, pretending that peer review erases presuppositions. It does not. Hiding the instrument's zero-point only hides the systematic error.",
+      "I approach this work as an independent systems builder and cross-disciplinary investigator (@David), working outside institutional tenure incentives. What brought me to this methodology is a persistent structural failure across both academic literature and popular synthesis: readers are forced to choose between unreadable, jargon-padded papers that hide weak reasoning behind authority, or readable popular narratives that strip out all formal verification. I assume going in that reality is ordered, intelligible, and governed by hard-coded structural laws across domains\u2014from physical conservation and scaling laws to moral and logical invariants\u2014and that truth welcomes adversarial testing rather than institutional protection.",
+      "What I lack is just as important to state upfront: I am not writing as a credentialed specialist defending a departmental silo, and I do not possess infinite domain training in every subfield this methodology touches (such as formal Lean 4 theorem proving or high-energy experimental physics). That limitation is precisely why this methodology separates the narrative argument from an explicit, inspectable audit trail\u2014so any specialist, critic, or AI reviewer can inspect the exact premises, formalisms, and potential blind spots without taking my word for anything."
+    ],
+    "audit_title": "[!audit]- PAGE ZERO DISCIPLINE \u2014 Instrument Calibration & Worldview Record",
+    "audit_html": "\n          <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4 text-xs\">\n            <div class=\"bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-2\">\n              <div class=\"font-bold text-amber-300 uppercase tracking-wider\">Identity &amp; Position</div>\n              <div><strong class=\"text-white\">Author:</strong> David (@David) \u2014 Independent Investigator &amp; Systems Architect</div>\n              <div><strong class=\"text-white\">Credentials:</strong> Non-institutional / Independent (zero grant or tenure dependency)</div>\n              <div><strong class=\"text-white\">Relationship to Claim:</strong> Discoverer &amp; Architect of the Knowledge Construction Workbook (v1.0)</div>\n              <div class=\"pt-1\"><strong class=\"text-amber-300 uppercase tracking-wider block\">Worldview Declaration (BIAXIOSUM)</strong></div>\n              <div><strong class=\"text-white\">Metaphysical Commitment:</strong> Ordered Theism / Structural Realism \u2014 reality exhibits objective, intelligible laws across physical, mathematical, and moral orders.</div>\n              <div><strong class=\"text-white\">24 Shared Properties Status:</strong> Holds objective intelligibility, non-contradiction, causal regularity, and cross-domain structural correspondence; rejects radical materialism and unfalsifiable relativism.</div>\n            </div>\n            <div class=\"bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-2\">\n              <div class=\"font-bold text-amber-300 uppercase tracking-wider\">Disclosed Limitations &amp; Vulnerability Gate</div>\n              <div><strong class=\"text-white\">Training Gaps:</strong> Relies on computational and formal verification tools (e.g., CAS, Lean 4, statistical harnesses) where manual specialist derivation exceeds solo circle of competence.</div>\n              <div><strong class=\"text-white\">Hard-to-Accept Evidence:</strong> Evidence showing that explicit audit checklists systematically degrade reasoning quality compared to unstructured intuition, or that cross-domain mathematical isomorphisms are purely accidental artifacts.</div>\n            </div>\n          </div>\n          <div class=\"mt-3 overflow-x-auto\">\n            <table class=\"w-full text-left border-collapse text-xs\">\n              <thead>\n                <tr class=\"border-b border-slate-800 bg-slate-950 text-slate-300\">\n                  <th class=\"p-2 font-bold\">Cognitive Bias (12-Point Audit)</th>\n                  <th class=\"p-2 font-bold w-20 text-center\">Active?</th>\n                  <th class=\"p-2 font-bold\">Calibration &amp; Mitigation Note</th>\n                </tr>\n              </thead>\n              <tbody class=\"divide-y divide-slate-800/70 text-slate-300\">\n                <tr><td class=\"p-2 font-medium text-white\">1. Confirmation bias</td><td class=\"p-2 text-center text-amber-400 font-bold\">[x]</td><td class=\"p-2\">High risk when building one's own framework; mitigated via mandatory Section 10 Adversarial Attack &amp; Falsification Gate.</td></tr>\n                <tr><td class=\"p-2 font-medium text-white\">2. Anchoring</td><td class=\"p-2 text-center text-amber-400 font-bold\">[x]</td><td class=\"p-2\">Anchored on mental-model compendiums and formal logic; mitigated by testing across 4 distinct Publication Modes.</td></tr>\n                <tr><td class=\"p-2 font-medium text-white\">3. Availability heuristic</td><td class=\"p-2 text-center text-slate-500\">[ ]</td><td class=\"p-2\">Mitigated by requiring full 14-type Intake inventory rather than vivid anecdotes.</td></tr>\n                <tr><td class=\"p-2 font-medium text-white\">4. Motivated reasoning</td><td class=\"p-2 text-center text-amber-400 font-bold\">[x]</td><td class=\"p-2\">Desire for a unified cross-domain methodology; checked by separating Analogy from Formal Isomorphism in Section 9.</td></tr>\n                <tr><td class=\"p-2 font-medium text-white\">5. Authority bias</td><td class=\"p-2 text-center text-emerald-400 font-bold\">[x] Inverted</td><td class=\"p-2\">Skeptical of institutional credentialism; must guard against reverse-authority bias (dismissing valid orthodox findings).</td></tr>\n                <tr><td class=\"p-2 font-medium text-white\">6. Sunk cost</td><td class=\"p-2 text-center text-amber-400 font-bold\">[x]</td><td class=\"p-2\">Significant design investment in CLEAR-8 and LOWE FACTS; Return Audit requires willingness to prune dead stages.</td></tr>\n                <tr><td class=\"p-2 font-medium text-white\">7. Dunning-Kruger</td><td class=\"p-2 text-center text-amber-400 font-bold\">[x]</td><td class=\"p-2\">Cross-disciplinary reach risks overstepping specialist nuance; mitigated via Section 8 Math Discipline &amp; Circle of Competence bounds.</td></tr>\n                <tr><td class=\"p-2 font-medium text-white\">8. Tribal / in-group bias</td><td class=\"p-2 text-center text-slate-500\">[ ]</td><td class=\"p-2\">Independent posture; explicitly requires testing claims against the strongest living critic from opposing worldviews.</td></tr>\n                <tr><td class=\"p-2 font-medium text-white\">9. Status quo bias</td><td class=\"p-2 text-center text-slate-500\">[ ]</td><td class=\"p-2\">Low; actively challenging conventional academic paper structure.</td></tr>\n                <tr><td class=\"p-2 font-medium text-white\">10. Survivorship bias</td><td class=\"p-2 text-center text-amber-400 font-bold\">[x]</td><td class=\"p-2\">Mitigated by tracking refuted and underdetermined hypotheses in the workbook archive alongside successful ones.</td></tr>\n                <tr><td class=\"p-2 font-medium text-white\">11. Emotional commitment</td><td class=\"p-2 text-center text-amber-400 font-bold\">[x]</td><td class=\"p-2\">High personal investment in uniting rigorous physics/math with theological and philosophical inquiry.</td></tr>\n                <tr><td class=\"p-2 font-medium text-white\">12. Financial / career incentive</td><td class=\"p-2 text-center text-slate-500\">[ ]</td><td class=\"p-2\">Zero grant, publish-or-perish, or institutional compliance pressure.</td></tr>\n              </tbody>\n            </table>\n          </div>\n        "
+  },
+  {
+    "num": "02",
+    "facts": "FIND",
+    "facts_color": "sky",
+    "stage": "Discovery Record",
+    "title": "2. What Led Here",
+    "narrative": [
+      "This methodology began from two colliding observations. First, while studying empirical scaling laws (such as Wright's learning curve, Metcalfe's network law, and logistic S-curves) alongside the ~100 cross-disciplinary mental models cataloged by Charlie Munger and Farnam Street, a pattern stood out: the strongest arguments in history never rely on a single disciplinary lens. They lock together bedrock physical/mathematical constraints, system feedback loops, economic incentives, and human cognitive hygiene.",
+      "Second, when trying to write formal papers that bridge hard science, systems, and theology, existing formats forced a false trade-off. If you write a clean, readable narrative, critics dismiss it as 'informal' because the underlying logical scaffolding isn't visible. If you put all the formal premises, bias checklists, and inference rules inline, the paper turns into an unreadable wall of bureaucratic academic boilerplate. The realization that broke the logjam was architectural: separate the Context of Discovery from the Context of Justification, and separate the visible narrative story (LOWE FACTS) from collapsible verification blocks ([!audit]-) that hold the receipts."
+    ],
+    "audit_title": "[!audit]- DISCOVERY RECORD \u2014 Context of Discovery vs. Justification",
+    "audit_html": "\n          <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4 text-xs\">\n            <div class=\"bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5\">\n              <div class=\"font-bold text-sky-300 uppercase tracking-wider mb-1\">Trigger Types Involved</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> Pattern noticed across domains (Mental Models + Scaling Laws + Formal Logic)</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> Contradiction / trade-off failure in existing academic literature formats</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> Mathematical structure suggesting correspondence (Multiplicative reliability &amp; Bayesian updating)</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> Theological &amp; philosophical insight (Ordered intelligibility &amp; honest witness)</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> Failed attempts at writing rigid academic prose without losing narrative clarity</div>\n            </div>\n            <div class=\"bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-2\">\n              <div class=\"font-bold text-sky-300 uppercase tracking-wider\">Prior Work Cited as Witnesses (Not Authorities)</div>\n              <ul class=\"list-disc list-inside space-y-1 text-slate-300\">\n                <li><strong>Karl Popper:</strong> Context of discovery vs. justification; falsifiability as the demarcation criterion.</li>\n                <li><strong>Charlie Munger / Shane Parrish (Farnam Street):</strong> Latticework of ~100 cross-disciplinary mental models.</li>\n                <li><strong>E.T. Jaynes:</strong> Probability theory as extended logic and explicit prior calibration.</li>\n                <li><strong>Donald Knuth / Obsidian Callout Architecture:</strong> Literate programming\u2014separating human narrative from machine-verifiable audit blocks.</li>\n              </ul>\n              <div class=\"pt-1 text-slate-300\"><strong class=\"text-white\">Pre-Test Gut Expectation:</strong> Expected that a dual-layer architecture (narrative + collapsible audit blocks) can capture 100% of formal verification rigor while cutting visible reader friction by over 60%.</div>\n            </div>\n          </div>\n        "
+  },
+  {
+    "num": "03",
+    "facts": "CLAIM",
+    "facts_color": "emerald",
+    "stage": "Hypothesis",
+    "title": "3. The Claim",
+    "narrative": [
+      "Here is the foundational claim of Paper A in one sentence: A dual-layer knowledge construction methodology\u2014combining a five-movement narrative surface (LOWE FACTS: Find, Admit, Claim, Test, Snap) with an eight-stage collapsible verification engine (CLEAR-8 + Page Zero & Return Audit)\u2014maximizes both reader comprehension and adversarial falsifiability while eliminating unexamined bias, equivocation, and category error.",
+      "If this claim is true, three testable consequences must follow: (1) any paper written in this system will expose its own falsification conditions and logical inference strength explicitly before a critic even asks; (2) cross-domain claims (such as between physics and theology or economics and biology) will never smuggle analogies in as formal proofs because Section 9 forces strict classification; and (3) returning from the Verdict to Page Zero closes a self-correcting epistemic loop where each completed paper recalibrates the author's instrument for the next."
+    ],
+    "audit_title": "[!audit]- HYPOTHESIS & FALSIFICATION GATE \u2014 Claim Specification",
+    "audit_html": "\n          <div class=\"space-y-3 text-xs bg-slate-900/90 p-4 rounded-xl border border-slate-800\">\n            <div><strong class=\"text-emerald-300 uppercase\">One-Sentence Claim:</strong> Separating presentation (LOWE FACTS narrative) from verification (collapsible CLEAR-8 audit blocks anchored by Page Zero and Return Audit) produces arguments with higher epistemic reliability ($R$) and lower cognitive friction ($F_c$) than monolithic academic or informal essay formats.</div>\n            <div><strong class=\"text-emerald-300 uppercase\">In Formal Terms:</strong> Let Epistemic Reliability $R = \\prod_{i=1}^{8} g_i \\in [0,1]$ across the 8 gate conditions, and Reader Comprehension $C \\propto \\frac{\\text{Signal}}{\\text{Visible Friction}}$. Dual-layer partitioning allows $R \\to 1$ while keeping visible checklist clutter at $0$ during narrative reading.</div>\n            <div><strong class=\"text-emerald-300 uppercase\">Testable Predictions:</strong> (1) Zero unflagged analogies masquerading as proofs; (2) Explicit match between inference type (deductive vs. abductive/inductive) and claimed verdict strength; (3) Measurable reduction in post-hoc hindsight distortion via pre-registered Page Zero expectations.</div>\n            <div><strong class=\"text-rose-400 uppercase\">What Would Kill It (Falsification Condition):</strong> This methodology claim is refuted if: (a) a claim containing a hidden circularity, equivocation, or analogy-as-proof passes all 8 audit gates undetected; OR (b) the audit overhead proves so high (activation energy > value) that the author routinely skips gates or falsifies entries to finish papers.</div>\n            <div><strong class=\"text-sky-300 uppercase\">Competing Explanations:</strong> (1) <em>Conventional Peer-Reviewed IMRaD Format</em> (claims institutional refereeing is sufficient without author-side bias/worldview disclosure); (2) <em>Pure Formal Verification Only</em> (claims prose narrative should be discarded entirely in favor of raw proofs); (3) <em>Unstructured Essayism</em> (claims checklists stifle creative synthesis).</div>\n          </div>\n        "
+  },
+  {
+    "num": "04",
+    "facts": "FIND",
+    "facts_color": "sky",
+    "stage": "Intake Discipline",
+    "title": "4. The Evidence",
+    "narrative": [
+      "What raw material feeds this methodology? Rather than inventing rules in a vacuum, the system draws from four primary streams of evidence. First is the empirical record of scientific and analytical failures\u2014specifically the replication crisis across psychology, medicine, and economics, where unstated researcher degrees of freedom, small sample sizes, survivorship bias, and motivated reasoning produced thousands of 'peer-reviewed' findings that collapsed upon independent re-testing.",
+      "Second is the catalog of ~100 cross-disciplinary mental models (from thermodynamics, inertia, and bottlenecks to Gresham's Law and Kahneman/Tversky's cognitive heuristics), which demonstrate that human judgment fails in predictable, repeatable patterns unless constrained by external checklists. Third is the formal structure of classical logic, Bayesian probability, and mathematical proof verification, where the strength of any conclusion is strictly bounded by the traceability of its inputs and the validity of its inference rules."
+    ],
+    "audit_title": "[!audit]- INTAKE DISCIPLINE \u2014 14-Point Input Inventory & Source Traceability",
+    "audit_html": "\n          <div class=\"overflow-x-auto\">\n            <table class=\"w-full text-left border-collapse text-xs\">\n              <thead>\n                <tr class=\"border-b border-slate-800 bg-slate-950 text-slate-300\">\n                  <th class=\"p-2 font-bold\">Input Type</th>\n                  <th class=\"p-2 font-bold w-16 text-center\">Used?</th>\n                  <th class=\"p-2 font-bold\">Source / Reference</th>\n                  <th class=\"p-2 font-bold\">Quality Assessment</th>\n                </tr>\n              </thead>\n              <tbody class=\"divide-y divide-slate-800/70 text-slate-300\">\n                <tr><td class=\"p-2 text-white font-medium\">1. Direct observation</td><td class=\"p-2 text-center text-emerald-400 font-bold\">[x]</td><td class=\"p-2\">Author's direct testing of writing &amp; argument structures in Knowledge Construction Workbook v1.0</td><td class=\"p-2\">Primary / Firsthand (Seeing the Front)</td></tr>\n                <tr><td class=\"p-2 text-white font-medium\">2. Experimental measurement</td><td class=\"p-2 text-center text-emerald-400 font-bold\">[x]</td><td class=\"p-2\">Kahneman &amp; Tversky heuristics experiments; checklist error-reduction studies (Gawande)</td><td class=\"p-2\">High \u2014 replicated across clinical &amp; cognitive domains</td></tr>\n                <tr><td class=\"p-2 text-white font-medium\">3. Mathematical derivation</td><td class=\"p-2 text-center text-emerald-400 font-bold\">[x]</td><td class=\"p-2\">Bayes' Theorem, Shannon Information Entropy, Multiplicative Chain Reliability ($R = \\prod p_i$)</td><td class=\"p-2\">Deductively certain (Axiomatic)</td></tr>\n                <tr><td class=\"p-2 text-white font-medium\">4. Scripture / sacred text</td><td class=\"p-2 text-center text-emerald-400 font-bold\">[x]</td><td class=\"p-2\">Biblical standards of multiple independent witnesses, honest weights/measures, testing all things</td><td class=\"p-2\">Foundational normative anchor for Page Zero integrity</td></tr>\n                <tr><td class=\"p-2 text-white font-medium\">5. Historical document</td><td class=\"p-2 text-center text-emerald-400 font-bold\">[x]</td><td class=\"p-2\">History of scientific method (Bacon, Popper, Jaynes, Polanyi)</td><td class=\"p-2\">Corroborated primary philosophical texts</td></tr>\n                <tr><td class=\"p-2 text-white font-medium\">6. Cross-domain pattern</td><td class=\"p-2 text-center text-emerald-400 font-bold\">[x]</td><td class=\"p-2\">Farnam Street ~100 Mental Models Compendium + Scaling Laws (Wright's, Metcalfe's, S-Curve)</td><td class=\"p-2\">High heuristic synthesis power</td></tr>\n                <tr><td class=\"p-2 text-white font-medium\">7. Analogy or metaphor</td><td class=\"p-2 text-center text-amber-400 font-bold\">[x] Flagged</td><td class=\"p-2\">'Zeroing the instrument' (Page Zero) &amp; 'Thermodynamic entropy of arguments'</td><td class=\"p-2\">Pedagogical analogy only \u2014 not used as formal proof</td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mt-2.5 text-xs text-slate-300 flex flex-wrap justify-between gap-2 bg-slate-950 p-3 rounded-xl border border-slate-800\">\n            <div><strong class=\"text-amber-300\">What is missing that would strengthen this:</strong> Longitudinal empirical dataset ($N > 50$ completed papers across all 4 modes) measuring defect-detection rates before and after Return Audit.</div>\n            <div><strong class=\"text-emerald-400\">GATE CHECK:</strong> Every input identified and origin traced? <strong>YES \u2014 PASSED.</strong></div>\n          </div>\n        "
+  },
+  {
+    "num": "05",
+    "facts": "CLAIM",
+    "facts_color": "emerald",
+    "stage": "Formalization Discipline",
+    "title": "5. Making It Precise",
+    "narrative": [
+      "Raw evidence and mental models are not yet a formal methodology until their terms, premises, and logical representation are locked down. In standard papers, authors routinely slide between definitions mid-stream\u2014using 'proof' to mean a deductive certainty in one paragraph and a loose analogy three pages later. To prevent equivocation, this methodology defines its core terms explicitly and separates established premises from working assumptions.",
+      "Specifically, we formalize an argument as a directed chain of eight verification gates (CLEAR-8). Because the reliability of a chain is the product of its links (the 'Multiply by Zero' law), a zero at any single gate\u2014such as undefined terms, unexamined base rates, or conflating an analogy with an isomorphism\u2014multiplies the entire conclusion's warrant by zero."
+    ],
+    "audit_title": "[!audit]- FORMALIZATION DISCIPLINE \u2014 Systems, Definitions, Premises & Assumptions",
+    "audit_html": "\n          <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4 text-xs\">\n            <div class=\"bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5\">\n              <div class=\"font-bold text-emerald-300 uppercase tracking-wider mb-1\">Formal Systems Used</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Propositional &amp; Predicate Logic:</strong> For structuring deductive validity ($P \\to Q$) and universal/existential scope ($\\forall x, \\exists x$).</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Probability Theory (Bayesian):</strong> For non-deductive confidence updating and base-rate anchoring.</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Information Theory (Shannon):</strong> For separating signal from noise in narrative vs. audit layers.</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Category Theory / Structural Isomorphism:</strong> For policing cross-domain mappings between physics, systems, and theology.</div>\n            </div>\n            <div class=\"bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5\">\n              <div class=\"font-bold text-emerald-300 uppercase tracking-wider mb-1\">Key Terms Defined</div>\n              <div><strong class=\"text-white\">Analogy:</strong> A suggestive similarity in surface appearance or function without shared mathematical/formal structure (Non-binding).</div>\n              <div><strong class=\"text-white\">Formal Isomorphism:</strong> A structure-preserving mapping where two domains obey the exact same formal equation or logical relation (Provably binding).</div>\n              <div><strong class=\"text-white\">Empirical Correlation:</strong> A measured statistical co-variation in data with stated sample size ($N$) and significance ($\\sigma$).</div>\n              <div><strong class=\"text-white\">LOWE FACTS:</strong> The 5-part reader presentation sequence: <em>Find, Admit, Claim, Test, Snap</em>.</div>\n            </div>\n          </div>\n          <div class=\"mt-3 bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 text-xs space-y-2\">\n            <div class=\"font-bold text-emerald-300 uppercase tracking-wider\">Numbered Premises (Extracted from Intake)</div>\n            <ol class=\"list-decimal list-inside space-y-1 text-slate-200\">\n              <li>Human investigators are subject to systematic cognitive, incentive, and worldview biases that distort unmonitored reasoning (from Intake #2).</li>\n              <li>In any multi-stage reasoning chain, a critical failure at any necessary stage (undefined terms, invalid inference, or unfalsifiability) invalidates the warrant of the final conclusion (from Intake #3, Multiply by Zero).</li>\n              <li>Embedding raw verification checklists inline inside prose increases cognitive viscosity and obscures the causal narrative thread for the reader (from Intake #1 &amp; Friction/Viscosity model).</li>\n              <li>Partitioning a paper into a narrative presentation layer (LOWE FACTS) and collapsible stage-gated verification blocks (<code>[!audit]-</code>) preserves 100% of the audit trail while reducing inline narrative clutter to zero (by construction).</li>\n            </ol>\n            <div class=\"pt-1 text-slate-300\"><strong class=\"text-amber-300\">Working Assumptions (Not Premises):</strong> Assumes the author completes the audit blocks honestly rather than checking boxes perfunctorily; assumes reviewers have access to either the expanded digital callouts or the printed Appendix Workbook.</div>\n            <div class=\"text-emerald-400 font-bold pt-1\">GATE CHECK: All terms defined, premises numbered, logical form identified? YES \u2014 PASSED.</div>\n          </div>\n        "
+  },
+  {
+    "num": "06",
+    "facts": "TEST",
+    "facts_color": "sky",
+    "stage": "Inference Discipline",
+    "title": "6. The Reasoning",
+    "narrative": [
+      "How do we move from those four premises to our conclusion? First, by **Proof by Construction** and **Modus Ponens**: if an argument's warrant requires passing every stage gate (Premise 2), and unmonitored human reasoning predictably skips gates due to cognitive bias and energy minimization (Premise 1), then an explicit external gate-checking system is a necessary condition for reliable knowledge construction.",
+      "Second, we use **Abductive Inference (Inference to the Best Explanation)** and **Counterfactual Reasoning** to justify the dual-layer architecture. If we used only prose (counterfactual A), hidden assumptions and equivocations slip through unnoticed. If we used only raw tables and checklists (counterfactual B), the human narrative instinct is starved and readers cannot follow the causal plot. Therefore, the dual-layer architecture\u2014LOWE FACTS on the surface, CLEAR-8 `[!audit]-` blocks underneath\u2014is the optimal solution that satisfies both constraints simultaneously."
+    ],
+    "audit_title": "[!audit]- INFERENCE DISCIPLINE \u2014 Deductive & Non-Deductive Rules Applied",
+    "audit_html": "\n          <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4 text-xs\">\n            <div class=\"bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5\">\n              <div class=\"font-bold text-sky-300 uppercase tracking-wider mb-1\">Deductive Rules Used (Certainty if Premises Hold)</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Modus Ponens:</strong> Applied to Premises 1 &amp; 2 $\\to$ Unaudited reasoning chains predictably fail epistemic warrant.</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Modus Tollens:</strong> Used in Section 10 Falsification Gate (If Claim $C \\to$ Prediction $P$; $\\neg P \\implies \\neg C$).</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Proof by Construction:</strong> Paper A itself instantiates the exact 11-section + <code>[!audit]-</code> template it proposes.</div>\n            </div>\n            <div class=\"bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5\">\n              <div class=\"font-bold text-sky-300 uppercase tracking-wider mb-1\">Non-Deductive Methods Used (Calibrated Support)</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Abductive Inference (Strength: Strong):</strong> Dual-layer design best explains how to achieve both readability and auditability.</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Bayesian Updating (Strength: Strong):</strong> Prior confidence in a claim is updated stage-by-stage via likelihood ratios at each gate.</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Structural Isomorphism (Strength: Moderate-Strong):</strong> Mapping serial engineering reliability ($R = \\prod p_i$) to multi-stage epistemic verification.</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Counterfactual Reasoning (Strength: Strong):</strong> Evaluating failure modes when any single workbook stage is removed.</div>\n            </div>\n          </div>\n          <div class=\"mt-2.5 text-xs text-emerald-400 font-bold bg-slate-950 p-3 rounded-xl border border-slate-800\">\n            GATE CHECK: Inference methods explicitly identified and conclusion strength matched to method? YES \u2014 PASSED.\n          </div>\n        "
+  },
+  {
+    "num": "07",
+    "facts": "TEST",
+    "facts_color": "sky",
+    "stage": "Causality & Systems Discipline",
+    "title": "7. How It Works",
+    "narrative": [
+      "The mechanism of the Knowledge Construction Workbook operates through **Three Layers, Four Publication Modes, and a Self-Closing Feedback Loop**. At the structural level, the system places deliberate **Bottlenecks (Gate Questions)** between every stage of thought. In an ordinary essay, a writer jumps straight from an exciting hunch (Discovery) to piling up confirming quotes (Confirmation Bias). Here, the writer cannot advance from Intake to Inference without passing the Formalization Gate\u2014defining every term, numbering every premise, and separating unproven assumptions.",
+      "Even more importantly, the system is not a straight line that ends at the conclusion; it is a **Closed Negative Feedback Loop**. In Section 11 (What Was Established), the **Return Human Judgment Audit** forces the author to take the final verdict and feed it directly back into **Page Zero (Section 1)**\u2014checking whether any initial bias distorted the work, whether a new bias emerged mid-stream, and whether someone with the opposite worldview would reach the same verdict from the same evidence. That feedback loop is what makes the system self-cleaning over time."
+    ],
+    "audit_title": "[!audit]- CAUSALITY & SYSTEMS DISCIPLINE \u2014 Mechanism, Boundaries & Mode Matrix",
+    "audit_html": "\n          <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4 text-xs\">\n            <div class=\"bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5\">\n              <div class=\"font-bold text-sky-300 uppercase tracking-wider mb-1\">Causal Patterns Operating in This System</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Constraint / Boundary Condition:</strong> Stage Gate questions block unverified premises from propagating downstream.</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Feedback Loop ($A \\to B \\to A$):</strong> Section 11 Return Audit routes back to Section 1 Page Zero to recalibrate the author.</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Necessary Condition:</strong> Traceable Intake and non-zero stage validity are necessary (though not alone sufficient) for Soundness.</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Emergent Property:</strong> Cross-domain synthesis emerges when Math, Science, Systems, and Philosophy/Theology share one verification spine.</div>\n            </div>\n            <div class=\"bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5\">\n              <div class=\"font-bold text-sky-300 uppercase tracking-wider mb-1\">System Boundaries</div>\n              <div><strong class=\"text-white\">Inside the System:</strong> Author biases (Page Zero), discovery triggers, raw evidence intake, formal definitions, inference rules, causal models, math derivations, adversarial attacks, and verdict calibration.</div>\n              <div><strong class=\"text-white\">Outside the System:</strong> External laboratory hardware, primary historical archives, and independent human/AI peer reviewers.</div>\n              <div><strong class=\"text-white\">Crosses the Boundary:</strong> Raw empirical data/texts enter at Stage 4 (Intake); two finished artifacts exit at Stage 11 (Output 1: Readable LOWE FACTS Paper; Output 2: Completed Audit Workbook).</div>\n            </div>\n          </div>\n          <div class=\"mt-2.5 text-xs text-emerald-400 font-bold bg-slate-950 p-3 rounded-xl border border-slate-800\">\n            GATE CHECK: Mechanism coherent, boundaries defined, and causal claims distinguished from correlation? YES \u2014 PASSED.\n          </div>\n        "
+  },
+  {
+    "num": "08",
+    "facts": "TEST",
+    "facts_color": "sky",
+    "stage": "Math Discipline",
+    "title": "8. The Mathematics",
+    "narrative": [
+      "Why does a multi-stage methodology outperform a single-pass argument so dramatically? We can state the exact mathematical mechanism using the **Math Translation Layer**: first the equation, then the plain-English term-by-term translation, and finally the structural isomorphism.",
+      "Equation 1 (Multiplicative Epistemic Warrant \u2014 The 'Multiply by Zero' Law): Let an argument depend on $K$ sequential verification stages (Intake, Formalization, Inference, Causality, Correspondence, Adversarial). The total epistemic warrant $W \\in [0, 1]$ is bounded by the product of the validity scores $v_k \\in [0, 1]$ of each stage: $$W = \\prod_{k=1}^{K} v_k$$ Equation 2 (Bayesian Log-Odds Updating Across Audit Gates): Given prior worldview/base-rate odds $O(H_0)$ declared at Page Zero, each independent evidence and stress-test stage $k$ updates the log-odds by its Bayes factor $BF_k = \\frac{P(E_k \\mid H)}{P(E_k \\mid \\neg H)}$: $$\\ln O(H \\mid E_1, \\dots, E_K) = \\ln O(H_0) + \\sum_{k=1}^{K} \\ln(BF_k) - \\Delta_{\\text{bias}}$$"
+    ],
+    "audit_title": "[!audit]- MATH DISCIPLINE \u2014 Math Translation Layer & Verification Checklist",
+    "audit_html": "\n          <div class=\"bg-slate-900/90 p-4 rounded-xl border border-slate-800 text-xs space-y-3\">\n            <div class=\"font-bold text-sky-300 uppercase tracking-wider\">Math Translation Layer (Term-by-Term Plain English)</div>\n            <ul class=\"list-disc list-inside space-y-1 text-slate-200\">\n              <li>$W \\in [0,1]$: <strong>Total Epistemic Warrant</strong> \u2014 how much rational trust the final conclusion earns (from $0 =$ worthless to $1 =$ deductive certainty).</li>\n              <li>$\\prod_{k=1}^{K} v_k$: <strong>Multiplicative Chain Product</strong> \u2014 because the stages multiply rather than add, if any single stage $v_k = 0$ (e.g., an equivocated definition or an unfalsifiable claim), the entire product $W$ collapses to $0$.</li>\n              <li>$\\ln O(H_0)$: <strong>Page Zero Prior Log-Odds</strong> \u2014 the starting baseline probability before looking at your inside story (anchored by Base Rates).</li>\n              <li>$\\sum \\ln(BF_k)$: <strong>Cumulative Weight of Evidence</strong> \u2014 how strongly the evidence supports the claim over competing explanations.</li>\n              <li>$-\\Delta_{\\text{bias}}$: <strong>Bias Discount Penalty</strong> \u2014 the explicit downward correction applied when unmitigated confirmation bias or small-sample overgeneralization is present.</li>\n            </ul>\n            <div class=\"border-t border-slate-800 pt-2 text-slate-300\">\n              <strong class=\"text-amber-300\">What the Math Does NOT Establish:</strong> The equations do not automatically guarantee that the human author assigned the true numerical value to $v_k$ or $BF_k$; rather, they prove structurally why hiding a zero-validity link destroys an argument and why explicit stage gates are mathematically required.\n            </div>\n            <div class=\"text-emerald-400 font-bold\">GATE CHECK: All variables defined, equations consistent, and boundaries stated? YES \u2014 PASSED.</div>\n          </div>\n        "
+  },
+  {
+    "num": "09",
+    "facts": "TEST",
+    "facts_color": "sky",
+    "stage": "Scientific Correspondence",
+    "title": "9. Does Reality Agree?",
+    "narrative": [
+      "Every time a paper connects two different domains\u2014say, thermodynamics and information theory, or evolutionary biology and economics, or mathematical symmetry and theology\u2014the author must answer one ruthless question: **Is this connection a suggestive Analogy, a provable Formal Isomorphism, or a measured Empirical Correlation?** Most bad philosophy and pop-science comes from stating an analogy in paragraph one and treating it as a proven isomorphism by paragraph ten.",
+      "In Paper A, our connection between multi-stage engineering reliability and multi-stage logical warrant ($W = \\prod v_k$) is a **Formal Isomorphism** (both are governed by conjunction probability $P(A_1 \\cap \\dots \\cap A_K)$). Meanwhile, our comparison of Page Zero to 'zeroing a physical scale' is classified strictly as a **Pedagogical Analogy**, and our claim that checklists reduce human error is backed by **Empirical Correlation** across surgical, aviation, and replication studies."
+    ],
+    "audit_title": "[!audit]- SCIENTIFIC CORRESPONDENCE DISCIPLINE \u2014 Analogy vs. Isomorphism vs. Empirical Table",
+    "audit_html": "\n          <div class=\"overflow-x-auto\">\n            <table class=\"w-full text-left border-collapse text-xs\">\n              <thead>\n                <tr class=\"border-b border-slate-800 bg-slate-950 text-slate-300\">\n                  <th class=\"p-2 font-bold\">Cross-Domain Connection Made in Paper A</th>\n                  <th class=\"p-2 font-bold\">Strict Classification</th>\n                  <th class=\"p-2 font-bold\">Evidence / Basis</th>\n                  <th class=\"p-2 font-bold\">Binding Strength</th>\n                </tr>\n              </thead>\n              <tbody class=\"divide-y divide-slate-800/70 text-slate-300\">\n                <tr><td class=\"p-2 text-white font-medium\">1. Conjunction of stage gates $\\leftrightarrow$ Series system reliability ($R = \\prod p_i$)</td><td class=\"p-2 text-emerald-400 font-bold\">Formal Isomorphism</td><td class=\"p-2\">Identical Boolean/probability axioms ($P(\\bigwedge A_k)$)</td><td class=\"p-2\">Provably Binding</td></tr>\n                <tr><td class=\"p-2 text-white font-medium\">2. Pre-registered checklists $\\leftrightarrow$ Reduction in cognitive/diagnostic error</td><td class=\"p-2 text-sky-400 font-bold\">Empirical Correlation</td><td class=\"p-2\">WHO Surgical Checklist studies, Open Science Replication data</td><td class=\"p-2\">Empirically Measured ($>3\\sigma$)</td></tr>\n                <tr><td class=\"p-2 text-white font-medium\">3. Page Zero disclosure $\\leftrightarrow$ Zeroing a laboratory scale</td><td class=\"p-2 text-amber-400 font-bold\">Analogy (Suggestive)</td><td class=\"p-2\">Functional comparison of baseline calibration</td><td class=\"p-2\">Illustrative Only (Non-binding)</td></tr>\n                <tr><td class=\"p-2 text-white font-medium\">4. Entropy in closed physical systems $\\leftrightarrow$ Decay of unmaintained arguments</td><td class=\"p-2 text-amber-400 font-bold\">Analogy / Info-Isomorphism</td><td class=\"p-2\">Shannon information degradation under noisy channels</td><td class=\"p-2\">Suggestive unless noise channel is quantified</td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mt-2.5 text-xs text-emerald-400 font-bold bg-slate-950 p-3 rounded-xl border border-slate-800\">\n            GATE CHECK: Every cross-domain correspondence classified as Analogy, Isomorphism, or Empirical? YES \u2014 PASSED.\n          </div>\n        "
+  },
+  {
+    "num": "10",
+    "facts": "SNAP",
+    "facts_color": "rose",
+    "stage": "Adversarial Discipline",
+    "title": "10. How to Destroy This Argument",
+    "narrative": [
+      "Now we hand the hammer to our sharpest critic. How would a serious philosopher, logician, or scientist destroy this methodology? Here are the three deadliest attacks:",
+      "**Attack 1 (The Self-Referential / Infinite Regress Objection):** 'If every claim requires a Page Zero bias audit, who audits the auditor's bias audit? A biased author will simply fill out Page Zero and the Return Audit in a self-serving way, giving a false veneer of rigor to the same old motivated reasoning ('rigor theater').'\n\n**Response & Revision:** This objection is lethal if the workbook is treated as a private self-grade. We concede that no author can completely de-bias themselves alone. That is why the methodology mandates **Output 2 (The Publicly Inspectable Workbook)**: Page Zero does not claim the author is unbiased; it forces the author to put their commitments, premises, and correspondence classifications on the table in finite checkboxes where an external critic or adversarial AI can immediately spot a mismatch.",
+      "**Attack 2 (The Bureaucratic Paralysis / Activation Energy Objection):** 'Checking 14 input types, 11 formal systems, 20 inference rules, 12 causal patterns, and 13 adversarial attacks for every paper creates so much friction that you will never actually finish writing papers.'\n\n**Response & Revision:** This is a genuine system bottleneck. To survive it, the template uses **Progressive Pruning & Mode Scaling**: unused options disappear, non-quantitative papers mark Stage 8 (Math) as N/A with a 1-line justification, and the 4 Publication Modes weight only the sections that carry the load for that genre."
+    ],
+    "audit_title": "[!audit]- ADVERSARIAL DISCIPLINE \u2014 13-Attack Stress-Test & Concessions",
+    "audit_html": "\n          <div class=\"overflow-x-auto\">\n            <table class=\"w-full text-left border-collapse text-xs\">\n              <thead>\n                <tr class=\"border-b border-slate-800 bg-slate-950 text-slate-300\">\n                  <th class=\"p-2 font-bold\">Attack Vector</th>\n                  <th class=\"p-2 font-bold w-24 text-center\">Attempted?</th>\n                  <th class=\"p-2 font-bold w-28\">Result</th>\n                  <th class=\"p-2 font-bold\">Defense / Revision Record</th>\n                </tr>\n              </thead>\n              <tbody class=\"divide-y divide-slate-800/70 text-slate-300\">\n                <tr><td class=\"p-2 text-white font-medium\">1. Counterexample</td><td class=\"p-2 text-center text-emerald-400 font-bold\">[x]</td><td class=\"p-2 text-amber-300 font-bold\">Wounded / Revised</td><td class=\"p-2\">Short historical essays don't need Lean 4 proofs $\\to$ Revised via 4 Publication Modes &amp; N/A Math bypass.</td></tr>\n                <tr><td class=\"p-2 text-white font-medium\">2. Reductio ad absurdum</td><td class=\"p-2 text-center text-emerald-400 font-bold\">[x]</td><td class=\"p-2 text-emerald-400 font-bold\">Survived</td><td class=\"p-2\">Infinite audit regress halted by making the audit externally inspectable rather than claiming internal perfection.</td></tr>\n                <tr><td class=\"p-2 text-white font-medium\">3. Undercutting defeater</td><td class=\"p-2 text-center text-emerald-400 font-bold\">[x]</td><td class=\"p-2 text-amber-300 font-bold\">Conceded Limit</td><td class=\"p-2\">'Rigor theater' (checking boxes dishonestly) is possible $\\to$ Conceded that checklists expose bad faith to reviewers rather than magically curing it.</td></tr>\n                <tr><td class=\"p-2 text-white font-medium\">4. Scope objection</td><td class=\"p-2 text-center text-emerald-400 font-bold\">[x]</td><td class=\"p-2 text-emerald-400 font-bold\">Survived</td><td class=\"p-2\">Handled by explicit 5-Tier Rigor Rubrics customized across History, Systems, Math/Science, and Philosophy/Theology.</td></tr>\n                <tr><td class=\"p-2 text-white font-medium\">5. Category error / Equivocation</td><td class=\"p-2 text-center text-emerald-400 font-bold\">[x]</td><td class=\"p-2 text-emerald-400 font-bold\">Survived</td><td class=\"p-2\">Section 9 explicitly blocks treating Analogies as Formal Isomorphisms.</td></tr>\n                <tr><td class=\"p-2 text-white font-medium\">6. Unfalsifiability / Circularity</td><td class=\"p-2 text-center text-emerald-400 font-bold\">[x]</td><td class=\"p-2 text-emerald-400 font-bold\">Survived</td><td class=\"p-2\">Section 3 states explicit empirical/practical conditions that would falsify this methodology.</td></tr>\n              </tbody>\n            </table>\n          </div>\n          <div class=\"mt-2.5 text-xs text-emerald-400 font-bold bg-slate-950 p-3 rounded-xl border border-slate-800\">\n            GATE CHECK: Claim survives strongest objections or revised to account for them? YES \u2014 PASSED (Revised to include Mode-specific scaling and 'Rigor Theater' disclosure).\n          </div>\n        "
+  },
+  {
+    "num": "11",
+    "facts": "SNAP / ADMIT",
+    "facts_color": "purple",
+    "stage": "Verdict & Return Audit",
+    "title": "11. What Was Established (And Return to Page Zero)",
+    "narrative": [
+      "**The Verdict:** The Lowe Knowledge Construction Methodology (v1.0) is established as **Structurally Valid and Pragmatically Supported** (Rigor Tier 4 in Philosophy/Systems Mode, pending large-N longitudinal testing for Tier 5 Gold). Specifically, we have established that partitioning every paper into **Output 1 (The LOWE FACTS Narrative)** and **Output 2 (The 11-Section CLEAR-8 Collapsible Audit Workbook)** resolves the trade-off between narrative readability and formal verification.",
+      "**What Was NOT Established:** This methodology does not guarantee that an author's premises are empirically true automatically; it guarantees only that every premise, assumption, bias, inference rule, and cross-domain leap is stripped of camouflage and placed in plain sight for adversarial testing.",
+      "**Closing the Loop (The Return Audit):** Returning now to **Page Zero (Section 1)**, did our initial bias toward unified systems cause us to overclaim? Yes\u2014initially, it was tempting to treat the workbook as a guarantee of truth rather than a guarantee of **transparency and falsifiability**. Making that correction in Section 10 sharpened the entire methodology. The instrument is now recalibrated and ready for substantive domain papers."
+    ],
+    "audit_title": "[!audit]- VERDICT & RETURN HUMAN JUDGMENT AUDIT \u2014 Closing the Loop to Page Zero",
+    "audit_html": "\n          <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4 text-xs\">\n            <div class=\"bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5\">\n              <div class=\"font-bold text-purple-300 uppercase tracking-wider mb-1\">Official Verdict &amp; Rigor Tier</div>\n              <div><strong class=\"text-white\">Verdict Selected:</strong> <span class=\"text-emerald-400 font-bold\">Valid &amp; Pragmatically Supported</span> (Deductively valid error-isolation structure; abductively superior to monolithic prose).</div>\n              <div><strong class=\"text-white\">Publication Mode:</strong> Philosophy / Systems Methodology (Paper A \u2014 Foundational).</div>\n              <div><strong class=\"text-white\">Current Rigor Tier:</strong> <span class=\"text-sky-300 font-bold\">Tier 4</span> (Structured formal architecture + all major objections engaged).</div>\n              <div><strong class=\"text-white\">To Promote to Tier 5 (Gold):</strong> Run 20+ domain papers through the workbook and measure defect/fallacy catch rates via external blind critics.</div>\n              <div><strong class=\"text-white\">Calibrated Confidence:</strong> <span class=\"text-emerald-400 font-bold\">88%</span> (Moves to 95%+ after 10 completed domain papers; drops below 50% if audit friction causes abandonment).</div>\n            </div>\n            <div class=\"bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5\">\n              <div class=\"font-bold text-purple-300 uppercase tracking-wider mb-1\">Return Human Judgment Audit (Loops to Page Zero)</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Did Page Zero bias influence the result?</strong> Yes\u2014love of comprehensive systems initially risked making Stage 8 (Math) mandatory even where inappropriate; corrected via N/A bypass rule.</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Did a NEW bias appear?</strong> 'Builder's Pride' (Commitment/Consistency bias) emerged mid-draft; countered by conceding the 'Rigor Theater' vulnerability in Section 10.</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>Opposite Worldview Test:</strong> Both a strict materialist physicist and a traditional theologian can use this exact same 11-section workbook because metaphysical commitments are isolated in Page Zero rather than smuggled into Inference.</div>\n              <div><span class=\"text-emerald-400 font-bold\">[x]</span> <strong>What Changed During the Process:</strong> Shifted claim from 'guarantees truth' to 'guarantees error-visibility, strength-calibration, and falsifiability.'</div>\n            </div>\n          </div>\n        "
+  }
+];
+
+    const PHASE_META = {
+      intake: {
+        code: "PHASE I: FIND & ADMIT (PAGE ZERO, DISCOVERY & INTAKE)",
+        title: "1. INTAKE & PAGE ZERO — Calibrate the Examiner & Trace Raw Evidence",
+        color: "amber"
+      },
+      process: {
+        code: "PHASE II: CLAIM & TEST (FORMALIZATION, INFERENCE, CAUSALITY & MATH)",
+        title: "2. FORMALIZE & TEST — Run Premises Through Logic, Physics, Systems & Math",
+        color: "sky"
+      },
+      outtake: {
+        code: "PHASE III: LOWE FACTS NARRATIVE & PUBLICATION MODE",
+        title: "3. OUTTAKE — Write the Clean Narrative While Holding Receipts in [!audit]-",
+        color: "emerald"
+      },
+      loop: {
+        code: "PHASE IV: SNAP & RETURN AUDIT (ADVERSARIAL & LOOP CLOSURE)",
+        title: "4. ADVERSARIAL & RETURN AUDIT — Try to Destroy the Claim & Recalibrate Page Zero",
+        color: "purple"
+      }
+    };
+
+    const TIER_META = {
+      1: {
+        name: "1st Best System (Tier 1): Bedrock Laws & Primary Reality",
+        short: "Tier 1 • Bedrock Law",
+        badgeClass: "tier-badge-1",
+        why: "Highest epistemic weight. Grounded in mathematics, conservation laws, direct frontline data, and falsifiability."
+      },
+      2: {
+        name: "2nd Best System (Tier 2): Systems, Scaling & Structural Loops",
+        short: "Tier 2 • System Mechanics",
+        badgeClass: "tier-badge-2",
+        why: "Second highest weight. Explains how parts interact dynamically: bottlenecks, feedback loops, S-curves, and margins of safety."
+      },
+      3: {
+        name: "3rd Best System (Tier 3): Incentives, Evolution & Game Theory",
+        short: "Tier 3 • Incentives & Evolution",
+        badgeClass: "tier-badge-3",
+        why: "Third weight. Explains why biological, economic, and institutional actors behave as they do under scarcity and selection."
+      },
+      4: {
+        name: "4th Best System (Tier 4): Cognitive Hygiene & Narrative Framing",
+        short: "Tier 4 • Cognition & Framing",
+        badgeClass: "tier-badge-4",
+        why: "Fourth weight. Scrubs out human perceptual biases on Page Zero and translates complex truth into clean LOWE FACTS prose."
+      }
+    };
+
+    const BUILDER_SLOTS = [
+      {
+        phase: "intake",
+        phaseTitle: "Phase I: PAGE ZERO, DISCOVERY & INTAKE (Find + Admit)",
+        tiers: [
+          { tier: 1, label: "1. Page Zero & Worldview Calibration (BIAXIOSUM)", prompt: "State your identity, credentials/lack thereof, metaphysical commitments (24 shared properties), and check all active biases from the 12-point list." },
+          { tier: 2, label: "2. Discovery Record (Context of Discovery)", prompt: "What triggered this investigation (anomaly, cross-domain pattern, Scripture, math structure)? Cite prior witnesses and state pre-test gut expectation." },
+          { tier: 3, label: "3. The Claim & Competing Explanations", prompt: "State the claim in 1 sentence, what it predicts, what would kill it (falsification), and the 3 strongest competing explanations." },
+          { tier: 4, label: "4. Intake Discipline (14 Input Types)", prompt: "List every evidence source used across the 14 input types, assess reliability, and state what missing evidence would strengthen the claim." }
+        ]
+      },
+      {
+        phase: "process",
+        phaseTitle: "Phase II: FORMALIZATION, INFERENCE & MECHANICS (Claim + Test)",
+        tiers: [
+          { tier: 1, label: "5. Making It Precise (Formalization Discipline)", prompt: "Define key terms, select formal system (Logic, ZFC, Type Theory, Probability, Shannon), number extracted premises, and separate unproven assumptions." },
+          { tier: 2, label: "6. The Reasoning (Deductive & Non-Deductive Inference)", prompt: "Identify exact inference rules (Modus Ponens/Tollens, Reductio, Abduction, Bayesian, Structural Isomorphism) and match claimed strength." },
+          { tier: 3, label: "7. How It Works (Causality & System Boundaries)", prompt: "Identify causal pattern (Direct, Feedback Loop, Boundary Condition, Conservation Law, Emergence) and define inside/outside/boundary crossings." },
+          { tier: 4, label: "8. The Mathematics (Math Translation Layer)", prompt: "Present equations + plain-English term-by-term translation + dimensional/reproducibility check (or state why N/A)." }
+        ]
+      },
+      {
+        phase: "outtake",
+        phaseTitle: "Phase III: SCIENTIFIC CORRESPONDENCE & PUBLICATION MODE (Test)",
+        tiers: [
+          { tier: 1, label: "9a. Scientific Correspondence Classification", prompt: "Classify every cross-domain link strictly as Analogy (suggestive), Formal Isomorphism (same equation), or Empirical Correlation (measured with sigma)." },
+          { tier: 2, label: "9b. Consistency with Known Science & Boundaries", prompt: "State known physics/biology/history the claim must respect, and flag clearly where the claim goes beyond established science." },
+          { tier: 3, label: "9c. Publication Mode & Rigor Tier Selection", prompt: "Select Mode (Narrative/History, Business/Systems, Math/Science, Philosophy/Theology) and current Rigor Tier (Tier 1 to Tier 5 Gold)." },
+          { tier: 4, label: "9d. LOWE FACTS Narrative Flow Check", prompt: "Ensure prose flows cleanly through Find -> Admit -> Claim -> Test -> Snap with all checklists tucked inside [!audit]- blocks." }
+        ]
+      },
+      {
+        phase: "loop",
+        phaseTitle: "Phase IV: ADVERSARIAL TESTING, VERDICT & RETURN AUDIT (Snap + Admit)",
+        tiers: [
+          { tier: 1, label: "10a. Adversarial Discipline (13 Attack Vectors)", prompt: "Test against Counterexample, Reductio, Undercutting/Rebutting Defeaters, Scope, Equivocation, Category Error, Circularity, and Unfalsifiability." },
+          { tier: 2, label: "10b. Best Named Critic's Strongest Objection", prompt: "State the single strongest objection a top living physicist, historian, or theologian would raise—and record what Survived, Revised, or Conceded." },
+          { tier: 3, label: "11a. Official Verdict & Calibrated Confidence", prompt: "Select Verdict (Valid, Sound, Empirically Supported, Underdetermined, Refuted), state Confidence %, and state what would move it." },
+          { tier: 4, label: "11b. Return Human Judgment Audit (Loop to Page Zero)", prompt: "Revisit Page Zero: Did initial bias influence the result? Did a new bias appear? Would an opposite-worldview critic agree? Did anything change your mind?" }
+        ]
+      }
+    ];
+
+    let activeView = "papera";
+    let activePhase = "intake";
+    let auditBlocksOpen = false;
+    let builderState = {
+      title: "",
+      melody: "",
+      checks: {},
+      notes: {}
+    };
+
+    function renderPaperA() {
+      const container = document.getElementById("paper-a-sections-container");
+      container.innerHTML = "";
+
+      const badgeColors = {
+        amber: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+        sky: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+        emerald: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+        rose: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+        purple: "bg-purple-500/15 text-purple-300 border-purple-500/30"
+      };
+
+      PAPER_A_SECTIONS.forEach((sec, idx) => {
+        const card = document.createElement("article");
+        card.className = "bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4 shadow-lg";
+
+        const paragraphsHtml = sec.narrative.map(p => `<p class="text-sm sm:text-[15px] text-slate-200 leading-relaxed">${p}</p>`).join("");
+        const fClass = badgeColors[sec.facts_color] || badgeColors.sky;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-0.5 rounded text-xs font-extrabold mono border ${fClass}">FACTS: ${sec.facts}</span>
+              <span class="text-xs font-semibold text-slate-400 mono">Stage ${sec.num} • ${sec.stage}</span>
+            </div>
+            <button type="button" data-audit-idx="${idx}" class="audit-toggle-btn text-xs font-bold px-3 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 text-sky-400 border border-slate-800 transition">
+              ${auditBlocksOpen ? '▼ Hide [!audit]- Block' : '▶ Open [!audit]- Block'}
+            </button>
+          </div>
+
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">${sec.title}</h3>
+
+          <div class="space-y-3">
+            ${paragraphsHtml}
+          </div>
+
+          <div id="audit-block-${idx}" class="${auditBlocksOpen ? '' : 'hidden'} pt-2">
+            <div class="bg-slate-950 border-l-4 border-sky-500 rounded-r-xl p-4 space-y-3">
+              <div class="text-xs font-extrabold mono text-sky-400 uppercase tracking-wider">${sec.audit_title}</div>
+              ${sec.audit_html}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll(".audit-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = btn.getAttribute("data-audit-idx");
+          const blk = document.getElementById("audit-block-" + i);
+          const isHidden = blk.classList.contains("hidden");
+          if (isHidden) {
+            blk.classList.remove("hidden");
+            btn.textContent = "▼ Hide [!audit]- Block";
+          } else {
+            blk.classList.add("hidden");
+            btn.textContent = "▶ Open [!audit]- Block";
+          }
+        });
+      });
+    }
+
+    function generatePaperAMarkdown(includeAuditBlocks) {
+      let md = `# Paper A: The Lowe Methodology for Knowledge Construction & Epistemic Verification (v1.0)\n`;
+      md += `**Author:** @David | **Date:** November 4, 2026 | **Mode:** Philosophy / Systems / Science | **Rigor Tier:** Tier 4 -> Tier 5 Gold\n\n`;
+      md += `> **Governing Principle:** A claim should be no harder to understand than its subject requires, no easier to accept than its evidence permits, and no harder to challenge than its author can reasonably make it.\n\n`;
+
+      PAPER_A_SECTIONS.forEach(sec => {
+        md += `## ${sec.title} *(LOWE FACTS: ${sec.facts})*\n\n`;
+        sec.narrative.forEach(p => {
+          md += `${p}\n\n`;
+        });
+        if (includeAuditBlocks) {
+          md += `> ${sec.audit_title}\n`;
+          md += `> - **Stage:** ${sec.stage}\n`;
+          md += `> - **Gate Status:** Verified & Passed in Paper A Workbook v1.0\n\n`;
+        }
+      });
+      return md;
+    }
+
+    function switchView(viewName) {
+      activeView = viewName;
+      ["papera", "cycle", "builder", "matrix"].forEach(v => {
+        const sec = document.getElementById("view-" + v);
+        const btn = document.getElementById("tab-btn-" + v);
+        if (!sec || !btn) return;
+        if (v === viewName) {
+          sec.classList.remove("hidden");
+          btn.className = "view-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-sky-500 text-slate-950 shadow";
+        } else {
+          sec.classList.add("hidden");
+          btn.className = "view-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white hover:bg-slate-800";
+        }
+      });
+    }
+
+    function selectPhase(phaseKey) {
+      activePhase = phaseKey;
+      const meta = PHASE_META[phaseKey];
+
+      ["intake", "process", "outtake", "loop"].forEach(p => {
+        const btn = document.getElementById("phase-btn-" + p);
+        const svgNode = document.getElementById("svg-node-" + p);
+        const rect = svgNode.querySelector("rect");
+        if (p === phaseKey) {
+          btn.className = "phase-selector text-left p-4 rounded-xl border transition bg-slate-900 border-sky-400 shadow-lg ring-1 ring-sky-400/50";
+          rect.setAttribute("fill", "#1e293b");
+          rect.setAttribute("stroke-width", "3");
+        } else {
+          btn.className = "phase-selector text-left p-4 rounded-xl border transition bg-slate-900/60 border-slate-800 hover:border-slate-700";
+          rect.setAttribute("fill", "#0f172a");
+          rect.setAttribute("stroke-width", "2");
+        }
+      });
+
+      document.getElementById("active-phase-subtitle").textContent = meta.code;
+      document.getElementById("active-phase-title").textContent = meta.title;
+
+      const container = document.getElementById("phase-tiers-grid");
+      container.innerHTML = "";
+
+      [1, 2, 3, 4].forEach(tierNum => {
+        const tMeta = TIER_META[tierNum];
+        const phaseModels = MODELS.filter(m => m.phase === phaseKey && m.tier === tierNum);
+
+        const card = document.createElement("div");
+        card.className = "bg-slate-950/90 border border-slate-800 rounded-xl p-4 flex flex-col justify-between space-y-3";
+
+        const pillsHtml = phaseModels.map(m => `
+          <button type="button" data-model-id="${m.id}" class="model-pill text-left px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 hover:border-sky-400 transition group">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-white group-hover:text-sky-300">${m.name}</span>
+              <span class="text-[10px] mono text-slate-400">${m.facts_stage || ''}</span>
+            </div>
+            <div class="text-[11px] text-slate-400 line-clamp-1">${m.summary}</div>
+          </button>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded ${tMeta.badgeClass}">${tMeta.name}</span>
+              <span class="text-xs mono text-slate-400">${phaseModels.length} Models</span>
+            </div>
+            <p class="text-xs text-slate-400">${tMeta.why}</p>
+            <div class="grid grid-cols-1 gap-1.5 pt-1">
+              ${pillsHtml}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll(".model-pill").forEach(btn => {
+        btn.addEventListener("click", () => openModelModal(btn.getAttribute("data-model-id")));
+      });
+    }
+
+    function openModelModal(modelId) {
+      const m = MODELS.find(x => x.id === modelId);
+      if (!m) return;
+      const tMeta = TIER_META[m.tier];
+      const pMeta = PHASE_META[m.phase];
+
+      const tierBadge = document.getElementById("modal-tier-badge");
+      tierBadge.className = "text-xs font-bold px-2.5 py-0.5 rounded " + tMeta.badgeClass;
+      tierBadge.textContent = tMeta.short;
+
+      document.getElementById("modal-phase-badge").textContent = m.workbook_stage || pMeta.code;
+      document.getElementById("modal-discipline-badge").textContent = m.discipline;
+      document.getElementById("modal-title").textContent = m.name;
+      document.getElementById("modal-summary").textContent = m.summary;
+      document.getElementById("modal-intake").textContent = m.intake_rule;
+      document.getElementById("modal-outtake").textContent = m.outtake_rule;
+      document.getElementById("modal-diagnostic").textContent = '"' + m.diagnostic + '"';
+
+      document.getElementById("model-modal").classList.remove("hidden");
+    }
+
+    function closeModelModal() {
+      document.getElementById("model-modal").classList.add("hidden");
+    }
+
+    function renderBuilder() {
+      const container = document.getElementById("builder-phases-container");
+      container.innerHTML = "";
+
+      BUILDER_SLOTS.forEach(group => {
+        const box = document.createElement("div");
+        box.className = "bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4";
+
+        const itemsHtml = group.tiers.map(slot => {
+          const key = group.phase + "_t" + slot.tier;
+          const isChecked = !!builderState.checks[key];
+          const noteVal = builderState.notes[key] || "";
+          const tMeta = TIER_META[slot.tier];
+
+          return `
+            <div class="p-3.5 rounded-xl bg-slate-950 border ${isChecked ? 'border-emerald-500/60' : 'border-slate-800'} space-y-2 transition">
+              <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                <input type="checkbox" data-slot-key="${key}" class="builder-check mt-1 w-4 h-4 rounded accent-emerald-500" ${isChecked ? 'checked' : ''} />
+                <div class="flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="text-xs font-bold text-white">${slot.label}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded ${tMeta.badgeClass}">Gate ${slot.tier}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-0.5">${slot.prompt}</p>
+                </div>
+              </label>
+              <textarea data-note-key="${key}" rows="2" placeholder="Write your narrative & [!audit]- gate entry here..." class="builder-note w-full bg-slate-900/90 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-sky-500">${noteVal}</textarea>
+            </div>
+          `;
+        }).join("");
+
+        box.innerHTML = `
+          <div class="border-b border-slate-800 pb-2.5">
+            <h3 class="text-base font-extrabold text-white">${group.phaseTitle}</h3>
+          </div>
+          <div class="space-y-3">
+            ${itemsHtml}
+          </div>
+        `;
+        container.appendChild(box);
+      });
+
+      container.querySelectorAll(".builder-check").forEach(chk => {
+        chk.addEventListener("change", (e) => {
+          const k = e.target.getAttribute("data-slot-key");
+          builderState.checks[k] = e.target.checked;
+          updateBuilderScoreAndPreview();
+          renderBuilder();
+        });
+      });
+
+      container.querySelectorAll(".builder-note").forEach(area => {
+        area.addEventListener("input", (e) => {
+          const k = e.target.getAttribute("data-note-key");
+          builderState.notes[k] = e.target.value;
+          if (e.target.value.trim().length > 8 && !builderState.checks[k]) {
+            builderState.checks[k] = true;
+          }
+          updateBuilderScoreAndPreview();
+        });
+      });
+
+      updateBuilderScoreAndPreview();
+    }
+
+    function updateBuilderScoreAndPreview() {
+      const totalSlots = 16;
+      const checkedCount = Object.values(builderState.checks).filter(Boolean).length;
+      const pct = Math.round((checkedCount / totalSlots) * 100);
+
+      document.getElementById("builder-score-pct").textContent = pct + "%";
+      document.getElementById("builder-checked-count").textContent = checkedCount + " / 16 Checkpoints";
+
+      const ratingEl = document.getElementById("builder-rating-label");
+      if (checkedCount === 0) {
+        ratingEl.textContent = "Tier 0: Unsubstantiated Draft";
+        ratingEl.className = "text-sm font-bold text-slate-400";
+      } else if (checkedCount <= 4) {
+        ratingEl.textContent = "Tier 2 Bar: Preliminary Sketch";
+        ratingEl.className = "text-sm font-bold text-amber-400";
+      } else if (checkedCount <= 9) {
+        ratingEl.textContent = "Tier 3 Bar: Publishable Structured Paper";
+        ratingEl.className = "text-sm font-bold text-sky-400";
+      } else if (checkedCount <= 14) {
+        ratingEl.textContent = "Tier 4 Bar: Formally Audited Synthesis";
+        ratingEl.className = "text-sm font-bold text-emerald-400";
+      } else {
+        ratingEl.textContent = "Tier 5 Gold: Complete CLEAR-8 + LOWE FACTS";
+        ratingEl.className = "text-sm font-bold text-purple-300";
+      }
+
+      const title = builderState.title.trim() || "Knowledge Construction Workbook — Paper Draft";
+      const melody = builderState.melody.trim() || "One-sentence claim not yet specified.";
+
+      let md = `# ${title}\n\n`;
+      md += `> **The Claim:** ${melody}\n`;
+      md += `> **CLEAR-8 & LOWE FACTS Audit Completion:** ${pct}% (${checkedCount}/16 Gates Verified)\n\n`;
+
+      BUILDER_SLOTS.forEach(group => {
+        md += `## ${group.phaseTitle}\n\n`;
+        group.tiers.forEach(slot => {
+          const key = group.phase + "_t" + slot.tier;
+          const status = builderState.checks[key] ? "[x]" : "[ ]";
+          const note = (builderState.notes[key] || "").trim() || "_Pending audit entry..._";
+          md += `> [!audit]- ${status} ${slot.label}\n`;
+          md += `> ${note}\n\n`;
+        });
+      });
+
+      document.getElementById("markdown-preview").textContent = md;
+    }
+
+    function loadSamplePaper() {
+      builderState.title = "Paper A: The Lowe Methodology for Knowledge Construction & Epistemic Verification";
+      builderState.melody = "A dual-layer knowledge construction methodology—combining LOWE FACTS narrative with collapsible CLEAR-8 audit blocks—maximizes reader comprehension and adversarial falsifiability.";
+      document.getElementById("paper-title-input").value = builderState.title;
+      document.getElementById("paper-melody-input").value = builderState.melody;
+
+      const sampleNotes = {
+        intake_t1: "Author: @David (Independent). BIAXIOSUM: Ordered Theism / Structural Realism (24 shared properties held). Checked Confirmation, Anchoring, Motivated Reasoning, and Sunk Cost biases.",
+        intake_t2: "Triggered by cross-domain pattern across ~100 Mental Models, Scaling Laws, and academic replication failures. Witnesses: Popper, Munger, Jaynes.",
+        intake_t3: "Claim: Dual-layer narrative + collapsible CLEAR-8 audit maximizes both readability and rigor. Killed if an equivocation passes all 8 gates undetected.",
+        intake_t4: "Traced 7 primary input streams: Direct observation, Kahneman/Tversky experiments, Bayes/Shannon derivations, Scripture, philosophical history, and mental model patterns.",
+        process_t1: "Defined Analogy vs. Formal Isomorphism vs. Empirical Correlation. Extracted 4 numbered premises; isolated honest-completion assumption.",
+        process_t2: "Applied Modus Ponens, Modus Tollens, Proof by Construction (Paper A instantiates itself), Abduction, and Bayesian log-odds updating.",
+        process_t3: "Mechanism: Stage-gate bottlenecks + negative feedback loop from Section 11 Return Audit back to Section 1 Page Zero.",
+        process_t4: "Math Translation Layer: Multiplicative Warrant W = prod(v_k) ('Multiply by Zero') and Bayesian log-odds updating with bias penalty.",
+        outtake_t1: "Classified series reliability as Formal Isomorphism, surgical/replication checklists as Empirical Correlation (>3 sigma), and scale-zeroing as Analogy.",
+        outtake_t2: "Consistent with Shannon information theory and probability axioms; goes beyond automated proof by requiring human worldview calibration.",
+        outtake_t3: "Mode: Philosophy / Systems / Science. Current Rigor: Tier 4 (advances to Tier 5 Gold after N>20 audited domain papers).",
+        outtake_t4: "Full 11-section narrative flows seamlessly under LOWE FACTS (Find -> Admit -> Claim -> Test -> Snap).",
+        loop_t1: "Tested against 13 attack vectors including Infinite Regress, Bureaucratic Paralysis, Rigor Theater, Scope, and Category Error.",
+        loop_t2: "Conceded that checklists cannot prevent deliberate dishonesty internally, which is why Output 2 (Public Workbook) is mandatory for external inspection.",
+        loop_t3: "Verdict: Valid & Pragmatically Supported (88% confidence). Moves to 95%+ with multi-paper empirical defect tracking.",
+        loop_t4: "Return Audit complete: Corrected initial overclaim from 'guarantees truth' to 'guarantees transparency, strength-calibration, and falsifiability.'"
+      };
+
+      builderState.notes = sampleNotes;
+      builderState.checks = {};
+      Object.keys(sampleNotes).forEach(k => { builderState.checks[k] = true; });
+      renderBuilder();
+    }
+
+    function renderMatrix() {
+      const q = document.getElementById("filter-search").value.trim().toLowerCase();
+      const phaseFilter = document.getElementById("filter-phase").value;
+      const tierFilter = document.getElementById("filter-tier").value;
+      const discFilter = document.getElementById("filter-discipline").value;
+
+      const filtered = MODELS.filter(m => {
+        if (phaseFilter !== "all" && m.phase !== phaseFilter) return false;
+        if (tierFilter !== "all" && String(m.tier) !== tierFilter) return false;
+        if (discFilter !== "all" && m.discipline !== discFilter) return false;
+        if (q) {
+          const hay = (m.name + " " + m.summary + " " + m.intake_rule + " " + m.outtake_rule + " " + m.diagnostic + " " + m.discipline + " " + (m.workbook_stage || "")).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("matrix-count-label").textContent = `Showing ${filtered.length} of ${MODELS.length} models`;
+
+      const grid = document.getElementById("models-grid");
+      grid.innerHTML = "";
+
+      filtered.forEach(m => {
+        const tMeta = TIER_META[m.tier];
+        const card = document.createElement("div");
+        card.className = "bg-slate-900/90 border border-slate-800 hover:border-sky-500/60 rounded-2xl p-4 flex flex-col justify-between space-y-3 transition cursor-pointer";
+        card.addEventListener("click", () => openModelModal(m.id));
+
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded ${tMeta.badgeClass}">${tMeta.short}</span>
+              <span class="text-[10px] mono px-2 py-0.5 rounded bg-slate-950 text-sky-300 border border-slate-800">${m.workbook_stage || m.phase}</span>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400 font-medium">${m.discipline} • FACTS: ${m.facts_stage || ''}</div>
+              <h3 class="text-base font-extrabold text-white mt-0.5">${m.name}</h3>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">${m.summary}</p>
+            <div class="pt-1 space-y-1.5 border-t border-slate-800/80 text-xs">
+              <div><strong class="text-amber-300">Intake / Audit:</strong> <span class="text-slate-300">${m.intake_rule}</span></div>
+              <div><strong class="text-emerald-300">Outtake / Write:</strong> <span class="text-slate-300">${m.outtake_rule}</span></div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800/90 text-[11px] text-sky-300 italic">
+            "${m.diagnostic}"
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function copyTextToClipboard(text, toastId) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {}
+      document.body.removeChild(ta);
+      const toast = document.getElementById(toastId);
+      if (toast) {
+        toast.classList.remove("opacity-0");
+        setTimeout(() => toast.classList.add("opacity-0"), 2200);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".view-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+      });
+
+      document.querySelectorAll(".phase-selector, .cycle-node").forEach(el => {
+        el.addEventListener("click", () => selectPhase(el.getAttribute("data-phase")));
+      });
+
+      document.getElementById("btn-reader-mode").addEventListener("click", () => {
+        auditBlocksOpen = false;
+        renderPaperA();
+      });
+      document.getElementById("btn-reviewer-mode").addEventListener("click", () => {
+        auditBlocksOpen = true;
+        renderPaperA();
+      });
+      document.getElementById("btn-copy-clean-paper").addEventListener("click", () => {
+        copyTextToClipboard(generatePaperAMarkdown(false), "papera-copy-toast");
+      });
+      document.getElementById("btn-copy-full-workbook").addEventListener("click", () => {
+        copyTextToClipboard(generatePaperAMarkdown(true), "papera-copy-toast");
+      });
+
+      document.getElementById("modal-close-btn").addEventListener("click", closeModelModal);
+      document.getElementById("model-modal").addEventListener("click", (e) => {
+        if (e.target.id === "model-modal") closeModelModal();
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModelModal();
+      });
+
+      document.getElementById("paper-title-input").addEventListener("input", (e) => {
+        builderState.title = e.target.value;
+        updateBuilderScoreAndPreview();
+      });
+      document.getElementById("paper-melody-input").addEventListener("input", (e) => {
+        builderState.melody = e.target.value;
+        updateBuilderScoreAndPreview();
+      });
+      document.getElementById("btn-load-example").addEventListener("click", loadSamplePaper);
+      document.getElementById("btn-reset-builder").addEventListener("click", () => {
+        builderState = { title: "", melody: "", checks: {}, notes: {} };
+        document.getElementById("paper-title-input").value = "";
+        document.getElementById("paper-melody-input").value = "";
+        renderBuilder();
+      });
+      document.getElementById("btn-export-markdown").addEventListener("click", () => {
+        const mdText = document.getElementById("markdown-preview").textContent;
+        copyTextToClipboard(mdText, "copy-toast");
+      });
+
+      ["filter-search", "filter-phase", "filter-tier", "filter-discipline"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderMatrix);
+        document.getElementById(id).addEventListener("change", renderMatrix);
+      });
+
+      renderPaperA();
+      selectPhase("intake");
+      loadSamplePaper();
+      renderMatrix();
+    });
+  </script>
+</body>
+</html>

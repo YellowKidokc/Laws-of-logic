@@ -1,0 +1,405 @@
+[
+  {
+    "id": "LEM-classical",
+    "mode": "classical",
+    "premises": [],
+    "conclusion": [
+      "or",
+      [
+        "atom",
+        "P"
+      ],
+      [
+        "not",
+        [
+          "atom",
+          "P"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "LNC-classical",
+    "mode": "classical",
+    "premises": [],
+    "conclusion": [
+      "not",
+      [
+        "and",
+        [
+          "atom",
+          "P"
+        ],
+        [
+          "not",
+          [
+            "atom",
+            "P"
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "affirming-consequent",
+    "mode": "classical",
+    "premises": [
+      [
+        "implies",
+        [
+          "atom",
+          "P"
+        ],
+        [
+          "atom",
+          "Q"
+        ]
+      ],
+      [
+        "atom",
+        "Q"
+      ]
+    ],
+    "conclusion": [
+      "atom",
+      "P"
+    ]
+  },
+  {
+    "id": "classical-contradictory-premises",
+    "mode": "classical",
+    "premises": [
+      [
+        "atom",
+        "P"
+      ],
+      [
+        "not",
+        [
+          "atom",
+          "P"
+        ]
+      ]
+    ],
+    "conclusion": [
+      "atom",
+      "Q"
+    ]
+  },
+  {
+    "id": "FDE-no-explosion",
+    "mode": "fde",
+    "premises": [
+      [
+        "atom",
+        "P"
+      ],
+      [
+        "not",
+        [
+          "atom",
+          "P"
+        ]
+      ]
+    ],
+    "conclusion": [
+      "atom",
+      "Q"
+    ]
+  },
+  {
+    "id": "identity",
+    "mode": "finite_fol",
+    "model": {
+      "domain": [
+        "a",
+        "b"
+      ],
+      "relations": {}
+    },
+    "sentence": [
+      "forall",
+      "x",
+      [
+        "eq",
+        [
+          "var",
+          "x"
+        ],
+        [
+          "var",
+          "x"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "no-assumed-PSR",
+    "mode": "finite_fol",
+    "model": {
+      "domain": [
+        "fact"
+      ],
+      "relations": {
+        "Contingent": {
+          "arity": 1,
+          "tuples": [
+            [
+              "fact"
+            ]
+          ]
+        },
+        "Explains": {
+          "arity": 2,
+          "tuples": []
+        }
+      }
+    },
+    "sentence": [
+      "forall",
+      "x",
+      [
+        "implies",
+        [
+          "rel",
+          "Contingent",
+          [
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ],
+        [
+          "exists",
+          "y",
+          [
+            "rel",
+            "Explains",
+            [
+              [
+                "var",
+                "y"
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "modal-actual-versus-necessary",
+    "mode": "modal",
+    "world": "a",
+    "successors": {
+      "a": [
+        "b"
+      ],
+      "b": []
+    },
+    "valuations": {
+      "a": {
+        "P": true
+      },
+      "b": {
+        "P": false
+      }
+    },
+    "formula": [
+      "box",
+      [
+        "atom",
+        "P"
+      ]
+    ]
+  },
+  {
+    "id": "Dung-grounded",
+    "mode": "grounded",
+    "arguments": [
+      "reply",
+      "rebuttal",
+      "claim",
+      "loop"
+    ],
+    "attacks": [
+      [
+        "reply",
+        "rebuttal"
+      ],
+      [
+        "rebuttal",
+        "claim"
+      ],
+      [
+        "loop",
+        "loop"
+      ]
+    ]
+  },
+  {
+    "id": "DS-ignorance",
+    "mode": "belief_bounds",
+    "assignment": {
+      "frame": [
+        "P",
+        "not-P"
+      ],
+      "masses": [
+        {
+          "subset": [
+            "P"
+          ],
+          "mass": "1/4"
+        },
+        {
+          "subset": [
+            "P",
+            "not-P"
+          ],
+          "mass": "3/4"
+        }
+      ]
+    },
+    "hypothesis": [
+      "P"
+    ]
+  },
+  {
+    "id": "FCA-closure",
+    "mode": "fca",
+    "attributes": [
+      "citation",
+      "quote",
+      "page"
+    ],
+    "objects": {
+      "card-A": [
+        "citation",
+        "quote"
+      ],
+      "card-B": [
+        "citation"
+      ],
+      "card-C": [
+        "citation",
+        "quote",
+        "page"
+      ]
+    },
+    "seed": [
+      "quote"
+    ]
+  },
+  {
+    "id": "intuitionistic-LEM-countermodel",
+    "mode": "intuitionistic",
+    "world": "u",
+    "order": {
+      "u": [
+        "u",
+        "v"
+      ],
+      "v": [
+        "v"
+      ]
+    },
+    "forcing": {
+      "u": [],
+      "v": [
+        "P"
+      ]
+    },
+    "formula": [
+      "or",
+      [
+        "atom",
+        "P"
+      ],
+      [
+        "not",
+        [
+          "atom",
+          "P"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "temporal-until",
+    "mode": "temporal",
+    "index": 0,
+    "trace": [
+      {
+        "P": true,
+        "Q": false
+      },
+      {
+        "P": false,
+        "Q": true
+      }
+    ],
+    "formula": [
+      "U",
+      [
+        "atom",
+        "P"
+      ],
+      [
+        "atom",
+        "Q"
+      ]
+    ]
+  },
+  {
+    "id": "distinct-bodies-conflict-visible",
+    "mode": "dempster_combine",
+    "assignment": {
+      "frame": [
+        "A",
+        "B"
+      ],
+      "masses": [
+        {
+          "subset": [
+            "A"
+          ],
+          "mass": "3/5"
+        },
+        {
+          "subset": [
+            "A",
+            "B"
+          ],
+          "mass": "2/5"
+        }
+      ]
+    },
+    "right": {
+      "frame": [
+        "A",
+        "B"
+      ],
+      "masses": [
+        {
+          "subset": [
+            "B"
+          ],
+          "mass": "1/2"
+        },
+        {
+          "subset": [
+            "A",
+            "B"
+          ],
+          "mass": "1/2"
+        }
+      ]
+    },
+    "distinct_sources_attested": true
+  }
+]

@@ -1,0 +1,143 @@
+[
+  {
+    "id": "09.01",
+    "folder": "09_Systems_Thinking",
+    "entry": "General Systems Theory",
+    "input_description": "Universal characteristics of systems",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "choose system boundary, inputs, outputs and measurable behavior",
+    "github_map": "09_Systems_Thinking/GITHUB.md"
+  },
+  {
+    "id": "09.02",
+    "folder": "09_Systems_Thinking",
+    "entry": "Cybernetics",
+    "input_description": "Regulation, feedback and control",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify measured state, controller, error signal and feedback",
+    "github_map": "09_Systems_Thinking/GITHUB.md"
+  },
+  {
+    "id": "09.03",
+    "folder": "09_Systems_Thinking",
+    "entry": "Control Theory",
+    "input_description": "Mathematical system regulation",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "scalar_dynamics"
+    ],
+    "guard": "one scalar discrete contraction test, not general control synthesis",
+    "github_map": "09_Systems_Thinking/GITHUB.md"
+  },
+  {
+    "id": "09.04",
+    "folder": "09_Systems_Thinking",
+    "entry": "Complexity Theory",
+    "input_description": "Emergent behavior",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define emergence target and compare against simpler models",
+    "github_map": "09_Systems_Thinking/GITHUB.md"
+  },
+  {
+    "id": "09.05",
+    "folder": "09_Systems_Thinking",
+    "entry": "Network Science",
+    "input_description": "Relationships and network structures",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "weak_components"
+    ],
+    "guard": "weak connectivity only; no dynamics inferred",
+    "github_map": "09_Systems_Thinking/GITHUB.md"
+  },
+  {
+    "id": "09.06",
+    "folder": "09_Systems_Thinking",
+    "entry": "Graph Theory",
+    "input_description": "Mathematical connectivity",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "09.05",
+      "06.03"
+    ],
+    "guard": "finite graph operations; share graph primitives",
+    "github_map": "09_Systems_Thinking/GITHUB.md"
+  },
+  {
+    "id": "09.07",
+    "folder": "09_Systems_Thinking",
+    "entry": "Dynamical Systems",
+    "input_description": "Evolution of system states",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "scalar_dynamics"
+    ],
+    "guard": "scalar affine recurrence and stability condition",
+    "github_map": "09_Systems_Thinking/GITHUB.md"
+  },
+  {
+    "id": "09.08",
+    "folder": "09_Systems_Thinking",
+    "entry": "Game Theory",
+    "input_description": "Strategic interactions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "pure_nash"
+    ],
+    "guard": "pure equilibria on finite two-player matrix only; no mixed solver",
+    "github_map": "09_Systems_Thinking/GITHUB.md"
+  },
+  {
+    "id": "09.09",
+    "folder": "09_Systems_Thinking",
+    "entry": "Agent-Based Modeling",
+    "input_description": "Behavior emerging from interacting agents",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "pin update schedule, seed and agent rules; validate simulation separately",
+    "github_map": "09_Systems_Thinking/GITHUB.md"
+  },
+  {
+    "id": "09.10",
+    "folder": "09_Systems_Thinking",
+    "entry": "Theory of Constraints",
+    "input_description": "Identification of limiting factors",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "measure bottleneck capacity and test whether it shifts after intervention",
+    "github_map": "09_Systems_Thinking/GITHUB.md"
+  },
+  {
+    "id": "09.11",
+    "folder": "09_Systems_Thinking",
+    "entry": "Soft Systems Methodology",
+    "input_description": "Analysis of poorly defined problems",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "separate stakeholders’ perspectives, system definitions and feasible changes",
+    "github_map": "09_Systems_Thinking/GITHUB.md"
+  },
+  {
+    "id": "09.12",
+    "folder": "09_Systems_Thinking",
+    "entry": "TRIZ",
+    "input_description": "Structured resolution of inventive contradictions",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "formulate engineering contradiction and independently test the proposed change",
+    "github_map": "09_Systems_Thinking/GITHUB.md"
+  },
+  {
+    "id": "09.13",
+    "folder": "09_Systems_Thinking",
+    "entry": "Viable System Model",
+    "input_description": "Organizational adaptability and regulation",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "map governance and feedback roles and verify them with organizational evidence",
+    "github_map": "09_Systems_Thinking/GITHUB.md"
+  }
+]

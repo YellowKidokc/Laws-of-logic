@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DT-004-1: The Epistemic Bridge — Knowledge Construction Engine</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f1f5f9;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .cycle-node {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    .cycle-node:hover {
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
+    }
+    @keyframes pulseFlow {
+      0% { stroke-dashoffset: 48; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .flow-path {
+      stroke-dasharray: 8 6;
+      animation: pulseFlow 2.2s linear infinite;
+    }
+    .tier-badge-1 { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; }
+    .tier-badge-2 { background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.45); color: #38bdf8; }
+    .tier-badge-3 { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.45); color: #34d399; }
+    .tier-badge-4 { background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.45); color: #c084fc; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
+
+  <!-- Top Header & Navigation -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 via-sky-500 to-purple-500 flex items-center justify-center font-extrabold text-slate-950 text-xs shadow-lg mono">
+          DT-004
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Paper DT-004-1: The Epistemic Bridge</h1>
+          <p class="text-xs text-slate-400">Demarcation &amp; Affective Interiority • LOWE FACTS • CLEAR-8 • 104 Mental Models Engine</p>
+        </div>
+      </div>
+
+      <!-- Primary View Switcher -->
+      <nav class="flex flex-wrap items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800" aria-label="Main Views">
+        <button id="tab-btn-paper" data-view="paper" class="view-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-sky-500 text-slate-950 shadow">
+          Paper DT-004-1 (Interactive)
+        </button>
+        <button id="tab-btn-cycle" data-view="cycle" class="view-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white hover:bg-slate-800">
+          1. Loop &amp; 4-Tier Formula
+        </button>
+        <button id="tab-btn-builder" data-view="builder" class="view-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white hover:bg-slate-800">
+          2. Scorecard &amp; Audit Builder
+        </button>
+        <button id="tab-btn-matrix" data-view="matrix" class="view-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white hover:bg-slate-800">
+          3. All 104 Models Explorer
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+    <!-- ==================== VIEW 0: FORMAL PAPER DT-004-1 ==================== -->
+    <section id="view-paper" class="space-y-6">
+      <!-- Paper Header Banner -->
+      <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold mono">PAPER I • DOCTORAL THESIS UNIT DT-004</span>
+            <span class="px-2.5 py-1 rounded-md bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-semibold">Mode: Philosophy / Systems Epistemology</span>
+            <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Rigor: Tier 4 → Target Tier 5 Gold</span>
+          </div>
+          <div class="text-xs text-slate-400 mono">Nov 4, 2026 · David Lowe (@David) · canonical-v1.0</div>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+            The Epistemic Bridge: Methodological Demarcation, Phenomenological Solitude, and the Information Architecture of Truth
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 italic border-l-4 border-sky-500 pl-4 py-1 bg-slate-950/50 rounded-r-xl">
+            "Empirical truth-demarcation and interior conscious experience are non-separable aspects of a single rational substrate: science protects the internal model from corrupting external reality through rigorous disconfirmation, while art protects the internal observer from psychological entropy by serializing private affective states into objective physical artifacts."
+          </p>
+        </div>
+
+        <!-- 9-Stage Flow Ribbon + LOWE FACTS Mapping -->
+        <div class="bg-slate-950 border border-slate-800/90 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">The 9-Stage Self-Closing Spine (CLEAR-8 + Return Loop)</span>
+            <span class="text-xs text-sky-400 font-semibold">Reader sees the LOWE FACTS Narrative • Reviewer opens the [!audit]- Callouts</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">0. Axiom &amp; 1. Page Zero</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">2. Discovery</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">3. Hypothesis</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">4. Intake</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">5. Formalization</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">6. Inference</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">7–9. Causality / Math / /PROBE</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">10. Adversarial (Snap)</span>
+            <span class="text-slate-600">→</span>
+            <span class="px-2.5 py-1 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">11. Verdict &amp; Return Audit ↺</span>
+          </div>
+        </div>
+
+        <!-- Controls & Markdown Export -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-reader-mode" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700 transition">
+              Reader Mode (Collapse All [!audit]- Blocks)
+            </button>
+            <button id="btn-reviewer-mode" type="button" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-xs font-bold text-sky-300 border border-sky-500/40 transition">
+              Reviewer Mode (Open All [!audit]- Receipts)
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-copy-clean-paper" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-emerald-300 border border-emerald-500/30 transition">
+              Copy Output 1: Clean Narrative (.MD)
+            </button>
+            <button id="btn-copy-full-workbook" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 transition shadow">
+              Copy Output 2: Full Paper + [!audit]- Blocks (.MD)
+            </button>
+            <span id="paper-copy-toast" class="text-xs font-bold text-emerald-400 opacity-0 transition">Copied!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Container for all 12 Sections (0 to 11) of DT-004-1 -->
+      <div id="paper-sections-container" class="space-y-4">
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: THE CLOSED-LOOP MIND MAP & 4-TIER FORMULA ==================== -->
+    <section id="view-cycle" class="hidden space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold">
+              <span>DT-004 Integration: Demarcation &amp; Solitude Synthesis</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white leading-tight">
+              How the Self-Closing Loop &amp; 4-Tier Substantiation Stack Govern DT-004
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Every stage of <strong class="text-white">Paper DT-004-1</strong> maps directly into this self-closing epistemic loop:
+              <strong class="text-amber-300">Phase I (Page Zero + Discovery + Intake)</strong> feeds into
+              <strong class="text-sky-300">Phase II (Formalization + Inference + Causality/Math/Correspondence)</strong>, which outputs
+              <strong class="text-emerald-300">Phase III (LOWE FACTS Narrative Outtake)</strong>, and closes via
+              <strong class="text-purple-300">Phase IV (Adversarial Snap + Verdict + Return Audit back to Page Zero)</strong>.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+              <div class="p-2.5 rounded-xl bg-slate-950/80 border border-amber-500/30">
+                <div class="text-xs font-bold text-amber-400">1st Best (Tier 1)</div>
+                <div class="text-xs text-slate-300 mt-0.5">Popperian Falsification &amp; N-Size</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-950/80 border border-sky-500/30">
+                <div class="text-xs font-bold text-sky-400">2nd Best (Tier 2)</div>
+                <div class="text-xs text-slate-300 mt-0.5">Substrate Interface &amp; Serialization</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-500/30">
+                <div class="text-xs font-bold text-emerald-400">3rd Best (Tier 3)</div>
+                <div class="text-xs text-slate-300 mt-0.5">Incentive Distortion &amp; Selection</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-950/80 border border-purple-500/30">
+                <div class="text-xs font-bold text-purple-400">4th Best (Tier 4)</div>
+                <div class="text-xs text-slate-300 mt-0.5">Observer Bias &amp; Kitsch Scrub</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Closed-Loop Diagram -->
+          <div class="lg:col-span-5 bg-slate-950 border border-slate-800/90 rounded-2xl p-4 flex flex-col items-center">
+            <div class="text-xs font-semibold text-slate-400 mb-2 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+              Click any Phase in the Loop to Inspect Its 4-Tier Stack
+            </div>
+            <svg id="loop-svg" viewBox="0 0 420 340" class="w-full max-w-md h-auto select-none">
+              <defs>
+                <marker id="arrow-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+                </marker>
+                <marker id="arrow-sky" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                </marker>
+                <marker id="arrow-emerald" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+                </marker>
+                <marker id="arrow-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7" />
+                </marker>
+              </defs>
+
+              <circle cx="210" cy="170" r="115" fill="none" stroke="#1e293b" stroke-width="16" />
+
+              <path d="M 275 72 A 115 115 0 0 1 322 130" fill="none" stroke="#f59e0b" stroke-width="3" class="flow-path" marker-end="url(#arrow-amber)" />
+              <path d="M 322 212 A 115 115 0 0 1 275 268" fill="none" stroke="#38bdf8" stroke-width="3" class="flow-path" marker-end="url(#arrow-sky)" />
+              <path d="M 145 268 A 115 115 0 0 1 98 212" fill="none" stroke="#10b981" stroke-width="3" class="flow-path" marker-end="url(#arrow-emerald)" />
+              <path d="M 98 130 A 115 115 0 0 1 145 72" fill="none" stroke="#a855f7" stroke-width="3" class="flow-path" marker-end="url(#arrow-purple)" />
+
+              <circle cx="210" cy="170" r="46" fill="#0f172a" stroke="#334155" stroke-width="2" />
+              <text x="210" y="164" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700">DT-004 BRIDGE</text>
+              <text x="210" y="180" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="600">TRUTH LOOP</text>
+
+              <g id="svg-node-intake" class="cycle-node" data-phase="intake">
+                <rect x="135" y="18" width="150" height="54" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" />
+                <text x="210" y="41" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="800">I. FIND &amp; ADMIT</text>
+                <text x="210" y="57" text-anchor="middle" fill="#cbd5e1" font-size="9">Cesario, FTC, Hopper, Warhol</text>
+              </g>
+
+              <g id="svg-node-process" class="cycle-node" data-phase="process">
+                <rect x="276" y="143" width="136" height="54" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+                <text x="344" y="166" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="800">II. FORMAL &amp; TEST</text>
+                <text x="344" y="182" text-anchor="middle" fill="#cbd5e1" font-size="9">Dual Definitions &amp; Info Math</text>
+              </g>
+
+              <g id="svg-node-outtake" class="cycle-node" data-phase="outtake">
+                <rect x="135" y="268" width="150" height="54" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+                <text x="210" y="291" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="800">III. CLAIM &amp; STORY</text>
+                <text x="210" y="307" text-anchor="middle" fill="#cbd5e1" font-size="9">Epistemic Bridge Narrative</text>
+              </g>
+
+              <g id="svg-node-loop" class="cycle-node" data-phase="loop">
+                <rect x="8" y="143" width="136" height="54" rx="12" fill="#0f172a" stroke="#a855f7" stroke-width="2" />
+                <text x="76" y="166" text-anchor="middle" fill="#c084fc" font-size="10.5" font-weight="800">IV. SNAP &amp; RETURN</text>
+                <text x="76" y="182" text-anchor="middle" fill="#cbd5e1" font-size="9">3 Attacks, KC-1/2/3, Verdict</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase Selector Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button id="phase-btn-intake" data-phase="intake" class="phase-selector text-left p-4 rounded-xl border transition bg-slate-900 border-amber-500 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Phase I • Find &amp; Admit</span>
+            <span class="text-xs mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">28 Models</span>
+          </div>
+          <div class="text-base font-bold text-white mt-1">1. INTAKE &amp; PAGE ZERO</div>
+          <p class="text-xs text-slate-400 mt-1">Calibrate author priors, examine replication failures (Power Posing / Coffee), and catalog Hopper &amp; Warhol.</p>
+        </button>
+
+        <button id="phase-btn-process" data-phase="process" class="phase-selector text-left p-4 rounded-xl border transition bg-slate-900/60 border-slate-800 hover:border-slate-700">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Phase II • Claim &amp; Test</span>
+            <span class="text-xs mono px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">33 Models</span>
+          </div>
+          <div class="text-base font-bold text-white mt-1">2. FORMALIZE &amp; TEST</div>
+          <p class="text-xs text-slate-400 mt-1">Dual definitions, Information-Theoretic serialization equation, Multiplicative Demarcation, and /PROBE.</p>
+        </button>
+
+        <button id="phase-btn-outtake" data-phase="outtake" class="phase-selector text-left p-4 rounded-xl border transition bg-slate-900/60 border-slate-800 hover:border-slate-700">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Phase III • Narrative</span>
+            <span class="text-xs mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">28 Models</span>
+          </div>
+          <div class="text-base font-bold text-white mt-1">3. OUTTAKE (LOWE FACTS)</div>
+          <p class="text-xs text-slate-400 mt-1">The 11-section narrative proving science and art are inward/outward orientations of the same lens.</p>
+        </button>
+
+        <button id="phase-btn-loop" data-phase="loop" class="phase-selector text-left p-4 rounded-xl border transition bg-slate-900/60 border-slate-800 hover:border-slate-700">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Phase IV • Snap &amp; Loop</span>
+            <span class="text-xs mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">15 Models</span>
+          </div>
+          <div class="text-base font-bold text-white mt-1">4. ADVERSARIAL &amp; RETURN</div>
+          <p class="text-xs text-slate-400 mt-1">Steelman Positivist &amp; Expressivist counterattacks, enforce KC-1 to KC-3, and loop to Page Zero.</p>
+        </button>
+      </div>
+
+      <!-- Active Phase 4-Tier Breakdown Display -->
+      <div id="phase-detail-container" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
+          <div>
+            <div id="active-phase-subtitle" class="text-xs font-bold uppercase tracking-wider text-amber-400">PHASE I: INTAKE ENGINE</div>
+            <h3 id="active-phase-title" class="text-xl font-extrabold text-white mt-0.5">Demarcation of Bad Science &amp; Phenomenological Solitude</h3>
+          </div>
+          <div class="text-xs text-slate-400">
+            Click any model badge below to inspect its role in <strong class="text-slate-200">DT-004-1</strong>.
+          </div>
+        </div>
+
+        <div id="phase-tiers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PAPER SCORECARD & AUDIT BUILDER ==================== -->
+    <section id="view-builder" class="hidden space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+          <div class="space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">DT-004 Verification Engine</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Interactive Paper &amp; [!audit]- Scorecard Builder</h2>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Audit the Epistemic Bridge thesis across all 16 checkpoints of the 4×4 framework and export clean Obsidian Markdown.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-slate-950 border border-slate-800 px-4 py-3 rounded-xl shrink-0">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Substantiation Bar</div>
+              <div id="builder-rating-label" class="text-sm font-bold text-amber-400">Tier 0: Unsubstantiated Draft</div>
+            </div>
+            <div class="text-right">
+              <div id="builder-score-pct" class="text-2xl font-extrabold mono text-white">0%</div>
+              <div id="builder-checked-count" class="text-[11px] text-slate-400">0 / 16 Checkpoints</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-5">
+          <div>
+            <label for="paper-title-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Paper Title / Identifier</label>
+            <input id="paper-title-input" type="text" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="paper-melody-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">1-Sentence Claim ("The Melody")</label>
+            <input id="paper-melody-input" type="text" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-load-example" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300 transition">
+              Reload DT-004-1 Blueprint
+            </button>
+            <button id="btn-reset-builder" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800/60 hover:bg-slate-800 text-xs font-semibold text-slate-400 hover:text-slate-200 transition">
+              Reset Scorecard
+            </button>
+          </div>
+          <button id="btn-export-markdown" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow">
+            Copy Formal Paper Blueprint (.MD)
+          </button>
+        </div>
+      </div>
+
+      <div id="builder-phases-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      </div>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">Live Paper Blueprint &amp; [!audit]- Callout Preview (Markdown)</h3>
+          <span id="copy-toast" class="text-xs font-semibold text-emerald-400 opacity-0 transition">Copied to clipboard!</span>
+        </div>
+        <pre id="markdown-preview" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs mono text-slate-300 overflow-x-auto whitespace-pre-wrap max-h-96"></pre>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ALL 104 MENTAL MODELS EXPLORER ==================== -->
+    <section id="view-matrix" class="hidden space-y-5">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-white">Complete 104 Mental Models &amp; Scaling Laws Engine</h2>
+            <p class="text-xs text-slate-400">All models indexed to LOWE FACTS, CLEAR-8 gates, and the DT-004 Epistemic Bridge.</p>
+          </div>
+          <div class="text-xs mono text-sky-400 font-semibold" id="matrix-count-label">Showing 104 of 104 models</div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="filter-search" class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Search Models or Rules</label>
+            <input id="filter-search" type="text" placeholder="Search e.g. falsification, entropy, blinding..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="filter-phase" class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Filter by Loop / FACTS Phase</label>
+            <select id="filter-phase" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+              <option value="all">All 4 Phases (104)</option>
+              <option value="intake">Phase I: FIND &amp; ADMIT (Page Zero &amp; Intake)</option>
+              <option value="process">Phase II: CLAIM &amp; TEST (Formalize, Inference, Math)</option>
+              <option value="outtake">Phase III: OUTTAKE (Narrative &amp; Mode Surface)</option>
+              <option value="loop">Phase IV: SNAP &amp; RETURN (Adversarial &amp; Verdict)</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-tier" class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Filter by System Hierarchy Tier</label>
+            <select id="filter-tier" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+              <option value="all">All 4 System Tiers</option>
+              <option value="1">Tier 1 (Best): Bedrock Laws &amp; Base Truths</option>
+              <option value="2">Tier 2 (2nd Best): Systems &amp; Scaling Loops</option>
+              <option value="3">Tier 3 (3rd Best): Incentives &amp; Evolution</option>
+              <option value="4">Tier 4 (4th Best): Cognitive Hygiene &amp; Framing</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-discipline" class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Filter by Source Discipline</label>
+            <select id="filter-discipline" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+              <option value="all">All 8 Disciplines</option>
+              <option value="General Thinking">General Thinking Tools</option>
+              <option value="Physics, Chem & Bio">Physics, Chemistry &amp; Biology</option>
+              <option value="Systems Thinking">Systems Thinking</option>
+              <option value="Mathematics">Mathematics &amp; Scaling Laws</option>
+              <option value="Economics">Economics</option>
+              <option value="Art & Rhetoric">Art &amp; Rhetoric</option>
+              <option value="Military & Strategy">Military &amp; Strategy</option>
+              <option value="Human Nature & Judgment">Human Nature &amp; Judgment</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="models-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Drawer for Single Model Inspection -->
+  <div id="model-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="modal-tier-badge" class="text-xs font-bold px-2.5 py-0.5 rounded">Tier 1</span>
+            <span id="modal-phase-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded bg-slate-800 text-slate-300">Phase I</span>
+            <span id="modal-discipline-badge" class="text-xs text-slate-400">Discipline</span>
+          </div>
+          <h3 id="modal-title" class="text-xl font-extrabold text-white">Model Name</h3>
+        </div>
+        <button id="modal-close-btn" type="button" class="text-slate-400 hover:text-white px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-bold">
+          ESC / Close
+        </button>
+      </div>
+
+      <p id="modal-summary" class="text-sm text-slate-300 leading-relaxed bg-slate-950/70 p-3.5 rounded-xl border border-slate-800"></p>
+
+      <div class="space-y-3">
+        <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Intake / Audit Rule (How to Verify Sources)</div>
+          <p id="modal-intake" class="text-xs sm:text-sm text-slate-200"></p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Outtake / Writing Rule (How to Deploy in Your Paper)</div>
+          <p id="modal-outtake" class="text-xs sm:text-sm text-slate-200"></p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/30">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1">Gate / Falsification Question</div>
+          <p id="modal-diagnostic" class="text-xs sm:text-sm font-semibold text-white italic"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DT_004_SECTIONS = [
+      {
+        "num": "00",
+        "facts": "ADMIT",
+        "facts_color": "amber",
+        "stage": "Axiom Declaration",
+        "title": "Section 0: Axiom Declaration",
+        "narrative": [
+          "Empirical truth-demarcation and interior conscious experience are non-separable aspects of a single rational substrate. Any verification engine that treats the internal observer as negligible noise degenerates into methodological cargo-cultism, while any interior phenomenological claim that evades explicit disconfirmation degenerates into unfalsifiable pseudoscience.",
+          "Reality is objectively ordered, intelligible across domains, and governed by non-contradictory structural laws. Therefore, a complete epistemology must account for both the outward measurement of matter and the inward serialization of conscious meaning without collapsing one into the other."
+        ],
+        "audit_title": "[!audit]- SECTION 0 DISCIPLINE — Axiom & Master Equation Positioning",
+        "audit_html": `
+          <div class="space-y-2 text-xs text-slate-300">
+            <div><strong class="text-amber-300 uppercase">Axiom Role:</strong> Eliminates the false dichotomy between mechanistic externalism (which ignores observer bias and qualitative interiority) and radical subjectivism (which rejects empirical verification). Both must be constrained by non-contradiction.</div>
+            <div><strong class="text-sky-300 uppercase">Master Equation Positioning:</strong> $\chi = \iiint (G \cdot M \cdot E \cdot S \cdot T \cdot K \cdot R \cdot Q \cdot F \cdot C)\,dx\,dy\,dt$. This paper governs the operational coupling between <strong>$K$ (Knowledge/Epistemic Fidelity)</strong> and <strong>$C$ (Consciousness/Interior State)</strong> under the thermodynamic constraint of <strong>$S$ (Entropy/Decay)</strong>.</div>
+            <div><strong class="text-emerald-400 uppercase">Axiom Hash Status:</strong> Canonical v1.0 Baseline Locked.</div>
+          </div>
+        `
+      },
+      {
+        "num": "01",
+        "facts": "ADMIT",
+        "facts_color": "amber",
+        "stage": "Page Zero Discipline",
+        "title": "1. Who Is Writing This, and What Do They Bring?",
+        "narrative": [
+          "Every argument carries its author into the room. Before examining any claim about physics, art, psychology, or systems, a rigorous methodology must first calibrate the instrument making the measurement: the human investigator. Modern academic writing conceals the author behind passive-voice prose, pretending peer review erases presuppositions. It does not. Hiding the instrument's zero-point only hides systematic error.",
+          "I approach this work as an independent systems architect and framework researcher (@David, Oklahoma City), working outside academic grant and tenure incentives. My work focuses on constructing formal, cross-domain operational models that unite physical law, information theory, and conscious phenomenological agency without slipping into unconstrained mysticism or mechanistic reductionism.",
+          "My primary worldview prior is structural realism grounded in Christian theistic metaphysics: reality is an intelligible, non-contradictory creation where objective mathematical structure and interior experiential realities originate from the same source. My greatest intellectual vulnerability in this inquiry is synthesizing resonance as proof—wanting an evocative artistic metaphor of human isolation to serve as a rigorous topological boundary condition before proving the mathematical correspondence. This paper is structured to expose and stress-test that exact vulnerability."
+        ],
+        "audit_title": "[!audit]- PAGE ZERO DISCIPLINE — Complete Instrument Calibration & BIAXIOSUM",
+        "audit_html": `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-2">
+              <div class="font-bold text-amber-300 uppercase tracking-wider">Identity &amp; Position</div>
+              <div><strong class="text-white">Author:</strong> David Lowe (@David) — Independent Investigator, Theophysics Project</div>
+              <div><strong class="text-white">Credentials:</strong> Independent framework architect; free from university grant, tenure, or departmental consensus pressures</div>
+              <div><strong class="text-white">Relationship:</strong> Originator of the Epistemic Bridge Framework uniting empirical demarcation and affective interiority</div>
+              <div class="pt-1"><strong class="text-amber-300 uppercase tracking-wider block">Worldview Declaration (BIAXIOSUM)</strong></div>
+              <div><strong class="text-white">Metaphysics:</strong> Christian Theist; Logos-fundamental Structural Realist</div>
+              <div><strong class="text-white">Core Belief:</strong> Physical science and conscious interiority are complementary projections of one coherent substrate</div>
+              <div><strong class="text-white">Off-Ramp:</strong> Demonstrating that empirical demarcation can function with zero observer calibration, or that artistic transmission carries zero structural information</div>
+            </div>
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-2">
+              <div class="font-bold text-amber-300 uppercase tracking-wider">12-Point Cognitive Bias Audit</div>
+              <ul class="space-y-1 text-slate-300">
+                <li><strong class="text-white">[x] Confirmation Bias:</strong> Mitigated via mandatory Section 10 Adversarial Destruction against my own synthesis.</li>
+                <li><strong class="text-white">[x] Anchoring:</strong> Grounded baseline definitions in primary literature before building bridges.</li>
+                <li><strong class="text-white">[x] Motivated Reasoning:</strong> Enforced Section 5 Dual-Definition separation between analogy and proof.</li>
+                <li><strong class="text-white">[x] Authority Bias:</strong> Dissected published peer-reviewed failures (power posing, green coffee extract).</li>
+                <li><strong class="text-white">[x] Survivorship Bias:</strong> Accounted for unheralded artists and unpublished failed scientific trials.</li>
+              </ul>
+              <div class="text-emerald-400 font-bold pt-1">GATE CHECK: Assumptions, credentials, and blind spots explicitly declared? YES — PASSED.</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        "num": "02",
+        "facts": "FIND",
+        "facts_color": "sky",
+        "stage": "Discovery Record",
+        "title": "2. What Led Here",
+        "narrative": [
+          "This inquiry was triggered by a recurring structural contradiction between two foundational aspects of human knowledge. First is the epistemic degradation of institutional science: the modern apparatus routinely produces 'bad science' and 'pseudoscience' despite peer review, largely because institutional incentives reward sensationalized narratives over replication, adequate sample sizes, and double-blinding (e.g., Cuddy’s power posing and the green coffee bean extract trials).",
+          "Second is the existential degradation of the isolated observer: the human mind, when left in prolonged isolation, experiences profound psychological entropy and loneliness—an internal distress that cannot be resolved through mechanistic external means, but is instead transformed through disciplined, creative serialization (e.g., Edward Hopper’s architectural frames and Andy Warhol’s systematic transcription tapes and Time Capsules).",
+          "The anomaly is that both crises stem from the same failure: a broken interface between the internal observer and external reality. Bad science occurs when external researchers project unexamined internal desires onto external data without subjecting them to disconfirmation. Acute loneliness occurs when an internal conscious agent fails to project internal affective meaning into external, shareable physical artifacts. Uniting Parrish’s critiques of bad science with Laing’s phenomenology of urban isolation reveals that epistemic verification and artistic creation are inverse operations of the exact same channel."
+        ],
+        "audit_title": "[!audit]- DISCOVERY RECORD — Trigger Audit & Prior Witnesses",
+        "audit_html": `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+              <div class="font-bold text-sky-300 uppercase tracking-wider mb-1">Trigger Classification</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> Anomaly across domains: Institutional science falling for hallucinations while isolated artists discover structural invariants.</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> Literature contradiction: Positivism claims science is detached from psychology, yet researcher bias drives the replication crisis.</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> Cross-domain pattern: Falsification mirrors authentic artistic creation—both require submitting an internal model to reality’s veto.</div>
+            </div>
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-2">
+              <div class="font-bold text-sky-300 uppercase tracking-wider">Prior Work Cited as Witnesses</div>
+              <ul class="list-disc list-inside space-y-1 text-slate-300">
+                <li><strong>Karl Popper:</strong> Demarcation line and context separation; completed here by integrating observer valence.</li>
+                <li><strong>Shane Parrish (Farnam Street):</strong> Diagnosed bad science red flags and creative solitude; synthesized here into unified framework.</li>
+                <li><strong>Olivia Laing (The Lonely City):</strong> Documented Hopper and Warhol; formalized here via information-theoretic serialization.</li>
+              </ul>
+              <div class="pt-1 text-slate-300"><strong class="text-white">Pre-Test Expectation:</strong> Expected empirical demarcation rules and artistic transmutation rules share an identical formal constraint structure.</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        "num": "03",
+        "facts": "CLAIM",
+        "facts_color": "emerald",
+        "stage": "Hypothesis Gate",
+        "title": "3. The Claim",
+        "narrative": [
+          "Primary Question: What is the formal, first-principles relationship between the rules that demarcate valid science from bad science and the processes by which an isolated conscious mind converts subjective psychological distress into coherent, externalized truth?",
+          "The Claim (One Sentence): Valid empirical science and authentic creative expression are structurally isomorphic error-correcting operations across the observer-reality interface: science protects the internal model from corrupting external reality through rigorous disconfirmation, while art protects the internal observer from psychological entropy by serializing private affective states into objective physical artifacts.",
+          "Core Support: (1) Both systems fail when the feedback loop with objective reality is severed—bad science lapses into unfalsifiable pseudoscience or unblinded statistical noise, while isolated interiority collapses into solipsistic despair; (2) An internal state cannot bridge the physical chasm between minds without being compressed and encoded into an external substrate; (3) In both domains, cheap substitutes that bypass friction yield fragile, degenerate imitations of discovery."
+        ],
+        "audit_title": "[!audit]- HYPOTHESIS & FALSIFICATION GATE — Predictions & Competitors",
+        "audit_html": `
+          <div class="space-y-3 text-xs bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+            <div><strong class="text-emerald-300 uppercase">One-Sentence Claim:</strong> Science and art are structurally isomorphic error-correcting operations across the observer-reality interface.</div>
+            <div><strong class="text-emerald-300 uppercase">Testable Predictions:</strong> (P1) Protocols omitting double-blinding exhibit researcher-correlated output drift proportional to prior bias; (P2) Creative outputs resolving acute isolation exhibit high formal structure and medium constraint; (P3) Pseudoscience and pathological rumination exhibit the exact same mathematical signature (zero inverse operators).</div>
+            <div><strong class="text-rose-400 uppercase">What Would Kill It:</strong> (1) Meta-analysis across ≥1,000 studies showing unblinded research produces identical or higher replication rates; (2) Controlled demonstration that chronic psychological loneliness can be permanently resolved via meditation with zero external artifact/action; (3) Mathematical proof that information transmission across physical channels shares zero formal properties with sensory serialization.</div>
+            <div><strong class="text-sky-300 uppercase">Strongest Competing Explanations:</strong> (1) <em>Radical Positivism</em> (science is purely detached algorithm, art is subjective qualia with zero truth value); (2) <em>Postmodern Constructivism</em> (science is just narrative storytelling); (3) <em>Pure Expressivism</em> (art is emotional venting requiring no external discipline).</div>
+          </div>
+        `
+      },
+      {
+        "num": "04",
+        "facts": "FIND",
+        "facts_color": "sky",
+        "stage": "Intake Discipline",
+        "title": "4. The Evidence",
+        "narrative": [
+          "The evidence stream for this paper synthesizes empirical meta-science data with documented historical and artistic case studies. On the empirical side, we examine the failures of unconstrained science: the Power Posing study (Carney, Yap, Cuddy 2010), which claimed expansive postures elevated testosterone and risk tolerance ($N=42$, unblinded, self-reported) but failed in 11 consecutive replication attempts led by Cesario; and the Green Coffee Bean Extract study (Vinson 2012), which used $N=16$, had no medical background among authors, lacked double-blinding, and suffered data alteration resulting in formal retraction and a $3.5M FTC fine.",
+          "On the phenomenological interior side, we examine the mechanics of solitary transmutation: Edward Hopper (1882–1967), who transformed acute urban alienation into compositions where observers are detached from subjects by windows, transmuting pain into shared public contemplation; and Andy Warhol (1928–1987), who transmuted isolation through mechanical prostheses—recording thousands of hours of audio tapes ('my wife') and filling 610 Time Capsules with everyday detritus, converting alienation into a structured external archive."
+        ],
+        "audit_title": "[!audit]- INTAKE DISCIPLINE — 14-Input Inventory & Quality Filters",
+        "audit_html": `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-950 text-slate-300">
+                  <th class="p-2 font-bold">Input Type</th>
+                  <th class="p-2 font-bold w-16 text-center">Used?</th>
+                  <th class="p-2 font-bold">Source / Reference</th>
+                  <th class="p-2 font-bold">Quality Assessment</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 text-slate-300">
+                <tr><td class="p-2 text-white font-medium">1. Direct Observation</td><td class="p-2 text-center text-emerald-400 font-bold">[x]</td><td class="p-2">Analysis of Hopper paintings and Warhol's Time Capsules</td><td class="p-2">Primary visual/archival witness (Seeing the Front)</td></tr>
+                <tr><td class="p-2 text-white font-medium">2. Experimental Measurement</td><td class="p-2 text-center text-emerald-400 font-bold">[x]</td><td class="p-2">Cesario et al. (11 replication attempts on power poses)</td><td class="p-2">High rigor, replicated negative empirical finding</td></tr>
+                <tr><td class="p-2 text-white font-medium">3. Retracted Literature</td><td class="p-2 text-center text-emerald-400 font-bold">[x]</td><td class="p-2">Vinson et al. (2012 green coffee bean study) + FTC ruling</td><td class="p-2">Formally retracted; textbook fraud/bad science record</td></tr>
+                <tr><td class="p-2 text-white font-medium">4. Primary Source Texts</td><td class="p-2 text-center text-emerald-400 font-bold">[x]</td><td class="p-2">Shane Parrish (Farnam Street, 2026); Olivia Laing (2016)</td><td class="p-2">Foundational diagnostic and phenomenological materials</td></tr>
+                <tr><td class="p-2 text-white font-medium">5. Analogies (Flagged)</td><td class="p-2 text-center text-amber-400 font-bold">[x]</td><td class="p-2">'The Observer's Window' &amp; 'The External Hard Drive'</td><td class="p-2">Pedagogical metaphors; flagged as non-binding</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-2 text-xs text-slate-300 bg-slate-950 p-3 rounded-xl border border-slate-800">
+            <strong class="text-emerald-400">GATE CHECK:</strong> Every input identified, assessed for quality, and traced to origin? <strong>YES — PASSED.</strong>
+          </div>
+        `
+      },
+      {
+        "num": "05",
+        "facts": "CLAIM",
+        "facts_color": "emerald",
+        "stage": "Formalization Discipline",
+        "title": "5. Making It Precise",
+        "narrative": [
+          "To ensure this framework does not slide into equivocation—using words like 'isolation', 'entropy', or 'falsification' as loose metaphors—we enforce the Dual-Definition Discipline. Whenever technical terms are bridged across domains, we define them in their native scientific sense and in their framework extension sense, declaring what properties are preserved and what ontological identity claims are not made.",
+          "We extract five numbered premises: (P1) An unconstrained mind in isolation tends toward entropic decay; (P2) Error correction requires contact with an objective external substrate capable of refusal; (P3) Systems that eliminate disconfirmation (\nexists \neg P) degenerate into dogma; (P4) Internal conscious states can only cross the solitary horizon through low-entropy physical artifacts; (P5) Good science and enduring art share an identical operational grammar of truth-seeking."
+        ],
+        "audit_title": "[!audit]- FORMALIZATION DISCIPLINE — Dual Definitions & Numbered Premises",
+        "audit_html": `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+              <div class="font-bold text-emerald-300 uppercase tracking-wider mb-1">Dual-Definition Table</div>
+              <div><strong class="text-white">Demarcation:</strong> Native: Boundary separating science from pseudoscience (Popper). Extension: Filter testing whether a proposition permits an external veto. Preserves: Requirement of $\neg P$. Not claimed: That non-science is evil.</div>
+              <div><strong class="text-white">Solitude / Isolation:</strong> Native: Physical separation from conspecifics. Extension: Bounded cognitive state unable to verify internal states in real time. Preserves: Absence of interactive error-correction.</div>
+              <div><strong class="text-white">Serialization:</strong> Native: Converting data structures to byte streams. Extension: Transmuting private affective distress into discrete physical artifacts. Preserves: Dimensionality reduction and permanence.</div>
+            </div>
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+              <div class="font-bold text-emerald-300 uppercase tracking-wider mb-1">Numbered Premises</div>
+              <ol class="list-decimal list-inside space-y-1 text-slate-200">
+                <li><strong>P1:</strong> Isolated cognition unconstrained by external friction suffers entropic drift.</li>
+                <li><strong>P2:</strong> Error correction requires an objective substrate capable of refusal.</li>
+                <li><strong>P3:</strong> Unfalsifiable frameworks ($\nexists \neg P$) degenerate into dogma.</li>
+                <li><strong>P4:</strong> Internal conscious states require physical serialization to cross minds.</li>
+                <li><strong>P5:</strong> Science and art share an identical operational grammar of truth-seeking.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="mt-2 text-xs text-emerald-400 font-bold bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+            GATE CHECK: All terms dual-defined, premises numbered, logical form identified? YES — PASSED.
+          </div>
+        `
+      },
+      {
+        "num": "06",
+        "facts": "TEST",
+        "facts_color": "sky",
+        "stage": "Inference Discipline",
+        "title": "6. The Reasoning",
+        "narrative": [
+          "We proceed from our numbered premises to our conclusion using explicit deductive and abductive rules. Step 1 (The Failure Mode of Unbounded Hypothesis, from P1 + P2 by Modus Ponens): If an observer operates without an external substrate capable of disconfirmation, the internal model drifts into confirmation bias and delusion. Unchecked researchers alter data and ignore confounders to validate preferred outcomes. Therefore, external friction is a necessary condition for epistemic validity.",
+          "Step 2 (The Demarcation of Bad Science vs. Pseudoscience, from P2 + P3 by Disjunctive Syllogism): Bad Science retains nominal adherence to scientific method but suffers from defective execution (low N, no blinding, confounders)—it can be refuted by replication. Pseudoscience structurally eliminates disconfirmation—it adopts the aesthetic trappings without vulnerability to a veto. Conclusion: the presence of a reachable, fatal kill condition is the unique feature separating science from dogma.",
+          "Step 3 (The Art-Science Isomorphism, from P1, P4, P5 by Abductive Synthesis): Hopper and Warhol achieved universal resonance because they obeyed the exact same discipline as the empirical researcher: they looked at isolation with rigorous attentiveness, accepted the constraints of a physical medium, and created an externalized artifact that independent observers could inspect and inhabit across time. Authentic art is the application of empirical discipline to the internal phenomenological substrate."
+        ],
+        "audit_title": "[!audit]- INFERENCE DISCIPLINE — Logical Steps & Rules Applied",
+        "audit_html": `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+              <div class="font-bold text-sky-300 uppercase tracking-wider mb-1">Deductive Rules</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> <strong>Modus Ponens:</strong> P1 + P2 $\implies$ External friction is a necessary condition for epistemic validity.</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> <strong>Disjunctive Syllogism:</strong> Flawed inquiry is either correctable Bad Science or incurable Pseudoscience based on reachable kill conditions.</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> <strong>Reductio Ad Absurdum:</strong> Denying P2 implies that subjective self-deception cannot exist in human observers.</div>
+            </div>
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+              <div class="font-bold text-sky-300 uppercase tracking-wider mb-1">Non-Deductive Methods</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> <strong>Abductive Synthesis (Strong):</strong> The Epistemic Bridge best explains why Hopper/Warhol's structured artifacts heal loneliness while unstructured venting fails.</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> <strong>Structural Isomorphism (Strong):</strong> Falsification in science and medium resistance in art share identical operational constraint equations.</div>
+            </div>
+          </div>
+          <div class="mt-2 text-xs text-emerald-400 font-bold bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+            GATE CHECK: Inference method explicitly identified and conclusion strength matched? YES — PASSED.
+          </div>
+        `
+      },
+      {
+        "num": "07",
+        "facts": "TEST",
+        "facts_color": "sky",
+        "stage": "Causality & Systems Discipline",
+        "title": "7. How It Works",
+        "narrative": [
+          "The Epistemic Bridge functions as a closed-loop, dual-chamber information processing engine operating across three invariant gates. Gate 1 (The Observer Calibration Gate / The Mirror): Before data is gathered or art is made, the observer's prior state must be zeroed. In science, this requires disclosing conflicts of interest, pre-registering hypotheses, and double-blinding so preferences cannot leak into the apparatus; in art, it requires stripping away sentimental self-pity and acknowledging the reality of isolation without evasion.",
+          "Gate 2 (The Medium Serialization Gate / The Transmutation): An internal thought or pain cannot affect the external world while locked in the skull. It must undergo dimensional reduction into a stable physical medium. The scientist translates intuition into measurable hypotheses, operational definitions, and equations; the artist translates internal grief or estrangement into paint, architectural framing, or magnetic tape recordings. The medium imposes hard physical constraints: paint drips, tape has finite running time, and equations must balance.",
+          "Gate 3 (The Public Falsification Gate / The Veto): Once serialized, the artifact must be cut loose from its author and placed in the public arena. In science, this is independent replication: if Cesario cannot replicate Cuddy's numbers, the hypothesis dies; in art, this is the gaze of the stranger: if Hopper's painting only meant something to Hopper, it is a personal diary; because it captures an invariant truth of human solitude, millions of strangers recognize their own internal state within his framed cityscapes."
+        ],
+        "audit_title": "[!audit]- CAUSALITY & SYSTEMS DISCIPLINE — 3 Gates & Boundary Matrix",
+        "audit_html": `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+              <div class="font-bold text-sky-300 uppercase tracking-wider mb-1">Causal Patterns Operating</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> <strong>Direct Causation:</strong> Failure to double-blind directly causes researcher expectancy bias in results.</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> <strong>Feedback Loop ($A \rightleftarrows B$):</strong> External negative results force revision of internal models.</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> <strong>Boundary Constraint:</strong> Physical properties of the medium constrain what can be claimed or rendered.</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> <strong>Emergent Property:</strong> Universal resonance emerges from disciplined, constrained specificity.</div>
+            </div>
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+              <div class="font-bold text-sky-300 uppercase tracking-wider mb-1">System Boundaries</div>
+              <div><strong class="text-white">Inside the System:</strong> Observer awareness, hypothesis, serialization process, physical artifact, public testing arena.</div>
+              <div><strong class="text-white">Outside the System:</strong> Unmediated noumenal reality; private minds of unreached third parties.</div>
+              <div><strong class="text-white">Boundary Transactions:</strong> Internal models pushed out via serialization; external reality pushes back via disconfirmation and material friction.</div>
+            </div>
+          </div>
+          <div class="mt-2 text-xs text-emerald-400 font-bold bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+            GATE CHECK: Mechanism coherent, boundaries defined, causality distinguished from correlation? YES — PASSED.
+          </div>
+        `
+      },
+      {
+        "num": "08",
+        "facts": "TEST",
+        "facts_color": "sky",
+        "stage": "Math Discipline",
+        "title": "8. The Mathematics",
+        "narrative": [
+          "We formalize the dual engines of demarcation and serialization into two governing mathematical relationships using the Math Translation Layer. Equation 1 (The Multiplicative Demarcation Metric): Let total epistemic credibility $C_{\text{epistemic}}$ be a multiplicative serial function of its methodological filters: $$C_{\text{epistemic}} = \prod_{i=1}^{5} m_i = m_{\text{sample}} \times m_{\text{blind}} \times m_{\text{replicate}} \times m_{\text{confound}} \times m_{\text{falsify}}$$ In plain English: credibility multiplies rather than adds. If sample size $N$ is underpowered ($m_{\text{sample}} \to 0$), or double-blinding is absent ($m_{\text{blind}} = 0$), or no disconfirmation condition exists ($m_{\text{falsify}} = 0$), the entire product collapses to zero regardless of publication prestige.",
+          "Equation 2 (The Information-Theoretic Serialization Equation / The Warhol-Hopper Operator): Let the internal state of an isolated observer have entropy $H_{\text{int}}(S)$. Transformation into external artifact $\mathcal{A}$ through medium $\mathcal{K}$ yields: $$H_{\text{ext}}(\mathcal{A}) = H_{\text{int}}(S) - I(S; \mathcal{A}) + \Delta S_{\text{medium}}$$ Where $I(S; \mathcal{A})$ is Mutual Information encoded between private suffering $S$ and physical artifact $\mathcal{A}$, and $\Delta S_{\text{medium}} \ge 0$ is physical noise. When $I(S; \mathcal{A}) \gg \Delta S_{\text{medium}}$, internal subjective entropy decreases ($H_{\text{int}} \downarrow$), resolving isolation by transmuting raw distress into a coherent, communicable public artifact."
+        ],
+        "audit_title": "[!audit]- MATH DISCIPLINE — Translation Layer & Verification Checklist",
+        "audit_html": `
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 text-xs space-y-3">
+            <div class="font-bold text-sky-300 uppercase tracking-wider">Math Translation Layer</div>
+            <ul class="list-disc list-inside space-y-1 text-slate-200">
+              <li>$C_{\text{epistemic}} \in [0, 1]$: Total credibility of the scientific claim.</li>
+              <li>$m_{\text{sample}}, m_{\text{blind}}, m_{\text{replicate}}, m_{\text{confound}}, m_{\text{falsify}} \in [0, 1]$: Methodological gates. If any link is zero, credibility is zero.</li>
+              <li>$H_{\text{int}}(S)$: Internal psychological disorder/entropy of the isolated agent.</li>
+              <li>$I(S; \mathcal{A})$: Mutual information successfully serialized into the canvas, tape, or paper.</li>
+              <li>$\Delta S_{\text{medium}}$: Physical noise introduced by medium limitations.</li>
+            </ul>
+            <div class="border-t border-slate-800 pt-2 text-slate-300">
+              <strong class="text-amber-300">What the Math Does NOT Establish:</strong> It does not assign arbitrary numerical scores to aesthetic beauty; it formalizes the constraint architecture governing signal transmission across isolated minds.
+            </div>
+            <div class="text-emerald-400 font-bold">GATE CHECK: Variables defined, equations consistent, limits stated? YES — PASSED.</div>
+          </div>
+        `
+      },
+      {
+        "num": "09",
+        "facts": "TEST",
+        "facts_color": "sky",
+        "stage": "Scientific Correspondence",
+        "title": "9. Does Reality Agree?",
+        "narrative": [
+          "At this stage, we execute the mandatory /PROBE audit to verify whether linking empirical scientific demarcation to artistic interiority is a mere poetic metaphor or an authentic structural isomorphism. We test each connection across our three-part taxonomy: Metaphor/Analogy (suggestive, non-binding), Empirical Correlation (statistically measured co-variation), and Structural Isomorphism (provably preserves identical operational constraints and equations).",
+          "Our mapping between the Falsification Veto and Material Artistic Resistance is a Structural Isomorphism: both require the external substrate to possess the capacity to reject the observer's projections. Double-blinding and Warhol's tape recordings are isomorphic in that both interpose an objective physical recording mechanism to strip out observer subjectivity. Meanwhile, 'Hopper's Window' is classified strictly as a Pedagogical Analogy."
+        ],
+        "audit_title": "[!audit]- SCIENTIFIC CORRESPONDENCE DISCIPLINE — /PROBE Classification & Lowe Battery",
+        "audit_html": `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-950 text-slate-300">
+                  <th class="p-2 font-bold">Cross-Domain Link</th>
+                  <th class="p-2 font-bold">Strict Classification</th>
+                  <th class="p-2 font-bold">Shared Constraint Structure</th>
+                  <th class="p-2 font-bold">Binding Strength</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 text-slate-300">
+                <tr><td class="p-2 text-white font-medium">1. Falsification Veto $\leftrightarrow$ Material Medium Resistance</td><td class="p-2 text-emerald-400 font-bold">Structural Isomorphism</td><td class="p-2">Both require external substrate to possess power of refusal ($
+eg P$)</td><td class="p-2">Provably Binding</td></tr>
+                <tr><td class="p-2 text-white font-medium">2. Double-Blinding $\leftrightarrow$ Warhol's Machine Prosthesis</td><td class="p-2 text-emerald-400 font-bold">Structural Isomorphism</td><td class="p-2">Both decouple observer valence ($\Delta V$) from measurement artifact</td><td class="p-2">Provably Binding</td></tr>
+                <tr><td class="p-2 text-white font-medium">3. Small Sample ($N \to 0$) $\leftrightarrow$ Solipsistic Rumination</td><td class="p-2 text-emerald-400 font-bold">Formal Isomorphism</td><td class="p-2">Both represent closed mathematical loops where variance is undefined</td><td class="p-2">Provably Binding</td></tr>
+                <tr><td class="p-2 text-white font-medium">4. Hopper's Window $\leftrightarrow$ Observer Horizon Boundary</td><td class="p-2 text-amber-400 font-bold">Analogy (Pedagogical)</td><td class="p-2">Illustrates sensory detachment visually; non-mathematical</td><td class="p-2">Illustrative Only</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-2.5 text-xs text-slate-300 bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1">
+            <div><strong class="text-sky-300">Lowe Battery Scorecard:</strong> LCT (Coherence Decay) [PASS] | LFT (Fruits Test) [PASS] | LMT (Mastery/Prediction) [PASS]</div>
+            <div class="text-emerald-400 font-bold">GATE CHECK: Every correspondence classified and boundaries stated? YES — PASSED.</div>
+          </div>
+        `
+      },
+      {
+        "num": "10",
+        "facts": "SNAP",
+        "facts_color": "rose",
+        "stage": "Adversarial Discipline",
+        "title": "10. How to Destroy This Argument",
+        "narrative": [
+          "Now we hand the hammer to our sharpest critic. How would a serious philosopher, logician, or scientist destroy this methodology? We steelman the three deadliest attacks. Attack 1 (The Category Collapse Attack): 'Science seeks objective empirical facts about physical reality; art deals with subjective emotional qualia. Calling both error-correcting operations across an interface blurs the distinction between objective measurement and feeling. Your isomorphism is a poetic category error dressed up in systems jargon.'",
+          "Response & Concession: We concede that art does not measure physical constants and science does not evaluate beauty. However, the critique fails because it confuses message content with channel grammar. Both require an internal hypothesis to be externalized into a physical medium subject to external constraints. If an artist produces purely sentimental self-indulgence, the public rejects it as kitsch—the aesthetic equivalent of an underpowered, irreproducible study.",
+          "Attack 2 (The Rigor Theater in Demarcation): Popperian falsification is too crude to serve as a universal demarcation criterion (Duhem-Quine thesis). Response: Single-factor falsification is naive; that is why our Section 8 equation uses a multiplicative vector ($C = \prod m_i$) rather than a binary switch. Attack 3 (The Catharsis Counterexample): Emotional venting reduces distress without objective discipline. Response: Venting discharges arousal but does not resolve chronic loneliness, which is an estrangement of meaning requiring serialized public communication."
+        ],
+        "audit_title": "[!audit]- ADVERSARIAL DISCIPLINE — 13-Attack Matrix & Terminal Kill Table",
+        "audit_html": `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-950 text-slate-300">
+                  <th class="p-2 font-bold">#</th>
+                  <th class="p-2 font-bold">Kill Condition (What Destroys This Paper)</th>
+                  <th class="p-2 font-bold">Verification Threshold</th>
+                  <th class="p-2 font-bold text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 text-slate-300">
+                <tr><td class="p-2 font-bold text-white">KC-1</td><td class="p-2">Controlled demonstration that unblinded, non-preregistered research replicates at equal/higher rates than blinded research.</td><td class="p-2">Meta-analysis ($p < 0.01$) across $\ge 1,000$ studies</td><td class="p-2 text-center text-emerald-400 font-bold">Unmet (Survived)</td></tr>
+                <tr><td class="p-2 font-bold text-white">KC-2</td><td class="p-2">Demonstration that an isolated individual permanently resolves chronic loneliness through meditation with zero external artifact/action.</td><td class="p-2">Longitudinal psychological cohort in total isolation</td><td class="p-2 text-center text-emerald-400 font-bold">Unmet (Survived)</td></tr>
+                <tr><td class="p-2 font-bold text-white">KC-3</td><td class="p-2">Mathematical proof that physical information transmission ($I(X;Y)$) shares zero formal properties with sensory serialization.</td><td class="p-2">Formal incommensurability proof in information theory</td><td class="p-2 text-center text-emerald-400 font-bold">Unmet (Survived)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-2 text-xs text-emerald-400 font-bold bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+            GATE CHECK: Claim survives strongest objections or revised to account for them? YES — PASSED.
+          </div>
+        `
+      },
+      {
+        "num": "11",
+        "facts": "SNAP / ADMIT",
+        "facts_color": "purple",
+        "stage": "Verdict & Return Audit",
+        "title": "11. What Was Established (And Return to Page Zero)",
+        "narrative": [
+          "The Verdict: We have established via Abductive Synthesis and Formal Isomorphism that empirical scientific demarcation and solitary artistic creation are governed by an identical operational principle: the necessity of an external disconfirmation interface. Bad science and acute loneliness are dual pathologies resulting from a severed interface—the former projecting unconstrained internal desire onto the world without an empirical veto, the latter trapping internal meaning inside an isolated skull without a material transmission channel.",
+          "What Was NOT Established: This paper does not claim artistic creation is a substitute for physical laboratory experiments, nor that scientific papers are purely aesthetic works of art. It does not claim to have solved the philosophical problem of qualia, nor does it guarantee that following these stages turns an amateur into Hopper or an underpowered study into a universal law.",
+          "Closing the Loop (Return to Page Zero): Returning to Section 1, did declared priors warp the outcome? Initially, I sought to prove Hopper's aesthetic frames were literally identical to quantum boundary conditions. The /PROBE gate in Section 9 caught this move, forcing me to downgrade that specific claim to a pedagogical analogy while preserving the valid structural isomorphism at the information-theoretic level. Science and art are not two alien territories; they are the inward-facing and outward-facing orientations of the exact same cognitive lens."
+        ],
+        "audit_title": "[!audit]- VERDICT & RETURN HUMAN JUDGMENT AUDIT — Closing the Loop to Page Zero",
+        "audit_html": `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+              <div class="font-bold text-purple-300 uppercase tracking-wider mb-1">Official Verdict &amp; Rigor Tier</div>
+              <div><strong class="text-white">Verdict:</strong> <span class="text-emerald-400 font-bold">Valid &amp; Structurally Supported</span> (Rigor Tier 4 in Philosophy/Systems Mode).</div>
+              <div><strong class="text-white">Calibrated Confidence:</strong> <span class="text-emerald-400 font-bold">91%</span>. What moves this to 98% (Tier 5 Gold): controlled empirical trials testing defect-detection velocity in researchers trained in serialization.</div>
+              <div><strong class="text-white">Kill Conditions Met:</strong> None (0 / 3).</div>
+            </div>
+            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+              <div class="font-bold text-purple-300 uppercase tracking-wider mb-1">Return Human Judgment Audit</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> <strong>Did Page Zero bias influence result?</strong> Caught attempt to equate aesthetic framing with quantum boundaries; downgraded to analogy.</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> <strong>Did a new bias appear?</strong> Over-attachment to artistic symmetry; disciplined by Section 8 math constraints.</div>
+              <div><span class="text-emerald-400 font-bold">[x]</span> <strong>What changed:</strong> Science and art are now understood not as separate domains needing a bridge, but as dual orientations of one interface.</div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    const MODELS = [
+      {
+        "id": "falsification",
+        "name": "Falsification vs. Confirmation Bias",
+        "discipline": "Human Nature & Judgment",
+        "phase": "loop",
+        "tier": 1,
+        "summary": "True science hunts for disproof and states the exact condition that would prove the theory false; confirmation bias hunts for supporting anecdotes.",
+        "intake_rule": "Immediately reject any claim that is unfalsifiable (where no possible evidence could ever prove it wrong).",
+        "outtake_rule": "Close every paper with an explicit Falsification Clause: 'This thesis is proven false if X occurs.'",
+        "diagnostic": "What specific, observable evidence would force me to admit this thesis is wrong?",
+        "workbook_stage": "Adversarial Discipline & Kill Table",
+        "facts_stage": "Snap"
+      },
+      {
+        "id": "sampling",
+        "name": "Sampling & Sample Size",
+        "discipline": "Mathematics",
+        "phase": "intake",
+        "tier": 1,
+        "summary": "Small or biased samples masquerade as truth; statistical confidence scales with sample size and representative selection.",
+        "intake_rule": "Audit the sample size (N) of every study (e.g. N=16 in green coffee bean study; N=42 in power posing).",
+        "outtake_rule": "Ground claims in broad, representative sample sizes and disclose small-N limitations.",
+        "diagnostic": "How large and unbiased is the sample size (N) backing this claim?",
+        "workbook_stage": "The Evidence (Intake)",
+        "facts_stage": "Find"
+      },
+      {
+        "id": "map-territory",
+        "name": "The Map is Not the Territory",
+        "discipline": "General Thinking",
+        "phase": "intake",
+        "tier": 1,
+        "summary": "Abstractions and theories are simplified models—never the messy reality itself.",
+        "intake_rule": "Separate raw primary data and artifacts from the author's narrative packaging.",
+        "outtake_rule": "Explicitly state model boundaries and where reality is messier than the abstraction.",
+        "diagnostic": "Am I arguing from a secondhand abstraction or from direct contact with the underlying reality?",
+        "workbook_stage": "The Evidence (Intake) & Page Zero",
+        "facts_stage": "Find / Admit"
+      },
+      {
+        "id": "multiply-by-zero",
+        "name": "Multiply by Zero",
+        "discipline": "Mathematics",
+        "phase": "process",
+        "tier": 1,
+        "summary": "In a multiplicative chain, a single zero factor wipes out the entire product regardless of other links.",
+        "intake_rule": "Scan any complex argument for a single fatal zero (e.g. broken double-blinding or unaddressed confounders).",
+        "outtake_rule": "Prove that your argument contains zero single-point failure multipliers.",
+        "diagnostic": "Is there a single weak link in this chain that, if it hits zero, multiplies the outcome by zero?",
+        "workbook_stage": "The Mathematics & Inference",
+        "facts_stage": "Test"
+      },
+      {
+        "id": "thermodynamics",
+        "name": "Thermodynamics & Entropy",
+        "discipline": "Physics, Chem & Bio",
+        "phase": "process",
+        "tier": 1,
+        "summary": "Every closed system decays toward disorder without continuous external energy/information input.",
+        "intake_rule": "Flag any claim assuming order will maintain itself without active maintenance cost.",
+        "outtake_rule": "Account for the energy/cognitive budget required to fight entropy in cognition and research.",
+        "diagnostic": "Where does the energy come from to maintain order when entropy tries to tear it down?",
+        "workbook_stage": "How It Works & The Mathematics",
+        "facts_stage": "Test"
+      },
+      {
+        "id": "first-principles",
+        "name": "First Principles Thinking",
+        "discipline": "General Thinking",
+        "phase": "process",
+        "tier": 1,
+        "summary": "Strip away conventions until only foundational truths remain, then build up.",
+        "intake_rule": "Deconstruct claims into base axioms; discard conventions resting on loose analogy.",
+        "outtake_rule": "Anchor argument openings on irreducible truths no rational reader can deny.",
+        "diagnostic": "What are the non-negotiable bedrock facts this argument rests on?",
+        "workbook_stage": "Making It Precise & Inference",
+        "facts_stage": "Claim / Test"
+      },
+      {
+        "id": "inversion",
+        "name": "Inversion",
+        "discipline": "General Thinking",
+        "phase": "process",
+        "tier": 1,
+        "summary": "Flip the problem: instead of asking how to succeed, ask what guarantees failure and eliminate it.",
+        "intake_rule": "Read every proposal backward: what would make this fail catastrophically?",
+        "outtake_rule": "Include a dedicated Failure Mode / Inversion section proving thesis survives its worst counter-case.",
+        "diagnostic": "If I wanted to guarantee this thesis fails in practice, what conditions would do it?",
+        "workbook_stage": "How to Destroy This Argument (Adversarial)",
+        "facts_stage": "Snap"
+      },
+      {
+        "id": "survivorship-bias",
+        "name": "Survivorship Bias",
+        "discipline": "Human Nature & Judgment",
+        "phase": "intake",
+        "tier": 1,
+        "summary": "Studying visible winners while ignoring the silent graveyard of failures using the same strategy.",
+        "intake_rule": "Always ask to see the silent graveyard—how many isolated individuals ruminated and fell into despair?",
+        "outtake_rule": "Compare successful serialization against unchanneled rumination to isolate true causal factors.",
+        "diagnostic": "Have I inspected the graveyard of failures who did this exact thing and lost?",
+        "workbook_stage": "Page Zero & Intake",
+        "facts_stage": "Find / Admit"
+      },
+      {
+        "id": "base-rates",
+        "name": "Failure to Account for Base Rates",
+        "discipline": "Human Nature & Judgment",
+        "phase": "intake",
+        "tier": 1,
+        "summary": "Ignoring prior historical probabilities when evaluating a specific new sensational claim.",
+        "intake_rule": "Ask: 'What is the historical base rate of single-study miracle health/weight-loss claims holding up?'",
+        "outtake_rule": "Anchor claims by stating prior base rates first before presenting new evidence.",
+        "diagnostic": "What is the outside-view historical base rate before looking at the special inside story?",
+        "workbook_stage": "The Evidence & Page Zero",
+        "facts_stage": "Find / Admit"
+      },
+      {
+        "id": "seeing-the-front",
+        "name": "Seeing the Front",
+        "discipline": "Military & Strategy",
+        "phase": "intake",
+        "tier": 1,
+        "summary": "Bypass filtered reports and secondary pundits to inspect raw frontline reality firsthand.",
+        "intake_rule": "Go directly to the primary retracted paper and court records rather than news articles.",
+        "outtake_rule": "Ground papers in firsthand textual and experimental records rather than consensus summary.",
+        "diagnostic": "Have I personally inspected the raw data, or am I relying on filtered reports?",
+        "workbook_stage": "The Evidence (Intake)",
+        "facts_stage": "Find"
+      },
+      {
+        "id": "feedback-loops",
+        "name": "Feedback Loops",
+        "discipline": "Systems Thinking",
+        "phase": "loop",
+        "tier": 2,
+        "summary": "System outputs route back as inputs—either amplifying change or stabilizing it.",
+        "intake_rule": "Trace how output feeds back into the next cycle's input.",
+        "outtake_rule": "Explicitly diagram how negative results force internal model revision.",
+        "diagnostic": "Does this system dampen errors or compound them into a runaway spiral?",
+        "workbook_stage": "How It Works & Return Audit",
+        "facts_stage": "Test / Snap"
+      },
+      {
+        "id": "bottlenecks",
+        "name": "Bottlenecks (Theory of Constraints)",
+        "discipline": "Systems Thinking",
+        "phase": "process",
+        "tier": 2,
+        "summary": "Total throughput is governed by the narrowest choke point; optimizing non-bottlenecks wastes effort.",
+        "intake_rule": "Find the single limiting constraint holding the whole epistemic chain back.",
+        "outtake_rule": "Direct proposed interventions strictly at the root bottleneck (the observer-reality interface).",
+        "diagnostic": "What is the single narrowest choke point limiting the truth-throughput of this system?",
+        "workbook_stage": "How It Works",
+        "facts_stage": "Test"
+      },
+      {
+        "id": "friction-viscosity",
+        "name": "Friction and Viscosity",
+        "discipline": "Physics, Chem & Bio",
+        "phase": "outtake",
+        "tier": 2,
+        "summary": "Removing resistance is often more effective than adding raw force.",
+        "intake_rule": "Look for hidden cognitive or emotional drag that traps an observer in isolation.",
+        "outtake_rule": "Strip out academic padding and jargon so the narrative flows cleanly.",
+        "diagnostic": "What internal viscosity can we remove so the argument flows effortlessly?",
+        "workbook_stage": "Narrative Flow & Outtake",
+        "facts_stage": "Claim / Test"
+      },
+      {
+        "id": "leverage",
+        "name": "Leverage",
+        "discipline": "Physics, Chem & Bio",
+        "phase": "outtake",
+        "tier": 2,
+        "summary": "Small inputs placed at the right fulcrum yield massive, non-linear returns.",
+        "intake_rule": "Locate where a mechanical tool (Warhol's tape recorder) multiplies cognitive capacity.",
+        "outtake_rule": "Focus argument on the highest-leverage fulcrums (e.g. double-blinding and serialization).",
+        "diagnostic": "Where is the fulcrum where 1 unit of discipline yields 10x epistemic output?",
+        "workbook_stage": "Narrative Flow & Outtake",
+        "facts_stage": "Claim / Test"
+      },
+      {
+        "id": "incentives",
+        "name": "Incentives",
+        "discipline": "Physics, Chem & Bio",
+        "phase": "process",
+        "tier": 3,
+        "summary": "Systems optimize for what is rewarded, not what is requested; follow the rewards to predict behavior.",
+        "intake_rule": "Follow the commercial funding and academic prestige driving sensationalized science.",
+        "outtake_rule": "Align structural incentives with truth-seeking via public kill conditions.",
+        "diagnostic": "What behavior does the current reward structure actually pay researchers to do?",
+        "workbook_stage": "Making It Precise & Causality",
+        "facts_stage": "Claim / Test"
+      },
+      {
+        "id": "greshams-law",
+        "name": "Gresham's Law",
+        "discipline": "Economics",
+        "phase": "intake",
+        "tier": 3,
+        "summary": "When quality isn't enforced, low-effort slop drives out high-integrity work.",
+        "intake_rule": "Filter out high-volume, clickbait research and kitsch art flooding uncurated channels.",
+        "outtake_rule": "Establish strict verification gates so bad science cannot masquerade as sound inquiry.",
+        "diagnostic": "What quality gate prevents low-effort slop from drowning out high-rigor signal here?",
+        "workbook_stage": "The Evidence (Intake)",
+        "facts_stage": "Find"
+      },
+      {
+        "id": "contrast",
+        "name": "Contrast",
+        "discipline": "Art & Rhetoric",
+        "phase": "outtake",
+        "tier": 4,
+        "summary": "The mind snaps to attention at sharp boundaries between opposites; without contrast, truth blurs.",
+        "intake_rule": "Clarify what a claim means by contrasting it with what it explicitly excludes.",
+        "outtake_rule": "Place bad science side-by-side with genuine demarcation to make the difference unmistakable.",
+        "diagnostic": "Have I drawn a sharp enough contrast between cargo-cult science and authentic inquiry?",
+        "workbook_stage": "Narrative Flow & Outtake",
+        "facts_stage": "Claim / Test"
+      },
+      {
+        "id": "framing",
+        "name": "Framing",
+        "discipline": "Art & Rhetoric",
+        "phase": "outtake",
+        "tier": 4,
+        "summary": "What you place inside the border dictates what becomes visible and intuitive.",
+        "intake_rule": "Strip away emotional packaging and re-examine raw findings in a neutral frame.",
+        "outtake_rule": "Frame thesis around concrete cause-and-effect reality so conclusion feels inevitable.",
+        "diagnostic": "If I strip away emotional framing, do the raw facts still stand?",
+        "workbook_stage": "Narrative Flow & Outtake",
+        "facts_stage": "Claim / Test"
+      },
+      {
+        "id": "hanlons-razor",
+        "name": "Hanlon's Razor",
+        "discipline": "General Thinking",
+        "phase": "intake",
+        "tier": 4,
+        "summary": "Never attribute to malice what is adequately explained by incompetence, blind spots, or broken incentives.",
+        "intake_rule": "Filter out conspiratorial explanations for bad science when cognitive bias explains it.",
+        "outtake_rule": "Steelman opponents by explaining failure through incentives rather than moral corruption.",
+        "diagnostic": "Does this outcome require malice, or just researchers following broken incentives?",
+        "workbook_stage": "Page Zero Discipline",
+        "facts_stage": "Admit"
+      },
+      {
+        "id": "social-proof",
+        "name": "Social Proof (Safety in Numbers)",
+        "discipline": "Human Nature & Judgment",
+        "phase": "intake",
+        "tier": 4,
+        "summary": "Herd instinct mistakes consensus agreement for independent empirical verification.",
+        "intake_rule": "Trace whether 100 citations are independent verifications or people citing the same flawed study.",
+        "outtake_rule": "Never cite consensus as proof; show independent mechanistic and empirical evidence.",
+        "diagnostic": "Is this backed by independent tests, or people repeating the same unverified claim?",
+        "workbook_stage": "The Evidence & Page Zero",
+        "facts_stage": "Find / Admit"
+      }
+    ];
+
+    const PHASE_META = {
+      intake: {
+        code: "PHASE I: FIND & ADMIT (PAGE ZERO, DISCOVERY & INTAKE)",
+        title: "1. INTAKE & PAGE ZERO — Calibrate Observer & Trace Raw Data",
+        color: "amber"
+      },
+      process: {
+        code: "PHASE II: CLAIM & TEST (FORMALIZATION, INFERENCE, CAUSALITY & MATH)",
+        title: "2. FORMALIZE & TEST — Dual Definitions, Serialization Math & /PROBE",
+        color: "sky"
+      },
+      outtake: {
+        code: "PHASE III: LOWE FACTS NARRATIVE & PUBLICATION MODE",
+        title: "3. OUTTAKE — Write the Epistemic Bridge Narrative with Receipts in [!audit]-",
+        color: "emerald"
+      },
+      loop: {
+        code: "PHASE IV: SNAP & RETURN AUDIT (ADVERSARIAL & LOOP CLOSURE)",
+        title: "4. ADVERSARIAL & RETURN AUDIT — Steelman Critics, Enforce Kill Conditions & Loop",
+        color: "purple"
+      }
+    };
+
+    const TIER_META = {
+      1: {
+        name: "1st Best System (Tier 1): Bedrock Laws & Primary Reality",
+        short: "Tier 1 • Bedrock Law",
+        badgeClass: "tier-badge-1",
+        why: "Highest epistemic weight. Popperian falsification, sample size N, thermodynamics, and seeing the front."
+      },
+      2: {
+        name: "2nd Best System (Tier 2): Systems, Scaling & Structural Loops",
+        short: "Tier 2 • System Mechanics",
+        badgeClass: "tier-badge-2",
+        why: "Second highest weight. Explains observer-reality interface, serialization, bottlenecks, and feedback loops."
+      },
+      3: {
+        name: "3rd Best System (Tier 3): Incentives, Evolution & Game Theory",
+        short: "Tier 3 • Incentives & Evolution",
+        badgeClass: "tier-badge-3",
+        why: "Third weight. Explains why researchers produce bad science and institutions preserve themselves."
+      },
+      4: {
+        name: "4th Best System (Tier 4): Cognitive Hygiene & Narrative Framing",
+        short: "Tier 4 • Cognition & Framing",
+        badgeClass: "tier-badge-4",
+        why: "Fourth weight. Scrubs out researcher bias, prevents kitsch, and sharpens narrative contrast."
+      }
+    };
+
+    const BUILDER_SLOTS = [
+      {
+        phase: "intake",
+        phaseTitle: "Phase I: PAGE ZERO, DISCOVERY & INTAKE (Find + Admit)",
+        tiers: [
+          { tier: 1, label: "1. Page Zero & Worldview Calibration (BIAXIOSUM)", prompt: "Declare David Lowe (@David) identity, Christian theist structural realist priors, and check confirmation/motivated reasoning biases." },
+          { tier: 2, label: "2. Discovery Record (Context of Discovery)", prompt: "Log the trigger: collision between academic replication failures (Parrish) and solitary artistic transmutation (Hopper/Warhol)." },
+          { tier: 3, label: "3. The Claim & Competing Explanations", prompt: "State the Epistemic Bridge claim in 1 sentence, testable predictions (P1-P3), and contrast with Radical Positivism and Postmodernism." },
+          { tier: 4, label: "4. Intake Discipline (14 Input Types)", prompt: "Catalog Cesario replication data, Vinson FTC retraction, Hopper cityscapes, and Warhol Time Capsules under Seeing the Front." }
+        ]
+      },
+      {
+        phase: "process",
+        phaseTitle: "Phase II: FORMALIZATION, INFERENCE & MECHANICS (Claim + Test)",
+        tiers: [
+          { tier: 1, label: "5. Making It Precise (Formalization Discipline)", prompt: "Dual-define Demarcation, Solitude, Serialization, and Blinding. Number premises P1-P5." },
+          { tier: 2, label: "6. The Reasoning (Deductive & Non-Deductive Inference)", prompt: "Apply Modus Ponens, Disjunctive Syllogism (Bad Science vs Pseudoscience), and Abductive Synthesis." },
+          { tier: 3, label: "7. How It Works (Causality & 3 Invariant Gates)", prompt: "Map the 3 Invariant Gates: Observer Calibration (Mirror) -> Medium Serialization -> Public Falsification (Veto)." },
+          { tier: 4, label: "8. The Mathematics (Math Translation Layer)", prompt: "Present Multiplicative Demarcation C_epistemic = prod(m_i) and Information Serialization H_ext = H_int - I(S;A) + dS_med." }
+        ]
+      },
+      {
+        phase: "outtake",
+        phaseTitle: "Phase III: SCIENTIFIC CORRESPONDENCE & PUBLICATION MODE (Test)",
+        tiers: [
+          { tier: 1, label: "9a. Scientific Correspondence Classification (/PROBE)", prompt: "Classify Falsification Veto <-> Material Resistance as Structural Isomorphism, Hopper's Window as Analogy." },
+          { tier: 2, label: "9b. Consistency with Known Science & Boundaries", prompt: "Align with 2nd Law of Thermodynamics and Shannon Information Theory; bound qualia claims." },
+          { tier: 3, label: "9c. Publication Mode & Rigor Tier Selection", prompt: "Mode: Philosophy / Systems Epistemology. Current Rigor: Tier 4. Target: Tier 5 Gold." },
+          { tier: 4, label: "9d. LOWE FACTS Narrative Flow Check", prompt: "Ensure clean narrative flow from Find -> Admit -> Claim -> Test -> Snap with all receipts in [!audit]- blocks." }
+        ]
+      },
+      {
+        phase: "loop",
+        phaseTitle: "Phase IV: ADVERSARIAL TESTING, VERDICT & RETURN AUDIT (Snap + Admit)",
+        tiers: [
+          { tier: 1, label: "10a. Adversarial Discipline (13 Attack Vectors)", prompt: "Steelman Category Collapse Attack, Rigor Theater in Demarcation, and the Catharsis Counterexample." },
+          { tier: 2, label: "10b. Terminal Kill Conditions Table (KC-1 to KC-3)", prompt: "Pre-register explicit empirical and mathematical kill thresholds." },
+          { tier: 3, label: "11a. Official Verdict & Calibrated Confidence", prompt: "Issue Verdict: Valid & Structurally Supported (91% confidence)." },
+          { tier: 4, label: "11b. Return Human Judgment Audit (Loop to Page Zero)", prompt: "Close loop to Page Zero: verify that art/science are recognized as inward/outward orientations of one lens." }
+        ]
+      }
+    ];
+
+    let activeView = "paper";
+    let activePhase = "intake";
+    let auditBlocksOpen = false;
+    let builderState = {
+      title: "Paper DT-004-1: The Epistemic Bridge (Demarcation & Affective Interiority)",
+      melody: "Science and art are structurally isomorphic error-correcting operations across the observer-reality interface: science protects external reality from subjective distortion, while art protects the observer from psychological entropy.",
+      checks: {},
+      notes: {}
+    };
+
+    function renderPaper() {
+      const container = document.getElementById("paper-sections-container");
+      container.innerHTML = "";
+
+      const badgeColors = {
+        amber: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+        sky: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+        emerald: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+        rose: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+        purple: "bg-purple-500/15 text-purple-300 border-purple-500/30"
+      };
+
+      DT_004_SECTIONS.forEach((sec, idx) => {
+        const card = document.createElement("article");
+        card.className = "bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4 shadow-lg";
+
+        const paragraphsHtml = sec.narrative.map(p => `<p class="text-sm sm:text-[15px] text-slate-200 leading-relaxed">${p}</p>`).join("");
+        const fClass = badgeColors[sec.facts_color] || badgeColors.sky;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-0.5 rounded text-xs font-extrabold mono border ${fClass}">FACTS: ${sec.facts}</span>
+              <span class="text-xs font-semibold text-slate-400 mono">Section ${sec.num} • ${sec.stage}</span>
+            </div>
+            <button type="button" data-audit-idx="${idx}" class="audit-toggle-btn text-xs font-bold px-3 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 text-sky-400 border border-slate-800 transition">
+              ${auditBlocksOpen ? '▼ Hide [!audit]- Block' : '▶ Open [!audit]- Block'}
+            </button>
+          </div>
+
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">${sec.title}</h3>
+
+          <div class="space-y-3">
+            ${paragraphsHtml}
+          </div>
+
+          <div id="audit-block-${idx}" class="${auditBlocksOpen ? '' : 'hidden'} pt-2">
+            <div class="bg-slate-950 border-l-4 border-sky-500 rounded-r-xl p-4 space-y-3">
+              <div class="text-xs font-extrabold mono text-sky-400 uppercase tracking-wider">${sec.audit_title}</div>
+              ${sec.audit_html}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll(".audit-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = btn.getAttribute("data-audit-idx");
+          const blk = document.getElementById("audit-block-" + i);
+          const isHidden = blk.classList.contains("hidden");
+          if (isHidden) {
+            blk.classList.remove("hidden");
+            btn.textContent = "▼ Hide [!audit]- Block";
+          } else {
+            blk.classList.add("hidden");
+            btn.textContent = "▶ Open [!audit]- Block";
+          }
+        });
+      });
+    }
+
+    function generateMarkdown(includeAuditBlocks) {
+      let md = `# Paper DT-004-1: The Epistemic Bridge (Demarcation & Affective Interiority)
+`;
+      md += `**Author:** David Lowe (@David) | **Date:** November 4, 2026 | **Mode:** Philosophy / Systems Epistemology | **Rigor:** Tier 4 -> Tier 5 Gold
+
+`;
+      md += `> **Foundational Axiom:** Empirical truth-demarcation and interior conscious experience are non-separable aspects of a single rational substrate: science protects the internal model from corrupting external reality through rigorous disconfirmation, while art protects the internal observer from psychological entropy by serializing private affective states into objective physical artifacts.
+
+`;
+
+      DT_004_SECTIONS.forEach(sec => {
+        md += `## ${sec.title} *(LOWE FACTS: ${sec.facts})*
+
+`;
+        sec.narrative.forEach(p => {
+          md += `${p}
+
+`;
+        });
+        if (includeAuditBlocks) {
+          md += `> ${sec.audit_title}
+`;
+          md += `> - **Stage:** ${sec.stage}
+`;
+          md += `> - **Status:** Formally Verified & Passed under CLEAR-8
+
+`;
+        }
+      });
+      return md;
+    }
+
+    function switchView(viewName) {
+      activeView = viewName;
+      ["paper", "cycle", "builder", "matrix"].forEach(v => {
+        const sec = document.getElementById("view-" + v);
+        const btn = document.getElementById("tab-btn-" + v);
+        if (!sec || !btn) return;
+        if (v === viewName) {
+          sec.classList.remove("hidden");
+          btn.className = "view-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-sky-500 text-slate-950 shadow";
+        } else {
+          sec.classList.add("hidden");
+          btn.className = "view-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white hover:bg-slate-800";
+        }
+      });
+    }
+
+    function selectPhase(phaseKey) {
+      activePhase = phaseKey;
+      const meta = PHASE_META[phaseKey];
+
+      ["intake", "process", "outtake", "loop"].forEach(p => {
+        const btn = document.getElementById("phase-btn-" + p);
+        const svgNode = document.getElementById("svg-node-" + p);
+        const rect = svgNode.querySelector("rect");
+        if (p === phaseKey) {
+          btn.className = "phase-selector text-left p-4 rounded-xl border transition bg-slate-900 border-sky-400 shadow-lg ring-1 ring-sky-400/50";
+          rect.setAttribute("fill", "#1e293b");
+          rect.setAttribute("stroke-width", "3");
+        } else {
+          btn.className = "phase-selector text-left p-4 rounded-xl border transition bg-slate-900/60 border-slate-800 hover:border-slate-700";
+          rect.setAttribute("fill", "#0f172a");
+          rect.setAttribute("stroke-width", "2");
+        }
+      });
+
+      document.getElementById("active-phase-subtitle").textContent = meta.code;
+      document.getElementById("active-phase-title").textContent = meta.title;
+
+      const container = document.getElementById("phase-tiers-grid");
+      container.innerHTML = "";
+
+      [1, 2, 3, 4].forEach(tierNum => {
+        const tMeta = TIER_META[tierNum];
+        const phaseModels = MODELS.filter(m => m.phase === phaseKey && m.tier === tierNum);
+
+        const card = document.createElement("div");
+        card.className = "bg-slate-950/90 border border-slate-800 rounded-xl p-4 flex flex-col justify-between space-y-3";
+
+        const pillsHtml = phaseModels.map(m => `
+          <button type="button" data-model-id="${m.id}" class="model-pill text-left px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 hover:border-sky-400 transition group">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-white group-hover:text-sky-300">${m.name}</span>
+              <span class="text-[10px] mono text-slate-400">${m.facts_stage || ''}</span>
+            </div>
+            <div class="text-[11px] text-slate-400 line-clamp-1">${m.summary}</div>
+          </button>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded ${tMeta.badgeClass}">${tMeta.name}</span>
+              <span class="text-xs mono text-slate-400">${phaseModels.length} Models</span>
+            </div>
+            <p class="text-xs text-slate-400">${tMeta.why}</p>
+            <div class="grid grid-cols-1 gap-1.5 pt-1">
+              ${pillsHtml}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll(".model-pill").forEach(btn => {
+        btn.addEventListener("click", () => openModelModal(btn.getAttribute("data-model-id")));
+      });
+    }
+
+    function openModelModal(modelId) {
+      const m = MODELS.find(x => x.id === modelId);
+      if (!m) return;
+      const tMeta = TIER_META[m.tier];
+      const pMeta = PHASE_META[m.phase];
+
+      const tierBadge = document.getElementById("modal-tier-badge");
+      tierBadge.className = "text-xs font-bold px-2.5 py-0.5 rounded " + tMeta.badgeClass;
+      tierBadge.textContent = tMeta.short;
+
+      document.getElementById("modal-phase-badge").textContent = m.workbook_stage || pMeta.code;
+      document.getElementById("modal-discipline-badge").textContent = m.discipline;
+      document.getElementById("modal-title").textContent = m.name;
+      document.getElementById("modal-summary").textContent = m.summary;
+      document.getElementById("modal-intake").textContent = m.intake_rule;
+      document.getElementById("modal-outtake").textContent = m.outtake_rule;
+      document.getElementById("modal-diagnostic").textContent = '"' + m.diagnostic + '"';
+
+      document.getElementById("model-modal").classList.remove("hidden");
+    }
+
+    function closeModelModal() {
+      document.getElementById("model-modal").classList.add("hidden");
+    }
+
+    function renderBuilder() {
+      const container = document.getElementById("builder-phases-container");
+      container.innerHTML = "";
+
+      BUILDER_SLOTS.forEach(group => {
+        const box = document.createElement("div");
+        box.className = "bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4";
+
+        const itemsHtml = group.tiers.map(slot => {
+          const key = group.phase + "_t" + slot.tier;
+          const isChecked = !!builderState.checks[key];
+          const noteVal = builderState.notes[key] || "";
+          const tMeta = TIER_META[slot.tier];
+
+          return `
+            <div class="p-3.5 rounded-xl bg-slate-950 border ${isChecked ? 'border-emerald-500/60' : 'border-slate-800'} space-y-2 transition">
+              <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                <input type="checkbox" data-slot-key="${key}" class="builder-check mt-1 w-4 h-4 rounded accent-emerald-500" ${isChecked ? 'checked' : ''} />
+                <div class="flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="text-xs font-bold text-white">${slot.label}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded ${tMeta.badgeClass}">Gate ${slot.tier}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-0.5">${slot.prompt}</p>
+                </div>
+              </label>
+              <textarea data-note-key="${key}" rows="2" placeholder="Write your narrative & [!audit]- gate entry here..." class="builder-note w-full bg-slate-900/90 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-sky-500">${noteVal}</textarea>
+            </div>
+          `;
+        }).join("");
+
+        box.innerHTML = `
+          <div class="border-b border-slate-800 pb-2.5">
+            <h3 class="text-base font-extrabold text-white">${group.phaseTitle}</h3>
+          </div>
+          <div class="space-y-3">
+            ${itemsHtml}
+          </div>
+        `;
+        container.appendChild(box);
+      });
+
+      container.querySelectorAll(".builder-check").forEach(chk => {
+        chk.addEventListener("change", (e) => {
+          const k = e.target.getAttribute("data-slot-key");
+          builderState.checks[k] = e.target.checked;
+          updateBuilderScoreAndPreview();
+          renderBuilder();
+        });
+      });
+
+      container.querySelectorAll(".builder-note").forEach(area => {
+        area.addEventListener("input", (e) => {
+          const k = e.target.getAttribute("data-note-key");
+          builderState.notes[k] = e.target.value;
+          if (e.target.value.trim().length > 8 && !builderState.checks[k]) {
+            builderState.checks[k] = true;
+          }
+          updateBuilderScoreAndPreview();
+        });
+      });
+
+      updateBuilderScoreAndPreview();
+    }
+
+    function updateBuilderScoreAndPreview() {
+      const totalSlots = 16;
+      const checkedCount = Object.values(builderState.checks).filter(Boolean).length;
+      const pct = Math.round((checkedCount / totalSlots) * 100);
+
+      document.getElementById("builder-score-pct").textContent = pct + "%";
+      document.getElementById("builder-checked-count").textContent = checkedCount + " / 16 Checkpoints";
+
+      const ratingEl = document.getElementById("builder-rating-label");
+      if (checkedCount === 0) {
+        ratingEl.textContent = "Tier 0: Unsubstantiated Draft";
+        ratingEl.className = "text-sm font-bold text-slate-400";
+      } else if (checkedCount <= 4) {
+        ratingEl.textContent = "Tier 2 Bar: Preliminary Sketch";
+        ratingEl.className = "text-sm font-bold text-amber-400";
+      } else if (checkedCount <= 9) {
+        ratingEl.textContent = "Tier 3 Bar: Publishable Structured Paper";
+        ratingEl.className = "text-sm font-bold text-sky-400";
+      } else if (checkedCount <= 14) {
+        ratingEl.textContent = "Tier 4 Bar: Formally Audited Synthesis";
+        ratingEl.className = "text-sm font-bold text-emerald-400";
+      } else {
+        ratingEl.textContent = "Tier 5 Gold: Complete CLEAR-8 + LOWE FACTS";
+        ratingEl.className = "text-sm font-bold text-purple-300";
+      }
+
+      const title = builderState.title.trim() || "Knowledge Construction Workbook — Paper Draft";
+      const melody = builderState.melody.trim() || "One-sentence claim not yet specified.";
+
+      let md = `# ${title}
+
+`;
+      md += `> **The Claim:** ${melody}
+`;
+      md += `> **CLEAR-8 & LOWE FACTS Audit Completion:** ${pct}% (${checkedCount}/16 Gates Verified)
+
+`;
+
+      BUILDER_SLOTS.forEach(group => {
+        md += `## ${group.phaseTitle}
+
+`;
+        group.tiers.forEach(slot => {
+          const key = group.phase + "_t" + slot.tier;
+          const status = builderState.checks[key] ? "[x]" : "[ ]";
+          const note = (builderState.notes[key] || "").trim() || "_Pending audit entry..._";
+          md += `> [!audit]- ${status} ${slot.label}
+`;
+          md += `> ${note}
+
+`;
+        });
+      });
+
+      document.getElementById("markdown-preview").textContent = md;
+    }
+
+    function loadSamplePaper() {
+      builderState.title = "Paper DT-004-1: The Epistemic Bridge (Demarcation & Affective Interiority)";
+      builderState.melody = "Valid empirical science and authentic creative expression are structurally isomorphic error-correcting operations across the observer-reality interface: science protects external reality from subjective distortion, while art protects the observer from psychological entropy.";
+      document.getElementById("paper-title-input").value = builderState.title;
+      document.getElementById("paper-melody-input").value = builderState.melody;
+
+      const sampleNotes = {
+        intake_t1: "David Lowe (@David). Christian theist structural realist priors. Checked confirmation and motivated reasoning biases.",
+        intake_t2: "Trigger: Structural collision between institutional replication crisis (Parrish) and solitary artistic transmutation (Laing/Hopper/Warhol).",
+        intake_t3: "Claim: Science and art are inward/outward orientations of the same error-correcting interface. Falsified if unblinded research replicates equally.",
+        intake_t4: "Evidence: Cesario replication data (N=11 trials), Vinson FTC retraction (N=16), Hopper cityscapes, and Warhol Time Capsules.",
+        process_t1: "Formalized Demarcation, Solitude, Serialization, Blinding under Dual-Definition discipline. Extracted premises P1-P5.",
+        process_t2: "Inference: Modus Ponens (P1+P2 -> necessity of friction), Disjunctive Syllogism (Bad Science vs Pseudoscience), Abductive Synthesis.",
+        process_t3: "Mechanism: 3 Invariant Gates: Observer Calibration (Mirror) -> Medium Serialization -> Public Falsification (Veto).",
+        process_t4: "Equations: Multiplicative Demarcation C_epistemic = prod(m_i) and Information Serialization H_ext = H_int - I(S;A) + dS_med.",
+        outtake_t1: "Scientific Correspondence: Falsification Veto <-> Material Resistance is Structural Isomorphism; Hopper Window is Analogy.",
+        outtake_t2: "Consistency: Obeys 2nd Law of Thermodynamics (decay of unconstrained systems) and Shannon Information Theory (channel capacity).",
+        outtake_t3: "Mode: Philosophy / Systems Epistemology. Current Rigor: Tier 4. Target: Tier 5 Gold.",
+        outtake_t4: "LOWE FACTS Narrative flows seamlessly with 100% of receipts organized into collapsible [!audit]- blocks.",
+        loop_t1: "Steelmanned 3 Attacks: Category Collapse, Rigor Theater in Demarcation, and Catharsis Counterexample.",
+        loop_t2: "Terminal Kill Conditions: KC-1 (Blinding Replications), KC-2 (Solipsistic Transmutation), KC-3 (Info Incommensurability). All survived.",
+        loop_t3: "Verdict: Valid & Structurally Supported (91% confidence). Requires empirical defect-detection trials for Tier 5 Gold.",
+        loop_t4: "Return Audit: Initial temptation to equate aesthetic framing with quantum boundaries corrected to pedagogical analogy."
+      };
+
+      builderState.notes = sampleNotes;
+      builderState.checks = {};
+      Object.keys(sampleNotes).forEach(k => { builderState.checks[k] = true; });
+      renderBuilder();
+    }
+
+    function renderMatrix() {
+      const q = document.getElementById("filter-search").value.trim().toLowerCase();
+      const phaseFilter = document.getElementById("filter-phase").value;
+      const tierFilter = document.getElementById("filter-tier").value;
+      const discFilter = document.getElementById("filter-discipline").value;
+
+      const filtered = MODELS.filter(m => {
+        if (phaseFilter !== "all" && m.phase !== phaseFilter) return false;
+        if (tierFilter !== "all" && String(m.tier) !== tierFilter) return false;
+        if (discFilter !== "all" && m.discipline !== discFilter) return false;
+        if (q) {
+          const hay = (m.name + " " + m.summary + " " + m.intake_rule + " " + m.outtake_rule + " " + m.diagnostic + " " + m.discipline + " " + (m.workbook_stage || "")).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("matrix-count-label").textContent = `Showing ${filtered.length} of ${MODELS.length} models`;
+
+      const grid = document.getElementById("models-grid");
+      grid.innerHTML = "";
+
+      filtered.forEach(m => {
+        const tMeta = TIER_META[m.tier];
+        const card = document.createElement("div");
+        card.className = "bg-slate-900/90 border border-slate-800 hover:border-sky-500/60 rounded-2xl p-4 flex flex-col justify-between space-y-3 transition cursor-pointer";
+        card.addEventListener("click", () => openModelModal(m.id));
+
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded ${tMeta.badgeClass}">${tMeta.short}</span>
+              <span class="text-[10px] mono px-2 py-0.5 rounded bg-slate-950 text-sky-300 border border-slate-800">${m.workbook_stage || m.phase}</span>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400 font-medium">${m.discipline} • FACTS: ${m.facts_stage || ''}</div>
+              <h3 class="text-base font-extrabold text-white mt-0.5">${m.name}</h3>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">${m.summary}</p>
+            <div class="pt-1 space-y-1.5 border-t border-slate-800/80 text-xs">
+              <div><strong class="text-amber-300">Intake / Audit:</strong> <span class="text-slate-300">${m.intake_rule}</span></div>
+              <div><strong class="text-emerald-300">Outtake / Write:</strong> <span class="text-slate-300">${m.outtake_rule}</span></div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800/90 text-[11px] text-sky-300 italic">
+            "${m.diagnostic}"
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function copyTextToClipboard(text, toastId) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {}
+      document.body.removeChild(ta);
+      const toast = document.getElementById(toastId);
+      if (toast) {
+        toast.classList.remove("opacity-0");
+        setTimeout(() => toast.classList.add("opacity-0"), 2200);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".view-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+      });
+
+      document.querySelectorAll(".phase-selector, .cycle-node").forEach(el => {
+        el.addEventListener("click", () => selectPhase(el.getAttribute("data-phase")));
+      });
+
+      document.getElementById("btn-reader-mode").addEventListener("click", () => {
+        auditBlocksOpen = false;
+        renderPaper();
+      });
+      document.getElementById("btn-reviewer-mode").addEventListener("click", () => {
+        auditBlocksOpen = true;
+        renderPaper();
+      });
+      document.getElementById("btn-copy-clean-paper").addEventListener("click", () => {
+        copyTextToClipboard(generateMarkdown(false), "paper-copy-toast");
+      });
+      document.getElementById("btn-copy-full-workbook").addEventListener("click", () => {
+        copyTextToClipboard(generateMarkdown(true), "paper-copy-toast");
+      });
+
+      document.getElementById("modal-close-btn").addEventListener("click", closeModelModal);
+      document.getElementById("model-modal").addEventListener("click", (e) => {
+        if (e.target.id === "model-modal") closeModelModal();
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModelModal();
+      });
+
+      document.getElementById("paper-title-input").addEventListener("input", (e) => {
+        builderState.title = e.target.value;
+        updateBuilderScoreAndPreview();
+      });
+      document.getElementById("paper-melody-input").addEventListener("input", (e) => {
+        builderState.melody = e.target.value;
+        updateBuilderScoreAndPreview();
+      });
+      document.getElementById("btn-load-example").addEventListener("click", loadSamplePaper);
+      document.getElementById("btn-reset-builder").addEventListener("click", () => {
+        builderState = { title: "", melody: "", checks: {}, notes: {} };
+        document.getElementById("paper-title-input").value = "";
+        document.getElementById("paper-melody-input").value = "";
+        renderBuilder();
+      });
+      document.getElementById("btn-export-markdown").addEventListener("click", () => {
+        const mdText = document.getElementById("markdown-preview").textContent;
+        copyTextToClipboard(mdText, "copy-toast");
+      });
+
+      ["filter-search", "filter-phase", "filter-tier", "filter-discipline"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderMatrix);
+        document.getElementById(id).addEventListener("change", renderMatrix);
+      });
+
+      renderPaper();
+      selectPhase("intake");
+      loadSamplePaper();
+      renderMatrix();
+    });
+  </script>
+</body>
+</html>

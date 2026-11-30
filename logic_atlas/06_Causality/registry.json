@@ -1,0 +1,124 @@
+[
+  {
+    "id": "06.01",
+    "folder": "06_Causality",
+    "entry": "Pearl's Causal Calculus",
+    "input_description": "Mathematical causal inference",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "evaluate_scm"
+    ],
+    "guard": "explicit do intervention on supplied deterministic SCM; no general do-calculus calculus/identification",
+    "github_map": "06_Causality/GITHUB.md"
+  },
+  {
+    "id": "06.02",
+    "folder": "06_Causality",
+    "entry": "Structural Causal Models",
+    "input_description": "Explicit causal mechanisms",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "evaluate_scm"
+    ],
+    "guard": "evaluate declared acyclic structural equations",
+    "github_map": "06_Causality/GITHUB.md"
+  },
+  {
+    "id": "06.03",
+    "folder": "06_Causality",
+    "entry": "Directed Acyclic Graphs",
+    "input_description": "Representation of causal dependencies",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "topological_order"
+    ],
+    "guard": "DAG structural check; not an identification or arrow-validity test",
+    "github_map": "06_Causality/GITHUB.md"
+  },
+  {
+    "id": "06.04",
+    "folder": "06_Causality",
+    "entry": "Potential Outcomes Framework",
+    "input_description": "Comparing intervention outcomes",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "paired_potential_outcomes"
+    ],
+    "guard": "arithmetic on supplied paired outcomes, not identification in observational data",
+    "github_map": "06_Causality/GITHUB.md"
+  },
+  {
+    "id": "06.05",
+    "folder": "06_Causality",
+    "entry": "Counterfactual Analysis",
+    "input_description": "Testing alternative causal histories",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "06.02"
+    ],
+    "guard": "hold exogenous background fixed and compare interventions; no abduction from partial evidence",
+    "github_map": "06_Causality/GITHUB.md"
+  },
+  {
+    "id": "06.06",
+    "folder": "06_Causality",
+    "entry": "Root Cause Analysis",
+    "input_description": "Identifying underlying causes",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "record alternative mechanisms and independent diagnostic evidence",
+    "github_map": "06_Causality/GITHUB.md"
+  },
+  {
+    "id": "06.07",
+    "folder": "06_Causality",
+    "entry": "Five Whys",
+    "input_description": "Iterative causal investigation",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "record evidence at every proposed why, do not force five steps or a single cause",
+    "github_map": "06_Causality/GITHUB.md"
+  },
+  {
+    "id": "06.08",
+    "folder": "06_Causality",
+    "entry": "Fault Tree Analysis",
+    "input_description": "Mapping combinations of failure conditions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "fault_tree"
+    ],
+    "guard": "Boolean gates over known events; no probability assumptions",
+    "github_map": "06_Causality/GITHUB.md"
+  },
+  {
+    "id": "06.09",
+    "folder": "06_Causality",
+    "entry": "Event Tree Analysis",
+    "input_description": "Mapping possible consequences",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define event branches and conditional dependence before computing probabilities",
+    "github_map": "06_Causality/GITHUB.md"
+  },
+  {
+    "id": "06.10",
+    "folder": "06_Causality",
+    "entry": "Process Tracing",
+    "input_description": "Establishing causal mechanisms",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "collect temporal evidence that discriminates among mechanisms",
+    "github_map": "06_Causality/GITHUB.md"
+  },
+  {
+    "id": "06.11",
+    "folder": "06_Causality",
+    "entry": "System Dynamics",
+    "input_description": "Feedback and causal behavior over time",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify state equations, initial conditions and delays; feedback is not an acyclic SCM",
+    "github_map": "06_Causality/GITHUB.md"
+  }
+]

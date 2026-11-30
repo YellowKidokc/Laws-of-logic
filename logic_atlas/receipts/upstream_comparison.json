@@ -1,0 +1,14 @@
+{
+  "comparison_cases": {
+    "binary_brier": 3,
+    "classical": 216,
+    "entropy": 3
+  },
+  "scope": "differential fixtures, not proofs of correctness or all upstream library functions",
+  "status": "all_matched",
+  "versions": {
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0"
+  }
+}

@@ -1,0 +1,165 @@
+[
+  {
+    "id": "04.01",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Scientific Method",
+    "input_description": "Hypothesis, observation and testing",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "register hypothesis, design, measure, result, and provenance separately",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  },
+  {
+    "id": "04.02",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Popperian Falsification",
+    "input_description": "Exposure of claims to possible refutation",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "test_prediction"
+    ],
+    "guard": "protocol result, not refutation of hypothesis in isolation",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  },
+  {
+    "id": "04.03",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Hypothetico-Deductive Method",
+    "input_description": "Deriving testable predictions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "04.02",
+      "01.05"
+    ],
+    "guard": "derive using stipulated hypothesis + auxiliaries and compare observation; distinct steps",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  },
+  {
+    "id": "04.04",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Lakatos Research Programmes",
+    "input_description": "Evaluating evolving theoretical frameworks",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify time-indexed research programmes and novel predictions before judging progress",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  },
+  {
+    "id": "04.05",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Kuhnian Paradigm Theory",
+    "input_description": "Understanding scientific framework changes",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "historical interpretation; specify evidence for proposed normal science and paradigm shifts",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  },
+  {
+    "id": "04.06",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Mill's Methods",
+    "input_description": "Investigating causal relationships",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "common factors need comparison cases and confounder checks",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  },
+  {
+    "id": "04.07",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Randomized Controlled Trials",
+    "input_description": "Experimental causal evidence",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "difference_in_group_means"
+    ],
+    "guard": "point estimate only; randomization/attrition not checked",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  },
+  {
+    "id": "04.08",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Systematic Reviews",
+    "input_description": "Structured synthesis of existing research",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "protocol, screening, exclusions and risk of bias require explicit records",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  },
+  {
+    "id": "04.09",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Meta-Analysis",
+    "input_description": "Quantitative combination of studies",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "fixed_effect_meta"
+    ],
+    "guard": "common-effect inverse-variance estimate; independence and supplied standard errors matter",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  },
+  {
+    "id": "04.10",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Sensitivity Analysis",
+    "input_description": "Testing dependence on assumptions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "robustness_envelope"
+    ],
+    "guard": "comparison across specified assumptions, not global sensitivity indices",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  },
+  {
+    "id": "04.11",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Robustness Analysis",
+    "input_description": "Testing stability under changing conditions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "04.10"
+    ],
+    "guard": "same numeric primitive; different scenario design and decision criteria",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  },
+  {
+    "id": "04.12",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Replication",
+    "input_description": "Independent confirmation of findings",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "require comparable estimand, tolerance and independence/source-family labels",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  },
+  {
+    "id": "04.13",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Triangulation",
+    "input_description": "Comparing multiple methods and evidence sources",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "record method/source dependence; agreement is not proof",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  },
+  {
+    "id": "04.14",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Adversarial Collaboration",
+    "input_description": "Opposing researchers jointly designing tests",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "record opponents’ joint protocol, sealed predictions and agreed scoring",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  },
+  {
+    "id": "04.15",
+    "folder": "04_Scientific_Methodology",
+    "entry": "GRADE Framework",
+    "input_description": "Evaluating certainty of evidence",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "review explicit body of evidence and GRADE domains; no point-score substitution",
+    "github_map": "04_Scientific_Methodology/GITHUB.md"
+  }
+]

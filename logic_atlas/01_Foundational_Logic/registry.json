@@ -1,0 +1,194 @@
+[
+  {
+    "id": "01.01",
+    "folder": "01_Foundational_Logic",
+    "entry": "Law of Identity",
+    "input_description": "A thing is itself",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:finite_fol"
+    ],
+    "guard": "reflexivity in supplied equality structure",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.02",
+    "folder": "01_Foundational_Logic",
+    "entry": "Law of Noncontradiction",
+    "input_description": "A proposition and its negation cannot both be true in classical logic",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:classical"
+    ],
+    "guard": "not (P and not P), classical validity",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.03",
+    "folder": "01_Foundational_Logic",
+    "entry": "Law of Excluded Middle",
+    "input_description": "A proposition or its negation holds in classical logic",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:classical",
+      "ref:intuitionistic"
+    ],
+    "guard": "classical validity versus constructive countermodel",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.04",
+    "folder": "01_Foundational_Logic",
+    "entry": "Principle of Sufficient Reason",
+    "input_description": "A philosophical demand for adequate explanation",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:finite_fol"
+    ],
+    "guard": "optional explicit explanation relation; not a theorem of identity",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.05",
+    "folder": "01_Foundational_Logic",
+    "entry": "Propositional Logic",
+    "input_description": "Relationships between propositions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:classical",
+      "classical_equivalent"
+    ],
+    "guard": "bounded truth-table entailment and countermodels",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.06",
+    "folder": "01_Foundational_Logic",
+    "entry": "Predicate Logic",
+    "input_description": "Objects, properties and quantification",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:finite_fol"
+    ],
+    "guard": "closed sentence in a supplied finite model, not general FOL validity",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.07",
+    "folder": "01_Foundational_Logic",
+    "entry": "Modal Logic",
+    "input_description": "Necessity and possibility",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:modal"
+    ],
+    "guard": "truth at a world on a supplied finite frame",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.08",
+    "folder": "01_Foundational_Logic",
+    "entry": "Temporal Logic",
+    "input_description": "Truth across time",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:temporal"
+    ],
+    "guard": "finite trace semantics, not infinite-run LTL or branching CTL",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.09",
+    "folder": "01_Foundational_Logic",
+    "entry": "Deontic Logic",
+    "input_description": "Obligation, permission and prohibition",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "check_frame",
+      "ref:modal"
+    ],
+    "guard": "SDL-style serial frame component only; not a policy interpreter",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.10",
+    "folder": "01_Foundational_Logic",
+    "entry": "Epistemic Logic",
+    "input_description": "Knowledge and belief",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "check_frame",
+      "ref:modal"
+    ],
+    "guard": "individual-agent accessibility component; not dynamic or factual knowledge assessment",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.11",
+    "folder": "01_Foundational_Logic",
+    "entry": "Intuitionistic Logic",
+    "input_description": "Constructive reasoning",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:intuitionistic"
+    ],
+    "guard": "finite propositional Kripke forcing",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.12",
+    "folder": "01_Foundational_Logic",
+    "entry": "Paraconsistent Logic",
+    "input_description": "Reasoning without collapse in the presence of contradictions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:fde"
+    ],
+    "guard": "finite FDE entailment; neither silence nor contradiction defaults to classical false",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.13",
+    "folder": "01_Foundational_Logic",
+    "entry": "Fuzzy Logic",
+    "input_description": "Degrees of truth",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "fuzzy_zadeh"
+    ],
+    "guard": "fixed min/max/complement; not probability",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.14",
+    "folder": "01_Foundational_Logic",
+    "entry": "Nonmonotonic Logic",
+    "input_description": "Conclusions that can change with new information",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "stable_models"
+    ],
+    "guard": "small normal ground programs, not all nonmonotonic logics",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.15",
+    "folder": "01_Foundational_Logic",
+    "entry": "Relevance Logic",
+    "input_description": "Meaningful relationships between premises and conclusions",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "choose a relevance calculus and check a canonical oracle first; not keyword overlap",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  },
+  {
+    "id": "01.16",
+    "folder": "01_Foundational_Logic",
+    "entry": "Type Theory",
+    "input_description": "Formal classification and construction of mathematical objects",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "kernel-level adapter candidate in Lean; do not equate Python typing with a proof",
+    "github_map": "01_Foundational_Logic/GITHUB.md"
+  }
+]

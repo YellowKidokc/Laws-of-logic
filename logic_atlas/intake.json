@@ -1,0 +1,881 @@
+{
+  "attachment_sha256": "3b537ee56ddbf496fcfb59f8263b7620e7d3aeb3b4331a34d4dc2034a23754a5",
+  "rows": [
+    {
+      "id": "01.01",
+      "folder": "01_Foundational_Logic",
+      "entry": "Law of Identity",
+      "input_description": "A thing is itself"
+    },
+    {
+      "id": "01.02",
+      "folder": "01_Foundational_Logic",
+      "entry": "Law of Noncontradiction",
+      "input_description": "A proposition and its negation cannot both be true in classical logic"
+    },
+    {
+      "id": "01.03",
+      "folder": "01_Foundational_Logic",
+      "entry": "Law of Excluded Middle",
+      "input_description": "A proposition or its negation holds in classical logic"
+    },
+    {
+      "id": "01.04",
+      "folder": "01_Foundational_Logic",
+      "entry": "Principle of Sufficient Reason",
+      "input_description": "A philosophical demand for adequate explanation"
+    },
+    {
+      "id": "01.05",
+      "folder": "01_Foundational_Logic",
+      "entry": "Propositional Logic",
+      "input_description": "Relationships between propositions"
+    },
+    {
+      "id": "01.06",
+      "folder": "01_Foundational_Logic",
+      "entry": "Predicate Logic",
+      "input_description": "Objects, properties and quantification"
+    },
+    {
+      "id": "01.07",
+      "folder": "01_Foundational_Logic",
+      "entry": "Modal Logic",
+      "input_description": "Necessity and possibility"
+    },
+    {
+      "id": "01.08",
+      "folder": "01_Foundational_Logic",
+      "entry": "Temporal Logic",
+      "input_description": "Truth across time"
+    },
+    {
+      "id": "01.09",
+      "folder": "01_Foundational_Logic",
+      "entry": "Deontic Logic",
+      "input_description": "Obligation, permission and prohibition"
+    },
+    {
+      "id": "01.10",
+      "folder": "01_Foundational_Logic",
+      "entry": "Epistemic Logic",
+      "input_description": "Knowledge and belief"
+    },
+    {
+      "id": "01.11",
+      "folder": "01_Foundational_Logic",
+      "entry": "Intuitionistic Logic",
+      "input_description": "Constructive reasoning"
+    },
+    {
+      "id": "01.12",
+      "folder": "01_Foundational_Logic",
+      "entry": "Paraconsistent Logic",
+      "input_description": "Reasoning without collapse in the presence of contradictions"
+    },
+    {
+      "id": "01.13",
+      "folder": "01_Foundational_Logic",
+      "entry": "Fuzzy Logic",
+      "input_description": "Degrees of truth"
+    },
+    {
+      "id": "01.14",
+      "folder": "01_Foundational_Logic",
+      "entry": "Nonmonotonic Logic",
+      "input_description": "Conclusions that can change with new information"
+    },
+    {
+      "id": "01.15",
+      "folder": "01_Foundational_Logic",
+      "entry": "Relevance Logic",
+      "input_description": "Meaningful relationships between premises and conclusions"
+    },
+    {
+      "id": "01.16",
+      "folder": "01_Foundational_Logic",
+      "entry": "Type Theory",
+      "input_description": "Formal classification and construction of mathematical objects"
+    },
+    {
+      "id": "02.01",
+      "folder": "02_Epistemology",
+      "entry": "Foundationalism",
+      "input_description": "Knowledge built upon foundational beliefs"
+    },
+    {
+      "id": "02.02",
+      "folder": "02_Epistemology",
+      "entry": "Coherentism",
+      "input_description": "Justification through mutually supporting beliefs"
+    },
+    {
+      "id": "02.03",
+      "folder": "02_Epistemology",
+      "entry": "Reliabilism",
+      "input_description": "Justification through reliable belief-forming processes"
+    },
+    {
+      "id": "02.04",
+      "folder": "02_Epistemology",
+      "entry": "Evidentialism",
+      "input_description": "Beliefs justified by evidence"
+    },
+    {
+      "id": "02.05",
+      "folder": "02_Epistemology",
+      "entry": "Bayesian Epistemology",
+      "input_description": "Updating degrees of belief"
+    },
+    {
+      "id": "02.06",
+      "folder": "02_Epistemology",
+      "entry": "Critical Rationalism",
+      "input_description": "Knowledge through conjecture and criticism"
+    },
+    {
+      "id": "02.07",
+      "folder": "02_Epistemology",
+      "entry": "Fallibilism",
+      "input_description": "Recognition that justified beliefs may be mistaken"
+    },
+    {
+      "id": "02.08",
+      "folder": "02_Epistemology",
+      "entry": "Formal Epistemology",
+      "input_description": "Mathematical treatment of knowledge and belief"
+    },
+    {
+      "id": "02.09",
+      "folder": "02_Epistemology",
+      "entry": "Social Epistemology",
+      "input_description": "Evaluation of testimony and collective knowledge"
+    },
+    {
+      "id": "02.10",
+      "folder": "02_Epistemology",
+      "entry": "Virtue Epistemology",
+      "input_description": "Intellectual responsibility and reasoning competence"
+    },
+    {
+      "id": "02.11",
+      "folder": "02_Epistemology",
+      "entry": "Belief Revision Theory (AGM)",
+      "input_description": "Rational modification of existing beliefs"
+    },
+    {
+      "id": "02.12",
+      "folder": "02_Epistemology",
+      "entry": "Dempster\u2013Shafer Theory",
+      "input_description": "Representing evidence, uncertainty and ignorance"
+    },
+    {
+      "id": "03.01",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Deduction",
+      "input_description": "Necessary conclusions from premises"
+    },
+    {
+      "id": "03.02",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Induction",
+      "input_description": "Generalizations from observations"
+    },
+    {
+      "id": "03.03",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Abduction",
+      "input_description": "Inference to the best explanation"
+    },
+    {
+      "id": "03.04",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Analogical Reasoning",
+      "input_description": "Structural comparison across domains"
+    },
+    {
+      "id": "03.05",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "First-Principles Reasoning",
+      "input_description": "Decomposition into fundamental assumptions"
+    },
+    {
+      "id": "03.06",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Socratic Method",
+      "input_description": "Examination through disciplined questioning"
+    },
+    {
+      "id": "03.07",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Dialectical Method",
+      "input_description": "Examination through opposing positions"
+    },
+    {
+      "id": "03.08",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Reductio ad Absurdum",
+      "input_description": "Testing propositions through contradiction"
+    },
+    {
+      "id": "03.09",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Counterfactual Reasoning",
+      "input_description": "Examining alternative circumstances"
+    },
+    {
+      "id": "03.10",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Thought Experiments",
+      "input_description": "Testing conceptual implications"
+    },
+    {
+      "id": "03.11",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Case-Based Reasoning",
+      "input_description": "Applying knowledge from previous cases"
+    },
+    {
+      "id": "03.12",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Defeasible Reasoning",
+      "input_description": "Conclusions subject to overriding evidence"
+    },
+    {
+      "id": "03.13",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Constraint-Based Reasoning",
+      "input_description": "Finding solutions within defined boundaries"
+    },
+    {
+      "id": "04.01",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Scientific Method",
+      "input_description": "Hypothesis, observation and testing"
+    },
+    {
+      "id": "04.02",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Popperian Falsification",
+      "input_description": "Exposure of claims to possible refutation"
+    },
+    {
+      "id": "04.03",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Hypothetico-Deductive Method",
+      "input_description": "Deriving testable predictions"
+    },
+    {
+      "id": "04.04",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Lakatos Research Programmes",
+      "input_description": "Evaluating evolving theoretical frameworks"
+    },
+    {
+      "id": "04.05",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Kuhnian Paradigm Theory",
+      "input_description": "Understanding scientific framework changes"
+    },
+    {
+      "id": "04.06",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Mill's Methods",
+      "input_description": "Investigating causal relationships"
+    },
+    {
+      "id": "04.07",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Randomized Controlled Trials",
+      "input_description": "Experimental causal evidence"
+    },
+    {
+      "id": "04.08",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Systematic Reviews",
+      "input_description": "Structured synthesis of existing research"
+    },
+    {
+      "id": "04.09",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Meta-Analysis",
+      "input_description": "Quantitative combination of studies"
+    },
+    {
+      "id": "04.10",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Sensitivity Analysis",
+      "input_description": "Testing dependence on assumptions"
+    },
+    {
+      "id": "04.11",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Robustness Analysis",
+      "input_description": "Testing stability under changing conditions"
+    },
+    {
+      "id": "04.12",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Replication",
+      "input_description": "Independent confirmation of findings"
+    },
+    {
+      "id": "04.13",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Triangulation",
+      "input_description": "Comparing multiple methods and evidence sources"
+    },
+    {
+      "id": "04.14",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Adversarial Collaboration",
+      "input_description": "Opposing researchers jointly designing tests"
+    },
+    {
+      "id": "04.15",
+      "folder": "04_Scientific_Methodology",
+      "entry": "GRADE Framework",
+      "input_description": "Evaluating certainty of evidence"
+    },
+    {
+      "id": "05.01",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Axiomatic Method",
+      "input_description": "Building systems from explicit assumptions"
+    },
+    {
+      "id": "05.02",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Set Theory",
+      "input_description": "Fundamental mathematical relationships"
+    },
+    {
+      "id": "05.03",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Category Theory",
+      "input_description": "Relationships between mathematical structures"
+    },
+    {
+      "id": "05.04",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Model Theory",
+      "input_description": "Relationships between formal languages and interpretations"
+    },
+    {
+      "id": "05.05",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Proof Theory",
+      "input_description": "Mathematical analysis of proofs"
+    },
+    {
+      "id": "05.06",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Computability Theory",
+      "input_description": "Limits of algorithmic computation"
+    },
+    {
+      "id": "05.07",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Information Theory",
+      "input_description": "Quantification of information and uncertainty"
+    },
+    {
+      "id": "05.08",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Formal Verification",
+      "input_description": "Machine-checked mathematical or system properties"
+    },
+    {
+      "id": "05.09",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Model Checking",
+      "input_description": "Verification of system states and behavior"
+    },
+    {
+      "id": "05.10",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Hoare Logic",
+      "input_description": "Reasoning about program correctness"
+    },
+    {
+      "id": "05.11",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Automated Theorem Proving",
+      "input_description": "Computational derivation of proofs"
+    },
+    {
+      "id": "05.12",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "SAT/SMT Solving",
+      "input_description": "Testing satisfiability of logical constraints"
+    },
+    {
+      "id": "05.13",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Abstract Interpretation",
+      "input_description": "Sound approximation of program behavior"
+    },
+    {
+      "id": "05.14",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Algebraic Specification",
+      "input_description": "Formal description of system operations"
+    },
+    {
+      "id": "06.01",
+      "folder": "06_Causality",
+      "entry": "Pearl's Causal Calculus",
+      "input_description": "Mathematical causal inference"
+    },
+    {
+      "id": "06.02",
+      "folder": "06_Causality",
+      "entry": "Structural Causal Models",
+      "input_description": "Explicit causal mechanisms"
+    },
+    {
+      "id": "06.03",
+      "folder": "06_Causality",
+      "entry": "Directed Acyclic Graphs",
+      "input_description": "Representation of causal dependencies"
+    },
+    {
+      "id": "06.04",
+      "folder": "06_Causality",
+      "entry": "Potential Outcomes Framework",
+      "input_description": "Comparing intervention outcomes"
+    },
+    {
+      "id": "06.05",
+      "folder": "06_Causality",
+      "entry": "Counterfactual Analysis",
+      "input_description": "Testing alternative causal histories"
+    },
+    {
+      "id": "06.06",
+      "folder": "06_Causality",
+      "entry": "Root Cause Analysis",
+      "input_description": "Identifying underlying causes"
+    },
+    {
+      "id": "06.07",
+      "folder": "06_Causality",
+      "entry": "Five Whys",
+      "input_description": "Iterative causal investigation"
+    },
+    {
+      "id": "06.08",
+      "folder": "06_Causality",
+      "entry": "Fault Tree Analysis",
+      "input_description": "Mapping combinations of failure conditions"
+    },
+    {
+      "id": "06.09",
+      "folder": "06_Causality",
+      "entry": "Event Tree Analysis",
+      "input_description": "Mapping possible consequences"
+    },
+    {
+      "id": "06.10",
+      "folder": "06_Causality",
+      "entry": "Process Tracing",
+      "input_description": "Establishing causal mechanisms"
+    },
+    {
+      "id": "06.11",
+      "folder": "06_Causality",
+      "entry": "System Dynamics",
+      "input_description": "Feedback and causal behavior over time"
+    },
+    {
+      "id": "07.01",
+      "folder": "07_Argumentation",
+      "entry": "Aristotelian Syllogisms",
+      "input_description": "Structured logical arguments"
+    },
+    {
+      "id": "07.02",
+      "folder": "07_Argumentation",
+      "entry": "Toulmin Argument Model",
+      "input_description": "Claims, grounds, warrants and rebuttals"
+    },
+    {
+      "id": "07.03",
+      "folder": "07_Argumentation",
+      "entry": "Dung's Argumentation Framework",
+      "input_description": "Mathematical relationships between attacking arguments"
+    },
+    {
+      "id": "07.04",
+      "folder": "07_Argumentation",
+      "entry": "Abstract Argumentation",
+      "input_description": "Evaluation of competing arguments"
+    },
+    {
+      "id": "07.05",
+      "folder": "07_Argumentation",
+      "entry": "Structured Argumentation (ASPIC+)",
+      "input_description": "Arguments with explicit inferential rules"
+    },
+    {
+      "id": "07.06",
+      "folder": "07_Argumentation",
+      "entry": "Bipolar Argumentation",
+      "input_description": "Supporting and attacking relationships"
+    },
+    {
+      "id": "07.07",
+      "folder": "07_Argumentation",
+      "entry": "Argumentation Schemes",
+      "input_description": "Recognized patterns of argument"
+    },
+    {
+      "id": "07.08",
+      "folder": "07_Argumentation",
+      "entry": "Pragma-Dialectics",
+      "input_description": "Rules for resolving disagreements"
+    },
+    {
+      "id": "07.09",
+      "folder": "07_Argumentation",
+      "entry": "Informal Logic",
+      "input_description": "Evaluation of ordinary-language arguments"
+    },
+    {
+      "id": "07.10",
+      "folder": "07_Argumentation",
+      "entry": "Argument Mapping",
+      "input_description": "Visual decomposition of reasoning"
+    },
+    {
+      "id": "07.11",
+      "folder": "07_Argumentation",
+      "entry": "Defeater Theory",
+      "input_description": "Conditions that undermine justification"
+    },
+    {
+      "id": "07.12",
+      "folder": "07_Argumentation",
+      "entry": "Steelmanning",
+      "input_description": "Evaluating the strongest opposing argument"
+    },
+    {
+      "id": "07.13",
+      "folder": "07_Argumentation",
+      "entry": "Red Teaming",
+      "input_description": "Deliberate adversarial examination"
+    },
+    {
+      "id": "08.01",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Taxonomy",
+      "input_description": "Hierarchical classification"
+    },
+    {
+      "id": "08.02",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Ontology",
+      "input_description": "Formal concepts and relationships"
+    },
+    {
+      "id": "08.03",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Mereology",
+      "input_description": "Part-to-whole relationships"
+    },
+    {
+      "id": "08.04",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Knowledge Graphs",
+      "input_description": "Interconnected knowledge representation"
+    },
+    {
+      "id": "08.05",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Semantic Networks",
+      "input_description": "Meaning-based relationships"
+    },
+    {
+      "id": "08.06",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Faceted Classification",
+      "input_description": "Classification across multiple dimensions"
+    },
+    {
+      "id": "08.07",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Formal Concept Analysis",
+      "input_description": "Mathematical extraction of conceptual hierarchies"
+    },
+    {
+      "id": "08.08",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Description Logic",
+      "input_description": "Formal reasoning over ontologies"
+    },
+    {
+      "id": "08.09",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "RDF / OWL",
+      "input_description": "Machine-readable knowledge representation"
+    },
+    {
+      "id": "08.10",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Zettelkasten",
+      "input_description": "Networked atomic knowledge"
+    },
+    {
+      "id": "08.11",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Provenance Graphs",
+      "input_description": "Tracking information ancestry"
+    },
+    {
+      "id": "08.12",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Truth Maintenance Systems",
+      "input_description": "Tracking dependencies and revising conclusions"
+    },
+    {
+      "id": "08.13",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Information Retrieval Theory",
+      "input_description": "Finding and ranking relevant information"
+    },
+    {
+      "id": "08.14",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "BM25",
+      "input_description": "Statistical document relevance"
+    },
+    {
+      "id": "08.15",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Semantic Retrieval",
+      "input_description": "Meaning-based information discovery"
+    },
+    {
+      "id": "09.01",
+      "folder": "09_Systems_Thinking",
+      "entry": "General Systems Theory",
+      "input_description": "Universal characteristics of systems"
+    },
+    {
+      "id": "09.02",
+      "folder": "09_Systems_Thinking",
+      "entry": "Cybernetics",
+      "input_description": "Regulation, feedback and control"
+    },
+    {
+      "id": "09.03",
+      "folder": "09_Systems_Thinking",
+      "entry": "Control Theory",
+      "input_description": "Mathematical system regulation"
+    },
+    {
+      "id": "09.04",
+      "folder": "09_Systems_Thinking",
+      "entry": "Complexity Theory",
+      "input_description": "Emergent behavior"
+    },
+    {
+      "id": "09.05",
+      "folder": "09_Systems_Thinking",
+      "entry": "Network Science",
+      "input_description": "Relationships and network structures"
+    },
+    {
+      "id": "09.06",
+      "folder": "09_Systems_Thinking",
+      "entry": "Graph Theory",
+      "input_description": "Mathematical connectivity"
+    },
+    {
+      "id": "09.07",
+      "folder": "09_Systems_Thinking",
+      "entry": "Dynamical Systems",
+      "input_description": "Evolution of system states"
+    },
+    {
+      "id": "09.08",
+      "folder": "09_Systems_Thinking",
+      "entry": "Game Theory",
+      "input_description": "Strategic interactions"
+    },
+    {
+      "id": "09.09",
+      "folder": "09_Systems_Thinking",
+      "entry": "Agent-Based Modeling",
+      "input_description": "Behavior emerging from interacting agents"
+    },
+    {
+      "id": "09.10",
+      "folder": "09_Systems_Thinking",
+      "entry": "Theory of Constraints",
+      "input_description": "Identification of limiting factors"
+    },
+    {
+      "id": "09.11",
+      "folder": "09_Systems_Thinking",
+      "entry": "Soft Systems Methodology",
+      "input_description": "Analysis of poorly defined problems"
+    },
+    {
+      "id": "09.12",
+      "folder": "09_Systems_Thinking",
+      "entry": "TRIZ",
+      "input_description": "Structured resolution of inventive contradictions"
+    },
+    {
+      "id": "09.13",
+      "folder": "09_Systems_Thinking",
+      "entry": "Viable System Model",
+      "input_description": "Organizational adaptability and regulation"
+    },
+    {
+      "id": "10.01",
+      "folder": "10_Decision_Making_and_Uncertainty",
+      "entry": "Bayesian Decision Theory",
+      "input_description": "Decisions under uncertainty"
+    },
+    {
+      "id": "10.02",
+      "folder": "10_Decision_Making_and_Uncertainty",
+      "entry": "Expected Utility Theory",
+      "input_description": "Comparing probable outcomes"
+    },
+    {
+      "id": "10.03",
+      "folder": "10_Decision_Making_and_Uncertainty",
+      "entry": "Multi-Criteria Decision Analysis",
+      "input_description": "Evaluating multiple competing factors"
+    },
+    {
+      "id": "10.04",
+      "folder": "10_Decision_Making_and_Uncertainty",
+      "entry": "Analytic Hierarchy Process",
+      "input_description": "Structured weighting of criteria"
+    },
+    {
+      "id": "10.05",
+      "folder": "10_Decision_Making_and_Uncertainty",
+      "entry": "Pareto Analysis",
+      "input_description": "Identifying dominant contributors"
+    },
+    {
+      "id": "10.06",
+      "folder": "10_Decision_Making_and_Uncertainty",
+      "entry": "Minimax",
+      "input_description": "Minimizing worst-case losses"
+    },
+    {
+      "id": "10.07",
+      "folder": "10_Decision_Making_and_Uncertainty",
+      "entry": "Robust Decision Making",
+      "input_description": "Decisions across uncertain futures"
+    },
+    {
+      "id": "10.08",
+      "folder": "10_Decision_Making_and_Uncertainty",
+      "entry": "Monte Carlo Methods",
+      "input_description": "Probabilistic simulation"
+    },
+    {
+      "id": "10.09",
+      "folder": "10_Decision_Making_and_Uncertainty",
+      "entry": "Information Gain",
+      "input_description": "Measuring uncertainty reduction"
+    },
+    {
+      "id": "10.10",
+      "folder": "10_Decision_Making_and_Uncertainty",
+      "entry": "Value of Information",
+      "input_description": "Determining what is worth investigating"
+    },
+    {
+      "id": "10.11",
+      "folder": "10_Decision_Making_and_Uncertainty",
+      "entry": "OODA Loop",
+      "input_description": "Iterative observation and action"
+    },
+    {
+      "id": "10.12",
+      "folder": "10_Decision_Making_and_Uncertainty",
+      "entry": "Prospect Theory",
+      "input_description": "Understanding human decision biases"
+    },
+    {
+      "id": "11.01",
+      "folder": "11_Error_Detection_and_Intellectual_Integrity",
+      "entry": "Logical Fallacy Taxonomy",
+      "input_description": "Identification of defective arguments"
+    },
+    {
+      "id": "11.02",
+      "folder": "11_Error_Detection_and_Intellectual_Integrity",
+      "entry": "Cognitive Bias Taxonomy",
+      "input_description": "Identification of systematic reasoning errors"
+    },
+    {
+      "id": "11.03",
+      "folder": "11_Error_Detection_and_Intellectual_Integrity",
+      "entry": "Anomaly Detection",
+      "input_description": "Identification of unexpected patterns"
+    },
+    {
+      "id": "11.04",
+      "folder": "11_Error_Detection_and_Intellectual_Integrity",
+      "entry": "Statistical Outlier Analysis",
+      "input_description": "Identification of unusual observations"
+    },
+    {
+      "id": "11.05",
+      "folder": "11_Error_Detection_and_Intellectual_Integrity",
+      "entry": "Error Propagation",
+      "input_description": "Tracking downstream effects of uncertainty"
+    },
+    {
+      "id": "11.06",
+      "folder": "11_Error_Detection_and_Intellectual_Integrity",
+      "entry": "Uncertainty Quantification",
+      "input_description": "Measuring uncertainty"
+    },
+    {
+      "id": "11.07",
+      "folder": "11_Error_Detection_and_Intellectual_Integrity",
+      "entry": "Failure Mode and Effects Analysis",
+      "input_description": "Systematic failure identification"
+    },
+    {
+      "id": "11.08",
+      "folder": "11_Error_Detection_and_Intellectual_Integrity",
+      "entry": "Signal Detection Theory",
+      "input_description": "Separating meaningful signals from noise"
+    },
+    {
+      "id": "11.09",
+      "folder": "11_Error_Detection_and_Intellectual_Integrity",
+      "entry": "Calibration Theory",
+      "input_description": "Comparing confidence against actual accuracy"
+    },
+    {
+      "id": "11.10",
+      "folder": "11_Error_Detection_and_Intellectual_Integrity",
+      "entry": "Adversarial Testing",
+      "input_description": "Deliberately exposing vulnerabilities"
+    },
+    {
+      "id": "11.11",
+      "folder": "11_Error_Detection_and_Intellectual_Integrity",
+      "entry": "Data Provenance",
+      "input_description": "Tracking the origin of evidence"
+    },
+    {
+      "id": "11.12",
+      "folder": "11_Error_Detection_and_Intellectual_Integrity",
+      "entry": "Metrology",
+      "input_description": "Measurement standards and uncertainty"
+    }
+  ]
+}

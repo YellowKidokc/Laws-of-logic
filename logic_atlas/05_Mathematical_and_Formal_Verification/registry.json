@@ -1,0 +1,157 @@
+[
+  {
+    "id": "05.01",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Axiomatic Method",
+    "input_description": "Building systems from explicit assumptions",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "track axioms separately from theorems, premises and definitions",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md"
+  },
+  {
+    "id": "05.02",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Set Theory",
+    "input_description": "Fundamental mathematical relationships",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "powerset"
+    ],
+    "guard": "finite set operation, not a formalization of ZFC",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md"
+  },
+  {
+    "id": "05.03",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Category Theory",
+    "input_description": "Relationships between mathematical structures",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify objects, arrows, identities and composition before checking laws",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md"
+  },
+  {
+    "id": "05.04",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Model Theory",
+    "input_description": "Relationships between formal languages and interpretations",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.06"
+    ],
+    "guard": "one finite interpretation of a closed formula",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md"
+  },
+  {
+    "id": "05.05",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Proof Theory",
+    "input_description": "Mathematical analysis of proofs",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "choose syntax, inference rules, proof objects and proof theory target",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md"
+  },
+  {
+    "id": "05.06",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Computability Theory",
+    "input_description": "Limits of algorithmic computation",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "distinguish bounded simulation from general halting/decidability results",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md"
+  },
+  {
+    "id": "05.07",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Information Theory",
+    "input_description": "Quantification of information and uncertainty",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "entropy"
+    ],
+    "guard": "Shannon entropy of explicit discrete distribution",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md"
+  },
+  {
+    "id": "05.08",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Formal Verification",
+    "input_description": "Machine-checked mathematical or system properties",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "05.09",
+      "05.10"
+    ],
+    "guard": "umbrella; selected finite checks only",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md"
+  },
+  {
+    "id": "05.09",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Model Checking",
+    "input_description": "Verification of system states and behavior",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "reachability"
+    ],
+    "guard": "finite-state safety with shortest witness; not general liveness",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md"
+  },
+  {
+    "id": "05.10",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Hoare Logic",
+    "input_description": "Reasoning about program correctness",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "finite_hoare"
+    ],
+    "guard": "partial correctness over modeled terminating transitions; not total correctness",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md"
+  },
+  {
+    "id": "05.11",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Automated Theorem Proving",
+    "input_description": "Computational derivation of proofs",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "use a named calculus and independently verified proof certificates or countermodels",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md"
+  },
+  {
+    "id": "05.12",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "SAT/SMT Solving",
+    "input_description": "Testing satisfiability of logical constraints",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.05"
+    ],
+    "guard": "truth-table bounded Boolean SAT ingredients; no general SMT",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md"
+  },
+  {
+    "id": "05.13",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Abstract Interpretation",
+    "input_description": "Sound approximation of program behavior",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify abstract domain, transfer functions and soundness relation",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md"
+  },
+  {
+    "id": "05.14",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Algebraic Specification",
+    "input_description": "Formal description of system operations",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify signatures, sorts and laws; validate supplied algebra separately from derivation",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md"
+  }
+]

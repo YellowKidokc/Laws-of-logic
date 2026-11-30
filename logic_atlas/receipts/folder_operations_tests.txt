@@ -1,0 +1,38 @@
+test_catalog_rows_and_operation_routes (test_catalog.Catalog.test_catalog_rows_and_operation_routes) ... ok
+test_packaged_json_entrypoint_and_refusal (test_catalog.Catalog.test_packaged_json_entrypoint_and_refusal) ... ok
+test_semantic_dedup_respects_context (test_catalog.Catalog.test_semantic_dedup_respects_context) ... ok
+test_argument_extensions (test_sections.Operations.test_argument_extensions) ... ok
+test_bayes (test_sections.Operations.test_bayes) ... ok
+test_bm25_order (test_sections.Operations.test_bm25_order) ... ok
+test_components (test_sections.Operations.test_components) ... ok
+test_constraint_enumeration (test_sections.Operations.test_constraint_enumeration) ... ok
+test_covers_not_best (test_sections.Operations.test_covers_not_best) ... ok
+test_cycle_rejected (test_sections.Operations.test_cycle_rejected) ... ok
+test_decision_criteria (test_sections.Operations.test_decision_criteria) ... ok
+test_defeasible_stable_models (test_sections.Operations.test_defeasible_stable_models) ... ok
+test_diagnostic_no_default_truth (test_sections.Operations.test_diagnostic_no_default_truth) ... ok
+test_dynamics (test_sections.Operations.test_dynamics) ... ok
+test_entropy_and_sets (test_sections.Operations.test_entropy_and_sets) ... ok
+test_fixed_meta (test_sections.Operations.test_fixed_meta) ... ok
+test_fuzzy (test_sections.Operations.test_fuzzy) ... ok
+test_hash_change (test_sections.Operations.test_hash_change) ... ok
+test_hoare_partial_not_termination (test_sections.Operations.test_hoare_partial_not_termination) ... ok
+test_intervention_breaks_incoming_equation_not_ancestors (test_sections.Operations.test_intervention_breaks_incoming_equation_not_ancestors) ... ok
+test_mean_difference (test_sections.Operations.test_mean_difference) ... ok
+test_modal_frame_conditions (test_sections.Operations.test_modal_frame_conditions) ... ok
+test_monte_carlo_seed (test_sections.Operations.test_monte_carlo_seed) ... ok
+test_nash (test_sections.Operations.test_nash) ... ok
+test_nearest_cases (test_sections.Operations.test_nearest_cases) ... ok
+test_paired_and_tree (test_sections.Operations.test_paired_and_tree) ... ok
+test_prediction_scope (test_sections.Operations.test_prediction_scope) ... ok
+test_ranked_revision (test_sections.Operations.test_ranked_revision) ... ok
+test_scenario_robustness (test_sections.Operations.test_scenario_robustness) ... ok
+test_shortest_counterexample (test_sections.Operations.test_shortest_counterexample) ... ok
+test_taxonomy_cycle (test_sections.Operations.test_taxonomy_cycle) ... ok
+test_tms_alt_reasons_and_cycles (test_sections.Operations.test_tms_alt_reasons_and_cycles) ... ok
+test_toulmin_slots_not_verdict (test_sections.Operations.test_toulmin_slots_not_verdict) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.071s
+
+OK

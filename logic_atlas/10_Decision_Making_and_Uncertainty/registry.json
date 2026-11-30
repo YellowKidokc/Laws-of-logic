@@ -1,0 +1,138 @@
+[
+  {
+    "id": "10.01",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Bayesian Decision Theory",
+    "input_description": "Decisions under uncertainty",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "expected_utilities"
+    ],
+    "guard": "evaluate specified Bayes utilities; do not infer a utility model",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md"
+  },
+  {
+    "id": "10.02",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Expected Utility Theory",
+    "input_description": "Comparing probable outcomes",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "10.01"
+    ],
+    "guard": "shared expected utility operation; normative commitments differ",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md"
+  },
+  {
+    "id": "10.03",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Multi-Criteria Decision Analysis",
+    "input_description": "Evaluating multiple competing factors",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify scaling, orientation, criteria weights and trade-offs",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md"
+  },
+  {
+    "id": "10.04",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Analytic Hierarchy Process",
+    "input_description": "Structured weighting of criteria",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "require reciprocal pairwise comparisons and report consistency",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md"
+  },
+  {
+    "id": "10.05",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Pareto Analysis",
+    "input_description": "Identifying dominant contributors",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "pareto_front"
+    ],
+    "guard": "non-dominated alternatives for maximize-oriented criteria",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md"
+  },
+  {
+    "id": "10.06",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Minimax",
+    "input_description": "Minimizing worst-case losses",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "minimax_losses"
+    ],
+    "guard": "loss-table decision rule; not an adversarial game search",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md"
+  },
+  {
+    "id": "10.07",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Robust Decision Making",
+    "input_description": "Decisions across uncertain futures",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "10.06"
+    ],
+    "guard": "worst observed scenario is one criterion, not general robust decision making",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md"
+  },
+  {
+    "id": "10.08",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Monte Carlo Methods",
+    "input_description": "Probabilistic simulation",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "discrete_monte_carlo"
+    ],
+    "guard": "seeded categorical simulation, not a risk guarantee",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md"
+  },
+  {
+    "id": "10.09",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Information Gain",
+    "input_description": "Measuring uncertainty reduction",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "05.07"
+    ],
+    "guard": "entropy prerequisite; full conditional information gain not wired",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md"
+  },
+  {
+    "id": "10.10",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Value of Information",
+    "input_description": "Determining what is worth investigating",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "evpi"
+    ],
+    "guard": "perfect information bound under stated utility model, not sample information",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md"
+  },
+  {
+    "id": "10.11",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "OODA Loop",
+    "input_description": "Iterative observation and action",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "log observations, orientation assumptions, decisions and outcome feedback",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md"
+  },
+  {
+    "id": "10.12",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Prospect Theory",
+    "input_description": "Understanding human decision biases",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify reference point, value function and probability weighting rather than substituting expected utility",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md"
+  }
+]

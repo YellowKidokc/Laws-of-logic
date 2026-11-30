@@ -1,0 +1,4 @@
+# For verify_upstream.py only. Standard-library atlas does not need these.
+sympy==1.14.0
+scipy==1.17.0
+scikit-learn==1.8.0

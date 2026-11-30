@@ -1,0 +1,143 @@
+[
+  {
+    "id": "11.01",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Logical Fallacy Taxonomy",
+    "input_description": "Identification of defective arguments",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.05"
+    ],
+    "guard": "countermodel for encoded formal fallacies, not informal taxonomy classification",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md"
+  },
+  {
+    "id": "11.02",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Cognitive Bias Taxonomy",
+    "input_description": "Identification of systematic reasoning errors",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "use operational evidence and comparison conditions, no mind-reading",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md"
+  },
+  {
+    "id": "11.03",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Anomaly Detection",
+    "input_description": "Identification of unexpected patterns",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "robust_z"
+    ],
+    "guard": "univariate MAD-based diagnostic, flags are not proof of error",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md"
+  },
+  {
+    "id": "11.04",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Statistical Outlier Analysis",
+    "input_description": "Identification of unusual observations",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "11.03"
+    ],
+    "guard": "shared robust diagnostic; judgment not automatic",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md"
+  },
+  {
+    "id": "11.05",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Error Propagation",
+    "input_description": "Tracking downstream effects of uncertainty",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "independent_uncertainty"
+    ],
+    "guard": "first-order propagation, independent inputs only",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md"
+  },
+  {
+    "id": "11.06",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Uncertainty Quantification",
+    "input_description": "Measuring uncertainty",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "11.05"
+    ],
+    "guard": "one propagation case, not full UQ",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md"
+  },
+  {
+    "id": "11.07",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Failure Mode and Effects Analysis",
+    "input_description": "Systematic failure identification",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "record failure modes, effects and detectability; avoid overinterpreting ordinal products",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md"
+  },
+  {
+    "id": "11.08",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Signal Detection Theory",
+    "input_description": "Separating meaningful signals from noise",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "signal_detection"
+    ],
+    "guard": "equal-variance d-prime with half-count correction",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md"
+  },
+  {
+    "id": "11.09",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Calibration Theory",
+    "input_description": "Comparing confidence against actual accuracy",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "brier_score"
+    ],
+    "guard": "probabilistic score, not a pure calibration measure",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md"
+  },
+  {
+    "id": "11.10",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Adversarial Testing",
+    "input_description": "Deliberately exposing vulnerabilities",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.05",
+      "05.09"
+    ],
+    "guard": "finite counterexample search only, not a universal adversarial process",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md"
+  },
+  {
+    "id": "11.11",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Data Provenance",
+    "input_description": "Tracking the origin of evidence",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "checksum_matches"
+    ],
+    "guard": "byte-integrity primitive; never asserts origin or honest replacement",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md"
+  },
+  {
+    "id": "11.12",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Metrology",
+    "input_description": "Measurement standards and uncertainty",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "11.05"
+    ],
+    "guard": "numeric primitive only; units, traceability and calibration remain external",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md"
+  }
+]

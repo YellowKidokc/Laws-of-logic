@@ -1,0 +1,147 @@
+[
+  {
+    "id": "03.01",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Deduction",
+    "input_description": "Necessary conclusions from premises",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.05"
+    ],
+    "guard": "alias to classical finite entailment for this scope only",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md"
+  },
+  {
+    "id": "03.02",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Induction",
+    "input_description": "Generalizations from observations",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "choose the sampling process, target population and inferential model",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md"
+  },
+  {
+    "id": "03.03",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Abduction",
+    "input_description": "Inference to the best explanation",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "explaining_candidates"
+    ],
+    "guard": "observation coverage filter, not automatic best explanation",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md"
+  },
+  {
+    "id": "03.04",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Analogical Reasoning",
+    "input_description": "Structural comparison across domains",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "explicit mappings, preserved relations and relevant disanalogies",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md"
+  },
+  {
+    "id": "03.05",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "First-Principles Reasoning",
+    "input_description": "Decomposition into fundamental assumptions",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "make premises explicit; independently motivate the stopping point",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md"
+  },
+  {
+    "id": "03.06",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Socratic Method",
+    "input_description": "Examination through disciplined questioning",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "encode question and response logs, not an automatic truth verdict",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md"
+  },
+  {
+    "id": "03.07",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Dialectical Method",
+    "input_description": "Examination through opposing positions",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "keep thesis, objection and response separate with proof burden and context",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md"
+  },
+  {
+    "id": "03.08",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Reductio ad Absurdum",
+    "input_description": "Testing propositions through contradiction",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.02",
+      "01.05"
+    ],
+    "guard": "classical inconsistency of explicit assumptions; distinguish constructive variants",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md"
+  },
+  {
+    "id": "03.09",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Counterfactual Reasoning",
+    "input_description": "Examining alternative circumstances",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "06.05"
+    ],
+    "guard": "same deterministic SCM operation, not all counterfactual accounts",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md"
+  },
+  {
+    "id": "03.10",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Thought Experiments",
+    "input_description": "Testing conceptual implications",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "state scenario and inference bridge, separate possibility from actuality",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md"
+  },
+  {
+    "id": "03.11",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Case-Based Reasoning",
+    "input_description": "Applying knowledge from previous cases",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "nearest_cases"
+    ],
+    "guard": "equal-weight Hamming distance over explicit complete features",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md"
+  },
+  {
+    "id": "03.12",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Defeasible Reasoning",
+    "input_description": "Conclusions subject to overriding evidence",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.14"
+    ],
+    "guard": "shares stable-model implementation; broader defeasibility is not one semantics",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md"
+  },
+  {
+    "id": "03.13",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Constraint-Based Reasoning",
+    "input_description": "Finding solutions within defined boundaries",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "finite_constraints"
+    ],
+    "guard": "finite extensional table constraints only",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md"
+  }
+]
