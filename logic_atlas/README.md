@@ -37,3 +37,8 @@ Optional cross-check: `python verify_upstream.py` requires the three versions li
 4. Use a per-claim receipt: input ID/version + formula + scope/domain + assumptions + source locators + operation/version + verdict type and result + witness/counterexample where applicable. Preserve missing inputs and unsupported assertions explicitly. For an authentic immutable record, retain the checksum elsewhere or sign a pinned release.
 
 The next useful integration is to encode a handful of **actual source claims** in this schema and replay them before adding another prover or combining evidence across sources. Start with two equivalent classical formulas, one only equivalent under an added assumption, and one assertion that needs a source rather than a proof.
+
+
+## Contributing
+
+[Contributor handoff: encoding and combining logic rules](CODEX_HANDOFF.md) describes the first pilot, assumption-removal tests, and useful run metadata.

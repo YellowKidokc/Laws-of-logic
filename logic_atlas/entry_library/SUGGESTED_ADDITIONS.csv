@@ -1,0 +1,28 @@
+﻿area,system,url,license,why_add,status
+Logic,Lambda Calculus,https://plato.stanford.edu/entries/lambda-calculus/,"Copyrighted, free to read",Foundation of computation and of Lean's type theory,candidate_not_reviewed
+Logic,Higher-Order Logic,https://plato.stanford.edu/entries/logic-higher-order/,"Copyrighted, free to read",Missing between predicate logic and type theory,candidate_not_reviewed
+Logic,Many-Valued Logic,https://plato.stanford.edu/entries/logic-manyvalued/,"Copyrighted, free to read",Fuzzy logic is listed but its parent family is not,candidate_not_reviewed
+Logic,Dynamic Epistemic Logic,https://plato.stanford.edu/entries/dynamic-epistemic/,"Copyrighted, free to read",Belief change in modal logic; links AGM and epistemic logic,candidate_not_reviewed
+Logic,Substructural Logics (incl. Linear Logic),https://plato.stanford.edu/entries/logic-substructural/,"Copyrighted, free to read",Resource-sensitive reasoning; relevance logic is one member,candidate_not_reviewed
+Epistemology,Contextualism,https://plato.stanford.edu/entries/contextualism-epistemology/,"Copyrighted, free to read",Major position on knowledge attributions,candidate_not_reviewed
+Epistemology,Testimony,https://plato.stanford.edu/entries/testimony-episprob/,"Copyrighted, free to read","Core of social epistemology, needed for evidence scoring",candidate_not_reviewed
+Epistemology,Peer Disagreement,https://plato.stanford.edu/entries/disagreement/,"Copyrighted, free to read",Directly relevant to multi-AI voting,candidate_not_reviewed
+Probability,Probability Theory (Kolmogorov axioms),https://plato.stanford.edu/entries/probability-interpret/,"Copyrighted, free to read",The axioms under every Bayesian and Monte Carlo row are not listed,candidate_not_reviewed
+Probability,Imprecise Probability,https://plato.stanford.edu/entries/imprecise-probabilities/,"Copyrighted, free to read",Sibling of Dempster–Shafer for uncertainty with ignorance,candidate_not_reviewed
+Statistics,Frequentist Hypothesis Testing,https://en.wikipedia.org/wiki/Statistical_hypothesis_testing,CC BY-SA 4.0,The dominant statistical method in science is missing,candidate_not_reviewed
+Statistics,"Causal Discovery Algorithms (PC, FCI)",https://en.wikipedia.org/wiki/Causal_inference,CC BY-SA 4.0,Learning causal graphs from data,candidate_not_reviewed
+Philosophy of science,Inference to the Best Explanation (as theory choice),https://plato.stanford.edu/entries/abduction/,"Copyrighted, free to read",Already under abduction; note for dedup,candidate_not_reviewed
+Philosophy of science,Underdetermination,https://plato.stanford.edu/entries/scientific-underdetermination/,"Copyrighted, free to read",Key limit on evidence-based theory choice,candidate_not_reviewed
+Formal verification,Interactive Theorem Proving / Proof Assistants,https://en.wikipedia.org/wiki/Proof_assistant,CC BY-SA 4.0,"Lean, Coq/Rocq, Isabelle are named but not given a row",candidate_not_reviewed
+Formal verification,Curry–Howard Correspondence,https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence,CC BY-SA 4.0,Proofs-as-programs; the bridge your Lean work stands on,candidate_not_reviewed
+Formal verification,Gödel's Incompleteness Theorems,https://plato.stanford.edu/entries/goedel-incompleteness/,"Copyrighted, free to read",The limit theorems for every axiomatic system,candidate_not_reviewed
+Argumentation,Dialogue Games / Formal Dialectic,https://plato.stanford.edu/entries/logic-dialogical/,"Copyrighted, free to read",Formal rules for two-party argument,candidate_not_reviewed
+Argumentation,Bayesian Argumentation,https://en.wikipedia.org/wiki/Bayesian_inference,CC BY-SA 4.0,Quantified argument strength,candidate_not_reviewed
+Knowledge organization,"Library classification (Dewey, LCC, UDC)",https://en.wikipedia.org/wiki/Library_classification,CC BY-SA 4.0,Mature real-world classification systems,candidate_not_reviewed
+Decision-making,Social Choice Theory,https://plato.stanford.edu/entries/social-choice/,"Copyrighted, free to read",Aggregating many judgments or votes into one; Arrow's theorem,candidate_not_reviewed
+Decision-making,Judgment Aggregation,https://en.wikipedia.org/wiki/Judgment_aggregation,CC BY-SA 4.0,"Combining yes/no verdicts across many judges, as in canon ballots",candidate_not_reviewed
+Decision-making,Forecasting & Proper Scoring Rules,https://en.wikipedia.org/wiki/Scoring_rule,CC BY-SA 4.0,Brier and log scores; the formal side of calibration,candidate_not_reviewed
+Error detection,Statistical Process Control,https://en.wikipedia.org/wiki/Statistical_process_control,CC BY-SA 4.0,Shewhart charts; mature error-detection system,candidate_not_reviewed
+Error detection,Hazard and Operability Study (HAZOP),https://en.wikipedia.org/wiki/Hazard_and_operability_study,CC BY-SA 4.0,Standard systematic failure method next to FMEA,candidate_not_reviewed
+Hermeneutics,Hermeneutics,https://plato.stanford.edu/entries/hermeneutics/,"Copyrighted, free to read","Interpreting texts, central to Scripture-based work; no row covers it",candidate_not_reviewed
+Rhetoric,Rhetoric,https://plato.stanford.edu/entries/aristotle-rhetoric/,"Copyrighted, free to read",Classical persuasion system alongside logic,candidate_not_reviewed
