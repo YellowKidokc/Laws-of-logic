@@ -1,0 +1,50 @@
+{
+  "case_id": "ATLAS-08",
+  "run_mode": "bundled fixture",
+  "input": {
+    "section": 8,
+    "operation": "supported_closure",
+    "args": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        [
+          "C",
+          [
+            "A"
+          ]
+        ],
+        [
+          "C",
+          [
+            "B"
+          ]
+        ]
+      ],
+      [
+        "A"
+      ]
+    ]
+  },
+  "output": {
+    "operation": "supported_closure",
+    "result": {
+      "active_reasons": {
+        "B": [],
+        "C": [
+          [
+            "B"
+          ]
+        ]
+      },
+      "supported": [
+        "B",
+        "C"
+      ]
+    },
+    "section": 8
+  },
+  "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+}

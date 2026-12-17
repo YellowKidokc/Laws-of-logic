@@ -1,0 +1,53 @@
+{
+  "case_id": "REF-09",
+  "run_mode": "bundled formal fixture",
+  "input": {
+    "id": "Dung-grounded",
+    "mode": "grounded",
+    "arguments": [
+      "reply",
+      "rebuttal",
+      "claim",
+      "loop"
+    ],
+    "attacks": [
+      [
+        "reply",
+        "rebuttal"
+      ],
+      [
+        "rebuttal",
+        "claim"
+      ],
+      [
+        "loop",
+        "loop"
+      ]
+    ]
+  },
+  "output": {
+    "id": "Dung-grounded",
+    "mode": "grounded",
+    "result": {
+      "in": [
+        "claim",
+        "reply"
+      ],
+      "out": [
+        "rebuttal"
+      ],
+      "rounds": [
+        [
+          "reply"
+        ],
+        [
+          "claim"
+        ]
+      ],
+      "undecided": [
+        "loop"
+      ]
+    }
+  },
+  "receipt": "matched frozen output; a returned countermodel may be the correct result"
+}

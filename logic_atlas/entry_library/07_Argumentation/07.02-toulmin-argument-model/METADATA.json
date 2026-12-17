@@ -1,0 +1,43 @@
+{
+  "atlas_record": {
+    "id": "07.02",
+    "folder": "07_Argumentation",
+    "entry": "Toulmin Argument Model",
+    "input_description": "Claims, grounds, warrants and rebuttals",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "toulmin_slots"
+    ],
+    "guard": "record-slot presence only; warrants must be assessed separately",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "evidence_status": "matched_route_fixture_not_entry_verdict",
+    "directly_matched_fixture_ids": [],
+    "tests_observed_calling_listed_section_function": [
+      "atlas:test_sections.Operations.test_toulmin_slots_not_verdict"
+    ],
+    "source_registry_sha256": "f6270704684b2bad1966393589564efb96886f77038b2d80dba7cbd9eb37107b",
+    "source_module_sha256": "f88db6bee4b189b0af93a23b1f01cdea5d17639c725d4d6bf23672aede1ae178",
+    "source_candidate_map_sha256": "cc3cfca153467827f03759c92d86b6391e76dc343eb738d4c7022947c8e17aef",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-083",
+    "section": "7 Argumentation",
+    "system": "Toulmin Argument Model",
+    "best_url": "https://en.wikipedia.org/wiki/Stephen_Toulmin",
+    "source_type": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "copy_rights": "open",
+    "why_best": "Toulmin's six-part model is laid out on his page; no SEP entry for the model itself",
+    "backup_url": "https://plato.stanford.edu/entries/logic-informal/",
+    "backup_license": "Copyrighted, free to read",
+    "flag": "",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-083_toulmin-argument-model.md",
+    "md_copy_of": "best"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "8795465a90b8698c7c97d09d2555a98d4aa7227da8a1df6796fa864ffbf57750",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

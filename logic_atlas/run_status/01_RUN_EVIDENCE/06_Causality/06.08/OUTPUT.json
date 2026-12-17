@@ -1,0 +1,61 @@
+{
+  "atlas_id": "06.08",
+  "source_id": "TS-078",
+  "title": "Fault Tree Analysis",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [
+    {
+      "case_id": "ATLAS-06",
+      "run_mode": "bundled fixture",
+      "input": {
+        "section": 6,
+        "operation": "fault_tree",
+        "args": [
+          [
+            "and",
+            "surge",
+            [
+              "or",
+              "relay",
+              "breaker"
+            ]
+          ],
+          {
+            "surge": true,
+            "breaker": false,
+            "relay": true
+          }
+        ]
+      },
+      "output": {
+        "operation": "fault_tree",
+        "result": true,
+        "section": 6
+      },
+      "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+    }
+  ],
+  "linked_unit_tests": [
+    {
+      "id": "atlas:test_sections.Operations.test_paired_and_tree",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "06_Causality/operations.py",
+          "function": "<genexpr>"
+        },
+        {
+          "file": "06_Causality/operations.py",
+          "function": "fault_tree"
+        },
+        {
+          "file": "06_Causality/operations.py",
+          "function": "paired_potential_outcomes"
+        }
+      ]
+    }
+  ],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

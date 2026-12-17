@@ -1,0 +1,60 @@
+{
+  "atlas_id": "07.10",
+  "source_id": "TS-091",
+  "section": "07_Argumentation",
+  "title": "Argument Mapping",
+  "status": "02_ROUTE_NEEDS_TEST",
+  "code_routes": "07.02; 07.03",
+  "fixture_ids": "",
+  "test_ids": "",
+  "scope_guard": "structured and graph primitives only; no semantic extraction",
+  "job": "02_ROUTE_NEEDS_TEST/07_Argumentation/07.10",
+  "source_url": "https://en.wikipedia.org/wiki/Argument_map",
+  "next_step": "Add entry-specific positive and negative fixtures, run them, and attach exact inputs and results.",
+  "source_record": {
+    "atlas_record": {
+      "id": "07.10",
+      "folder": "07_Argumentation",
+      "entry": "Argument Mapping",
+      "input_description": "Visual decomposition of reasoning",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "07.02",
+        "07.03"
+      ],
+      "guard": "structured and graph primitives only; no semantic extraction",
+      "github_map": "07_Argumentation/GITHUB.md",
+      "evidence_status": "scoped_route_no_matched_fixture",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [],
+      "source_registry_sha256": "f6270704684b2bad1966393589564efb96886f77038b2d80dba7cbd9eb37107b",
+      "source_module_sha256": "f88db6bee4b189b0af93a23b1f01cdea5d17639c725d4d6bf23672aede1ae178",
+      "source_candidate_map_sha256": "cc3cfca153467827f03759c92d86b6391e76dc343eb738d4c7022947c8e17aef",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-091",
+      "section": "7 Argumentation",
+      "system": "Argument Mapping",
+      "best_url": "https://en.wikipedia.org/wiki/Argument_map",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "copy_rights": "open",
+      "why_best": "Only general reference",
+      "backup_url": "https://plato.stanford.edu/entries/logic-informal/",
+      "backup_license": "Copyrighted, free to read",
+      "flag": "A visual technique",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-091_argument-mapping.md",
+      "md_copy_of": "best"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "4b428440cb7492de21e4d78c91569fd1a7f709a36732e9a0eec72896f4b132cd",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/07_Argumentation/entries/07.10.json",
+  "original_metadata_sha256": "ebc572c0a68d500a5fe35d5583f29f11bb8f3bc11d4341043010787d7a30ee19",
+  "original_output_status": "scoped_route_no_matched_fixture",
+  "original_output_sha256": "aad600d572cbb8084ea4347a9de8c30219cbfd3648d2ceb6bb10d00b4da5226f"
+}

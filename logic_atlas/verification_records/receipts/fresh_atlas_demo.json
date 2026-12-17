@@ -1,0 +1,127 @@
+[
+  {
+    "operation": "stable_models",
+    "result": [
+      [
+        "bird",
+        "exception"
+      ]
+    ],
+    "section": 1
+  },
+  {
+    "operation": "revise_ranked_models",
+    "result": {
+      "prior_models": [
+        "old"
+      ],
+      "revised_models": [
+        "near"
+      ],
+      "status": "revised_under_fixed_preorder"
+    },
+    "section": 2
+  },
+  {
+    "operation": "explaining_candidates",
+    "result": [
+      "A",
+      "B"
+    ],
+    "section": 3
+  },
+  {
+    "operation": "test_prediction",
+    "result": {
+      "absolute_error": 1,
+      "auxiliaries_checked_attested": false,
+      "scope": "entire_tested_specification",
+      "within_stated_tolerance": false
+    },
+    "section": 4
+  },
+  {
+    "operation": "reachability",
+    "result": {
+      "path": [
+        "s0",
+        "s1",
+        "bad"
+      ],
+      "status": "counterexample"
+    },
+    "section": 5
+  },
+  {
+    "operation": "fault_tree",
+    "result": true,
+    "section": 6
+  },
+  {
+    "operation": "extensions",
+    "result": {
+      "has_stable_extension": true,
+      "preferred": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "stable": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    "section": 7
+  },
+  {
+    "operation": "supported_closure",
+    "result": {
+      "active_reasons": {
+        "B": [],
+        "C": [
+          [
+            "B"
+          ]
+        ]
+      },
+      "supported": [
+        "B",
+        "C"
+      ]
+    },
+    "section": 8
+  },
+  {
+    "operation": "scalar_dynamics",
+    "result": {
+      "asymptotic_contraction": true,
+      "trace": [
+        0,
+        1.0,
+        1.5,
+        1.75
+      ]
+    },
+    "section": 9
+  },
+  {
+    "operation": "expected_utilities",
+    "result": {
+      "A": 2.0,
+      "B": 3.0
+    },
+    "section": 10
+  },
+  {
+    "operation": "brier_score",
+    "result": 0.039999999999999994,
+    "section": 11
+  }
+]

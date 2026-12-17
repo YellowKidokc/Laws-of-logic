@@ -1,0 +1,39 @@
+{
+  "atlas_record": {
+    "id": "03.05",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "First-Principles Reasoning",
+    "input_description": "Decomposition into fundamental assumptions",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "make premises explicit; independently motivate the stopping point",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+    "evidence_status": "mapped_not_implemented",
+    "directly_matched_fixture_ids": [],
+    "tests_observed_calling_listed_section_function": [],
+    "source_registry_sha256": "eff78bd2b1ee35bfc5d0cea1fcbdc11ae4664dcab7db40fe7693bcd2bcc01b5f",
+    "source_module_sha256": "13258ca6cdd12cbcf9890ac018e0607bf389e1025eeb6db6a71042a487d1db87",
+    "source_candidate_map_sha256": "25d62c53c6bbb2cd9cb76a285950ec23f3b949d5b193fc321468bd650c0bfdce",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-033",
+    "section": "3 Methods of reasoning",
+    "system": "First-Principles Reasoning",
+    "best_url": "https://en.wikipedia.org/wiki/First_principle",
+    "source_type": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "copy_rights": "open",
+    "why_best": "No scholarly entry for the reasoning method; Wikipedia covers philosophy, math and physics senses",
+    "backup_url": "https://en.wikipedia.org/wiki/Axiomatic_system",
+    "backup_license": "CC BY-SA 4.0",
+    "flag": "A technique/heuristic rather than a system",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-033_first-principles-reasoning.md",
+    "md_copy_of": "best"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "53e0b8e90332d7c2af3b2dfe0b125fe8cb06a41240b35f7c34b94c0cd2303c49",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

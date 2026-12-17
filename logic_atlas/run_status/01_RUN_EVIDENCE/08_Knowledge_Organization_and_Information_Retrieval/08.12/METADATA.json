@@ -1,0 +1,63 @@
+{
+  "atlas_id": "08.12",
+  "source_id": "TS-106",
+  "section": "08_Knowledge_Organization_and_Information_Retrieval",
+  "title": "Truth Maintenance Systems",
+  "status": "01_RUN_EVIDENCE",
+  "code_routes": "supported_closure",
+  "fixture_ids": "ATLAS-08",
+  "test_ids": "atlas:test_sections.Operations.test_tms_alt_reasons_and_cycles",
+  "scope_guard": "positive rule support and withdrawal; narrower than full JTMS/ATMS",
+  "job": "01_RUN_EVIDENCE/08_Knowledge_Organization_and_Information_Retrieval/08.12",
+  "source_url": "https://en.wikipedia.org/wiki/Reason_maintenance",
+  "next_step": "Add a dedicated test if the claim goes beyond the recorded scope.",
+  "source_record": {
+    "atlas_record": {
+      "id": "08.12",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Truth Maintenance Systems",
+      "input_description": "Tracking dependencies and revising conclusions",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "supported_closure"
+      ],
+      "guard": "positive rule support and withdrawal; narrower than full JTMS/ATMS",
+      "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+      "evidence_status": "matched_route_fixture_not_entry_verdict",
+      "directly_matched_fixture_ids": [
+        "ATLAS-08"
+      ],
+      "tests_observed_calling_listed_section_function": [
+        "atlas:test_sections.Operations.test_tms_alt_reasons_and_cycles"
+      ],
+      "source_registry_sha256": "0a88f5d3a29ece2f052ec4774823875c501aec6307c67eeec650b899d63d8d47",
+      "source_module_sha256": "3a2a678a2292c459a87f1c95173ceca111520b7ddaee548627acf3d9f83b2f7d",
+      "source_candidate_map_sha256": "670f4a9cd894aa28a53dfa1b6833347b6d19914c7c99d9e6ae2cdc78e4c6afeb",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-106",
+      "section": "8 Knowledge organization",
+      "system": "Truth Maintenance Systems",
+      "best_url": "https://en.wikipedia.org/wiki/Reason_maintenance",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "copy_rights": "open",
+      "why_best": "Covers JTMS and ATMS; Doyle 1979 is the original",
+      "backup_url": "https://en.wikipedia.org/wiki/Belief_revision",
+      "backup_license": "CC BY-SA 4.0",
+      "flag": "",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-106_truth-maintenance-systems.md",
+      "md_copy_of": "best"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "fb714acc279a58b3dbfce1d176132f95cb3784ef66729abfa0c3dd4e8bb05348",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/08_Knowledge_Organization_and_Information_Retrieval/entries/08.12.json",
+  "original_metadata_sha256": "71cb7c91cd7efecc5cb279092fa885f263d91a30903fabb4a92aef872025ba56",
+  "original_output_status": "matched_route_fixture_not_entry_verdict",
+  "original_output_sha256": "9ef86b2f76eedee0097f9f1c15bceed2e04f1899fb20dd48eb019d31e12ae001"
+}

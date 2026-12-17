@@ -1,0 +1,22 @@
+{
+  "atlas_id": "07.02",
+  "source_id": "TS-083",
+  "title": "Toulmin Argument Model",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [],
+  "linked_unit_tests": [
+    {
+      "id": "atlas:test_sections.Operations.test_toulmin_slots_not_verdict",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "07_Argumentation/operations.py",
+          "function": "toulmin_slots"
+        }
+      ]
+    }
+  ],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

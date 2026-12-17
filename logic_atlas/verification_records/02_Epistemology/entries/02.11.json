@@ -1,0 +1,24 @@
+{
+  "id": "02.11",
+  "folder": "02_Epistemology",
+  "entry": "Belief Revision Theory (AGM)",
+  "input_description": "Rational modification of existing beliefs",
+  "status": "scoped_python_or_shared_primitive",
+  "code_routes": [
+    "revise_ranked_models"
+  ],
+  "guard": "fixed total preorder over finite models; no arbitrary or iterated AGM claim",
+  "github_map": "02_Epistemology/GITHUB.md",
+  "evidence_status": "matched_route_fixture_not_entry_verdict",
+  "directly_matched_fixture_ids": [
+    "ATLAS-02"
+  ],
+  "tests_observed_calling_listed_section_function": [
+    "atlas:test_sections.Operations.test_ranked_revision"
+  ],
+  "source_registry_sha256": "043e8770e9310b95625ae143d08427da083906d874b8dccb4cf9e014273c9712",
+  "source_module_sha256": "7d2b623f87ea85ae54af33d2d6e06dc36e5d0aa50f8057bd4117d06733457cda",
+  "source_candidate_map_sha256": "dca6fbd63a6c06388d5a1159ca274dcd3b1319b13812e50fce0eb1adcb673540",
+  "empirical_or_unrestricted_claim_verified": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

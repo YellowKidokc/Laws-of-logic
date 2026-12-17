@@ -1,0 +1,41 @@
+{
+  "atlas_record": {
+    "id": "11.04",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Statistical Outlier Analysis",
+    "input_description": "Identification of unusual observations",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "11.03"
+    ],
+    "guard": "shared robust diagnostic; judgment not automatic",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+    "evidence_status": "scoped_route_no_matched_fixture",
+    "directly_matched_fixture_ids": [],
+    "tests_observed_calling_listed_section_function": [],
+    "source_registry_sha256": "bf74cdc059278fe5333e606f1877e1a9bace05502d31cc69d2c9183fe054a2be",
+    "source_module_sha256": "7c1058eb8083111c42fa6f61d4d3181b0b31ee69e45972cf8446d5c561ac29e8",
+    "source_candidate_map_sha256": "73c4e13d6b0b6a3ad64ae1e433d41298ad6b616adcdeaf11b8444bcdd5433c6f",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-138",
+    "section": "11 Error detection",
+    "system": "Statistical Outlier Analysis",
+    "best_url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm",
+    "source_type": "Official handbook",
+    "license": "Public domain (US government work)",
+    "copy_rights": "open",
+    "why_best": "NIST/SEMATECH e-Handbook of Statistical Methods, US government work, public domain",
+    "backup_url": "https://en.wikipedia.org/wiki/Outlier",
+    "backup_license": "CC BY-SA 4.0",
+    "flag": "Duplicates Anomaly Detection in part",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-138_statistical-outlier-analysis.md",
+    "md_copy_of": "best"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "f9a03510162ef47af0b83ee7d76c7473c1ef83ba959ff1da16baa8f028956b6b",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

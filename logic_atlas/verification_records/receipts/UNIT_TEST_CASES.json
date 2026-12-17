@@ -1,0 +1,1405 @@
+[
+  {
+    "id": "atlas:test_catalog.Catalog.test_catalog_rows_and_operation_routes",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/operations.py",
+        "function": "<module>"
+      },
+      {
+        "file": "02_Epistemology/operations.py",
+        "function": "<module>"
+      },
+      {
+        "file": "03_Methods_of_Reasoning/operations.py",
+        "function": "<module>"
+      },
+      {
+        "file": "04_Scientific_Methodology/operations.py",
+        "function": "<module>"
+      },
+      {
+        "file": "05_Mathematical_and_Formal_Verification/operations.py",
+        "function": "<module>"
+      },
+      {
+        "file": "06_Causality/operations.py",
+        "function": "<module>"
+      },
+      {
+        "file": "07_Argumentation/operations.py",
+        "function": "<module>"
+      },
+      {
+        "file": "08_Knowledge_Organization_and_Information_Retrieval/operations.py",
+        "function": "<module>"
+      },
+      {
+        "file": "09_Systems_Thinking/operations.py",
+        "function": "<module>"
+      },
+      {
+        "file": "10_Decision_Making_and_Uncertainty/operations.py",
+        "function": "<module>"
+      },
+      {
+        "file": "11_Error_Detection_and_Intellectual_Integrity/operations.py",
+        "function": "<module>"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_catalog.Catalog.test_packaged_json_entrypoint_and_refusal",
+    "outcome": "PASS",
+    "calls": []
+  },
+  {
+    "id": "atlas:test_catalog.Catalog.test_semantic_dedup_respects_context",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/operations.py",
+        "function": "classical_equivalent"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<module>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "FiniteModel"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_bool_connective"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_classical"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "atoms"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "classical_entails"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_argument_extensions",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "07_Argumentation/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "07_Argumentation/operations.py",
+        "function": "extensions"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_bayes",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "02_Epistemology/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "02_Epistemology/operations.py",
+        "function": "conditional_probability"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_bm25_order",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "08_Knowledge_Organization_and_Information_Retrieval/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "08_Knowledge_Organization_and_Information_Retrieval/operations.py",
+        "function": "<lambda>"
+      },
+      {
+        "file": "08_Knowledge_Organization_and_Information_Retrieval/operations.py",
+        "function": "bm25"
+      },
+      {
+        "file": "08_Knowledge_Organization_and_Information_Retrieval/operations.py",
+        "function": "score"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_components",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "09_Systems_Thinking/operations.py",
+        "function": "weak_components"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_constraint_enumeration",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "03_Methods_of_Reasoning/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "03_Methods_of_Reasoning/operations.py",
+        "function": "finite_constraints"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_covers_not_best",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "03_Methods_of_Reasoning/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "03_Methods_of_Reasoning/operations.py",
+        "function": "explaining_candidates"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_cycle_rejected",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "06_Causality/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "06_Causality/operations.py",
+        "function": "topological_order"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_decision_criteria",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "10_Decision_Making_and_Uncertainty/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "10_Decision_Making_and_Uncertainty/operations.py",
+        "function": "_probs"
+      },
+      {
+        "file": "10_Decision_Making_and_Uncertainty/operations.py",
+        "function": "_table"
+      },
+      {
+        "file": "10_Decision_Making_and_Uncertainty/operations.py",
+        "function": "evpi"
+      },
+      {
+        "file": "10_Decision_Making_and_Uncertainty/operations.py",
+        "function": "expected_utilities"
+      },
+      {
+        "file": "10_Decision_Making_and_Uncertainty/operations.py",
+        "function": "minimax_losses"
+      },
+      {
+        "file": "10_Decision_Making_and_Uncertainty/operations.py",
+        "function": "pareto_front"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_defeasible_stable_models",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/operations.py",
+        "function": "stable_models"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_diagnostic_no_default_truth",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "11_Error_Detection_and_Intellectual_Integrity/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "11_Error_Detection_and_Intellectual_Integrity/operations.py",
+        "function": "brier_score"
+      },
+      {
+        "file": "11_Error_Detection_and_Intellectual_Integrity/operations.py",
+        "function": "independent_uncertainty"
+      },
+      {
+        "file": "11_Error_Detection_and_Intellectual_Integrity/operations.py",
+        "function": "robust_z"
+      },
+      {
+        "file": "11_Error_Detection_and_Intellectual_Integrity/operations.py",
+        "function": "signal_detection"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_dynamics",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "09_Systems_Thinking/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "09_Systems_Thinking/operations.py",
+        "function": "scalar_dynamics"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_entropy_and_sets",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "05_Mathematical_and_Formal_Verification/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "05_Mathematical_and_Formal_Verification/operations.py",
+        "function": "entropy"
+      },
+      {
+        "file": "05_Mathematical_and_Formal_Verification/operations.py",
+        "function": "powerset"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_fixed_meta",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "04_Scientific_Methodology/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "04_Scientific_Methodology/operations.py",
+        "function": "fixed_effect_meta"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_fuzzy",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/operations.py",
+        "function": "fuzzy_zadeh"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_hash_change",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "11_Error_Detection_and_Intellectual_Integrity/operations.py",
+        "function": "checksum_matches"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_hoare_partial_not_termination",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "05_Mathematical_and_Formal_Verification/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "05_Mathematical_and_Formal_Verification/operations.py",
+        "function": "finite_hoare"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_intervention_breaks_incoming_equation_not_ancestors",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "06_Causality/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "06_Causality/operations.py",
+        "function": "evaluate_scm"
+      },
+      {
+        "file": "06_Causality/operations.py",
+        "function": "topological_order"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_mean_difference",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "04_Scientific_Methodology/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "04_Scientific_Methodology/operations.py",
+        "function": "difference_in_group_means"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_modal_frame_conditions",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/operations.py",
+        "function": "check_frame"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_monte_carlo_seed",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "10_Decision_Making_and_Uncertainty/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "10_Decision_Making_and_Uncertainty/operations.py",
+        "function": "_probs"
+      },
+      {
+        "file": "10_Decision_Making_and_Uncertainty/operations.py",
+        "function": "discrete_monte_carlo"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_nash",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "09_Systems_Thinking/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "09_Systems_Thinking/operations.py",
+        "function": "pure_nash"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_nearest_cases",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "03_Methods_of_Reasoning/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "03_Methods_of_Reasoning/operations.py",
+        "function": "nearest_cases"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_paired_and_tree",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "06_Causality/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "06_Causality/operations.py",
+        "function": "fault_tree"
+      },
+      {
+        "file": "06_Causality/operations.py",
+        "function": "paired_potential_outcomes"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_prediction_scope",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "04_Scientific_Methodology/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "04_Scientific_Methodology/operations.py",
+        "function": "test_prediction"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_ranked_revision",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "02_Epistemology/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "02_Epistemology/operations.py",
+        "function": "revise_ranked_models"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_scenario_robustness",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "04_Scientific_Methodology/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "04_Scientific_Methodology/operations.py",
+        "function": "robustness_envelope"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_shortest_counterexample",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "05_Mathematical_and_Formal_Verification/operations.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "05_Mathematical_and_Formal_Verification/operations.py",
+        "function": "reachability"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_taxonomy_cycle",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "08_Knowledge_Organization_and_Information_Retrieval/operations.py",
+        "function": "taxonomy_ancestors"
+      },
+      {
+        "file": "08_Knowledge_Organization_and_Information_Retrieval/operations.py",
+        "function": "visit"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_tms_alt_reasons_and_cycles",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "08_Knowledge_Organization_and_Information_Retrieval/operations.py",
+        "function": "supported_closure"
+      }
+    ]
+  },
+  {
+    "id": "atlas:test_sections.Operations.test_toulmin_slots_not_verdict",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "07_Argumentation/operations.py",
+        "function": "toulmin_slots"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Alternatives.test_box_diamond_dead_end",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "at"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "atoms"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "modal_truth"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_box_diamond_dead_end"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Alternatives.test_contradiction_does_not_explode_fde",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_fde"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "atoms"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "fde_entails"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "<lambda>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_contradiction_does_not_explode_fde"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Alternatives.test_fde_invalid_classical_conditional",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "atoms"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "fde_entails"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_fde_invalid_classical_conditional"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Alternatives.test_fde_neither_is_not_false_only",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_fde"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "atoms"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "fde_truth"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "<lambda>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_fde_neither_is_not_false_only"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Alternatives.test_intuitionistic_lem_not_forced_at_root",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_bool_connective"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "at"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "atoms"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "intuitionistic_truth"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "<lambda>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_intuitionistic_lem_not_forced_at_root"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Alternatives.test_intuitionistic_nonmonotone_model_rejected",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "atoms"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "intuitionistic_truth"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_intuitionistic_nonmonotone_model_rejected"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Alternatives.test_temporal_terminal_rules",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "evaluate"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "required"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "temporal_truth"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_temporal_terminal_rules"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Alternatives.test_temporal_until_right_now_even_without_left",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "evaluate"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "required"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "temporal_truth"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_temporal_until_right_now_even_without_left"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Classical.test_affirming_consequent",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_bool_connective"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_classical"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "atoms"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "classical_entails"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_affirming_consequent"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Classical.test_atom_limit",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "atoms"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "classical_entails"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_atom_limit"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Classical.test_bad_formula_not_ignored",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "atoms"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "classical_entails"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "<lambda>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_bad_formula_not_ignored"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Classical.test_modus_ponens",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_bool_connective"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_classical"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "atoms"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "classical_entails"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_modus_ponens"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Classical.test_no_unassigned_defaults",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "atoms"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "classical_truth"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_no_unassigned_defaults"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Classical.test_two_laws",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_bool_connective"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_classical"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "atoms"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "classical_entails"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "<lambda>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_two_laws"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Classical.test_vacuity_visible",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_bool_connective"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_classical"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "atoms"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "classical_entails"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "<lambda>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_vacuity_visible"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.EntryPoint.test_full_cli_demo",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_full_cli_demo"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Methods.test_ds_bad_mass",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_ds_bad_mass"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Methods.test_ds_exact_bounds",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_ds_exact_bounds"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Methods.test_ds_requires_distinctness_and_surfaces_conflict",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_ds_requires_distinctness_and_surfaces_conflict"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Methods.test_ds_total_conflict",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_ds_total_conflict"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Methods.test_dung_defense_trace",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_dung_defense_trace"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Methods.test_dung_loop_or_mutual_attack",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_dung_loop_or_mutual_attack"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Methods.test_dung_unknown_nodes",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_dung_unknown_nodes"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Methods.test_fca_closure_laws",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_fca_closure_laws"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Methods.test_fca_empty_extent_closes_to_all_attributes",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_fca_empty_extent_closes_to_all_attributes"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Predicate.test_bad_relation_arity_rejected",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_validate_fol"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "finite_truth"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "validate"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_bad_relation_arity_rejected"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Predicate.test_constants_may_corefer",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_fol"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_term"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_validate_fol"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "finite_truth"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "validate"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_constants_may_corefer"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Predicate.test_empty_domain_rejected",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "finite_truth"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "validate"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_empty_domain_rejected"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Predicate.test_open_formula_rejected",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_term"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_validate_fol"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "finite_truth"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "validate"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_open_formula_rejected"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Predicate.test_quantifiers",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_fol"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_term"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_validate_fol"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "finite_truth"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "validate"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_quantifiers"
+      }
+    ]
+  },
+  {
+    "id": "reference:test_atlas.Predicate.test_reflexivity",
+    "outcome": "PASS",
+    "calls": [
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "<genexpr>"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_fol"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_term"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "_validate_fol"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "finite_truth"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "form"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "name"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/atlas_logic.py",
+        "function": "validate"
+      },
+      {
+        "file": "01_Foundational_Logic/reference/test_atlas.py",
+        "function": "test_reflexivity"
+      }
+    ]
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "atlas_id": "10.02",
+  "source_id": "TS-124",
+  "section": "10_Decision_Making_and_Uncertainty",
+  "title": "Expected Utility Theory",
+  "status": "02_ROUTE_NEEDS_TEST",
+  "code_routes": "10.01",
+  "fixture_ids": "",
+  "test_ids": "",
+  "scope_guard": "shared expected utility operation; normative commitments differ",
+  "job": "02_ROUTE_NEEDS_TEST/10_Decision_Making_and_Uncertainty/10.02",
+  "source_url": "https://plato.stanford.edu/entries/rationality-normative-utility/",
+  "next_step": "Add entry-specific positive and negative fixtures, run them, and attach exact inputs and results.",
+  "source_record": {
+    "atlas_record": {
+      "id": "10.02",
+      "folder": "10_Decision_Making_and_Uncertainty",
+      "entry": "Expected Utility Theory",
+      "input_description": "Comparing probable outcomes",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "10.01"
+      ],
+      "guard": "shared expected utility operation; normative commitments differ",
+      "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+      "evidence_status": "scoped_route_no_matched_fixture",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [],
+      "source_registry_sha256": "9c01a94fbb09d5cbe0112eaa04bb5d60365b7d5e06387074ebb33b12c877c921",
+      "source_module_sha256": "727e8ceedf910ee77d930006f8dcea4313e7d5e1adb8f5e27dd59f752ba2a5f9",
+      "source_candidate_map_sha256": "f5b4468bea5df6a6250be1ca26f1e10a8336da35c968a8f3ba08945eac1861e6",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-124",
+      "section": "10 Decision-making",
+      "system": "Expected Utility Theory",
+      "best_url": "https://plato.stanford.edu/entries/rationality-normative-utility/",
+      "source_type": "SEP",
+      "license": "Copyrighted, free to read",
+      "copy_rights": "link only",
+      "why_best": "SEP 'Normative Theories of Rational Choice: Expected Utility' states the vNM axioms",
+      "backup_url": "https://en.wikipedia.org/wiki/Expected_utility_hypothesis",
+      "backup_license": "CC BY-SA 4.0",
+      "flag": "",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-124_expected-utility-theory.md",
+      "md_copy_of": "backup"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "e6fd33b609aa46374fcf8d18a468cd5d140fd30e392f94ced3b7b8a59cb57c5a",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/10_Decision_Making_and_Uncertainty/entries/10.02.json",
+  "original_metadata_sha256": "448e481a17d2139534f2ad2fa6bbcd86e43b38dc2729881b7762a3072bb03abe",
+  "original_output_status": "scoped_route_no_matched_fixture",
+  "original_output_sha256": "cb96dd2e0be6d72c581a61f75aaeddb371fe0b1f438859889af438c72c927617"
+}

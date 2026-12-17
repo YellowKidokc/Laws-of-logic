@@ -1,0 +1,22 @@
+{
+  "atlas_id": "11.11",
+  "source_id": "TS-145",
+  "title": "Data Provenance",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [],
+  "linked_unit_tests": [
+    {
+      "id": "atlas:test_sections.Operations.test_hash_change",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "11_Error_Detection_and_Intellectual_Integrity/operations.py",
+          "function": "checksum_matches"
+        }
+      ]
+    }
+  ],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "07.09",
+  "folder": "07_Argumentation",
+  "entry": "Informal Logic",
+  "input_description": "Evaluation of ordinary-language arguments",
+  "status": "mapped_not_implemented",
+  "code_routes": [],
+  "guard": "record pragmatic context and presuppositions; keep semantic evaluation separate",
+  "github_map": "07_Argumentation/GITHUB.md",
+  "evidence_status": "mapped_not_implemented",
+  "directly_matched_fixture_ids": [],
+  "tests_observed_calling_listed_section_function": [],
+  "source_registry_sha256": "f6270704684b2bad1966393589564efb96886f77038b2d80dba7cbd9eb37107b",
+  "source_module_sha256": "f88db6bee4b189b0af93a23b1f01cdea5d17639c725d4d6bf23672aede1ae178",
+  "source_candidate_map_sha256": "cc3cfca153467827f03759c92d86b6391e76dc343eb738d4c7022947c8e17aef",
+  "empirical_or_unrestricted_claim_verified": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

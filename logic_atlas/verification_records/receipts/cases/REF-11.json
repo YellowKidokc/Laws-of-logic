@@ -1,0 +1,45 @@
+{
+  "case_id": "REF-11",
+  "run_mode": "bundled formal fixture",
+  "input": {
+    "id": "FCA-closure",
+    "mode": "fca",
+    "attributes": [
+      "citation",
+      "quote",
+      "page"
+    ],
+    "objects": {
+      "card-A": [
+        "citation",
+        "quote"
+      ],
+      "card-B": [
+        "citation"
+      ],
+      "card-C": [
+        "citation",
+        "quote",
+        "page"
+      ]
+    },
+    "seed": [
+      "quote"
+    ]
+  },
+  "output": {
+    "id": "FCA-closure",
+    "mode": "fca",
+    "result": {
+      "closed_intent": [
+        "citation",
+        "quote"
+      ],
+      "extent": [
+        "card-A",
+        "card-C"
+      ]
+    }
+  },
+  "receipt": "matched frozen output; a returned countermodel may be the correct result"
+}

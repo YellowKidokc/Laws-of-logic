@@ -1,0 +1,44 @@
+{
+  "atlas_id": "06.03",
+  "source_id": "TS-073",
+  "title": "Directed Acyclic Graphs",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [],
+  "linked_unit_tests": [
+    {
+      "id": "atlas:test_sections.Operations.test_cycle_rejected",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "06_Causality/operations.py",
+          "function": "<genexpr>"
+        },
+        {
+          "file": "06_Causality/operations.py",
+          "function": "topological_order"
+        }
+      ]
+    },
+    {
+      "id": "atlas:test_sections.Operations.test_intervention_breaks_incoming_equation_not_ancestors",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "06_Causality/operations.py",
+          "function": "<genexpr>"
+        },
+        {
+          "file": "06_Causality/operations.py",
+          "function": "evaluate_scm"
+        },
+        {
+          "file": "06_Causality/operations.py",
+          "function": "topological_order"
+        }
+      ]
+    }
+  ],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

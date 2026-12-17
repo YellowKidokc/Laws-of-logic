@@ -1,0 +1,30 @@
+{
+  "atlas_id": "05.07",
+  "source_id": "TS-063",
+  "title": "Information Theory",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [],
+  "linked_unit_tests": [
+    {
+      "id": "atlas:test_sections.Operations.test_entropy_and_sets",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "05_Mathematical_and_Formal_Verification/operations.py",
+          "function": "<genexpr>"
+        },
+        {
+          "file": "05_Mathematical_and_Formal_Verification/operations.py",
+          "function": "entropy"
+        },
+        {
+          "file": "05_Mathematical_and_Formal_Verification/operations.py",
+          "function": "powerset"
+        }
+      ]
+    }
+  ],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

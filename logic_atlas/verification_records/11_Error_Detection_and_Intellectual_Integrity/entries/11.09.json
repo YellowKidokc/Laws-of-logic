@@ -1,0 +1,24 @@
+{
+  "id": "11.09",
+  "folder": "11_Error_Detection_and_Intellectual_Integrity",
+  "entry": "Calibration Theory",
+  "input_description": "Comparing confidence against actual accuracy",
+  "status": "scoped_python_or_shared_primitive",
+  "code_routes": [
+    "brier_score"
+  ],
+  "guard": "probabilistic score, not a pure calibration measure",
+  "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+  "evidence_status": "matched_route_fixture_not_entry_verdict",
+  "directly_matched_fixture_ids": [
+    "ATLAS-11"
+  ],
+  "tests_observed_calling_listed_section_function": [
+    "atlas:test_sections.Operations.test_diagnostic_no_default_truth"
+  ],
+  "source_registry_sha256": "bf74cdc059278fe5333e606f1877e1a9bace05502d31cc69d2c9183fe054a2be",
+  "source_module_sha256": "7c1058eb8083111c42fa6f61d4d3181b0b31ee69e45972cf8446d5c561ac29e8",
+  "source_candidate_map_sha256": "73c4e13d6b0b6a3ad64ae1e433d41298ad6b616adcdeaf11b8444bcdd5433c6f",
+  "empirical_or_unrestricted_claim_verified": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

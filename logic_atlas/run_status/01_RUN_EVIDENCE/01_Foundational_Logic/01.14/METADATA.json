@@ -1,0 +1,63 @@
+{
+  "atlas_id": "01.14",
+  "source_id": "TS-014",
+  "section": "01_Foundational_Logic",
+  "title": "Nonmonotonic Logic",
+  "status": "01_RUN_EVIDENCE",
+  "code_routes": "stable_models",
+  "fixture_ids": "ATLAS-01",
+  "test_ids": "atlas:test_sections.Operations.test_defeasible_stable_models",
+  "scope_guard": "small normal ground programs, not all nonmonotonic logics",
+  "job": "01_RUN_EVIDENCE/01_Foundational_Logic/01.14",
+  "source_url": "https://plato.stanford.edu/entries/logic-nonmonotonic/",
+  "next_step": "Add a dedicated test if the claim goes beyond the recorded scope.",
+  "source_record": {
+    "atlas_record": {
+      "id": "01.14",
+      "folder": "01_Foundational_Logic",
+      "entry": "Nonmonotonic Logic",
+      "input_description": "Conclusions that can change with new information",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "stable_models"
+      ],
+      "guard": "small normal ground programs, not all nonmonotonic logics",
+      "github_map": "01_Foundational_Logic/GITHUB.md",
+      "evidence_status": "matched_route_fixture_not_entry_verdict",
+      "directly_matched_fixture_ids": [
+        "ATLAS-01"
+      ],
+      "tests_observed_calling_listed_section_function": [
+        "atlas:test_sections.Operations.test_defeasible_stable_models"
+      ],
+      "source_registry_sha256": "404e5a31e77fadeafed3bd9ebc8717b85cea4299e161197e0a3d969f32428ce9",
+      "source_module_sha256": "fae8b9f42437c9e55acf48aa774946bef6c999dd196002734d9e1a0a4a5a4bb7",
+      "source_candidate_map_sha256": "372d3324b18b1565801740a86e70827fe08366c6630dd5c7336a913a3f94e809",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-014",
+      "section": "1 Foundational logic",
+      "system": "Nonmonotonic Logic",
+      "best_url": "https://plato.stanford.edu/entries/logic-nonmonotonic/",
+      "source_type": "SEP",
+      "license": "Copyrighted, free to read",
+      "copy_rights": "link only",
+      "why_best": "Default logic, circumscription and preferential consequence stated formally",
+      "backup_url": "https://en.wikipedia.org/wiki/Non-monotonic_logic",
+      "backup_license": "CC BY-SA 4.0",
+      "flag": "Overlaps Defeasible Reasoning (section 3)",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-014_nonmonotonic-logic.md",
+      "md_copy_of": "backup"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "734e8466e48f4a13d4c265874f4d95caf9a204a6ea6eb5fe0cad3ac0a747d3b2",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/01_Foundational_Logic/entries/01.14.json",
+  "original_metadata_sha256": "79e39d1db1b505e502ff55ea15f2cb15ad8e9255c80dfe61e0eb1f3734abcbc8",
+  "original_output_status": "matched_route_fixture_not_entry_verdict",
+  "original_output_sha256": "b9d67a67d663e8b0904cca1e0ea8ebcd9acff52bfe952f0de1c450b31ed50819"
+}

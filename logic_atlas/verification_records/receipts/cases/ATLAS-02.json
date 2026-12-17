@@ -1,0 +1,33 @@
+{
+  "case_id": "ATLAS-02",
+  "run_mode": "bundled fixture",
+  "input": {
+    "section": 2,
+    "operation": "revise_ranked_models",
+    "args": [
+      {
+        "old": 0,
+        "near": 1,
+        "far": 2
+      },
+      [
+        "near",
+        "far"
+      ]
+    ]
+  },
+  "output": {
+    "operation": "revise_ranked_models",
+    "result": {
+      "prior_models": [
+        "old"
+      ],
+      "revised_models": [
+        "near"
+      ],
+      "status": "revised_under_fixed_preorder"
+    },
+    "section": 2
+  },
+  "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+}

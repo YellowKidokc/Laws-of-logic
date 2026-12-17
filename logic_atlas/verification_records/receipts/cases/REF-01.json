@@ -1,0 +1,34 @@
+{
+  "case_id": "REF-01",
+  "run_mode": "bundled formal fixture",
+  "input": {
+    "id": "LEM-classical",
+    "mode": "classical",
+    "premises": [],
+    "conclusion": [
+      "or",
+      [
+        "atom",
+        "P"
+      ],
+      [
+        "not",
+        [
+          "atom",
+          "P"
+        ]
+      ]
+    ]
+  },
+  "output": {
+    "id": "LEM-classical",
+    "mode": "classical",
+    "result": {
+      "countermodel": null,
+      "entails": true,
+      "premises_satisfiable": true,
+      "status": "entails"
+    }
+  },
+  "receipt": "matched frozen output; a returned countermodel may be the correct result"
+}

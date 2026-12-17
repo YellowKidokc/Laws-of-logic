@@ -1,0 +1,26 @@
+{
+  "atlas_id": "09.08",
+  "source_id": "TS-117",
+  "title": "Game Theory",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [],
+  "linked_unit_tests": [
+    {
+      "id": "atlas:test_sections.Operations.test_nash",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "09_Systems_Thinking/operations.py",
+          "function": "<genexpr>"
+        },
+        {
+          "file": "09_Systems_Thinking/operations.py",
+          "function": "pure_nash"
+        }
+      ]
+    }
+  ],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

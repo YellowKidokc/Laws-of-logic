@@ -1,0 +1,39 @@
+{
+  "atlas_record": {
+    "id": "08.02",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Ontology",
+    "input_description": "Formal concepts and relationships",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define vocabulary and axioms, distinguish open- and closed-world semantics",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "evidence_status": "mapped_not_implemented",
+    "directly_matched_fixture_ids": [],
+    "tests_observed_calling_listed_section_function": [],
+    "source_registry_sha256": "0a88f5d3a29ece2f052ec4774823875c501aec6307c67eeec650b899d63d8d47",
+    "source_module_sha256": "3a2a678a2292c459a87f1c95173ceca111520b7ddaee548627acf3d9f83b2f7d",
+    "source_candidate_map_sha256": "670f4a9cd894aa28a53dfa1b6833347b6d19914c7c99d9e6ae2cdc78e4c6afeb",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-096",
+    "section": "8 Knowledge organization",
+    "system": "Ontology",
+    "best_url": "https://en.wikipedia.org/wiki/Ontology_(information_science)",
+    "source_type": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "copy_rights": "open",
+    "why_best": "The information-science sense (classes, relations, axioms)",
+    "backup_url": "https://plato.stanford.edu/entries/logic-ontology/",
+    "backup_license": "Copyrighted, free to read",
+    "flag": "",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-096_ontology.md",
+    "md_copy_of": "best"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "878b77f45d1eefdac3cdf27427a19a40fd6cf235448e93ca9ce0b05a715a2975",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

@@ -1,0 +1,49 @@
+{
+  "atlas_record": {
+    "id": "01.05",
+    "folder": "01_Foundational_Logic",
+    "entry": "Propositional Logic",
+    "input_description": "Relationships between propositions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:classical",
+      "classical_equivalent"
+    ],
+    "guard": "bounded truth-table entailment and countermodels",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "evidence_status": "matched_route_fixture_not_entry_verdict",
+    "directly_matched_fixture_ids": [
+      "REF-01",
+      "REF-02",
+      "REF-03",
+      "REF-04"
+    ],
+    "tests_observed_calling_listed_section_function": [
+      "atlas:test_catalog.Catalog.test_semantic_dedup_respects_context"
+    ],
+    "source_registry_sha256": "404e5a31e77fadeafed3bd9ebc8717b85cea4299e161197e0a3d969f32428ce9",
+    "source_module_sha256": "fae8b9f42437c9e55acf48aa774946bef6c999dd196002734d9e1a0a4a5a4bb7",
+    "source_candidate_map_sha256": "372d3324b18b1565801740a86e70827fe08366c6630dd5c7336a913a3f94e809",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-005",
+    "section": "1 Foundational logic",
+    "system": "Propositional Logic",
+    "best_url": "https://plato.stanford.edu/entries/logic-propositional/",
+    "source_type": "SEP",
+    "license": "Copyrighted, free to read",
+    "copy_rights": "link only",
+    "why_best": "Dedicated SEP entry with syntax, semantics and proof systems",
+    "backup_url": "https://en.wikipedia.org/wiki/Propositional_calculus",
+    "backup_license": "CC BY-SA 4.0",
+    "flag": "",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-005_propositional-logic.md",
+    "md_copy_of": "backup"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "2319a9c361cd277aad12cc597d6b975e9ad0c9a54dd3948b77ef528125c9f78e",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

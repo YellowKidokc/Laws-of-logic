@@ -1,0 +1,50 @@
+{
+  "atlas_id": "01.08",
+  "source_id": "TS-008",
+  "title": "Temporal Logic",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [
+    {
+      "case_id": "REF-13",
+      "run_mode": "bundled formal fixture",
+      "input": {
+        "id": "temporal-until",
+        "mode": "temporal",
+        "index": 0,
+        "trace": [
+          {
+            "P": true,
+            "Q": false
+          },
+          {
+            "P": false,
+            "Q": true
+          }
+        ],
+        "formula": [
+          "U",
+          [
+            "atom",
+            "P"
+          ],
+          [
+            "atom",
+            "Q"
+          ]
+        ]
+      },
+      "output": {
+        "id": "temporal-until",
+        "mode": "temporal",
+        "result": {
+          "true_at_index": true
+        }
+      },
+      "receipt": "matched frozen output; a returned countermodel may be the correct result"
+    }
+  ],
+  "linked_unit_tests": [],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

@@ -1,0 +1,61 @@
+{
+  "atlas_id": "03.11",
+  "source_id": "TS-039",
+  "section": "03_Methods_of_Reasoning",
+  "title": "Case-Based Reasoning",
+  "status": "01_RUN_EVIDENCE",
+  "code_routes": "nearest_cases",
+  "fixture_ids": "",
+  "test_ids": "atlas:test_sections.Operations.test_nearest_cases",
+  "scope_guard": "equal-weight Hamming distance over explicit complete features",
+  "job": "01_RUN_EVIDENCE/03_Methods_of_Reasoning/03.11",
+  "source_url": "https://en.wikipedia.org/wiki/Case-based_reasoning",
+  "next_step": "Add a dedicated test if the claim goes beyond the recorded scope.",
+  "source_record": {
+    "atlas_record": {
+      "id": "03.11",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Case-Based Reasoning",
+      "input_description": "Applying knowledge from previous cases",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "nearest_cases"
+      ],
+      "guard": "equal-weight Hamming distance over explicit complete features",
+      "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+      "evidence_status": "matched_route_fixture_not_entry_verdict",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [
+        "atlas:test_sections.Operations.test_nearest_cases"
+      ],
+      "source_registry_sha256": "eff78bd2b1ee35bfc5d0cea1fcbdc11ae4664dcab7db40fe7693bcd2bcc01b5f",
+      "source_module_sha256": "13258ca6cdd12cbcf9890ac018e0607bf389e1025eeb6db6a71042a487d1db87",
+      "source_candidate_map_sha256": "25d62c53c6bbb2cd9cb76a285950ec23f3b949d5b193fc321468bd650c0bfdce",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-039",
+      "section": "3 Methods of reasoning",
+      "system": "Case-Based Reasoning",
+      "best_url": "https://en.wikipedia.org/wiki/Case-based_reasoning",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "copy_rights": "open",
+      "why_best": "Gives the 4R cycle (retrieve, reuse, revise, retain); AI method, not in SEP",
+      "backup_url": "https://www.iiia.csic.es/~enric/papers/AICom.pdf",
+      "backup_license": "Check before copying",
+      "flag": "",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-039_case-based-reasoning.md",
+      "md_copy_of": "best"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "181292cb0704d8a99586c55646e106d81659ae1ec7e89dcae85f187d37733146",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/03_Methods_of_Reasoning/entries/03.11.json",
+  "original_metadata_sha256": "5c61fcc2e90de1ff6907748d83d24cbe429475ee9927bcb970b924cea858a01b",
+  "original_output_status": "matched_route_fixture_not_entry_verdict",
+  "original_output_sha256": "fac9aab8ef235ab081b967c7b9c1638f27a1c3de65ca936f80746f473a01f482"
+}

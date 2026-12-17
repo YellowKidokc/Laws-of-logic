@@ -1,0 +1,24 @@
+{
+  "case_id": "ATLAS-04",
+  "run_mode": "bundled fixture",
+  "input": {
+    "section": 4,
+    "operation": "test_prediction",
+    "args": [
+      10,
+      11,
+      0.5
+    ]
+  },
+  "output": {
+    "operation": "test_prediction",
+    "result": {
+      "absolute_error": 1,
+      "auxiliaries_checked_attested": false,
+      "scope": "entire_tested_specification",
+      "within_stated_tolerance": false
+    },
+    "section": 4
+  },
+  "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+}

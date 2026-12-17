@@ -1,0 +1,46 @@
+{
+  "case_id": "REF-12",
+  "run_mode": "bundled formal fixture",
+  "input": {
+    "id": "intuitionistic-LEM-countermodel",
+    "mode": "intuitionistic",
+    "world": "u",
+    "order": {
+      "u": [
+        "u",
+        "v"
+      ],
+      "v": [
+        "v"
+      ]
+    },
+    "forcing": {
+      "u": [],
+      "v": [
+        "P"
+      ]
+    },
+    "formula": [
+      "or",
+      [
+        "atom",
+        "P"
+      ],
+      [
+        "not",
+        [
+          "atom",
+          "P"
+        ]
+      ]
+    ]
+  },
+  "output": {
+    "id": "intuitionistic-LEM-countermodel",
+    "mode": "intuitionistic",
+    "result": {
+      "forced_at_world": false
+    }
+  },
+  "receipt": "matched frozen output; a returned countermodel may be the correct result"
+}

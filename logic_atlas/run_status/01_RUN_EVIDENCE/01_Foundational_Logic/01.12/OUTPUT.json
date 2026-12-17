@@ -1,0 +1,49 @@
+{
+  "atlas_id": "01.12",
+  "source_id": "TS-012",
+  "title": "Paraconsistent Logic",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [
+    {
+      "case_id": "REF-05",
+      "run_mode": "bundled formal fixture",
+      "input": {
+        "id": "FDE-no-explosion",
+        "mode": "fde",
+        "premises": [
+          [
+            "atom",
+            "P"
+          ],
+          [
+            "not",
+            [
+              "atom",
+              "P"
+            ]
+          ]
+        ],
+        "conclusion": [
+          "atom",
+          "Q"
+        ]
+      },
+      "output": {
+        "id": "FDE-no-explosion",
+        "mode": "fde",
+        "result": {
+          "countermodel": {
+            "P": "both",
+            "Q": "false_only"
+          },
+          "entails": false
+        }
+      },
+      "receipt": "matched frozen output; a returned countermodel may be the correct result"
+    }
+  ],
+  "linked_unit_tests": [],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

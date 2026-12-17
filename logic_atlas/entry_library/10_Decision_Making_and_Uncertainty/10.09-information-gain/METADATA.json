@@ -1,0 +1,41 @@
+{
+  "atlas_record": {
+    "id": "10.09",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Information Gain",
+    "input_description": "Measuring uncertainty reduction",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "05.07"
+    ],
+    "guard": "entropy prerequisite; full conditional information gain not wired",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+    "evidence_status": "scoped_route_no_matched_fixture",
+    "directly_matched_fixture_ids": [],
+    "tests_observed_calling_listed_section_function": [],
+    "source_registry_sha256": "9c01a94fbb09d5cbe0112eaa04bb5d60365b7d5e06387074ebb33b12c877c921",
+    "source_module_sha256": "727e8ceedf910ee77d930006f8dcea4313e7d5e1adb8f5e27dd59f752ba2a5f9",
+    "source_candidate_map_sha256": "f5b4468bea5df6a6250be1ca26f1e10a8336da35c968a8f3ba08945eac1861e6",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-131",
+    "section": "10 Decision-making",
+    "system": "Information Gain",
+    "best_url": "https://en.wikipedia.org/wiki/Information_gain_(decision_tree)",
+    "source_type": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "copy_rights": "open",
+    "why_best": "Formula as entropy reduction",
+    "backup_url": "https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence",
+    "backup_license": "CC BY-SA 4.0",
+    "flag": "A quantity inside information theory, not a system",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-131_information-gain.md",
+    "md_copy_of": "best"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "7f152bc01af874064a9518109d1e1748ec4e3d6cbb440cfc075a0b6fb453ed01",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

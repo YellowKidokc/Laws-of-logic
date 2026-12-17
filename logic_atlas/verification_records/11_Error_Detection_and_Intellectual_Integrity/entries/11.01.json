@@ -1,0 +1,20 @@
+{
+  "id": "11.01",
+  "folder": "11_Error_Detection_and_Intellectual_Integrity",
+  "entry": "Logical Fallacy Taxonomy",
+  "input_description": "Identification of defective arguments",
+  "status": "scoped_python_or_shared_primitive",
+  "code_routes": [
+    "01.05"
+  ],
+  "guard": "countermodel for encoded formal fallacies, not informal taxonomy classification",
+  "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+  "evidence_status": "scoped_route_no_matched_fixture",
+  "directly_matched_fixture_ids": [],
+  "tests_observed_calling_listed_section_function": [],
+  "source_registry_sha256": "bf74cdc059278fe5333e606f1877e1a9bace05502d31cc69d2c9183fe054a2be",
+  "source_module_sha256": "7c1058eb8083111c42fa6f61d4d3181b0b31ee69e45972cf8446d5c561ac29e8",
+  "source_candidate_map_sha256": "73c4e13d6b0b6a3ad64ae1e433d41298ad6b616adcdeaf11b8444bcdd5433c6f",
+  "empirical_or_unrestricted_claim_verified": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "04.07",
+  "folder": "04_Scientific_Methodology",
+  "entry": "Randomized Controlled Trials",
+  "input_description": "Experimental causal evidence",
+  "status": "scoped_python_or_shared_primitive",
+  "code_routes": [
+    "difference_in_group_means"
+  ],
+  "guard": "point estimate only; randomization/attrition not checked",
+  "github_map": "04_Scientific_Methodology/GITHUB.md",
+  "evidence_status": "matched_route_fixture_not_entry_verdict",
+  "directly_matched_fixture_ids": [],
+  "tests_observed_calling_listed_section_function": [
+    "atlas:test_sections.Operations.test_mean_difference"
+  ],
+  "source_registry_sha256": "81044b7ab358ef6654a9b20d7ed9cd924e56e9a29db47a40bd108b5c4cfc8d5d",
+  "source_module_sha256": "1b9780500cb5eeffeeaa443e0c6246e47904727411848f8b7b30e3df14d07b09",
+  "source_candidate_map_sha256": "ec89251aa055b9a9fa5dea9803b14e102c7ad7df6f88f8d3fe4163c0827b3915",
+  "empirical_or_unrestricted_claim_verified": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

@@ -1,0 +1,59 @@
+{
+  "atlas_id": "07.01",
+  "source_id": "TS-082",
+  "section": "07_Argumentation",
+  "title": "Aristotelian Syllogisms",
+  "status": "02_ROUTE_NEEDS_TEST",
+  "code_routes": "01.06",
+  "fixture_ids": "",
+  "test_ids": "",
+  "scope_guard": "first-order representation is possible; no natural-language parser",
+  "job": "02_ROUTE_NEEDS_TEST/07_Argumentation/07.01",
+  "source_url": "https://plato.stanford.edu/entries/aristotle-logic/",
+  "next_step": "Add entry-specific positive and negative fixtures, run them, and attach exact inputs and results.",
+  "source_record": {
+    "atlas_record": {
+      "id": "07.01",
+      "folder": "07_Argumentation",
+      "entry": "Aristotelian Syllogisms",
+      "input_description": "Structured logical arguments",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "01.06"
+      ],
+      "guard": "first-order representation is possible; no natural-language parser",
+      "github_map": "07_Argumentation/GITHUB.md",
+      "evidence_status": "scoped_route_no_matched_fixture",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [],
+      "source_registry_sha256": "f6270704684b2bad1966393589564efb96886f77038b2d80dba7cbd9eb37107b",
+      "source_module_sha256": "f88db6bee4b189b0af93a23b1f01cdea5d17639c725d4d6bf23672aede1ae178",
+      "source_candidate_map_sha256": "cc3cfca153467827f03759c92d86b6391e76dc343eb738d4c7022947c8e17aef",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-082",
+      "section": "7 Argumentation",
+      "system": "Aristotelian Syllogisms",
+      "best_url": "https://plato.stanford.edu/entries/aristotle-logic/",
+      "source_type": "SEP",
+      "license": "Copyrighted, free to read",
+      "copy_rights": "link only",
+      "why_best": "SEP 'Aristotle's Logic' sets out the figures, moods and reductions",
+      "backup_url": "https://en.wikipedia.org/wiki/Syllogism",
+      "backup_license": "CC BY-SA 4.0",
+      "flag": "",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-082_aristotelian-syllogisms.md",
+      "md_copy_of": "backup"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "8741b478e36c996d39f6b3bf89ea1f0c92e117707b0d37a26f04646076e41fb9",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/07_Argumentation/entries/07.01.json",
+  "original_metadata_sha256": "807d9197c578f86e13e49a000c029a278b1bb1ee5f1aef02aae503fd29418989",
+  "original_output_status": "scoped_route_no_matched_fixture",
+  "original_output_sha256": "039b0aabd28448966942436a2e503fed6073a17913c6b91d9c9e9be8d4bd2fc6"
+}

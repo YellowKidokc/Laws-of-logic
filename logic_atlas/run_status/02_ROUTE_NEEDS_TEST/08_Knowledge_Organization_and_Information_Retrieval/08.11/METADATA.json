@@ -1,0 +1,59 @@
+{
+  "atlas_id": "08.11",
+  "source_id": "TS-105",
+  "section": "08_Knowledge_Organization_and_Information_Retrieval",
+  "title": "Provenance Graphs",
+  "status": "02_ROUTE_NEEDS_TEST",
+  "code_routes": "11.11",
+  "fixture_ids": "",
+  "test_ids": "",
+  "scope_guard": "checksum primitive only; provenance graph and origin attestation not implemented",
+  "job": "02_ROUTE_NEEDS_TEST/08_Knowledge_Organization_and_Information_Retrieval/08.11",
+  "source_url": "https://www.w3.org/TR/prov-dm/",
+  "next_step": "Add entry-specific positive and negative fixtures, run them, and attach exact inputs and results.",
+  "source_record": {
+    "atlas_record": {
+      "id": "08.11",
+      "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entry": "Provenance Graphs",
+      "input_description": "Tracking information ancestry",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "11.11"
+      ],
+      "guard": "checksum primitive only; provenance graph and origin attestation not implemented",
+      "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+      "evidence_status": "scoped_route_no_matched_fixture",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [],
+      "source_registry_sha256": "0a88f5d3a29ece2f052ec4774823875c501aec6307c67eeec650b899d63d8d47",
+      "source_module_sha256": "3a2a678a2292c459a87f1c95173ceca111520b7ddaee548627acf3d9f83b2f7d",
+      "source_candidate_map_sha256": "670f4a9cd894aa28a53dfa1b6833347b6d19914c7c99d9e6ae2cdc78e4c6afeb",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-105",
+      "section": "8 Knowledge organization",
+      "system": "Provenance Graphs",
+      "best_url": "https://www.w3.org/TR/prov-dm/",
+      "source_type": "W3C spec",
+      "license": "W3C Document License",
+      "copy_rights": "open",
+      "why_best": "W3C PROV-DM defines entities, activities, agents and their relations",
+      "backup_url": "https://www.w3.org/TR/prov-o/",
+      "backup_license": "W3C Document License",
+      "flag": "Duplicates Data Provenance (section 11)",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-105_provenance-graphs.md",
+      "md_copy_of": "best"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "8c1b9bc3716d5a9b1b14f12974239da1069cb6828ba444e160ac6823694b39a0",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/08_Knowledge_Organization_and_Information_Retrieval/entries/08.11.json",
+  "original_metadata_sha256": "f29ac072226fe208a0235064fa3f7a0521f982a7e99ff3204311bfcfff14ffa6",
+  "original_output_status": "scoped_route_no_matched_fixture",
+  "original_output_sha256": "df8c6bafd3b4273e564d5b6e06d6e33e0f93d63923b466a7f70414ea869973e3"
+}

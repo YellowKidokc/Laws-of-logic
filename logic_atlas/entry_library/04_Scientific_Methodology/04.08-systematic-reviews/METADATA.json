@@ -1,0 +1,39 @@
+{
+  "atlas_record": {
+    "id": "04.08",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Systematic Reviews",
+    "input_description": "Structured synthesis of existing research",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "protocol, screening, exclusions and risk of bias require explicit records",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "evidence_status": "mapped_not_implemented",
+    "directly_matched_fixture_ids": [],
+    "tests_observed_calling_listed_section_function": [],
+    "source_registry_sha256": "81044b7ab358ef6654a9b20d7ed9cd924e56e9a29db47a40bd108b5c4cfc8d5d",
+    "source_module_sha256": "1b9780500cb5eeffeeaa443e0c6246e47904727411848f8b7b30e3df14d07b09",
+    "source_candidate_map_sha256": "ec89251aa055b9a9fa5dea9803b14e102c7ad7df6f88f8d3fe4163c0827b3915",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-049",
+    "section": "4 Scientific methodology",
+    "system": "Systematic Reviews",
+    "best_url": "https://training.cochrane.org/handbook",
+    "source_type": "Official handbook",
+    "license": "Copyrighted, free to read",
+    "copy_rights": "link only",
+    "why_best": "Cochrane Handbook is the canonical method standard for systematic reviews (free to read, copyrighted)",
+    "backup_url": "https://en.wikipedia.org/wiki/Systematic_review",
+    "backup_license": "CC BY-SA 4.0",
+    "flag": "",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-049_systematic-reviews.md",
+    "md_copy_of": "backup"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "497a8dc84ce16d0f4c03d6bd345a5c5eea60af6b0d1170103df6a8510bafd69e",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

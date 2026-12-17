@@ -1,0 +1,41 @@
+{
+  "case_id": "REF-10",
+  "run_mode": "bundled formal fixture",
+  "input": {
+    "id": "DS-ignorance",
+    "mode": "belief_bounds",
+    "assignment": {
+      "frame": [
+        "P",
+        "not-P"
+      ],
+      "masses": [
+        {
+          "subset": [
+            "P"
+          ],
+          "mass": "1/4"
+        },
+        {
+          "subset": [
+            "P",
+            "not-P"
+          ],
+          "mass": "3/4"
+        }
+      ]
+    },
+    "hypothesis": [
+      "P"
+    ]
+  },
+  "output": {
+    "id": "DS-ignorance",
+    "mode": "belief_bounds",
+    "result": {
+      "belief": "1/4",
+      "plausibility": "1"
+    }
+  },
+  "receipt": "matched frozen output; a returned countermodel may be the correct result"
+}

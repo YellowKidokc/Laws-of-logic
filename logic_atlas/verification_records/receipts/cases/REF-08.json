@@ -1,0 +1,38 @@
+{
+  "case_id": "REF-08",
+  "run_mode": "bundled formal fixture",
+  "input": {
+    "id": "modal-actual-versus-necessary",
+    "mode": "modal",
+    "world": "a",
+    "successors": {
+      "a": [
+        "b"
+      ],
+      "b": []
+    },
+    "valuations": {
+      "a": {
+        "P": true
+      },
+      "b": {
+        "P": false
+      }
+    },
+    "formula": [
+      "box",
+      [
+        "atom",
+        "P"
+      ]
+    ]
+  },
+  "output": {
+    "id": "modal-actual-versus-necessary",
+    "mode": "modal",
+    "result": {
+      "true_at_world": false
+    }
+  },
+  "receipt": "matched frozen output; a returned countermodel may be the correct result"
+}

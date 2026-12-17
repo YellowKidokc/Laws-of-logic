@@ -1,0 +1,66 @@
+{
+  "atlas_id": "01.03",
+  "source_id": "TS-003",
+  "section": "01_Foundational_Logic",
+  "title": "Law of Excluded Middle",
+  "status": "01_RUN_EVIDENCE",
+  "code_routes": "ref:classical; ref:intuitionistic",
+  "fixture_ids": "REF-01; REF-02; REF-03; REF-04; REF-12",
+  "test_ids": "",
+  "scope_guard": "classical validity versus constructive countermodel",
+  "job": "01_RUN_EVIDENCE/01_Foundational_Logic/01.03",
+  "source_url": "https://en.wikipedia.org/wiki/Law_of_excluded_middle",
+  "next_step": "Add a dedicated test if the claim goes beyond the recorded scope.",
+  "source_record": {
+    "atlas_record": {
+      "id": "01.03",
+      "folder": "01_Foundational_Logic",
+      "entry": "Law of Excluded Middle",
+      "input_description": "A proposition or its negation holds in classical logic",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "ref:classical",
+        "ref:intuitionistic"
+      ],
+      "guard": "classical validity versus constructive countermodel",
+      "github_map": "01_Foundational_Logic/GITHUB.md",
+      "evidence_status": "matched_route_fixture_not_entry_verdict",
+      "directly_matched_fixture_ids": [
+        "REF-01",
+        "REF-02",
+        "REF-03",
+        "REF-04",
+        "REF-12"
+      ],
+      "tests_observed_calling_listed_section_function": [],
+      "source_registry_sha256": "404e5a31e77fadeafed3bd9ebc8717b85cea4299e161197e0a3d969f32428ce9",
+      "source_module_sha256": "fae8b9f42437c9e55acf48aa774946bef6c999dd196002734d9e1a0a4a5a4bb7",
+      "source_candidate_map_sha256": "372d3324b18b1565801740a86e70827fe08366c6630dd5c7336a913a3f94e809",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-003",
+      "section": "1 Foundational logic",
+      "system": "Law of Excluded Middle",
+      "best_url": "https://en.wikipedia.org/wiki/Law_of_excluded_middle",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "copy_rights": "open",
+      "why_best": "No dedicated SEP entry; Wikipedia states the law, its history and intuitionist rejection cleanly",
+      "backup_url": "https://plato.stanford.edu/entries/logic-intuitionistic/",
+      "backup_license": "Copyrighted, free to read",
+      "flag": "",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-003_law-of-excluded-middle.md",
+      "md_copy_of": "best"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "54c6266a887674da631e99ecdea5c255dc722653e88602415daeac41bfc88887",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/01_Foundational_Logic/entries/01.03.json",
+  "original_metadata_sha256": "872b5e671ad6ee187a7c411c4785758fcc521d9b41f5bb087b96cd67032d530a",
+  "original_output_status": "matched_route_fixture_not_entry_verdict",
+  "original_output_sha256": "73706a19ac864b9f409b362abf318e8104844d4ccb718a07ef7fd5152a7e1760"
+}

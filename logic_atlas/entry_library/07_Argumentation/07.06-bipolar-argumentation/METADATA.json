@@ -1,0 +1,39 @@
+{
+  "atlas_record": {
+    "id": "07.06",
+    "folder": "07_Argumentation",
+    "entry": "Bipolar Argumentation",
+    "input_description": "Supporting and attacking relationships",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "choose how support modifies defeat before computing extensions",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "evidence_status": "mapped_not_implemented",
+    "directly_matched_fixture_ids": [],
+    "tests_observed_calling_listed_section_function": [],
+    "source_registry_sha256": "f6270704684b2bad1966393589564efb96886f77038b2d80dba7cbd9eb37107b",
+    "source_module_sha256": "f88db6bee4b189b0af93a23b1f01cdea5d17639c725d4d6bf23672aede1ae178",
+    "source_candidate_map_sha256": "cc3cfca153467827f03759c92d86b6391e76dc343eb738d4c7022947c8e17aef",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-087",
+    "section": "7 Argumentation",
+    "system": "Bipolar Argumentation",
+    "best_url": "https://plato.stanford.edu/entries/argument/",
+    "source_type": "SEP",
+    "license": "Copyrighted, free to read",
+    "copy_rights": "link only",
+    "why_best": "SEP 'Argument and Argumentation' covers argumentation theory broadly; Cayrol & Lagasquie-Schiex 2005 is the original",
+    "backup_url": "https://en.wikipedia.org/wiki/Argumentation_framework",
+    "backup_license": "CC BY-SA 4.0",
+    "flag": "An extension of Dung's framework",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-087_bipolar-argumentation.md",
+    "md_copy_of": "backup"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "c164e169299feb1ef1cab5ffd33f09753b28422b9aea7cb3e1bd96be77b21479",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

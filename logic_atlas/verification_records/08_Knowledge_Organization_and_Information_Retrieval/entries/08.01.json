@@ -1,0 +1,22 @@
+{
+  "id": "08.01",
+  "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+  "entry": "Taxonomy",
+  "input_description": "Hierarchical classification",
+  "status": "scoped_python_or_shared_primitive",
+  "code_routes": [
+    "taxonomy_ancestors"
+  ],
+  "guard": "narrower-to-broader DAG closure, not a classifier",
+  "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+  "evidence_status": "matched_route_fixture_not_entry_verdict",
+  "directly_matched_fixture_ids": [],
+  "tests_observed_calling_listed_section_function": [
+    "atlas:test_sections.Operations.test_taxonomy_cycle"
+  ],
+  "source_registry_sha256": "0a88f5d3a29ece2f052ec4774823875c501aec6307c67eeec650b899d63d8d47",
+  "source_module_sha256": "3a2a678a2292c459a87f1c95173ceca111520b7ddaee548627acf3d9f83b2f7d",
+  "source_candidate_map_sha256": "670f4a9cd894aa28a53dfa1b6833347b6d19914c7c99d9e6ae2cdc78e4c6afeb",
+  "empirical_or_unrestricted_claim_verified": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

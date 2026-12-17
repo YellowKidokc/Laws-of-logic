@@ -1,0 +1,57 @@
+{
+  "atlas_id": "08.07",
+  "source_id": "TS-101",
+  "title": "Formal Concept Analysis",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [
+    {
+      "case_id": "REF-11",
+      "run_mode": "bundled formal fixture",
+      "input": {
+        "id": "FCA-closure",
+        "mode": "fca",
+        "attributes": [
+          "citation",
+          "quote",
+          "page"
+        ],
+        "objects": {
+          "card-A": [
+            "citation",
+            "quote"
+          ],
+          "card-B": [
+            "citation"
+          ],
+          "card-C": [
+            "citation",
+            "quote",
+            "page"
+          ]
+        },
+        "seed": [
+          "quote"
+        ]
+      },
+      "output": {
+        "id": "FCA-closure",
+        "mode": "fca",
+        "result": {
+          "closed_intent": [
+            "citation",
+            "quote"
+          ],
+          "extent": [
+            "card-A",
+            "card-C"
+          ]
+        }
+      },
+      "receipt": "matched frozen output; a returned countermodel may be the correct result"
+    }
+  ],
+  "linked_unit_tests": [],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

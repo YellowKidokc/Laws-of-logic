@@ -1,0 +1,137 @@
+{
+  "atlas_id": "02.12",
+  "source_id": "TS-028",
+  "title": "Dempster\u2013Shafer Theory",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [
+    {
+      "case_id": "REF-10",
+      "run_mode": "bundled formal fixture",
+      "input": {
+        "id": "DS-ignorance",
+        "mode": "belief_bounds",
+        "assignment": {
+          "frame": [
+            "P",
+            "not-P"
+          ],
+          "masses": [
+            {
+              "subset": [
+                "P"
+              ],
+              "mass": "1/4"
+            },
+            {
+              "subset": [
+                "P",
+                "not-P"
+              ],
+              "mass": "3/4"
+            }
+          ]
+        },
+        "hypothesis": [
+          "P"
+        ]
+      },
+      "output": {
+        "id": "DS-ignorance",
+        "mode": "belief_bounds",
+        "result": {
+          "belief": "1/4",
+          "plausibility": "1"
+        }
+      },
+      "receipt": "matched frozen output; a returned countermodel may be the correct result"
+    },
+    {
+      "case_id": "REF-14",
+      "run_mode": "bundled formal fixture",
+      "input": {
+        "id": "distinct-bodies-conflict-visible",
+        "mode": "dempster_combine",
+        "assignment": {
+          "frame": [
+            "A",
+            "B"
+          ],
+          "masses": [
+            {
+              "subset": [
+                "A"
+              ],
+              "mass": "3/5"
+            },
+            {
+              "subset": [
+                "A",
+                "B"
+              ],
+              "mass": "2/5"
+            }
+          ]
+        },
+        "right": {
+          "frame": [
+            "A",
+            "B"
+          ],
+          "masses": [
+            {
+              "subset": [
+                "B"
+              ],
+              "mass": "1/2"
+            },
+            {
+              "subset": [
+                "A",
+                "B"
+              ],
+              "mass": "1/2"
+            }
+          ]
+        },
+        "distinct_sources_attested": true
+      },
+      "output": {
+        "id": "distinct-bodies-conflict-visible",
+        "mode": "dempster_combine",
+        "result": {
+          "conflict": "3/10",
+          "frame": [
+            "A",
+            "B"
+          ],
+          "masses": [
+            {
+              "mass": "3/7",
+              "subset": [
+                "A"
+              ]
+            },
+            {
+              "mass": "2/7",
+              "subset": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "mass": "2/7",
+              "subset": [
+                "B"
+              ]
+            }
+          ]
+        }
+      },
+      "receipt": "matched frozen output; a returned countermodel may be the correct result"
+    }
+  ],
+  "linked_unit_tests": [],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

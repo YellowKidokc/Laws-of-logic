@@ -1,0 +1,18 @@
+{
+  "id": "02.07",
+  "folder": "02_Epistemology",
+  "entry": "Fallibilism",
+  "input_description": "Recognition that justified beliefs may be mistaken",
+  "status": "mapped_not_implemented",
+  "code_routes": [],
+  "guard": "track revisability and known defeaters; fallible does not mean currently false",
+  "github_map": "02_Epistemology/GITHUB.md",
+  "evidence_status": "mapped_not_implemented",
+  "directly_matched_fixture_ids": [],
+  "tests_observed_calling_listed_section_function": [],
+  "source_registry_sha256": "043e8770e9310b95625ae143d08427da083906d874b8dccb4cf9e014273c9712",
+  "source_module_sha256": "7d2b623f87ea85ae54af33d2d6e06dc36e5d0aa50f8057bd4117d06733457cda",
+  "source_candidate_map_sha256": "dca6fbd63a6c06388d5a1159ca274dcd3b1319b13812e50fce0eb1adcb673540",
+  "empirical_or_unrestricted_claim_verified": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

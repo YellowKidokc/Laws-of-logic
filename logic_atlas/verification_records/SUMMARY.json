@@ -1,0 +1,92 @@
+{
+  "run_utc": "2026-12-17T18:45:23.798402+00:00",
+  "base_manifest_sha256": "f5aabf3d6fa4a4c89da6573ccd73e9491d4e6250ba84073c5cf70acfebdc145a",
+  "base_files_checked": 61,
+  "unit_tests_passed": 64,
+  "system_demos_reproduced": 11,
+  "reference_demos_reproduced": 14,
+  "per_system": [
+    {
+      "system": "01_Foundational_Logic",
+      "entries": 16,
+      "scoped": 14,
+      "mapped": 2,
+      "route_evidence": 14
+    },
+    {
+      "system": "02_Epistemology",
+      "entries": 12,
+      "scoped": 4,
+      "mapped": 8,
+      "route_evidence": 4
+    },
+    {
+      "system": "03_Methods_of_Reasoning",
+      "entries": 13,
+      "scoped": 7,
+      "mapped": 6,
+      "route_evidence": 3
+    },
+    {
+      "system": "04_Scientific_Methodology",
+      "entries": 15,
+      "scoped": 6,
+      "mapped": 9,
+      "route_evidence": 4
+    },
+    {
+      "system": "05_Mathematical_and_Formal_Verification",
+      "entries": 14,
+      "scoped": 7,
+      "mapped": 7,
+      "route_evidence": 4
+    },
+    {
+      "system": "06_Causality",
+      "entries": 11,
+      "scoped": 6,
+      "mapped": 5,
+      "route_evidence": 5
+    },
+    {
+      "system": "07_Argumentation",
+      "entries": 13,
+      "scoped": 5,
+      "mapped": 8,
+      "route_evidence": 2
+    },
+    {
+      "system": "08_Knowledge_Organization_and_Information_Retrieval",
+      "entries": 15,
+      "scoped": 6,
+      "mapped": 9,
+      "route_evidence": 4
+    },
+    {
+      "system": "09_Systems_Thinking",
+      "entries": 13,
+      "scoped": 5,
+      "mapped": 8,
+      "route_evidence": 4
+    },
+    {
+      "system": "10_Decision_Making_and_Uncertainty",
+      "entries": 12,
+      "scoped": 8,
+      "mapped": 4,
+      "route_evidence": 5
+    },
+    {
+      "system": "11_Error_Detection_and_Intellectual_Integrity",
+      "entries": 12,
+      "scoped": 10,
+      "mapped": 2,
+      "route_evidence": 5
+    }
+  ],
+  "index_entries": 146,
+  "scoped_or_shared": 78,
+  "mapped_only": 68,
+  "with_at_least_one_matched_route": 54,
+  "upstream_candidate_repositories_run": false
+}

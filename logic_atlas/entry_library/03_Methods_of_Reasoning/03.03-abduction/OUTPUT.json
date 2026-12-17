@@ -1,0 +1,59 @@
+{
+  "atlas_id": "03.03",
+  "source_id": "TS-031",
+  "title": "Abduction",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [
+    {
+      "case_id": "ATLAS-03",
+      "run_mode": "bundled fixture",
+      "input": {
+        "section": 3,
+        "operation": "explaining_candidates",
+        "args": [
+          [
+            "observation"
+          ],
+          {
+            "A": [
+              "observation"
+            ],
+            "B": [
+              "observation",
+              "new prediction"
+            ],
+            "C": []
+          }
+        ]
+      },
+      "output": {
+        "operation": "explaining_candidates",
+        "result": [
+          "A",
+          "B"
+        ],
+        "section": 3
+      },
+      "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+    }
+  ],
+  "linked_unit_tests": [
+    {
+      "id": "atlas:test_sections.Operations.test_covers_not_best",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "03_Methods_of_Reasoning/operations.py",
+          "function": "<genexpr>"
+        },
+        {
+          "file": "03_Methods_of_Reasoning/operations.py",
+          "function": "explaining_candidates"
+        }
+      ]
+    }
+  ],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

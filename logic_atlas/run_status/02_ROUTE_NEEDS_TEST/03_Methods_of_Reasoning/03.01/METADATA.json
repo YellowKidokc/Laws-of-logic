@@ -1,0 +1,59 @@
+{
+  "atlas_id": "03.01",
+  "source_id": "TS-029",
+  "section": "03_Methods_of_Reasoning",
+  "title": "Deduction",
+  "status": "02_ROUTE_NEEDS_TEST",
+  "code_routes": "01.05",
+  "fixture_ids": "",
+  "test_ids": "",
+  "scope_guard": "alias to classical finite entailment for this scope only",
+  "job": "02_ROUTE_NEEDS_TEST/03_Methods_of_Reasoning/03.01",
+  "source_url": "https://plato.stanford.edu/entries/logical-consequence/",
+  "next_step": "Add entry-specific positive and negative fixtures, run them, and attach exact inputs and results.",
+  "source_record": {
+    "atlas_record": {
+      "id": "03.01",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Deduction",
+      "input_description": "Necessary conclusions from premises",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "01.05"
+      ],
+      "guard": "alias to classical finite entailment for this scope only",
+      "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+      "evidence_status": "scoped_route_no_matched_fixture",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [],
+      "source_registry_sha256": "eff78bd2b1ee35bfc5d0cea1fcbdc11ae4664dcab7db40fe7693bcd2bcc01b5f",
+      "source_module_sha256": "13258ca6cdd12cbcf9890ac018e0607bf389e1025eeb6db6a71042a487d1db87",
+      "source_candidate_map_sha256": "25d62c53c6bbb2cd9cb76a285950ec23f3b949d5b193fc321468bd650c0bfdce",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-029",
+      "section": "3 Methods of reasoning",
+      "system": "Deduction",
+      "best_url": "https://plato.stanford.edu/entries/logical-consequence/",
+      "source_type": "SEP",
+      "license": "Copyrighted, free to read",
+      "copy_rights": "link only",
+      "why_best": "SEP 'Logical Consequence' is the rigorous account of deductive validity",
+      "backup_url": "https://en.wikipedia.org/wiki/Deductive_reasoning",
+      "backup_license": "CC BY-SA 4.0",
+      "flag": "",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-029_deduction.md",
+      "md_copy_of": "backup"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "1a3358964b8da498fa655853c3bf0bbc7d59572f9ce09b0df81f0e7321790b54",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/03_Methods_of_Reasoning/entries/03.01.json",
+  "original_metadata_sha256": "301d8a65b9a43b22dd9d58f54192b90941619945617ef95c956de34809e7ec69",
+  "original_output_status": "scoped_route_no_matched_fixture",
+  "original_output_sha256": "cc7b71ee588e674a73ebb3d9d3e2f130315f26fe723df4f00009133a83919dad"
+}

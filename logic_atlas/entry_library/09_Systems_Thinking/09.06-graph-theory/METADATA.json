@@ -1,0 +1,42 @@
+{
+  "atlas_record": {
+    "id": "09.06",
+    "folder": "09_Systems_Thinking",
+    "entry": "Graph Theory",
+    "input_description": "Mathematical connectivity",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "09.05",
+      "06.03"
+    ],
+    "guard": "finite graph operations; share graph primitives",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "evidence_status": "scoped_route_no_matched_fixture",
+    "directly_matched_fixture_ids": [],
+    "tests_observed_calling_listed_section_function": [],
+    "source_registry_sha256": "15bf0addabe7bb2b68fbd2474513c4680e5b8bf622389a3c39491d65c8601843",
+    "source_module_sha256": "058125a0ee1e2c797ebeed32783582b16e10c56677cea4ca509acd89992339c5",
+    "source_candidate_map_sha256": "f5ae9cb9d239fd679ff9bf7d3bccc5682e52778d90c320010355efe3fbe4f882",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-115",
+    "section": "9 Systems thinking",
+    "system": "Graph Theory",
+    "best_url": "https://en.wikipedia.org/wiki/Graph_theory",
+    "source_type": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "copy_rights": "open",
+    "why_best": "General reference",
+    "backup_url": "https://en.wikipedia.org/wiki/Glossary_of_graph_theory",
+    "backup_license": "CC BY-SA 4.0",
+    "flag": "A branch of mathematics; fits section 5",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-115_graph-theory.md",
+    "md_copy_of": "best"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "5e6ba010120fe0cffeaef8ee73c6f1f2df246a21394c61d54d3dfdb36a7188b7",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

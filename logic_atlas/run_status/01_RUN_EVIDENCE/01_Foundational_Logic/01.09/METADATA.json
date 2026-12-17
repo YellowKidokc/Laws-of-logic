@@ -1,0 +1,64 @@
+{
+  "atlas_id": "01.09",
+  "source_id": "TS-009",
+  "section": "01_Foundational_Logic",
+  "title": "Deontic Logic",
+  "status": "01_RUN_EVIDENCE",
+  "code_routes": "check_frame; ref:modal",
+  "fixture_ids": "REF-08",
+  "test_ids": "atlas:test_sections.Operations.test_modal_frame_conditions",
+  "scope_guard": "SDL-style serial frame component only; not a policy interpreter",
+  "job": "01_RUN_EVIDENCE/01_Foundational_Logic/01.09",
+  "source_url": "https://plato.stanford.edu/entries/logic-deontic/",
+  "next_step": "Add a dedicated test if the claim goes beyond the recorded scope.",
+  "source_record": {
+    "atlas_record": {
+      "id": "01.09",
+      "folder": "01_Foundational_Logic",
+      "entry": "Deontic Logic",
+      "input_description": "Obligation, permission and prohibition",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "check_frame",
+        "ref:modal"
+      ],
+      "guard": "SDL-style serial frame component only; not a policy interpreter",
+      "github_map": "01_Foundational_Logic/GITHUB.md",
+      "evidence_status": "matched_route_fixture_not_entry_verdict",
+      "directly_matched_fixture_ids": [
+        "REF-08"
+      ],
+      "tests_observed_calling_listed_section_function": [
+        "atlas:test_sections.Operations.test_modal_frame_conditions"
+      ],
+      "source_registry_sha256": "404e5a31e77fadeafed3bd9ebc8717b85cea4299e161197e0a3d969f32428ce9",
+      "source_module_sha256": "fae8b9f42437c9e55acf48aa774946bef6c999dd196002734d9e1a0a4a5a4bb7",
+      "source_candidate_map_sha256": "372d3324b18b1565801740a86e70827fe08366c6630dd5c7336a913a3f94e809",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-009",
+      "section": "1 Foundational logic",
+      "system": "Deontic Logic",
+      "best_url": "https://plato.stanford.edu/entries/logic-deontic/",
+      "source_type": "SEP",
+      "license": "Copyrighted, free to read",
+      "copy_rights": "link only",
+      "why_best": "Standard deontic logic axioms and its paradoxes",
+      "backup_url": "https://en.wikipedia.org/wiki/Deontic_logic",
+      "backup_license": "CC BY-SA 4.0",
+      "flag": "",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-009_deontic-logic.md",
+      "md_copy_of": "backup"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "72fbac74a834ca7912a19b0a408eaf59e085490f848285814b6181e1c317ed0e",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/01_Foundational_Logic/entries/01.09.json",
+  "original_metadata_sha256": "52eada53d7d5f86896b52e1ceda0416437299b7165f06855aac1aa493ea7ffa5",
+  "original_output_status": "matched_route_fixture_not_entry_verdict",
+  "original_output_sha256": "61c5e4e2baacf75033fa8258dcd761c967a1f1ed963301509f3573e768b26d0c"
+}

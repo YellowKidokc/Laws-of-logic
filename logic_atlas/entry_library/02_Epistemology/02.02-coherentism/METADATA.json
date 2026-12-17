@@ -1,0 +1,39 @@
+{
+  "atlas_record": {
+    "id": "02.02",
+    "folder": "02_Epistemology",
+    "entry": "Coherentism",
+    "input_description": "Justification through mutually supporting beliefs",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define coherence and test incompatible coherent rivals; coherence alone does not establish truth",
+    "github_map": "02_Epistemology/GITHUB.md",
+    "evidence_status": "mapped_not_implemented",
+    "directly_matched_fixture_ids": [],
+    "tests_observed_calling_listed_section_function": [],
+    "source_registry_sha256": "043e8770e9310b95625ae143d08427da083906d874b8dccb4cf9e014273c9712",
+    "source_module_sha256": "7d2b623f87ea85ae54af33d2d6e06dc36e5d0aa50f8057bd4117d06733457cda",
+    "source_candidate_map_sha256": "dca6fbd63a6c06388d5a1159ca274dcd3b1319b13812e50fce0eb1adcb673540",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-018",
+    "section": "2 Epistemology",
+    "system": "Coherentism",
+    "best_url": "https://plato.stanford.edu/entries/justep-coherence/",
+    "source_type": "SEP",
+    "license": "Copyrighted, free to read",
+    "copy_rights": "link only",
+    "why_best": "SEP 'Coherentist Theories of Epistemic Justification'",
+    "backup_url": "https://en.wikipedia.org/wiki/Coherentism",
+    "backup_license": "CC BY-SA 4.0",
+    "flag": "",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-018_coherentism.md",
+    "md_copy_of": "backup"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "b3dabdf6aad1f23a21577fe175ba25d4411597c1913cedd3663ceda0eac65bd2",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

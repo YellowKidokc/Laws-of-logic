@@ -1,0 +1,36 @@
+{
+  "case_id": "ATLAS-05",
+  "run_mode": "bundled fixture",
+  "input": {
+    "section": 5,
+    "operation": "reachability",
+    "args": [
+      "s0",
+      {
+        "s0": [
+          "s1"
+        ],
+        "s1": [
+          "bad"
+        ],
+        "bad": []
+      },
+      [
+        "bad"
+      ]
+    ]
+  },
+  "output": {
+    "operation": "reachability",
+    "result": {
+      "path": [
+        "s0",
+        "s1",
+        "bad"
+      ],
+      "status": "counterexample"
+    },
+    "section": 5
+  },
+  "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+}

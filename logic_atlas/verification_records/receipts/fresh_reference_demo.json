@@ -1,0 +1,169 @@
+[
+  {
+    "id": "LEM-classical",
+    "mode": "classical",
+    "result": {
+      "countermodel": null,
+      "entails": true,
+      "premises_satisfiable": true,
+      "status": "entails"
+    }
+  },
+  {
+    "id": "LNC-classical",
+    "mode": "classical",
+    "result": {
+      "countermodel": null,
+      "entails": true,
+      "premises_satisfiable": true,
+      "status": "entails"
+    }
+  },
+  {
+    "id": "affirming-consequent",
+    "mode": "classical",
+    "result": {
+      "countermodel": {
+        "P": false,
+        "Q": true
+      },
+      "entails": false,
+      "premises_satisfiable": true,
+      "status": "countermodel"
+    }
+  },
+  {
+    "id": "classical-contradictory-premises",
+    "mode": "classical",
+    "result": {
+      "countermodel": null,
+      "entails": true,
+      "premises_satisfiable": false,
+      "status": "vacuous_entailment"
+    }
+  },
+  {
+    "id": "FDE-no-explosion",
+    "mode": "fde",
+    "result": {
+      "countermodel": {
+        "P": "both",
+        "Q": "false_only"
+      },
+      "entails": false
+    }
+  },
+  {
+    "id": "identity",
+    "mode": "finite_fol",
+    "result": {
+      "true_in_model": true
+    }
+  },
+  {
+    "id": "no-assumed-PSR",
+    "mode": "finite_fol",
+    "result": {
+      "true_in_model": false
+    }
+  },
+  {
+    "id": "modal-actual-versus-necessary",
+    "mode": "modal",
+    "result": {
+      "true_at_world": false
+    }
+  },
+  {
+    "id": "Dung-grounded",
+    "mode": "grounded",
+    "result": {
+      "in": [
+        "claim",
+        "reply"
+      ],
+      "out": [
+        "rebuttal"
+      ],
+      "rounds": [
+        [
+          "reply"
+        ],
+        [
+          "claim"
+        ]
+      ],
+      "undecided": [
+        "loop"
+      ]
+    }
+  },
+  {
+    "id": "DS-ignorance",
+    "mode": "belief_bounds",
+    "result": {
+      "belief": "1/4",
+      "plausibility": "1"
+    }
+  },
+  {
+    "id": "FCA-closure",
+    "mode": "fca",
+    "result": {
+      "closed_intent": [
+        "citation",
+        "quote"
+      ],
+      "extent": [
+        "card-A",
+        "card-C"
+      ]
+    }
+  },
+  {
+    "id": "intuitionistic-LEM-countermodel",
+    "mode": "intuitionistic",
+    "result": {
+      "forced_at_world": false
+    }
+  },
+  {
+    "id": "temporal-until",
+    "mode": "temporal",
+    "result": {
+      "true_at_index": true
+    }
+  },
+  {
+    "id": "distinct-bodies-conflict-visible",
+    "mode": "dempster_combine",
+    "result": {
+      "conflict": "3/10",
+      "frame": [
+        "A",
+        "B"
+      ],
+      "masses": [
+        {
+          "mass": "3/7",
+          "subset": [
+            "A"
+          ]
+        },
+        {
+          "mass": "2/7",
+          "subset": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "mass": "2/7",
+          "subset": [
+            "B"
+          ]
+        }
+      ]
+    }
+  }
+]

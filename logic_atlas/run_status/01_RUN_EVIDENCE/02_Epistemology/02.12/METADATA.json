@@ -1,0 +1,63 @@
+{
+  "atlas_id": "02.12",
+  "source_id": "TS-028",
+  "section": "02_Epistemology",
+  "title": "Dempster–Shafer Theory",
+  "status": "01_RUN_EVIDENCE",
+  "code_routes": "ref:belief_bounds; ref:dempster_combine",
+  "fixture_ids": "REF-10; REF-14",
+  "test_ids": "",
+  "scope_guard": "exact masses; total conflict and source-distinctness assumptions visible",
+  "job": "01_RUN_EVIDENCE/02_Epistemology/02.12",
+  "source_url": "https://en.wikipedia.org/wiki/Dempster%E2%80%93Shafer_theory",
+  "next_step": "Add a dedicated test if the claim goes beyond the recorded scope.",
+  "source_record": {
+    "atlas_record": {
+      "id": "02.12",
+      "folder": "02_Epistemology",
+      "entry": "Dempster–Shafer Theory",
+      "input_description": "Representing evidence, uncertainty and ignorance",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "ref:belief_bounds",
+        "ref:dempster_combine"
+      ],
+      "guard": "exact masses; total conflict and source-distinctness assumptions visible",
+      "github_map": "02_Epistemology/GITHUB.md",
+      "evidence_status": "matched_route_fixture_not_entry_verdict",
+      "directly_matched_fixture_ids": [
+        "REF-10",
+        "REF-14"
+      ],
+      "tests_observed_calling_listed_section_function": [],
+      "source_registry_sha256": "043e8770e9310b95625ae143d08427da083906d874b8dccb4cf9e014273c9712",
+      "source_module_sha256": "7d2b623f87ea85ae54af33d2d6e06dc36e5d0aa50f8057bd4117d06733457cda",
+      "source_candidate_map_sha256": "dca6fbd63a6c06388d5a1159ca274dcd3b1319b13812e50fce0eb1adcb673540",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-028",
+      "section": "2 Epistemology",
+      "system": "Dempster–Shafer Theory",
+      "best_url": "https://en.wikipedia.org/wiki/Dempster%E2%80%93Shafer_theory",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "copy_rights": "open",
+      "why_best": "Gives the mass function, belief/plausibility and Dempster's rule formally; Shafer's 1976 book is copyrighted",
+      "backup_url": "https://plato.stanford.edu/entries/formal-belief/",
+      "backup_license": "Copyrighted, free to read",
+      "flag": "A formal calculus; sits better in decision/uncertainty (section 10)",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-028_dempster-shafer-theory.md",
+      "md_copy_of": "best"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "9a696b05177f976f0d6db7e0b833c7a2be4a00b5e2e4cbec6d4d96308d3d2350",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/02_Epistemology/entries/02.12.json",
+  "original_metadata_sha256": "2309fb678f07895f03d708643277c658d618362c0789d24a3cfa0310a7d3f2ef",
+  "original_output_status": "matched_route_fixture_not_entry_verdict",
+  "original_output_sha256": "5c0cdf8dec00350df7e66eaee35c238d0167d4abb911a1baf10a0207897d4b0a"
+}

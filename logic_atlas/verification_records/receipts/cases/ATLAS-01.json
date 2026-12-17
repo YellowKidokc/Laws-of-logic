@@ -1,0 +1,42 @@
+{
+  "case_id": "ATLAS-01",
+  "run_mode": "bundled fixture",
+  "input": {
+    "section": 1,
+    "operation": "stable_models",
+    "args": [
+      [
+        [
+          "flies",
+          [
+            "bird"
+          ],
+          [
+            "exception"
+          ]
+        ],
+        [
+          "bird",
+          [],
+          []
+        ],
+        [
+          "exception",
+          [],
+          []
+        ]
+      ]
+    ]
+  },
+  "output": {
+    "operation": "stable_models",
+    "result": [
+      [
+        "bird",
+        "exception"
+      ]
+    ],
+    "section": 1
+  },
+  "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+}

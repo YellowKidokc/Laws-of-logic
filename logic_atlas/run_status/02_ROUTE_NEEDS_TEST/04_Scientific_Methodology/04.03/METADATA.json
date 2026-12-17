@@ -1,0 +1,60 @@
+{
+  "atlas_id": "04.03",
+  "source_id": "TS-044",
+  "section": "04_Scientific_Methodology",
+  "title": "Hypothetico-Deductive Method",
+  "status": "02_ROUTE_NEEDS_TEST",
+  "code_routes": "04.02; 01.05",
+  "fixture_ids": "",
+  "test_ids": "",
+  "scope_guard": "derive using stipulated hypothesis + auxiliaries and compare observation; distinct steps",
+  "job": "02_ROUTE_NEEDS_TEST/04_Scientific_Methodology/04.03",
+  "source_url": "https://en.wikipedia.org/wiki/Hypothetico-deductive_model",
+  "next_step": "Add entry-specific positive and negative fixtures, run them, and attach exact inputs and results.",
+  "source_record": {
+    "atlas_record": {
+      "id": "04.03",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Hypothetico-Deductive Method",
+      "input_description": "Deriving testable predictions",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "04.02",
+        "01.05"
+      ],
+      "guard": "derive using stipulated hypothesis + auxiliaries and compare observation; distinct steps",
+      "github_map": "04_Scientific_Methodology/GITHUB.md",
+      "evidence_status": "scoped_route_no_matched_fixture",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [],
+      "source_registry_sha256": "81044b7ab358ef6654a9b20d7ed9cd924e56e9a29db47a40bd108b5c4cfc8d5d",
+      "source_module_sha256": "1b9780500cb5eeffeeaa443e0c6246e47904727411848f8b7b30e3df14d07b09",
+      "source_candidate_map_sha256": "ec89251aa055b9a9fa5dea9803b14e102c7ad7df6f88f8d3fe4163c0827b3915",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-044",
+      "section": "4 Scientific methodology",
+      "system": "Hypothetico-Deductive Method",
+      "best_url": "https://en.wikipedia.org/wiki/Hypothetico-deductive_model",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "copy_rights": "open",
+      "why_best": "No dedicated SEP entry; SEP 'Confirmation' covers H-D confirmation formally as backup",
+      "backup_url": "https://plato.stanford.edu/entries/confirmation/",
+      "backup_license": "Copyrighted, free to read",
+      "flag": "",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-044_hypothetico-deductive-method.md",
+      "md_copy_of": "best"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "640b52bd0c87324ce092070d3f194c1447bf0462eedd41a0adc826cfdb2741ff",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/04_Scientific_Methodology/entries/04.03.json",
+  "original_metadata_sha256": "dde352de405e86d7fa9779504342e36eaf81757a9f2f2efd892ec93cec2e9b9f",
+  "original_output_status": "scoped_route_no_matched_fixture",
+  "original_output_sha256": "96ac6fac925399ec46bc42057d0b8be5f095fd7af79f017534c36ea35c140ff5"
+}

@@ -1,0 +1,26 @@
+{
+  "atlas_id": "03.11",
+  "source_id": "TS-039",
+  "title": "Case-Based Reasoning",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [],
+  "linked_unit_tests": [
+    {
+      "id": "atlas:test_sections.Operations.test_nearest_cases",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "03_Methods_of_Reasoning/operations.py",
+          "function": "<genexpr>"
+        },
+        {
+          "file": "03_Methods_of_Reasoning/operations.py",
+          "function": "nearest_cases"
+        }
+      ]
+    }
+  ],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

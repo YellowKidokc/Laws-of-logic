@@ -1,0 +1,43 @@
+{
+  "atlas_record": {
+    "id": "11.11",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Data Provenance",
+    "input_description": "Tracking the origin of evidence",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "checksum_matches"
+    ],
+    "guard": "byte-integrity primitive; never asserts origin or honest replacement",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+    "evidence_status": "matched_route_fixture_not_entry_verdict",
+    "directly_matched_fixture_ids": [],
+    "tests_observed_calling_listed_section_function": [
+      "atlas:test_sections.Operations.test_hash_change"
+    ],
+    "source_registry_sha256": "bf74cdc059278fe5333e606f1877e1a9bace05502d31cc69d2c9183fe054a2be",
+    "source_module_sha256": "7c1058eb8083111c42fa6f61d4d3181b0b31ee69e45972cf8446d5c561ac29e8",
+    "source_candidate_map_sha256": "73c4e13d6b0b6a3ad64ae1e433d41298ad6b616adcdeaf11b8444bcdd5433c6f",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-145",
+    "section": "11 Error detection",
+    "system": "Data Provenance",
+    "best_url": "https://en.wikipedia.org/wiki/Data_lineage",
+    "source_type": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "copy_rights": "open",
+    "why_best": "Data lineage and provenance; W3C PROV is the formal standard",
+    "backup_url": "https://www.w3.org/TR/prov-overview/",
+    "backup_license": "W3C Document License",
+    "flag": "Duplicates Provenance Graphs (section 8)",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-145_data-provenance.md",
+    "md_copy_of": "best"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "afd8bc580eb43c1a3bac30739da52fedee4851125b84bff2febb3666bbb0a22d",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

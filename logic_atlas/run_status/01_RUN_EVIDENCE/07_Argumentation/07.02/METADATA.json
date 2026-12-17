@@ -1,0 +1,61 @@
+{
+  "atlas_id": "07.02",
+  "source_id": "TS-083",
+  "section": "07_Argumentation",
+  "title": "Toulmin Argument Model",
+  "status": "01_RUN_EVIDENCE",
+  "code_routes": "toulmin_slots",
+  "fixture_ids": "",
+  "test_ids": "atlas:test_sections.Operations.test_toulmin_slots_not_verdict",
+  "scope_guard": "record-slot presence only; warrants must be assessed separately",
+  "job": "01_RUN_EVIDENCE/07_Argumentation/07.02",
+  "source_url": "https://en.wikipedia.org/wiki/Stephen_Toulmin",
+  "next_step": "Add a dedicated test if the claim goes beyond the recorded scope.",
+  "source_record": {
+    "atlas_record": {
+      "id": "07.02",
+      "folder": "07_Argumentation",
+      "entry": "Toulmin Argument Model",
+      "input_description": "Claims, grounds, warrants and rebuttals",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "toulmin_slots"
+      ],
+      "guard": "record-slot presence only; warrants must be assessed separately",
+      "github_map": "07_Argumentation/GITHUB.md",
+      "evidence_status": "matched_route_fixture_not_entry_verdict",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [
+        "atlas:test_sections.Operations.test_toulmin_slots_not_verdict"
+      ],
+      "source_registry_sha256": "f6270704684b2bad1966393589564efb96886f77038b2d80dba7cbd9eb37107b",
+      "source_module_sha256": "f88db6bee4b189b0af93a23b1f01cdea5d17639c725d4d6bf23672aede1ae178",
+      "source_candidate_map_sha256": "cc3cfca153467827f03759c92d86b6391e76dc343eb738d4c7022947c8e17aef",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-083",
+      "section": "7 Argumentation",
+      "system": "Toulmin Argument Model",
+      "best_url": "https://en.wikipedia.org/wiki/Stephen_Toulmin",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "copy_rights": "open",
+      "why_best": "Toulmin's six-part model is laid out on his page; no SEP entry for the model itself",
+      "backup_url": "https://plato.stanford.edu/entries/logic-informal/",
+      "backup_license": "Copyrighted, free to read",
+      "flag": "",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-083_toulmin-argument-model.md",
+      "md_copy_of": "best"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "8795465a90b8698c7c97d09d2555a98d4aa7227da8a1df6796fa864ffbf57750",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/07_Argumentation/entries/07.02.json",
+  "original_metadata_sha256": "7b620d8c209b95f8f805e40628e6eebe158b825f01090b5bd10fd5df0cda1e33",
+  "original_output_status": "matched_route_fixture_not_entry_verdict",
+  "original_output_sha256": "ec6aaca9eefc3cc0dc248a8a42634ff227a33f400a77cb974a7545715af4bdc8"
+}

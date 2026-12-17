@@ -1,0 +1,162 @@
+{
+  "atlas_id": "01.02",
+  "source_id": "TS-002",
+  "title": "Law of Noncontradiction",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [
+    {
+      "case_id": "REF-01",
+      "run_mode": "bundled formal fixture",
+      "input": {
+        "id": "LEM-classical",
+        "mode": "classical",
+        "premises": [],
+        "conclusion": [
+          "or",
+          [
+            "atom",
+            "P"
+          ],
+          [
+            "not",
+            [
+              "atom",
+              "P"
+            ]
+          ]
+        ]
+      },
+      "output": {
+        "id": "LEM-classical",
+        "mode": "classical",
+        "result": {
+          "countermodel": null,
+          "entails": true,
+          "premises_satisfiable": true,
+          "status": "entails"
+        }
+      },
+      "receipt": "matched frozen output; a returned countermodel may be the correct result"
+    },
+    {
+      "case_id": "REF-02",
+      "run_mode": "bundled formal fixture",
+      "input": {
+        "id": "LNC-classical",
+        "mode": "classical",
+        "premises": [],
+        "conclusion": [
+          "not",
+          [
+            "and",
+            [
+              "atom",
+              "P"
+            ],
+            [
+              "not",
+              [
+                "atom",
+                "P"
+              ]
+            ]
+          ]
+        ]
+      },
+      "output": {
+        "id": "LNC-classical",
+        "mode": "classical",
+        "result": {
+          "countermodel": null,
+          "entails": true,
+          "premises_satisfiable": true,
+          "status": "entails"
+        }
+      },
+      "receipt": "matched frozen output; a returned countermodel may be the correct result"
+    },
+    {
+      "case_id": "REF-03",
+      "run_mode": "bundled formal fixture",
+      "input": {
+        "id": "affirming-consequent",
+        "mode": "classical",
+        "premises": [
+          [
+            "implies",
+            [
+              "atom",
+              "P"
+            ],
+            [
+              "atom",
+              "Q"
+            ]
+          ],
+          [
+            "atom",
+            "Q"
+          ]
+        ],
+        "conclusion": [
+          "atom",
+          "P"
+        ]
+      },
+      "output": {
+        "id": "affirming-consequent",
+        "mode": "classical",
+        "result": {
+          "countermodel": {
+            "P": false,
+            "Q": true
+          },
+          "entails": false,
+          "premises_satisfiable": true,
+          "status": "countermodel"
+        }
+      },
+      "receipt": "matched frozen output; a returned countermodel may be the correct result"
+    },
+    {
+      "case_id": "REF-04",
+      "run_mode": "bundled formal fixture",
+      "input": {
+        "id": "classical-contradictory-premises",
+        "mode": "classical",
+        "premises": [
+          [
+            "atom",
+            "P"
+          ],
+          [
+            "not",
+            [
+              "atom",
+              "P"
+            ]
+          ]
+        ],
+        "conclusion": [
+          "atom",
+          "Q"
+        ]
+      },
+      "output": {
+        "id": "classical-contradictory-premises",
+        "mode": "classical",
+        "result": {
+          "countermodel": null,
+          "entails": true,
+          "premises_satisfiable": false,
+          "status": "vacuous_entailment"
+        }
+      },
+      "receipt": "matched frozen output; a returned countermodel may be the correct result"
+    }
+  ],
+  "linked_unit_tests": [],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

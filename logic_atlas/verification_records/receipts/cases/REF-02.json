@@ -1,0 +1,37 @@
+{
+  "case_id": "REF-02",
+  "run_mode": "bundled formal fixture",
+  "input": {
+    "id": "LNC-classical",
+    "mode": "classical",
+    "premises": [],
+    "conclusion": [
+      "not",
+      [
+        "and",
+        [
+          "atom",
+          "P"
+        ],
+        [
+          "not",
+          [
+            "atom",
+            "P"
+          ]
+        ]
+      ]
+    ]
+  },
+  "output": {
+    "id": "LNC-classical",
+    "mode": "classical",
+    "result": {
+      "countermodel": null,
+      "entails": true,
+      "premises_satisfiable": true,
+      "status": "entails"
+    }
+  },
+  "receipt": "matched frozen output; a returned countermodel may be the correct result"
+}

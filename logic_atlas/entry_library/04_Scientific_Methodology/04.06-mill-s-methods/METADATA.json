@@ -1,0 +1,39 @@
+{
+  "atlas_record": {
+    "id": "04.06",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Mill's Methods",
+    "input_description": "Investigating causal relationships",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "common factors need comparison cases and confounder checks",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "evidence_status": "mapped_not_implemented",
+    "directly_matched_fixture_ids": [],
+    "tests_observed_calling_listed_section_function": [],
+    "source_registry_sha256": "81044b7ab358ef6654a9b20d7ed9cd924e56e9a29db47a40bd108b5c4cfc8d5d",
+    "source_module_sha256": "1b9780500cb5eeffeeaa443e0c6246e47904727411848f8b7b30e3df14d07b09",
+    "source_candidate_map_sha256": "ec89251aa055b9a9fa5dea9803b14e102c7ad7df6f88f8d3fe4163c0827b3915",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-047",
+    "section": "4 Scientific methodology",
+    "system": "Mill's Methods",
+    "best_url": "https://en.wikipedia.org/wiki/Mill%27s_Methods",
+    "source_type": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "copy_rights": "open",
+    "why_best": "States the five canons formally; original text (System of Logic, 1843) is public domain on Project Gutenberg",
+    "backup_url": "https://www.gutenberg.org/ebooks/27942",
+    "backup_license": "Public domain (Project Gutenberg)",
+    "flag": "",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-047_mill-s-methods.md",
+    "md_copy_of": "best"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "1d8237063f667b8771a71cecf9408c933115264806bcd7f30aa9ed2a736d05d6",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

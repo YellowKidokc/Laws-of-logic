@@ -1,0 +1,60 @@
+{
+  "atlas_id": "05.08",
+  "source_id": "TS-064",
+  "section": "05_Mathematical_and_Formal_Verification",
+  "title": "Formal Verification",
+  "status": "02_ROUTE_NEEDS_TEST",
+  "code_routes": "05.09; 05.10",
+  "fixture_ids": "",
+  "test_ids": "",
+  "scope_guard": "umbrella; selected finite checks only",
+  "job": "02_ROUTE_NEEDS_TEST/05_Mathematical_and_Formal_Verification/05.08",
+  "source_url": "https://en.wikipedia.org/wiki/Formal_verification",
+  "next_step": "Add entry-specific positive and negative fixtures, run them, and attach exact inputs and results.",
+  "source_record": {
+    "atlas_record": {
+      "id": "05.08",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Formal Verification",
+      "input_description": "Machine-checked mathematical or system properties",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "05.09",
+        "05.10"
+      ],
+      "guard": "umbrella; selected finite checks only",
+      "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+      "evidence_status": "scoped_route_no_matched_fixture",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [],
+      "source_registry_sha256": "4878fba7f988a5f59e3afad1fd79e0f6e54ad8acef5df15fd98ab0156b126e4b",
+      "source_module_sha256": "f1cb9aee82a16c6a149416b8a2620d451ca7ad44c17c0ba6673cbda4d156973d",
+      "source_candidate_map_sha256": "d89274747e955a1597d8abd68ac82c975d47e6bffebf25cedc9f0302b9764319",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-064",
+      "section": "5 Formal verification",
+      "system": "Formal Verification",
+      "best_url": "https://en.wikipedia.org/wiki/Formal_verification",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "copy_rights": "open",
+      "why_best": "Clear overview of approaches; no SEP entry",
+      "backup_url": "https://plato.stanford.edu/entries/reasoning-automated/",
+      "backup_license": "Copyrighted, free to read",
+      "flag": "An umbrella over model checking, Hoare logic, ATP",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-064_formal-verification.md",
+      "md_copy_of": "best"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "a09b69be519c2215d8f8f47a24b5fa350961745d8ec02da438206b95b35b8d08",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/05_Mathematical_and_Formal_Verification/entries/05.08.json",
+  "original_metadata_sha256": "580c958a9cdd884376a5f206714d95b3e99e1be6550b64001d22f33873362202",
+  "original_output_status": "scoped_route_no_matched_fixture",
+  "original_output_sha256": "8a91b9f9efbdf54cff7eb339f6202642d4510631a3c6ff60f2e03dcd50efa2f5"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "09.05",
+  "folder": "09_Systems_Thinking",
+  "entry": "Network Science",
+  "input_description": "Relationships and network structures",
+  "status": "scoped_python_or_shared_primitive",
+  "code_routes": [
+    "weak_components"
+  ],
+  "guard": "weak connectivity only; no dynamics inferred",
+  "github_map": "09_Systems_Thinking/GITHUB.md",
+  "evidence_status": "matched_route_fixture_not_entry_verdict",
+  "directly_matched_fixture_ids": [],
+  "tests_observed_calling_listed_section_function": [
+    "atlas:test_sections.Operations.test_components"
+  ],
+  "source_registry_sha256": "15bf0addabe7bb2b68fbd2474513c4680e5b8bf622389a3c39491d65c8601843",
+  "source_module_sha256": "058125a0ee1e2c797ebeed32783582b16e10c56677cea4ca509acd89992339c5",
+  "source_candidate_map_sha256": "f5ae9cb9d239fd679ff9bf7d3bccc5682e52778d90c320010355efe3fbe4f882",
+  "empirical_or_unrestricted_claim_verified": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

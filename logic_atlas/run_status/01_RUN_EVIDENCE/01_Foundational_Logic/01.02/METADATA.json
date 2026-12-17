@@ -1,0 +1,64 @@
+{
+  "atlas_id": "01.02",
+  "source_id": "TS-002",
+  "section": "01_Foundational_Logic",
+  "title": "Law of Noncontradiction",
+  "status": "01_RUN_EVIDENCE",
+  "code_routes": "ref:classical",
+  "fixture_ids": "REF-01; REF-02; REF-03; REF-04",
+  "test_ids": "",
+  "scope_guard": "not (P and not P), classical validity",
+  "job": "01_RUN_EVIDENCE/01_Foundational_Logic/01.02",
+  "source_url": "https://plato.stanford.edu/entries/contradiction/",
+  "next_step": "Add a dedicated test if the claim goes beyond the recorded scope.",
+  "source_record": {
+    "atlas_record": {
+      "id": "01.02",
+      "folder": "01_Foundational_Logic",
+      "entry": "Law of Noncontradiction",
+      "input_description": "A proposition and its negation cannot both be true in classical logic",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "ref:classical"
+      ],
+      "guard": "not (P and not P), classical validity",
+      "github_map": "01_Foundational_Logic/GITHUB.md",
+      "evidence_status": "matched_route_fixture_not_entry_verdict",
+      "directly_matched_fixture_ids": [
+        "REF-01",
+        "REF-02",
+        "REF-03",
+        "REF-04"
+      ],
+      "tests_observed_calling_listed_section_function": [],
+      "source_registry_sha256": "404e5a31e77fadeafed3bd9ebc8717b85cea4299e161197e0a3d969f32428ce9",
+      "source_module_sha256": "fae8b9f42437c9e55acf48aa774946bef6c999dd196002734d9e1a0a4a5a4bb7",
+      "source_candidate_map_sha256": "372d3324b18b1565801740a86e70827fe08366c6630dd5c7336a913a3f94e809",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-002",
+      "section": "1 Foundational logic",
+      "system": "Law of Noncontradiction",
+      "best_url": "https://plato.stanford.edu/entries/contradiction/",
+      "source_type": "SEP",
+      "license": "Copyrighted, free to read",
+      "copy_rights": "link only",
+      "why_best": "Dedicated entry on the law of non-contradiction and its defenders and critics",
+      "backup_url": "https://en.wikipedia.org/wiki/Law_of_noncontradiction",
+      "backup_license": "CC BY-SA 4.0",
+      "flag": "",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-002_law-of-noncontradiction.md",
+      "md_copy_of": "backup"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "2d70fc9d7143513e0976ae0b8a5adf1a829d17029b3ad5bee63fcd5ce815f8e8",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/01_Foundational_Logic/entries/01.02.json",
+  "original_metadata_sha256": "916555b00c6dd2a57cb4487477878018db274f09abdace1a7365b7804187557f",
+  "original_output_status": "matched_route_fixture_not_entry_verdict",
+  "original_output_sha256": "d37cb956fc9ce0597981ca6353d246a467bd85b808f12262fbc59a66c4ab1ef7"
+}

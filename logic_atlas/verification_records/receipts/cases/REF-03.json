@@ -1,0 +1,43 @@
+{
+  "case_id": "REF-03",
+  "run_mode": "bundled formal fixture",
+  "input": {
+    "id": "affirming-consequent",
+    "mode": "classical",
+    "premises": [
+      [
+        "implies",
+        [
+          "atom",
+          "P"
+        ],
+        [
+          "atom",
+          "Q"
+        ]
+      ],
+      [
+        "atom",
+        "Q"
+      ]
+    ],
+    "conclusion": [
+      "atom",
+      "P"
+    ]
+  },
+  "output": {
+    "id": "affirming-consequent",
+    "mode": "classical",
+    "result": {
+      "countermodel": {
+        "P": false,
+        "Q": true
+      },
+      "entails": false,
+      "premises_satisfiable": true,
+      "status": "countermodel"
+    }
+  },
+  "receipt": "matched frozen output; a returned countermodel may be the correct result"
+}

@@ -1,0 +1,65 @@
+{
+  "atlas_id": "01.10",
+  "source_id": "TS-010",
+  "title": "Epistemic Logic",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [
+    {
+      "case_id": "REF-08",
+      "run_mode": "bundled formal fixture",
+      "input": {
+        "id": "modal-actual-versus-necessary",
+        "mode": "modal",
+        "world": "a",
+        "successors": {
+          "a": [
+            "b"
+          ],
+          "b": []
+        },
+        "valuations": {
+          "a": {
+            "P": true
+          },
+          "b": {
+            "P": false
+          }
+        },
+        "formula": [
+          "box",
+          [
+            "atom",
+            "P"
+          ]
+        ]
+      },
+      "output": {
+        "id": "modal-actual-versus-necessary",
+        "mode": "modal",
+        "result": {
+          "true_at_world": false
+        }
+      },
+      "receipt": "matched frozen output; a returned countermodel may be the correct result"
+    }
+  ],
+  "linked_unit_tests": [
+    {
+      "id": "atlas:test_sections.Operations.test_modal_frame_conditions",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "01_Foundational_Logic/operations.py",
+          "function": "<genexpr>"
+        },
+        {
+          "file": "01_Foundational_Logic/operations.py",
+          "function": "check_frame"
+        }
+      ]
+    }
+  ],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

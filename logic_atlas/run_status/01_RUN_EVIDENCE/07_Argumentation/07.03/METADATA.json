@@ -1,0 +1,65 @@
+{
+  "atlas_id": "07.03",
+  "source_id": "TS-084",
+  "section": "07_Argumentation",
+  "title": "Dung's Argumentation Framework",
+  "status": "01_RUN_EVIDENCE",
+  "code_routes": "ref:grounded; extensions",
+  "fixture_ids": "ATLAS-07; REF-09",
+  "test_ids": "atlas:test_sections.Operations.test_argument_extensions",
+  "scope_guard": "grounded, preferred, and stable semantics on finite explicit attack graph",
+  "job": "01_RUN_EVIDENCE/07_Argumentation/07.03",
+  "source_url": "https://www.sciencedirect.com/science/article/pii/000437029400041X",
+  "next_step": "Add a dedicated test if the claim goes beyond the recorded scope.",
+  "source_record": {
+    "atlas_record": {
+      "id": "07.03",
+      "folder": "07_Argumentation",
+      "entry": "Dung's Argumentation Framework",
+      "input_description": "Mathematical relationships between attacking arguments",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "ref:grounded",
+        "extensions"
+      ],
+      "guard": "grounded, preferred, and stable semantics on finite explicit attack graph",
+      "github_map": "07_Argumentation/GITHUB.md",
+      "evidence_status": "matched_route_fixture_not_entry_verdict",
+      "directly_matched_fixture_ids": [
+        "ATLAS-07",
+        "REF-09"
+      ],
+      "tests_observed_calling_listed_section_function": [
+        "atlas:test_sections.Operations.test_argument_extensions"
+      ],
+      "source_registry_sha256": "f6270704684b2bad1966393589564efb96886f77038b2d80dba7cbd9eb37107b",
+      "source_module_sha256": "f88db6bee4b189b0af93a23b1f01cdea5d17639c725d4d6bf23672aede1ae178",
+      "source_candidate_map_sha256": "cc3cfca153467827f03759c92d86b6391e76dc343eb738d4c7022947c8e17aef",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-084",
+      "section": "7 Argumentation",
+      "system": "Dung's Argumentation Framework",
+      "best_url": "https://www.sciencedirect.com/science/article/pii/000437029400041X",
+      "source_type": "Original paper",
+      "license": "Check before copying",
+      "copy_rights": "link only",
+      "why_best": "Dung (1995), Artificial Intelligence 77: the defining paper; Elsevier open archive",
+      "backup_url": "https://en.wikipedia.org/wiki/Argumentation_framework",
+      "backup_license": "CC BY-SA 4.0",
+      "flag": "",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-084_dung-s-argumentation-framework.md",
+      "md_copy_of": "backup"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "a8a80c1d5b4a6b6379fde9c40d97b19a9fe4c2c51982be2163eb70c28a633ce8",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/07_Argumentation/entries/07.03.json",
+  "original_metadata_sha256": "36bc25e6287ab6178a95422dc797bac926e937659be6973bd567f1b8124b4663",
+  "original_output_status": "matched_route_fixture_not_entry_verdict",
+  "original_output_sha256": "b42c9b3be2b43414b07afef63c0521bb359d3e26f4397ccf4fb330af4bdced1f"
+}

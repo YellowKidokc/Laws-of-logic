@@ -1,0 +1,59 @@
+{
+  "atlas_id": "07.04",
+  "source_id": "TS-085",
+  "section": "07_Argumentation",
+  "title": "Abstract Argumentation",
+  "status": "02_ROUTE_NEEDS_TEST",
+  "code_routes": "07.03",
+  "fixture_ids": "",
+  "test_ids": "",
+  "scope_guard": "Dung is one implementation of the umbrella",
+  "job": "02_ROUTE_NEEDS_TEST/07_Argumentation/07.04",
+  "source_url": "https://en.wikipedia.org/wiki/Argumentation_framework",
+  "next_step": "Add entry-specific positive and negative fixtures, run them, and attach exact inputs and results.",
+  "source_record": {
+    "atlas_record": {
+      "id": "07.04",
+      "folder": "07_Argumentation",
+      "entry": "Abstract Argumentation",
+      "input_description": "Evaluation of competing arguments",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "07.03"
+      ],
+      "guard": "Dung is one implementation of the umbrella",
+      "github_map": "07_Argumentation/GITHUB.md",
+      "evidence_status": "scoped_route_no_matched_fixture",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [],
+      "source_registry_sha256": "f6270704684b2bad1966393589564efb96886f77038b2d80dba7cbd9eb37107b",
+      "source_module_sha256": "f88db6bee4b189b0af93a23b1f01cdea5d17639c725d4d6bf23672aede1ae178",
+      "source_candidate_map_sha256": "cc3cfca153467827f03759c92d86b6391e76dc343eb738d4c7022947c8e17aef",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-085",
+      "section": "7 Argumentation",
+      "system": "Abstract Argumentation",
+      "best_url": "https://en.wikipedia.org/wiki/Argumentation_framework",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "copy_rights": "open",
+      "why_best": "Formal definitions of admissible, complete, grounded, preferred and stable extensions",
+      "backup_url": "https://plato.stanford.edu/entries/argument/",
+      "backup_license": "Copyrighted, free to read",
+      "flag": "Duplicates Dung's Framework (same thing)",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-085_abstract-argumentation.md",
+      "md_copy_of": "best"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "2b55d74e180518695120b4b824a8c0c4fa62710a92668b94f5d1139b30ca5f9b",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/07_Argumentation/entries/07.04.json",
+  "original_metadata_sha256": "aa3b3e059b292886377ed890b1b012555bcbefd1118161b69ab885fd6e9b4c9f",
+  "original_output_status": "scoped_route_no_matched_fixture",
+  "original_output_sha256": "adf3ddcf9a7ea492fe1d469f150085fd9eeed2e7d37302d183404970c3a05373"
+}

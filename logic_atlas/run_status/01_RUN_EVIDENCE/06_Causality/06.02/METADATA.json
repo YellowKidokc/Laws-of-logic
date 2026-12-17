@@ -1,0 +1,61 @@
+{
+  "atlas_id": "06.02",
+  "source_id": "TS-072",
+  "section": "06_Causality",
+  "title": "Structural Causal Models",
+  "status": "01_RUN_EVIDENCE",
+  "code_routes": "evaluate_scm",
+  "fixture_ids": "",
+  "test_ids": "atlas:test_sections.Operations.test_intervention_breaks_incoming_equation_not_ancestors",
+  "scope_guard": "evaluate declared acyclic structural equations",
+  "job": "01_RUN_EVIDENCE/06_Causality/06.02",
+  "source_url": "https://plato.stanford.edu/entries/causal-models/",
+  "next_step": "Add a dedicated test if the claim goes beyond the recorded scope.",
+  "source_record": {
+    "atlas_record": {
+      "id": "06.02",
+      "folder": "06_Causality",
+      "entry": "Structural Causal Models",
+      "input_description": "Explicit causal mechanisms",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "evaluate_scm"
+      ],
+      "guard": "evaluate declared acyclic structural equations",
+      "github_map": "06_Causality/GITHUB.md",
+      "evidence_status": "matched_route_fixture_not_entry_verdict",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [
+        "atlas:test_sections.Operations.test_intervention_breaks_incoming_equation_not_ancestors"
+      ],
+      "source_registry_sha256": "0418bf41e6a64d5a4bbea5403471f38f089c7d0082dcff437008cdf1ba6ac0ec",
+      "source_module_sha256": "bd25f9011123e32270dfc1e06248f4a911b5638fa223eeb1d1ec1bc3504f1f84",
+      "source_candidate_map_sha256": "1c15f09f5ffad3942ca3352adabd3c78299d604a7613cf1b5ea169ab4073a40b",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-072",
+      "section": "6 Causality",
+      "system": "Structural Causal Models",
+      "best_url": "https://plato.stanford.edu/entries/causal-models/",
+      "source_type": "SEP",
+      "license": "Copyrighted, free to read",
+      "copy_rights": "link only",
+      "why_best": "SEP 'Causal Models' gives structural equations, DAGs and interventions",
+      "backup_url": "https://en.wikipedia.org/wiki/Causal_model",
+      "backup_license": "CC BY-SA 4.0",
+      "flag": "",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-072_structural-causal-models.md",
+      "md_copy_of": "backup"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "86242907087111ee727d379208ec5a47eef1219da5b6b8dc435ce34330e78ce4",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/06_Causality/entries/06.02.json",
+  "original_metadata_sha256": "ea7f738311f01e04b4c1d214baec8d7a52ae9c6687ba483e4caaea3e566868ff",
+  "original_output_status": "matched_route_fixture_not_entry_verdict",
+  "original_output_sha256": "44cac2c99b66d4ac24aa910671e040486d7277f6bdf90c75697442f2ff97194a"
+}

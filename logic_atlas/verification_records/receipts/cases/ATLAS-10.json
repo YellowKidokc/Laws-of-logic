@@ -1,0 +1,33 @@
+{
+  "case_id": "ATLAS-10",
+  "run_mode": "bundled fixture",
+  "input": {
+    "section": 10,
+    "operation": "expected_utilities",
+    "args": [
+      {
+        "A": [
+          5,
+          1
+        ],
+        "B": [
+          3,
+          3
+        ]
+      },
+      [
+        0.25,
+        0.75
+      ]
+    ]
+  },
+  "output": {
+    "operation": "expected_utilities",
+    "result": {
+      "A": 2.0,
+      "B": 3.0
+    },
+    "section": 10
+  },
+  "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+}

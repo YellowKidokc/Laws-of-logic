@@ -1,0 +1,63 @@
+{
+  "atlas_id": "04.02",
+  "source_id": "TS-043",
+  "section": "04_Scientific_Methodology",
+  "title": "Popperian Falsification",
+  "status": "01_RUN_EVIDENCE",
+  "code_routes": "test_prediction",
+  "fixture_ids": "ATLAS-04",
+  "test_ids": "atlas:test_sections.Operations.test_prediction_scope",
+  "scope_guard": "protocol result, not refutation of hypothesis in isolation",
+  "job": "01_RUN_EVIDENCE/04_Scientific_Methodology/04.02",
+  "source_url": "https://plato.stanford.edu/entries/popper/",
+  "next_step": "Add a dedicated test if the claim goes beyond the recorded scope.",
+  "source_record": {
+    "atlas_record": {
+      "id": "04.02",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Popperian Falsification",
+      "input_description": "Exposure of claims to possible refutation",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "test_prediction"
+      ],
+      "guard": "protocol result, not refutation of hypothesis in isolation",
+      "github_map": "04_Scientific_Methodology/GITHUB.md",
+      "evidence_status": "matched_route_fixture_not_entry_verdict",
+      "directly_matched_fixture_ids": [
+        "ATLAS-04"
+      ],
+      "tests_observed_calling_listed_section_function": [
+        "atlas:test_sections.Operations.test_prediction_scope"
+      ],
+      "source_registry_sha256": "81044b7ab358ef6654a9b20d7ed9cd924e56e9a29db47a40bd108b5c4cfc8d5d",
+      "source_module_sha256": "1b9780500cb5eeffeeaa443e0c6246e47904727411848f8b7b30e3df14d07b09",
+      "source_candidate_map_sha256": "ec89251aa055b9a9fa5dea9803b14e102c7ad7df6f88f8d3fe4163c0827b3915",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-043",
+      "section": "4 Scientific methodology",
+      "system": "Popperian Falsification",
+      "best_url": "https://plato.stanford.edu/entries/popper/",
+      "source_type": "SEP",
+      "license": "Copyrighted, free to read",
+      "copy_rights": "link only",
+      "why_best": "SEP 'Karl Popper' states falsifiability and its logic",
+      "backup_url": "https://en.wikipedia.org/wiki/Falsifiability",
+      "backup_license": "CC BY-SA 4.0",
+      "flag": "Duplicates Critical Rationalism (section 2)",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-043_popperian-falsification.md",
+      "md_copy_of": "backup"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "c05b6336573564bf66fd3a9f5a9da8dc6905354bd4b84cc09fae525566533c0e",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/04_Scientific_Methodology/entries/04.02.json",
+  "original_metadata_sha256": "c69ffd7ef009a824d55735bd675c16208eceb02cd0ab660bf19acf49e0acd116",
+  "original_output_status": "matched_route_fixture_not_entry_verdict",
+  "original_output_sha256": "017d0302fb20af2b1734f23a76bcab1235c0ccc7ae05af0f38541b74590a109f"
+}

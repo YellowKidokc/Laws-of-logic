@@ -1,0 +1,80 @@
+{
+  "atlas_id": "10.01",
+  "source_id": "TS-123",
+  "title": "Bayesian Decision Theory",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [
+    {
+      "case_id": "ATLAS-10",
+      "run_mode": "bundled fixture",
+      "input": {
+        "section": 10,
+        "operation": "expected_utilities",
+        "args": [
+          {
+            "A": [
+              5,
+              1
+            ],
+            "B": [
+              3,
+              3
+            ]
+          },
+          [
+            0.25,
+            0.75
+          ]
+        ]
+      },
+      "output": {
+        "operation": "expected_utilities",
+        "result": {
+          "A": 2.0,
+          "B": 3.0
+        },
+        "section": 10
+      },
+      "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+    }
+  ],
+  "linked_unit_tests": [
+    {
+      "id": "atlas:test_sections.Operations.test_decision_criteria",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "10_Decision_Making_and_Uncertainty/operations.py",
+          "function": "<genexpr>"
+        },
+        {
+          "file": "10_Decision_Making_and_Uncertainty/operations.py",
+          "function": "_probs"
+        },
+        {
+          "file": "10_Decision_Making_and_Uncertainty/operations.py",
+          "function": "_table"
+        },
+        {
+          "file": "10_Decision_Making_and_Uncertainty/operations.py",
+          "function": "evpi"
+        },
+        {
+          "file": "10_Decision_Making_and_Uncertainty/operations.py",
+          "function": "expected_utilities"
+        },
+        {
+          "file": "10_Decision_Making_and_Uncertainty/operations.py",
+          "function": "minimax_losses"
+        },
+        {
+          "file": "10_Decision_Making_and_Uncertainty/operations.py",
+          "function": "pareto_front"
+        }
+      ]
+    }
+  ],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

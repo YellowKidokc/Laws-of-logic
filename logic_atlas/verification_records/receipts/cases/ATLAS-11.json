@@ -1,0 +1,24 @@
+{
+  "case_id": "ATLAS-11",
+  "run_mode": "bundled fixture",
+  "input": {
+    "section": 11,
+    "operation": "brier_score",
+    "args": [
+      [
+        0.2,
+        0.8
+      ],
+      [
+        false,
+        true
+      ]
+    ]
+  },
+  "output": {
+    "operation": "brier_score",
+    "result": 0.039999999999999994,
+    "section": 11
+  },
+  "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+}

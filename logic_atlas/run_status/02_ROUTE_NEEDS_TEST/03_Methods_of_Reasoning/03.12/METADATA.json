@@ -1,0 +1,59 @@
+{
+  "atlas_id": "03.12",
+  "source_id": "TS-040",
+  "section": "03_Methods_of_Reasoning",
+  "title": "Defeasible Reasoning",
+  "status": "02_ROUTE_NEEDS_TEST",
+  "code_routes": "01.14",
+  "fixture_ids": "",
+  "test_ids": "",
+  "scope_guard": "shares stable-model implementation; broader defeasibility is not one semantics",
+  "job": "02_ROUTE_NEEDS_TEST/03_Methods_of_Reasoning/03.12",
+  "source_url": "https://plato.stanford.edu/entries/reasoning-defeasible/",
+  "next_step": "Add entry-specific positive and negative fixtures, run them, and attach exact inputs and results.",
+  "source_record": {
+    "atlas_record": {
+      "id": "03.12",
+      "folder": "03_Methods_of_Reasoning",
+      "entry": "Defeasible Reasoning",
+      "input_description": "Conclusions subject to overriding evidence",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "01.14"
+      ],
+      "guard": "shares stable-model implementation; broader defeasibility is not one semantics",
+      "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+      "evidence_status": "scoped_route_no_matched_fixture",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [],
+      "source_registry_sha256": "eff78bd2b1ee35bfc5d0cea1fcbdc11ae4664dcab7db40fe7693bcd2bcc01b5f",
+      "source_module_sha256": "13258ca6cdd12cbcf9890ac018e0607bf389e1025eeb6db6a71042a487d1db87",
+      "source_candidate_map_sha256": "25d62c53c6bbb2cd9cb76a285950ec23f3b949d5b193fc321468bd650c0bfdce",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-040",
+      "section": "3 Methods of reasoning",
+      "system": "Defeasible Reasoning",
+      "best_url": "https://plato.stanford.edu/entries/reasoning-defeasible/",
+      "source_type": "SEP",
+      "license": "Copyrighted, free to read",
+      "copy_rights": "link only",
+      "why_best": "Dedicated SEP entry including defeaters (rebutting vs undercutting)",
+      "backup_url": "https://en.wikipedia.org/wiki/Defeasible_reasoning",
+      "backup_license": "CC BY-SA 4.0",
+      "flag": "Overlaps Nonmonotonic Logic and Defeater Theory",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-040_defeasible-reasoning.md",
+      "md_copy_of": "backup"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "b6cdcded65aef20f0c77be78b99fccca14baaf3b8d23e4cad868d0d03d63f6e8",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/03_Methods_of_Reasoning/entries/03.12.json",
+  "original_metadata_sha256": "e9ac3f79751fa3fdef8ef4a6c037c0465b791030bf5c30765ffd10065b4aa4e2",
+  "original_output_status": "scoped_route_no_matched_fixture",
+  "original_output_sha256": "fc58e7461c5ed888003f9911c506df3d4f13fb036b369d66cde4b084ee9d4801"
+}

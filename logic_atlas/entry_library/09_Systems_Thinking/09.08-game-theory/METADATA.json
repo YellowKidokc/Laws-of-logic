@@ -1,0 +1,43 @@
+{
+  "atlas_record": {
+    "id": "09.08",
+    "folder": "09_Systems_Thinking",
+    "entry": "Game Theory",
+    "input_description": "Strategic interactions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "pure_nash"
+    ],
+    "guard": "pure equilibria on finite two-player matrix only; no mixed solver",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "evidence_status": "matched_route_fixture_not_entry_verdict",
+    "directly_matched_fixture_ids": [],
+    "tests_observed_calling_listed_section_function": [
+      "atlas:test_sections.Operations.test_nash"
+    ],
+    "source_registry_sha256": "15bf0addabe7bb2b68fbd2474513c4680e5b8bf622389a3c39491d65c8601843",
+    "source_module_sha256": "058125a0ee1e2c797ebeed32783582b16e10c56677cea4ca509acd89992339c5",
+    "source_candidate_map_sha256": "f5ae9cb9d239fd679ff9bf7d3bccc5682e52778d90c320010355efe3fbe4f882",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-117",
+    "section": "9 Systems thinking",
+    "system": "Game Theory",
+    "best_url": "https://plato.stanford.edu/entries/game-theory/",
+    "source_type": "SEP",
+    "license": "Copyrighted, free to read",
+    "copy_rights": "link only",
+    "why_best": "SEP 'Game Theory' with equilibrium concepts stated",
+    "backup_url": "https://en.wikipedia.org/wiki/Game_theory",
+    "backup_license": "CC BY-SA 4.0",
+    "flag": "Fits decision-making (section 10)",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-117_game-theory.md",
+    "md_copy_of": "backup"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "c2629743aabca344f8686047fa4c4856f2902ec8813fe516cb3328efea25024d",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

@@ -1,0 +1,26 @@
+{
+  "atlas_id": "04.09",
+  "source_id": "TS-050",
+  "title": "Meta-Analysis",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [],
+  "linked_unit_tests": [
+    {
+      "id": "atlas:test_sections.Operations.test_fixed_meta",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "04_Scientific_Methodology/operations.py",
+          "function": "<genexpr>"
+        },
+        {
+          "file": "04_Scientific_Methodology/operations.py",
+          "function": "fixed_effect_meta"
+        }
+      ]
+    }
+  ],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

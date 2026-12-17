@@ -1,0 +1,48 @@
+{
+  "case_id": "ATLAS-07",
+  "run_mode": "bundled fixture",
+  "input": {
+    "section": 7,
+    "operation": "extensions",
+    "args": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "A"
+        ]
+      ]
+    ]
+  },
+  "output": {
+    "operation": "extensions",
+    "result": {
+      "has_stable_extension": true,
+      "preferred": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "stable": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ]
+    },
+    "section": 7
+  },
+  "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+}

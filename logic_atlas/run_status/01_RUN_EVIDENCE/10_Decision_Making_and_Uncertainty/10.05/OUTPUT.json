@@ -1,0 +1,46 @@
+{
+  "atlas_id": "10.05",
+  "source_id": "TS-127",
+  "title": "Pareto Analysis",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [],
+  "linked_unit_tests": [
+    {
+      "id": "atlas:test_sections.Operations.test_decision_criteria",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "10_Decision_Making_and_Uncertainty/operations.py",
+          "function": "<genexpr>"
+        },
+        {
+          "file": "10_Decision_Making_and_Uncertainty/operations.py",
+          "function": "_probs"
+        },
+        {
+          "file": "10_Decision_Making_and_Uncertainty/operations.py",
+          "function": "_table"
+        },
+        {
+          "file": "10_Decision_Making_and_Uncertainty/operations.py",
+          "function": "evpi"
+        },
+        {
+          "file": "10_Decision_Making_and_Uncertainty/operations.py",
+          "function": "expected_utilities"
+        },
+        {
+          "file": "10_Decision_Making_and_Uncertainty/operations.py",
+          "function": "minimax_losses"
+        },
+        {
+          "file": "10_Decision_Making_and_Uncertainty/operations.py",
+          "function": "pareto_front"
+        }
+      ]
+    }
+  ],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

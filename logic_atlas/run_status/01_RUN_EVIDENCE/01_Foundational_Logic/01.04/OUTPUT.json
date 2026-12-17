@@ -1,0 +1,120 @@
+{
+  "atlas_id": "01.04",
+  "source_id": "TS-004",
+  "title": "Principle of Sufficient Reason",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [
+    {
+      "case_id": "REF-06",
+      "run_mode": "bundled formal fixture",
+      "input": {
+        "id": "identity",
+        "mode": "finite_fol",
+        "model": {
+          "domain": [
+            "a",
+            "b"
+          ],
+          "relations": {}
+        },
+        "sentence": [
+          "forall",
+          "x",
+          [
+            "eq",
+            [
+              "var",
+              "x"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ]
+      },
+      "output": {
+        "id": "identity",
+        "mode": "finite_fol",
+        "result": {
+          "true_in_model": true
+        }
+      },
+      "receipt": "matched frozen output; a returned countermodel may be the correct result"
+    },
+    {
+      "case_id": "REF-07",
+      "run_mode": "bundled formal fixture",
+      "input": {
+        "id": "no-assumed-PSR",
+        "mode": "finite_fol",
+        "model": {
+          "domain": [
+            "fact"
+          ],
+          "relations": {
+            "Contingent": {
+              "arity": 1,
+              "tuples": [
+                [
+                  "fact"
+                ]
+              ]
+            },
+            "Explains": {
+              "arity": 2,
+              "tuples": []
+            }
+          }
+        },
+        "sentence": [
+          "forall",
+          "x",
+          [
+            "implies",
+            [
+              "rel",
+              "Contingent",
+              [
+                [
+                  "var",
+                  "x"
+                ]
+              ]
+            ],
+            [
+              "exists",
+              "y",
+              [
+                "rel",
+                "Explains",
+                [
+                  [
+                    "var",
+                    "y"
+                  ],
+                  [
+                    "var",
+                    "x"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      "output": {
+        "id": "no-assumed-PSR",
+        "mode": "finite_fol",
+        "result": {
+          "true_in_model": false
+        }
+      },
+      "receipt": "matched frozen output; a returned countermodel may be the correct result"
+    }
+  ],
+  "linked_unit_tests": [],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

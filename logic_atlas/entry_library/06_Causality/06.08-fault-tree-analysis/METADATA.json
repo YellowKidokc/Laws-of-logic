@@ -1,0 +1,45 @@
+{
+  "atlas_record": {
+    "id": "06.08",
+    "folder": "06_Causality",
+    "entry": "Fault Tree Analysis",
+    "input_description": "Mapping combinations of failure conditions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "fault_tree"
+    ],
+    "guard": "Boolean gates over known events; no probability assumptions",
+    "github_map": "06_Causality/GITHUB.md",
+    "evidence_status": "matched_route_fixture_not_entry_verdict",
+    "directly_matched_fixture_ids": [
+      "ATLAS-06"
+    ],
+    "tests_observed_calling_listed_section_function": [
+      "atlas:test_sections.Operations.test_paired_and_tree"
+    ],
+    "source_registry_sha256": "0418bf41e6a64d5a4bbea5403471f38f089c7d0082dcff437008cdf1ba6ac0ec",
+    "source_module_sha256": "bd25f9011123e32270dfc1e06248f4a911b5638fa223eeb1d1ec1bc3504f1f84",
+    "source_candidate_map_sha256": "1c15f09f5ffad3942ca3352adabd3c78299d604a7613cf1b5ea169ab4073a40b",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-078",
+    "section": "6 Causality",
+    "system": "Fault Tree Analysis",
+    "best_url": "https://extapps.ksc.nasa.gov/reliability/Documents/Fault_Tree_Handbook_with_Aerospace_Applications_August_2002.pdf",
+    "source_type": "Official handbook",
+    "license": "Public domain (US government work)",
+    "copy_rights": "open",
+    "why_best": "NASA Fault Tree Handbook (2002), US government work, public domain",
+    "backup_url": "https://en.wikipedia.org/wiki/Fault_tree_analysis",
+    "backup_license": "CC BY-SA 4.0",
+    "flag": "",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-078_fault-tree-analysis.md",
+    "md_copy_of": "backup"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "8dc506ed19effeb685ab9bf3082fb00c9f4e8edd5a0f76047fe1840ee2cbcc3c",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

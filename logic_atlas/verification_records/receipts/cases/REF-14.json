@@ -1,0 +1,84 @@
+{
+  "case_id": "REF-14",
+  "run_mode": "bundled formal fixture",
+  "input": {
+    "id": "distinct-bodies-conflict-visible",
+    "mode": "dempster_combine",
+    "assignment": {
+      "frame": [
+        "A",
+        "B"
+      ],
+      "masses": [
+        {
+          "subset": [
+            "A"
+          ],
+          "mass": "3/5"
+        },
+        {
+          "subset": [
+            "A",
+            "B"
+          ],
+          "mass": "2/5"
+        }
+      ]
+    },
+    "right": {
+      "frame": [
+        "A",
+        "B"
+      ],
+      "masses": [
+        {
+          "subset": [
+            "B"
+          ],
+          "mass": "1/2"
+        },
+        {
+          "subset": [
+            "A",
+            "B"
+          ],
+          "mass": "1/2"
+        }
+      ]
+    },
+    "distinct_sources_attested": true
+  },
+  "output": {
+    "id": "distinct-bodies-conflict-visible",
+    "mode": "dempster_combine",
+    "result": {
+      "conflict": "3/10",
+      "frame": [
+        "A",
+        "B"
+      ],
+      "masses": [
+        {
+          "mass": "3/7",
+          "subset": [
+            "A"
+          ]
+        },
+        {
+          "mass": "2/7",
+          "subset": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "mass": "2/7",
+          "subset": [
+            "B"
+          ]
+        }
+      ]
+    }
+  },
+  "receipt": "matched frozen output; a returned countermodel may be the correct result"
+}

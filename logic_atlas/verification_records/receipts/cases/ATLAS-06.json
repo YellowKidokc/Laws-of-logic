@@ -1,0 +1,30 @@
+{
+  "case_id": "ATLAS-06",
+  "run_mode": "bundled fixture",
+  "input": {
+    "section": 6,
+    "operation": "fault_tree",
+    "args": [
+      [
+        "and",
+        "surge",
+        [
+          "or",
+          "relay",
+          "breaker"
+        ]
+      ],
+      {
+        "surge": true,
+        "breaker": false,
+        "relay": true
+      }
+    ]
+  },
+  "output": {
+    "operation": "fault_tree",
+    "result": true,
+    "section": 6
+  },
+  "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+}

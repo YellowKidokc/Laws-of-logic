@@ -1,0 +1,37 @@
+{
+  "case_id": "REF-05",
+  "run_mode": "bundled formal fixture",
+  "input": {
+    "id": "FDE-no-explosion",
+    "mode": "fde",
+    "premises": [
+      [
+        "atom",
+        "P"
+      ],
+      [
+        "not",
+        [
+          "atom",
+          "P"
+        ]
+      ]
+    ],
+    "conclusion": [
+      "atom",
+      "Q"
+    ]
+  },
+  "output": {
+    "id": "FDE-no-explosion",
+    "mode": "fde",
+    "result": {
+      "countermodel": {
+        "P": "both",
+        "Q": "false_only"
+      },
+      "entails": false
+    }
+  },
+  "receipt": "matched frozen output; a returned countermodel may be the correct result"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "03.12",
+  "folder": "03_Methods_of_Reasoning",
+  "entry": "Defeasible Reasoning",
+  "input_description": "Conclusions subject to overriding evidence",
+  "status": "scoped_python_or_shared_primitive",
+  "code_routes": [
+    "01.14"
+  ],
+  "guard": "shares stable-model implementation; broader defeasibility is not one semantics",
+  "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+  "evidence_status": "scoped_route_no_matched_fixture",
+  "directly_matched_fixture_ids": [],
+  "tests_observed_calling_listed_section_function": [],
+  "source_registry_sha256": "eff78bd2b1ee35bfc5d0cea1fcbdc11ae4664dcab7db40fe7693bcd2bcc01b5f",
+  "source_module_sha256": "13258ca6cdd12cbcf9890ac018e0607bf389e1025eeb6db6a71042a487d1db87",
+  "source_candidate_map_sha256": "25d62c53c6bbb2cd9cb76a285950ec23f3b949d5b193fc321468bd650c0bfdce",
+  "empirical_or_unrestricted_claim_verified": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

@@ -1,0 +1,59 @@
+{
+  "atlas_id": "04.11",
+  "source_id": "TS-052",
+  "section": "04_Scientific_Methodology",
+  "title": "Robustness Analysis",
+  "status": "02_ROUTE_NEEDS_TEST",
+  "code_routes": "04.10",
+  "fixture_ids": "",
+  "test_ids": "",
+  "scope_guard": "same numeric primitive; different scenario design and decision criteria",
+  "job": "02_ROUTE_NEEDS_TEST/04_Scientific_Methodology/04.11",
+  "source_url": "https://en.wikipedia.org/wiki/Robustness_(computer_science)",
+  "next_step": "Add entry-specific positive and negative fixtures, run them, and attach exact inputs and results.",
+  "source_record": {
+    "atlas_record": {
+      "id": "04.11",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Robustness Analysis",
+      "input_description": "Testing stability under changing conditions",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "04.10"
+      ],
+      "guard": "same numeric primitive; different scenario design and decision criteria",
+      "github_map": "04_Scientific_Methodology/GITHUB.md",
+      "evidence_status": "scoped_route_no_matched_fixture",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [],
+      "source_registry_sha256": "81044b7ab358ef6654a9b20d7ed9cd924e56e9a29db47a40bd108b5c4cfc8d5d",
+      "source_module_sha256": "1b9780500cb5eeffeeaa443e0c6246e47904727411848f8b7b30e3df14d07b09",
+      "source_candidate_map_sha256": "ec89251aa055b9a9fa5dea9803b14e102c7ad7df6f88f8d3fe4163c0827b3915",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-052",
+      "section": "4 Scientific methodology",
+      "system": "Robustness Analysis",
+      "best_url": "https://en.wikipedia.org/wiki/Robustness_(computer_science)",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "copy_rights": "open",
+      "why_best": "No single canonical page; the philosophy-of-science sense (Levins, Weisberg) has no open entry",
+      "backup_url": "https://en.wikipedia.org/wiki/Robust_statistics",
+      "backup_license": "CC BY-SA 4.0",
+      "flag": "Term is ambiguous (modelling, statistics, engineering); needs a chosen sense",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-052_robustness-analysis.md",
+      "md_copy_of": "best"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "b84b826d0e583fef6ccf9adc2f6213ee2ff9047d62b4b3a3c7a16d7c302d360b",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/04_Scientific_Methodology/entries/04.11.json",
+  "original_metadata_sha256": "df71b3093132b2e2933cc98f83123a0912e9540c8622716c1f3f6b4cc823cad8",
+  "original_output_status": "scoped_route_no_matched_fixture",
+  "original_output_sha256": "8080228cfa4ff1b27fb40825a6fb935d8aa04cee13141e7410e66f0349bb66d3"
+}

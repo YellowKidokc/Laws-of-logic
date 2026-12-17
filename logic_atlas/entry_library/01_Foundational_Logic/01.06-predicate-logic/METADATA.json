@@ -1,0 +1,44 @@
+{
+  "atlas_record": {
+    "id": "01.06",
+    "folder": "01_Foundational_Logic",
+    "entry": "Predicate Logic",
+    "input_description": "Objects, properties and quantification",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:finite_fol"
+    ],
+    "guard": "closed sentence in a supplied finite model, not general FOL validity",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "evidence_status": "matched_route_fixture_not_entry_verdict",
+    "directly_matched_fixture_ids": [
+      "REF-06",
+      "REF-07"
+    ],
+    "tests_observed_calling_listed_section_function": [],
+    "source_registry_sha256": "404e5a31e77fadeafed3bd9ebc8717b85cea4299e161197e0a3d969f32428ce9",
+    "source_module_sha256": "fae8b9f42437c9e55acf48aa774946bef6c999dd196002734d9e1a0a4a5a4bb7",
+    "source_candidate_map_sha256": "372d3324b18b1565801740a86e70827fe08366c6630dd5c7336a913a3f94e809",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-006",
+    "section": "1 Foundational logic",
+    "system": "Predicate Logic",
+    "best_url": "https://plato.stanford.edu/entries/logic-classical/",
+    "source_type": "SEP",
+    "license": "Copyrighted, free to read",
+    "copy_rights": "link only",
+    "why_best": "SEP 'Classical Logic' is the formal first-order predicate calculus, axioms and rules stated explicitly",
+    "backup_url": "https://en.wikipedia.org/wiki/First-order_logic",
+    "backup_license": "CC BY-SA 4.0",
+    "flag": "",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-006_predicate-logic.md",
+    "md_copy_of": "backup"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "7413ee96cee68e6c7d66927d7fe370bf26bf4e0f7c3adbdd801aa4e77b90c16e",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

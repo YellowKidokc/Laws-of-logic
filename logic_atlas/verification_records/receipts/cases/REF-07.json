@@ -1,0 +1,70 @@
+{
+  "case_id": "REF-07",
+  "run_mode": "bundled formal fixture",
+  "input": {
+    "id": "no-assumed-PSR",
+    "mode": "finite_fol",
+    "model": {
+      "domain": [
+        "fact"
+      ],
+      "relations": {
+        "Contingent": {
+          "arity": 1,
+          "tuples": [
+            [
+              "fact"
+            ]
+          ]
+        },
+        "Explains": {
+          "arity": 2,
+          "tuples": []
+        }
+      }
+    },
+    "sentence": [
+      "forall",
+      "x",
+      [
+        "implies",
+        [
+          "rel",
+          "Contingent",
+          [
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ],
+        [
+          "exists",
+          "y",
+          [
+            "rel",
+            "Explains",
+            [
+              [
+                "var",
+                "y"
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  "output": {
+    "id": "no-assumed-PSR",
+    "mode": "finite_fol",
+    "result": {
+      "true_in_model": false
+    }
+  },
+  "receipt": "matched frozen output; a returned countermodel may be the correct result"
+}

@@ -1,0 +1,63 @@
+{
+  "atlas_id": "09.03",
+  "source_id": "TS-112",
+  "section": "09_Systems_Thinking",
+  "title": "Control Theory",
+  "status": "01_RUN_EVIDENCE",
+  "code_routes": "scalar_dynamics",
+  "fixture_ids": "ATLAS-09",
+  "test_ids": "atlas:test_sections.Operations.test_dynamics",
+  "scope_guard": "one scalar discrete contraction test, not general control synthesis",
+  "job": "01_RUN_EVIDENCE/09_Systems_Thinking/09.03",
+  "source_url": "https://en.wikipedia.org/wiki/Control_theory",
+  "next_step": "Add a dedicated test if the claim goes beyond the recorded scope.",
+  "source_record": {
+    "atlas_record": {
+      "id": "09.03",
+      "folder": "09_Systems_Thinking",
+      "entry": "Control Theory",
+      "input_description": "Mathematical system regulation",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "scalar_dynamics"
+      ],
+      "guard": "one scalar discrete contraction test, not general control synthesis",
+      "github_map": "09_Systems_Thinking/GITHUB.md",
+      "evidence_status": "matched_route_fixture_not_entry_verdict",
+      "directly_matched_fixture_ids": [
+        "ATLAS-09"
+      ],
+      "tests_observed_calling_listed_section_function": [
+        "atlas:test_sections.Operations.test_dynamics"
+      ],
+      "source_registry_sha256": "15bf0addabe7bb2b68fbd2474513c4680e5b8bf622389a3c39491d65c8601843",
+      "source_module_sha256": "058125a0ee1e2c797ebeed32783582b16e10c56677cea4ca509acd89992339c5",
+      "source_candidate_map_sha256": "f5ae9cb9d239fd679ff9bf7d3bccc5682e52778d90c320010355efe3fbe4f882",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-112",
+      "section": "9 Systems thinking",
+      "system": "Control Theory",
+      "best_url": "https://en.wikipedia.org/wiki/Control_theory",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "copy_rights": "open",
+      "why_best": "Feedback, stability and controllers; Åström & Murray's 'Feedback Systems' is the free textbook",
+      "backup_url": "https://www.cds.caltech.edu/~murray/amwiki/",
+      "backup_license": "Check before copying",
+      "flag": "Overlaps Cybernetics",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-112_control-theory.md",
+      "md_copy_of": "best"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "123e03170cafea4eadf186665eb1a8486bc8e0e602be4972bf61853d2b676194",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/09_Systems_Thinking/entries/09.03.json",
+  "original_metadata_sha256": "1eddff0252b77c87e2f329630821c27947e4ef42c131b741f751f6688bc08d65",
+  "original_output_status": "matched_route_fixture_not_entry_verdict",
+  "original_output_sha256": "2be8b7e887ab7e1bd536369c8d997349070f6f4d4db6de495db2b08627412d49"
+}

@@ -1,0 +1,11 @@
+{
+  "atlas_id": "03.06",
+  "source_id": "TS-034",
+  "title": "Socratic Method",
+  "status": "mapped_not_implemented",
+  "scope": "Mapped only. No runnable entry-specific output available.",
+  "reference_examples": [],
+  "linked_unit_tests": [],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "10.02",
+  "folder": "10_Decision_Making_and_Uncertainty",
+  "entry": "Expected Utility Theory",
+  "input_description": "Comparing probable outcomes",
+  "status": "scoped_python_or_shared_primitive",
+  "code_routes": [
+    "10.01"
+  ],
+  "guard": "shared expected utility operation; normative commitments differ",
+  "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+  "evidence_status": "scoped_route_no_matched_fixture",
+  "directly_matched_fixture_ids": [],
+  "tests_observed_calling_listed_section_function": [],
+  "source_registry_sha256": "9c01a94fbb09d5cbe0112eaa04bb5d60365b7d5e06387074ebb33b12c877c921",
+  "source_module_sha256": "727e8ceedf910ee77d930006f8dcea4313e7d5e1adb8f5e27dd59f752ba2a5f9",
+  "source_candidate_map_sha256": "f5b4468bea5df6a6250be1ca26f1e10a8336da35c968a8f3ba08945eac1861e6",
+  "empirical_or_unrestricted_claim_verified": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

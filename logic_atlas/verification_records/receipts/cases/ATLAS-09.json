@@ -1,0 +1,28 @@
+{
+  "case_id": "ATLAS-09",
+  "run_mode": "bundled fixture",
+  "input": {
+    "section": 9,
+    "operation": "scalar_dynamics",
+    "args": [
+      0,
+      0.5,
+      1,
+      3
+    ]
+  },
+  "output": {
+    "operation": "scalar_dynamics",
+    "result": {
+      "asymptotic_contraction": true,
+      "trace": [
+        0,
+        1.0,
+        1.5,
+        1.75
+      ]
+    },
+    "section": 9
+  },
+  "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+}

@@ -1,0 +1,38 @@
+{
+  "case_id": "REF-13",
+  "run_mode": "bundled formal fixture",
+  "input": {
+    "id": "temporal-until",
+    "mode": "temporal",
+    "index": 0,
+    "trace": [
+      {
+        "P": true,
+        "Q": false
+      },
+      {
+        "P": false,
+        "Q": true
+      }
+    ],
+    "formula": [
+      "U",
+      [
+        "atom",
+        "P"
+      ],
+      [
+        "atom",
+        "Q"
+      ]
+    ]
+  },
+  "output": {
+    "id": "temporal-until",
+    "mode": "temporal",
+    "result": {
+      "true_at_index": true
+    }
+  },
+  "receipt": "matched frozen output; a returned countermodel may be the correct result"
+}

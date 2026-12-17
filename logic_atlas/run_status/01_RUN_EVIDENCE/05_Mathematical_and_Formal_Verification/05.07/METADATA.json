@@ -1,0 +1,61 @@
+{
+  "atlas_id": "05.07",
+  "source_id": "TS-063",
+  "section": "05_Mathematical_and_Formal_Verification",
+  "title": "Information Theory",
+  "status": "01_RUN_EVIDENCE",
+  "code_routes": "entropy",
+  "fixture_ids": "",
+  "test_ids": "atlas:test_sections.Operations.test_entropy_and_sets",
+  "scope_guard": "Shannon entropy of explicit discrete distribution",
+  "job": "01_RUN_EVIDENCE/05_Mathematical_and_Formal_Verification/05.07",
+  "source_url": "https://plato.stanford.edu/entries/information/",
+  "next_step": "Add a dedicated test if the claim goes beyond the recorded scope.",
+  "source_record": {
+    "atlas_record": {
+      "id": "05.07",
+      "folder": "05_Mathematical_and_Formal_Verification",
+      "entry": "Information Theory",
+      "input_description": "Quantification of information and uncertainty",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "entropy"
+      ],
+      "guard": "Shannon entropy of explicit discrete distribution",
+      "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+      "evidence_status": "matched_route_fixture_not_entry_verdict",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [
+        "atlas:test_sections.Operations.test_entropy_and_sets"
+      ],
+      "source_registry_sha256": "4878fba7f988a5f59e3afad1fd79e0f6e54ad8acef5df15fd98ab0156b126e4b",
+      "source_module_sha256": "f1cb9aee82a16c6a149416b8a2620d451ca7ad44c17c0ba6673cbda4d156973d",
+      "source_candidate_map_sha256": "d89274747e955a1597d8abd68ac82c975d47e6bffebf25cedc9f0302b9764319",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-063",
+      "section": "5 Formal verification",
+      "system": "Information Theory",
+      "best_url": "https://plato.stanford.edu/entries/information/",
+      "source_type": "SEP",
+      "license": "Copyrighted, free to read",
+      "copy_rights": "link only",
+      "why_best": "SEP 'Information' surveys Shannon and algorithmic information; Shannon's 1948 paper is the original (copyrighted)",
+      "backup_url": "https://en.wikipedia.org/wiki/Information_theory",
+      "backup_license": "CC BY-SA 4.0",
+      "flag": "",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-063_information-theory.md",
+      "md_copy_of": "backup"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "ea11918755b88e6f34531605e0f78ae42a6715950676f574b87a092fbc5dba0c",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/05_Mathematical_and_Formal_Verification/entries/05.07.json",
+  "original_metadata_sha256": "73ef4f6add6b6156327df69ce436dea9c8d5999a8be5bd81af021921ca0bfe6f",
+  "original_output_status": "matched_route_fixture_not_entry_verdict",
+  "original_output_sha256": "e285ce13c8f807e2c94a5d728466d68d09025e7dde32a7bac3406b2c56e4b109"
+}

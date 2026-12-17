@@ -1,0 +1,34 @@
+{
+  "atlas_id": "08.14",
+  "source_id": "TS-108",
+  "title": "BM25",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [],
+  "linked_unit_tests": [
+    {
+      "id": "atlas:test_sections.Operations.test_bm25_order",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "08_Knowledge_Organization_and_Information_Retrieval/operations.py",
+          "function": "<genexpr>"
+        },
+        {
+          "file": "08_Knowledge_Organization_and_Information_Retrieval/operations.py",
+          "function": "<lambda>"
+        },
+        {
+          "file": "08_Knowledge_Organization_and_Information_Retrieval/operations.py",
+          "function": "bm25"
+        },
+        {
+          "file": "08_Knowledge_Organization_and_Information_Retrieval/operations.py",
+          "function": "score"
+        }
+      ]
+    }
+  ],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

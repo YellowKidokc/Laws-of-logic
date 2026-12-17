@@ -1,0 +1,39 @@
+{
+  "atlas_record": {
+    "id": "04.01",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Scientific Method",
+    "input_description": "Hypothesis, observation and testing",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "register hypothesis, design, measure, result, and provenance separately",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "evidence_status": "mapped_not_implemented",
+    "directly_matched_fixture_ids": [],
+    "tests_observed_calling_listed_section_function": [],
+    "source_registry_sha256": "81044b7ab358ef6654a9b20d7ed9cd924e56e9a29db47a40bd108b5c4cfc8d5d",
+    "source_module_sha256": "1b9780500cb5eeffeeaa443e0c6246e47904727411848f8b7b30e3df14d07b09",
+    "source_candidate_map_sha256": "ec89251aa055b9a9fa5dea9803b14e102c7ad7df6f88f8d3fe4163c0827b3915",
+    "empirical_or_unrestricted_claim_verified": false,
+    "run_utc": "2026-12-17T18:45:23.798402+00:00"
+  },
+  "source_register_row": {
+    "id": "TS-042",
+    "section": "4 Scientific methodology",
+    "system": "Scientific Method",
+    "best_url": "https://plato.stanford.edu/entries/scientific-method/",
+    "source_type": "SEP",
+    "license": "Copyrighted, free to read",
+    "copy_rights": "link only",
+    "why_best": "Dedicated SEP entry on the history and logic of scientific method",
+    "backup_url": "https://en.wikipedia.org/wiki/Scientific_method",
+    "backup_license": "CC BY-SA 4.0",
+    "flag": "",
+    "verified": "2026-11-30",
+    "md_file": "md/TS-042_scientific-method.md",
+    "md_copy_of": "backup"
+  },
+  "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+  "original_test_record_sha256": "2b0c600bf7f7c3169cb7633d926c81ac44fd6e8b163a327d56c0b78b1ccb1127",
+  "source_text_status": "original summary and links; full source article not reproduced"
+}

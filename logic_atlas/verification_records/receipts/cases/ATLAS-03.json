@@ -1,0 +1,32 @@
+{
+  "case_id": "ATLAS-03",
+  "run_mode": "bundled fixture",
+  "input": {
+    "section": 3,
+    "operation": "explaining_candidates",
+    "args": [
+      [
+        "observation"
+      ],
+      {
+        "A": [
+          "observation"
+        ],
+        "B": [
+          "observation",
+          "new prediction"
+        ],
+        "C": []
+      }
+    ]
+  },
+  "output": {
+    "operation": "explaining_candidates",
+    "result": [
+      "A",
+      "B"
+    ],
+    "section": 3
+  },
+  "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+}

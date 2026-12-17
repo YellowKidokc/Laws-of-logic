@@ -1,0 +1,60 @@
+{
+  "atlas_id": "02.11",
+  "source_id": "TS-027",
+  "title": "Belief Revision Theory (AGM)",
+  "status": "matched_route_fixture_not_entry_verdict",
+  "scope": "The saved run matched a route. Examples and tests may be shared and do not verify this entire method.",
+  "reference_examples": [
+    {
+      "case_id": "ATLAS-02",
+      "run_mode": "bundled fixture",
+      "input": {
+        "section": 2,
+        "operation": "revise_ranked_models",
+        "args": [
+          {
+            "old": 0,
+            "near": 1,
+            "far": 2
+          },
+          [
+            "near",
+            "far"
+          ]
+        ]
+      },
+      "output": {
+        "operation": "revise_ranked_models",
+        "result": {
+          "prior_models": [
+            "old"
+          ],
+          "revised_models": [
+            "near"
+          ],
+          "status": "revised_under_fixed_preorder"
+        },
+        "section": 2
+      },
+      "receipt": "matched frozen output; this is not a pass verdict on the underlying claim"
+    }
+  ],
+  "linked_unit_tests": [
+    {
+      "id": "atlas:test_sections.Operations.test_ranked_revision",
+      "outcome": "PASS",
+      "calls": [
+        {
+          "file": "02_Epistemology/operations.py",
+          "function": "<genexpr>"
+        },
+        {
+          "file": "02_Epistemology/operations.py",
+          "function": "revise_ranked_models"
+        }
+      ]
+    }
+  ],
+  "independent_entry_validation": false,
+  "run_utc": "2026-12-17T18:45:23.798402+00:00"
+}

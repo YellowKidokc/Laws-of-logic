@@ -1,0 +1,36 @@
+{
+  "case_id": "REF-04",
+  "run_mode": "bundled formal fixture",
+  "input": {
+    "id": "classical-contradictory-premises",
+    "mode": "classical",
+    "premises": [
+      [
+        "atom",
+        "P"
+      ],
+      [
+        "not",
+        [
+          "atom",
+          "P"
+        ]
+      ]
+    ],
+    "conclusion": [
+      "atom",
+      "Q"
+    ]
+  },
+  "output": {
+    "id": "classical-contradictory-premises",
+    "mode": "classical",
+    "result": {
+      "countermodel": null,
+      "entails": true,
+      "premises_satisfiable": false,
+      "status": "vacuous_entailment"
+    }
+  },
+  "receipt": "matched frozen output; a returned countermodel may be the correct result"
+}

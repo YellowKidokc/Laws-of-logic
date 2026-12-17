@@ -1,0 +1,61 @@
+{
+  "atlas_id": "04.07",
+  "source_id": "TS-048",
+  "section": "04_Scientific_Methodology",
+  "title": "Randomized Controlled Trials",
+  "status": "01_RUN_EVIDENCE",
+  "code_routes": "difference_in_group_means",
+  "fixture_ids": "",
+  "test_ids": "atlas:test_sections.Operations.test_mean_difference",
+  "scope_guard": "point estimate only; randomization/attrition not checked",
+  "job": "01_RUN_EVIDENCE/04_Scientific_Methodology/04.07",
+  "source_url": "https://en.wikipedia.org/wiki/Randomized_controlled_trial",
+  "next_step": "Add a dedicated test if the claim goes beyond the recorded scope.",
+  "source_record": {
+    "atlas_record": {
+      "id": "04.07",
+      "folder": "04_Scientific_Methodology",
+      "entry": "Randomized Controlled Trials",
+      "input_description": "Experimental causal evidence",
+      "status": "scoped_python_or_shared_primitive",
+      "code_routes": [
+        "difference_in_group_means"
+      ],
+      "guard": "point estimate only; randomization/attrition not checked",
+      "github_map": "04_Scientific_Methodology/GITHUB.md",
+      "evidence_status": "matched_route_fixture_not_entry_verdict",
+      "directly_matched_fixture_ids": [],
+      "tests_observed_calling_listed_section_function": [
+        "atlas:test_sections.Operations.test_mean_difference"
+      ],
+      "source_registry_sha256": "81044b7ab358ef6654a9b20d7ed9cd924e56e9a29db47a40bd108b5c4cfc8d5d",
+      "source_module_sha256": "1b9780500cb5eeffeeaa443e0c6246e47904727411848f8b7b30e3df14d07b09",
+      "source_candidate_map_sha256": "ec89251aa055b9a9fa5dea9803b14e102c7ad7df6f88f8d3fe4163c0827b3915",
+      "empirical_or_unrestricted_claim_verified": false,
+      "run_utc": "2026-12-17T18:45:23.798402+00:00"
+    },
+    "source_register_row": {
+      "id": "TS-048",
+      "section": "4 Scientific methodology",
+      "system": "Randomized Controlled Trials",
+      "best_url": "https://en.wikipedia.org/wiki/Randomized_controlled_trial",
+      "source_type": "Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "copy_rights": "open",
+      "why_best": "Broad, well-sourced account of design and analysis; CONSORT is the reporting standard",
+      "backup_url": "https://www.consort-spirit.org/",
+      "backup_license": "Check before copying",
+      "flag": "A study design, not a reasoning system",
+      "verified": "2026-11-30",
+      "md_file": "md/TS-048_randomized-controlled-trials.md",
+      "md_copy_of": "best"
+    },
+    "source_register_sha256": "d20b238be28a159c5a58d50008cdd086244d879c9141a0028359e57024257f08",
+    "original_test_record_sha256": "df28a95b7cab6e37620ca2be8a445c4bab502ac33bf0cbebd1342ce425847f43",
+    "source_text_status": "original summary and links; full source article not reproduced"
+  },
+  "original_verification_record": "../../../../verification_records/04_Scientific_Methodology/entries/04.07.json",
+  "original_metadata_sha256": "b379b2d8916a24d7add231b750c4bad1b0ed1cddaaa31b7a45ac9b1b03038427",
+  "original_output_status": "matched_route_fixture_not_entry_verdict",
+  "original_output_sha256": "0d1d4a93c873bafade744ea2ad2a3f8dfff452b4cf2a0b5e9530699b433e9b1e"
+}
