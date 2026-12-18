@@ -1,0 +1,9 @@
+{
+  "question": "Does the assumed explanation principle imply an explanation for this contingent fact?",
+  "axioms": [["implies", ["atom", "contingent"], ["atom", "explained"]]],
+  "facts": [["atom", "contingent"]],
+  "claim": ["atom", "explained"],
+  "expected": "entails",
+  "without_axiom": {"0": "countermodel"},
+  "entries": ["05.01", "01.02"]
+}

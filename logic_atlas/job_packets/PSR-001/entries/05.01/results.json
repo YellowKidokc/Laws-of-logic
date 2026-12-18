@@ -1,0 +1,408 @@
+[
+  {
+    "name": "baseline",
+    "axioms": [
+      [
+        "implies",
+        [
+          "atom",
+          "contingent"
+        ],
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "facts": [
+      [
+        "atom",
+        "contingent"
+      ]
+    ],
+    "claim": [
+      "atom",
+      "explained"
+    ],
+    "expected": "entails",
+    "result": {
+      "status": "entails",
+      "entails": true,
+      "premises_satisfiable": true,
+      "countermodel": null
+    },
+    "passed": true
+  },
+  {
+    "name": "missing fact",
+    "axioms": [
+      [
+        "implies",
+        [
+          "atom",
+          "contingent"
+        ],
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "facts": [],
+    "claim": [
+      "atom",
+      "explained"
+    ],
+    "expected": "countermodel",
+    "result": {
+      "status": "countermodel",
+      "entails": false,
+      "premises_satisfiable": true,
+      "countermodel": {
+        "contingent": false,
+        "explained": false
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "missing principle",
+    "axioms": [],
+    "facts": [
+      [
+        "atom",
+        "contingent"
+      ]
+    ],
+    "claim": [
+      "atom",
+      "explained"
+    ],
+    "expected": "countermodel",
+    "result": {
+      "status": "countermodel",
+      "entails": false,
+      "premises_satisfiable": true,
+      "countermodel": {
+        "contingent": true,
+        "explained": false
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "unsupported uniqueness",
+    "axioms": [
+      [
+        "implies",
+        [
+          "atom",
+          "contingent"
+        ],
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "facts": [
+      [
+        "atom",
+        "contingent"
+      ]
+    ],
+    "claim": [
+      "atom",
+      "unique_explanation"
+    ],
+    "expected": "countermodel",
+    "result": {
+      "status": "countermodel",
+      "entails": false,
+      "premises_satisfiable": true,
+      "countermodel": {
+        "contingent": true,
+        "explained": true,
+        "unique_explanation": false
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "affirming consequent",
+    "axioms": [
+      [
+        "implies",
+        [
+          "atom",
+          "contingent"
+        ],
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "facts": [
+      [
+        "atom",
+        "explained"
+      ]
+    ],
+    "claim": [
+      "atom",
+      "contingent"
+    ],
+    "expected": "countermodel",
+    "result": {
+      "status": "countermodel",
+      "entails": false,
+      "premises_satisfiable": true,
+      "countermodel": {
+        "contingent": false,
+        "explained": true
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "conflict",
+    "axioms": [
+      [
+        "implies",
+        [
+          "atom",
+          "contingent"
+        ],
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "facts": [
+      [
+        "atom",
+        "contingent"
+      ],
+      [
+        "not",
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "claim": [
+      "atom",
+      "explained"
+    ],
+    "expected": "vacuous_entailment",
+    "result": {
+      "status": "vacuous_entailment",
+      "entails": true,
+      "premises_satisfiable": false,
+      "countermodel": null
+    },
+    "passed": true
+  },
+  {
+    "name": "replay",
+    "axioms": [
+      [
+        "implies",
+        [
+          "atom",
+          "contingent"
+        ],
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "facts": [
+      [
+        "atom",
+        "contingent"
+      ]
+    ],
+    "claim": [
+      "atom",
+      "explained"
+    ],
+    "expected": "entails",
+    "result": {
+      "status": "entails",
+      "entails": true,
+      "premises_satisfiable": true,
+      "countermodel": null
+    },
+    "passed": true
+  },
+  {
+    "name": "web1",
+    "axioms": [
+      [
+        "implies",
+        [
+          "atom",
+          "contingent"
+        ],
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "facts": [
+      [
+        "not",
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "claim": [
+      "atom",
+      "contingent"
+    ],
+    "expected": "countermodel",
+    "result": {
+      "status": "countermodel",
+      "entails": false,
+      "premises_satisfiable": true,
+      "countermodel": {
+        "contingent": false,
+        "explained": false
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "web2",
+    "axioms": [
+      [
+        "iff",
+        [
+          "atom",
+          "contingent"
+        ],
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "facts": [
+      [
+        "atom",
+        "contingent"
+      ]
+    ],
+    "claim": [
+      "atom",
+      "explained"
+    ],
+    "expected": "entails",
+    "result": {
+      "status": "entails",
+      "entails": true,
+      "premises_satisfiable": true,
+      "countermodel": null
+    },
+    "passed": true
+  },
+  {
+    "name": "web3",
+    "axioms": [],
+    "facts": [],
+    "claim": [
+      "implies",
+      [
+        "implies",
+        [
+          "atom",
+          "contingent"
+        ],
+        [
+          "atom",
+          "explained"
+        ]
+      ],
+      [
+        "implies",
+        [
+          "not",
+          [
+            "atom",
+            "contingent"
+          ]
+        ],
+        [
+          "not",
+          [
+            "atom",
+            "explained"
+          ]
+        ]
+      ]
+    ],
+    "expected": "countermodel",
+    "result": {
+      "status": "countermodel",
+      "entails": false,
+      "premises_satisfiable": true,
+      "countermodel": {
+        "contingent": false,
+        "explained": true
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "web4",
+    "axioms": [],
+    "facts": [],
+    "claim": [
+      "implies",
+      [
+        "implies",
+        [
+          "atom",
+          "contingent"
+        ],
+        [
+          "atom",
+          "explained"
+        ]
+      ],
+      [
+        "implies",
+        [
+          "not",
+          [
+            "atom",
+            "explained"
+          ]
+        ],
+        [
+          "not",
+          [
+            "atom",
+            "contingent"
+          ]
+        ]
+      ]
+    ],
+    "expected": "entails",
+    "result": {
+      "status": "entails",
+      "entails": true,
+      "premises_satisfiable": true,
+      "countermodel": null
+    },
+    "passed": true
+  }
+]

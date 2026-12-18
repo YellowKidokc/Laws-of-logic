@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "sha256": {
+    "entries/01.02/metadata.json": "e9a164674fa6e0f721d0d7430c2817a836f9ce04709e4ab4ef45bbc0014d9cc6",
+    "entries/01.02/results.json": "f4095e8c0feb4f170c1768bc3f932f049417e1f8be4a28de4850f2c16a155277",
+    "entries/05.01/metadata.json": "6a6212e66efdaab471f8160037884889bc40dc1be0b19334f7a18fa022100caa",
+    "entries/05.01/results.json": "34ccbffe27e4027755e5187d75db674fd8781c3b63370ffdfec26e128901d977",
+    "input.json": "4938d361149f2a34358ddc02d2f47dbdde7c7d1ec280179c682e00d64c3253a2",
+    "summary.json": "83e29ca8ff40811b7fb377cd7b8a0ce1d6df3e5b763dd1b679fed73253604cb1"
+  }
+}

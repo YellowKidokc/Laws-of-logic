@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Noncontradiction",
+    "axioms": [],
+    "facts": [],
+    "claim": [
+      "not",
+      [
+        "and",
+        [
+          "atom",
+          "explained"
+        ],
+        [
+          "not",
+          [
+            "atom",
+            "explained"
+          ]
+        ]
+      ]
+    ],
+    "expected": "entails",
+    "result": {
+      "status": "entails",
+      "entails": true,
+      "premises_satisfiable": true,
+      "countermodel": null
+    },
+    "passed": true
+  },
+  {
+    "name": "Remove outer negation",
+    "axioms": [],
+    "facts": [],
+    "claim": [
+      "and",
+      [
+        "atom",
+        "explained"
+      ],
+      [
+        "not",
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "expected": "countermodel",
+    "result": {
+      "status": "countermodel",
+      "entails": false,
+      "premises_satisfiable": true,
+      "countermodel": {
+        "explained": false
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "Force conflicting facts",
+    "axioms": [],
+    "facts": [
+      [
+        "atom",
+        "explained"
+      ],
+      [
+        "not",
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "claim": [
+      "atom",
+      "explained"
+    ],
+    "expected": "vacuous_entailment",
+    "result": {
+      "status": "vacuous_entailment",
+      "entails": true,
+      "premises_satisfiable": false,
+      "countermodel": null
+    },
+    "passed": true
+  }
+]

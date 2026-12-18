@@ -1,0 +1,12 @@
+{
+  "01.02": {
+    "checks": 3,
+    "passed": 3,
+    "countermodels": 1
+  },
+  "05.01": {
+    "checks": 4,
+    "passed": 4,
+    "countermodels": 2
+  }
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "name": "Original claim",
+    "axioms": [
+      [
+        "implies",
+        [
+          "atom",
+          "contingent"
+        ],
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "facts": [
+      [
+        "atom",
+        "contingent"
+      ]
+    ],
+    "claim": [
+      "atom",
+      "explained"
+    ],
+    "expected": "entails",
+    "result": {
+      "status": "entails",
+      "entails": true,
+      "premises_satisfiable": true,
+      "countermodel": null
+    },
+    "passed": true
+  },
+  {
+    "name": "Negated claim",
+    "axioms": [
+      [
+        "implies",
+        [
+          "atom",
+          "contingent"
+        ],
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "facts": [
+      [
+        "atom",
+        "contingent"
+      ]
+    ],
+    "claim": [
+      "not",
+      [
+        "atom",
+        "explained"
+      ]
+    ],
+    "expected": "countermodel",
+    "result": {
+      "status": "countermodel",
+      "entails": false,
+      "premises_satisfiable": true,
+      "countermodel": {
+        "contingent": true,
+        "explained": true
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "Remove axiom 1",
+    "axioms": [],
+    "facts": [
+      [
+        "atom",
+        "contingent"
+      ]
+    ],
+    "claim": [
+      "atom",
+      "explained"
+    ],
+    "expected": "countermodel",
+    "result": {
+      "status": "countermodel",
+      "entails": false,
+      "premises_satisfiable": true,
+      "countermodel": {
+        "contingent": true,
+        "explained": false
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "Restore original claim",
+    "axioms": [
+      [
+        "implies",
+        [
+          "atom",
+          "contingent"
+        ],
+        [
+          "atom",
+          "explained"
+        ]
+      ]
+    ],
+    "facts": [
+      [
+        "atom",
+        "contingent"
+      ]
+    ],
+    "claim": [
+      "atom",
+      "explained"
+    ],
+    "expected": "entails",
+    "result": {
+      "status": "entails",
+      "entails": true,
+      "premises_satisfiable": true,
+      "countermodel": null
+    },
+    "passed": true
+  }
+]

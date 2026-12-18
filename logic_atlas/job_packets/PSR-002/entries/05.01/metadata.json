@@ -1,0 +1,6 @@
+{
+  "id": "05.01",
+  "name": "Axiomatic Method",
+  "logic": "classical propositional",
+  "script": "05_Mathematical_and_Formal_Verification/05.01_axiomatic_method/operation.py"
+}

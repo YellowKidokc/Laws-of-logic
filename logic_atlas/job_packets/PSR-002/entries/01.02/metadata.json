@@ -1,0 +1,6 @@
+{
+  "id": "01.02",
+  "name": "Noncontradiction",
+  "logic": "classical propositional",
+  "script": "01_Foundational_Logic/01.02_noncontradiction/operation.py"
+}

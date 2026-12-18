@@ -1,0 +1,6 @@
+{
+  "station": "LAWS_OF_LOGIC",
+  "source_folder": "INBOX",
+  "output_folder": "OUTBOX",
+  "skip_if_done": true
+}

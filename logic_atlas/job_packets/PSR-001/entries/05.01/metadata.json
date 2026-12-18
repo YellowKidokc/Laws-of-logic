@@ -1,0 +1,12 @@
+{
+  "id": "05.01",
+  "version": 1,
+  "logic": "classical propositional, exhaustive, <=16 atoms",
+  "theme": "01.04, one fact. Contingency implies explanation is assumed for the baseline.",
+  "scope": "No empirical or metaphysical verdict. Uniqueness is a separate proposition.",
+  "web1-4": "https://github.com/sympy/sympy/blob/1.14.0/sympy/logic/tests/test_inference.py#L1 (test_entails, in order)",
+  "sha256": {
+    "operation.py": "1573ce28d50a95c5aa1c36b5603cd9ca0abfc4a8a8ee3bdb53535a6bab13a749",
+    "atlas_logic.py": "8164d723a5bca1c3e4d725b121a4294da6fcb8afa0c5b501122a8b2af2c421ed"
+  }
+}
