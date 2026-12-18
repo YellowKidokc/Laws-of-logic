@@ -1,0 +1,1539 @@
+[
+  {
+    "id": "05.01",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Axiomatic Method",
+    "input_description": "Building systems from explicit assumptions",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "track axioms separately from theorems, premises and definitions",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+    "plain_definition": "A method of building a body of knowledge by stating a small set of explicit, unproved assumptions (axioms) and deriving all further claims from them by accepted inference rules. It separates what is assumed from what is proved, so every theorem has a traceable dependency on the axioms and definitions.",
+    "formal_form": "Given a language L, a set of axioms A ⊆ Form(L), and inference rules R, a theorem φ is any formula with a finite derivation A ⊢_R φ; the theory is Th(A) = {φ : A ⊢_R φ}. Consistency: no φ with A ⊢ φ and A ⊢ ¬φ. Independence of α ∈ A: A\\{α} ⊬ α.",
+    "family": "Deductive",
+    "lineage": [
+      "Euclid, Elements (c. 300 BCE) — first sustained axiomatic presentation (postulates, common notions, proofs)",
+      "David Hilbert, Grundlagen der Geometrie (1899) — modern axiomatization and independence/consistency questions",
+      "Giuseppe Peano, Arithmetices principia (1889) — axiomatization of arithmetic",
+      "Alfred North Whitehead & Bertrand Russell, Principia Mathematica (1910–1913) — logicist axiomatic foundation",
+      "Kurt Gödel, 'Über formal unentscheidbare Sätze…' (1931) — limits of axiomatic systems (incompleteness)",
+      "Paul Bernays / David Hilbert — proof theory program; later ZFC (Zermelo 1908, Fraenkel 1922, Skolem 1922) as standard set-theoretic axiom base"
+    ],
+    "conclusion_strength": "conditional — conclusions are certain only relative to the stated axioms and inference rules; the axioms themselves are assumed, not established.",
+    "use_when": "When a paper presents a formal system, theory, or specification by listing explicit axioms/postulates and deriving results from them, or when checking that assumptions are stated separately from derived claims and definitions.",
+    "do_not_use_when": "When the goal is empirical testing or theory choice among competing hypotheses (use 04.02 Popperian Falsification or 04.03 Hypothetico-Deductive Method), or when the passage merely reasons from first principles informally without explicit axioms (use 03.05 First-Principles Reasoning).",
+    "inputs_required": [
+      "An explicit list or clear statement of axioms/postulates",
+      "A distinction between axioms, definitions, and derived theorems",
+      "Stated inference rules or accepted logic (e.g., classical, intuitionistic)",
+      "Derivation steps or proof sketches linking theorems to axioms"
+    ],
+    "outputs": [
+      "Are the axioms explicitly stated?",
+      "Are axioms kept separate from theorems and definitions?",
+      "Is each theorem traceable to the axioms via stated rules?",
+      "Is the underlying logic specified?",
+      "Are consistency/independence claims made and supported?"
+    ],
+    "failure_modes": [
+      "Hidden or unstated assumptions smuggled into proofs",
+      "Conflating definitions with substantive axioms",
+      "Treating axioms as empirically or metaphysically established rather than assumed",
+      "Ignoring incompleteness/consistency limits when claiming completeness",
+      "Circular derivations where a 'theorem' is used to justify an axiom",
+      "Changing the axiom set mid-argument without flagging it"
+    ],
+    "related_fallacies": [
+      "Begging the question (circularity)",
+      "Petitio principii via hidden premises",
+      "False precision from unstated assumptions",
+      "Appeal to authority when axioms are asserted as self-evident"
+    ],
+    "detection_cues": [
+      "we postulate",
+      "let it be assumed that",
+      "axiom",
+      "postulate",
+      "definition",
+      "theorem",
+      "lemma",
+      "corollary",
+      "it follows that",
+      "by the axioms",
+      "QED",
+      "proof",
+      "without loss of generality",
+      "suppose for the sake of derivation"
+    ],
+    "checker_questions": [
+      "Does the passage list its axioms explicitly and separately from definitions and theorems?",
+      "Is the logic or inference rule set stated or clearly implied?",
+      "Can each claimed theorem be traced back to the axioms?",
+      "Are any assumptions used that are not among the stated axioms?",
+      "Does the passage claim certainty for conclusions that depend on unproved axioms?"
+    ],
+    "pass_example": "'We adopt axioms A1–A3 for the algebra. Definition: x is idempotent iff x·x = x. Theorem 1: every element of the subalgebra is idempotent. Proof: by A2 and A3, ... QED.' Axioms, definition, and theorem are clearly separated and the proof cites the axioms.",
+    "fail_example": "'Since God is, everything follows; therefore the world is ordered.' No axioms are listed, 'God is' is asserted rather than assumed, and no inference rules or derivation are given — the conclusion is presented as certain without a traceable proof.",
+    "relations": {
+      "rival_of": [
+        "03.05 First-Principles Reasoning",
+        "04.03 Hypothetico-Deductive Method"
+      ],
+      "specializes": [
+        "03.01 Deduction"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic",
+        "01.06 Predicate Logic"
+      ],
+      "tested_by": [
+        "05.05 Proof Theory",
+        "05.04 Model Theory",
+        "05.08 Formal Verification"
+      ]
+    },
+    "framework_use": "Directly relevant: the framework's single axiom 'God is' must be flagged as an axiom (assumed, not proved), with definitions and Lean 4 theorems kept separate. Lean's kernel enforces that every theorem depends only on declared axioms; the checker should verify that 'God is' is declared as an axiom/constant rather than derived, that no hidden axioms are introduced, and that consistency of the axiom set is not claimed beyond what Lean can show.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'The Axiomatic Method'",
+      "Stanford Encyclopedia of Philosophy, 'Hilbert's Program'",
+      "Euclid, Elements (c. 300 BCE)",
+      "Hilbert, Grundlagen der Geometrie (1899)",
+      "Gödel, Über formal unentscheidbare Sätze (1931)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "05.02",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Set Theory",
+    "input_description": "Fundamental mathematical relationships",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "powerset"
+    ],
+    "guard": "finite set operation, not a formalization of ZFC",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+    "plain_definition": "Set theory studies collections of objects and the relations between them, such as membership, subset, union, intersection, and power set. In this atlas entry it is scoped to finite set operations implemented in Python, not a formalization of ZFC.",
+    "formal_form": "x ∈ A; A ⊆ B ⇔ ∀x(x ∈ A → x ∈ B); P(A) = {B | B ⊆ A}; A ∪ B = {x | x ∈ A ∨ x ∈ B}; A ∩ B = {x | x ∈ A ∧ x ∈ B}",
+    "family": "Deductive",
+    "lineage": [
+      "Georg Cantor, foundational work on sets and transfinite numbers, 1874–1897",
+      "Ernst Zermelo, axiomatization of set theory, 1908",
+      "Abraham Fraenkel and Thoralf Skolem, refinement into ZF/ZFC, 1920s",
+      "John von Neumann, Bernays, and Gödel, NBG set theory, 1920s–1940s"
+    ],
+    "conclusion_strength": "certain - finite set identities and membership claims are deductively checkable once the finite domain and operations are fixed.",
+    "use_when": "A paper defines or manipulates finite collections, subsets, power sets, unions, intersections, or membership relations and needs exact combinatorial or relational reasoning.",
+    "do_not_use_when": "The paper is reasoning about proper classes, large cardinals, independence results, or the foundations of mathematics; use 05.01 Axiomatic Method or 05.05 Proof Theory instead. For structural mappings between mathematical objects, use 05.03 Category Theory.",
+    "inputs_required": [
+      "A specified finite universe or domain of elements",
+      "Explicit set definitions or membership predicates",
+      "The set operation being applied (subset, union, intersection, power set, etc.)",
+      "Any claimed identity or inclusion to be checked"
+    ],
+    "outputs": [
+      "Is the claimed membership or subset relation true for the given finite sets?",
+      "Does the computed power set contain exactly the subsets of the input set?",
+      "Are the stated union, intersection, or complement results correct?",
+      "Is the operation well-defined on the declared finite domain?"
+    ],
+    "failure_modes": [
+      "Treating an infinite or unspecified domain as if it were finite",
+      "Confusing element membership with subset inclusion",
+      "Assuming the power set of a large finite set is computationally tractable",
+      "Presenting finite Python set operations as a formalization of ZFC",
+      "Ignoring duplicates or type distinctions when the domain requires them"
+    ],
+    "related_fallacies": [
+      "Equivocation between membership and subset",
+      "False generalization from finite cases to infinite sets",
+      "Appeal to computation as proof of foundational claims"
+    ],
+    "detection_cues": [
+      "power set",
+      "subset",
+      "membership",
+      "union",
+      "intersection",
+      "complement",
+      "finite domain",
+      "set comprehension",
+      "A ⊆ B",
+      "x ∈ A",
+      "P(A)",
+      "cardinality",
+      "Cartesian product",
+      "set difference"
+    ],
+    "checker_questions": [
+      "Is the domain explicitly finite and specified?",
+      "Does the passage distinguish element membership from subset inclusion?",
+      "Is the claimed set identity or inclusion actually checked against the defined sets?",
+      "Does the passage avoid claiming this is a formalization of ZFC?",
+      "Are power-set or combinatorial operations computationally bounded?"
+    ],
+    "pass_example": "Given A = {1, 2}, the power set P(A) = {∅, {1}, {2}, {1, 2}} has cardinality 4, and {1} ⊆ A while 1 ∈ A. A Python check over the finite domain confirms both claims.",
+    "fail_example": "The passage asserts that because P(A) was computed in Python for a finite A, the argument establishes a ZFC theorem about all sets, including infinite ones. This overreaches the finite-operation guard.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "05.01 Axiomatic Method"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.06 Predicate Logic"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.12 SAT/SMT Solving"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, set theory is relevant only as a background language for encoding domains, relations, and collections in Lean's type-theoretic foundations; it does not by itself justify the axiom or bridge to physical claims. Use it to make the formal ontology explicit, not as evidence for the theological premise.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Set Theory'",
+      "Jech, Set Theory (3rd ed., 2003)",
+      "Halmos, Naive Set Theory (1960)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "05.03",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Category Theory",
+    "input_description": "Relationships between mathematical structures",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify objects, arrows, identities and composition before checking laws",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+    "plain_definition": "Category theory studies mathematical structures by their objects and structure-preserving arrows, with identity arrows and associative composition, so that relationships and universal constructions can be compared across domains.",
+    "formal_form": "A category C consists of Ob(C), for each A,B ∈ Ob(C) a set Hom_C(A,B), identities id_A ∈ Hom_C(A,A), and composition ∘: Hom_C(B,C) × Hom_C(A,B) → Hom_C(A,C), satisfying id_B ∘ f = f = f ∘ id_A and h ∘ (g ∘ f) = (h ∘ g) ∘ f.",
+    "family": "Deductive",
+    "lineage": [
+      "Samuel Eilenberg and Saunders Mac Lane introduced categories, functors, and natural transformations in 'General Theory of Natural Equivalences' (1945).",
+      "Alexander Grothendieck and others developed sheaves, topoi, and categorical foundations in the 1950s–1960s.",
+      "William Lawvere proposed categorical foundations and the elementary theory of the category of sets (1964).",
+      "Saunders Mac Lane's 'Categories for the Working Mathematician' (1971) standardized the subject."
+    ],
+    "conclusion_strength": "certain - categorical claims follow deductively once objects, arrows, identities, composition, and laws are specified and checked.",
+    "use_when": "A paper compares mathematical structures by morphisms, uses functors/natural transformations/universal properties, or needs a domain-independent language for composition and relationships.",
+    "do_not_use_when": "The paper only needs membership and element-level construction (use 05.02 Set Theory), syntactic proof derivation (05.05 Proof Theory), or semantic satisfaction in structures (05.04 Model Theory).",
+    "inputs_required": [
+      "Specification of objects",
+      "Specification of arrows/morphisms and their domains and codomains",
+      "Identity arrows for each object",
+      "Composition operation for composable arrows",
+      "Verification of identity and associativity laws"
+    ],
+    "outputs": [
+      "Are objects, arrows, identities, and composition explicitly specified?",
+      "Do identity laws hold?",
+      "Does composition satisfy associativity?",
+      "Are the claimed relationships expressed as functors, natural transformations, or universal properties?"
+    ],
+    "failure_modes": [
+      "Omitting objects, arrows, identities, or composition and asserting categorical structure informally",
+      "Treating a diagram as commutative without checking the required compositions",
+      "Confusing isomorphism with equality or forgetting coherence conditions",
+      "Using category-theoretic vocabulary as decoration without laws or universal properties"
+    ],
+    "related_fallacies": [
+      "Equivocation on 'isomorphism' versus 'equality'",
+      "Appeal to abstract terminology without specification",
+      "False analogy between structures lacking a functor"
+    ],
+    "detection_cues": [
+      "category",
+      "object and morphism",
+      "identity arrow",
+      "composition",
+      "associativity",
+      "functor",
+      "natural transformation",
+      "universal property",
+      "commutative diagram",
+      "adjunction",
+      "monoidal category",
+      "limit or colimit"
+    ],
+    "checker_questions": [
+      "What are the objects and arrows, and are domains and codomains given?",
+      "Are identity arrows and composition defined for every required case?",
+      "Are identity and associativity laws checked rather than assumed?",
+      "Is each claimed relationship a functor, natural transformation, or universal construction?",
+      "Does the passage distinguish categorical equivalence from literal identity?"
+    ],
+    "pass_example": "Let C have one object * and one arrow id_*; define id_* ∘ id_* = id_*. Identity and associativity hold trivially, so C is a category.",
+    "fail_example": "A passage says 'these structures are related categorically' but gives no objects, arrows, identities, composition, or law checks; the claim is not yet a categorical specification.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "05.01 Axiomatic Method"
+      ],
+      "generalizes": [
+        "05.02 Set Theory"
+      ],
+      "requires": [
+        "01.01 Law of Identity"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.11 Automated Theorem Proving"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, category theory can organize the formal objects and arrows of the framework and check composition and universal-property claims, but it does not by itself validate the theological axiom or its interpretation.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy: Category Theory",
+      "Mac Lane, Categories for the Working Mathematician (1971)",
+      "Eilenberg and Mac Lane, General Theory of Natural Equivalences (1945)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "05.04",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Model Theory",
+    "input_description": "Relationships between formal languages and interpretations",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.06"
+    ],
+    "guard": "one finite interpretation of a closed formula",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+    "plain_definition": "Model theory studies the relationship between formal languages (syntax) and the structures that interpret them (semantics), asking which sentences are true in which structures and what follows from that. A central tool is the satisfaction relation: a closed formula is evaluated as true or false in a given interpretation with a specified domain and symbol assignments.",
+    "formal_form": "M ⊨ φ  iff  φ is satisfied in structure M = (D, {f_i^M}, {R_j^M}, {c_k^M});  Th(M) = {φ : M ⊨ φ};  Γ ⊨ φ iff every model of Γ satisfies φ",
+    "family": "Deductive",
+    "lineage": [
+      "Alfred Tarski — semantic conception of truth and satisfaction, 'Der Wahrheitsbegriff in den formalisierten Sprachen' (1933/1935)",
+      "Anatol Rapoport and Abraham Robinson — foundational model-theoretic work; Robinson's 'Complete Theories' (1956) and nonstandard analysis (1961)",
+      "Alfred Tarski, Abraham Robinson, and later Chang & Keisler, 'Model Theory' (1973) as standard synthesis",
+      "Leon Henkin — completeness proof via canonical models (1949)"
+    ],
+    "conclusion_strength": "conditional - semantic entailment and satisfiability claims hold only relative to a specified interpretation (domain and symbol assignments), not absolutely.",
+    "use_when": "A paper defines a formal language and asks whether a formula is satisfiable, valid, or entailed by a theory, or compares interpretations/structures (e.g., showing a theory has a model, is categorical, or that a sentence is independent).",
+    "do_not_use_when": "The paper is doing syntactic proof construction or derivability rather than semantic interpretation (use 05.05 Proof Theory); or it is checking a concrete system's behavior against a specification (use 05.09 Model Checking or 05.08 Formal Verification); or it is reasoning about causal structure (use 06.02 Structural Causal Models).",
+    "inputs_required": [
+      "A formal language (signature: sorts, function, relation, constant symbols)",
+      "A specified interpretation/structure: nonempty domain and assignments for symbols",
+      "A closed formula or set of formulas to evaluate",
+      "The satisfaction/truth definition being applied (Tarskian semantics)"
+    ],
+    "outputs": [
+      "Is the formula satisfiable in some interpretation?",
+      "Is the formula valid (true in all interpretations)?",
+      "Does the theory Γ semantically entail φ (Γ ⊨ φ)?",
+      "Is the given structure a model of the theory?",
+      "Are two structures elementarily equivalent or isomorphic?"
+    ],
+    "failure_modes": [
+      "Confusing syntactic derivability (⊢) with semantic entailment (⊨)",
+      "Assuming a single interpretation generalizes to all models (overgeneralizing from one model)",
+      "Ignoring domain size or nonstandard models when claiming categoricity",
+      "Using an empty or ill-specified domain, making satisfaction undefined",
+      "Treating 'true in M' as 'true' without relativizing to M"
+    ],
+    "related_fallacies": [
+      "Affirming the consequent (treating one model's truth as universal validity)",
+      "Equivocation between object language and metalanguage",
+      "Hasty generalization from a single interpretation"
+    ],
+    "detection_cues": [
+      "satisfaction relation",
+      "structure M models theory T",
+      "domain of discourse",
+      "interpretation of symbols",
+      "valid in all models",
+      "semantic entailment",
+      "nonstandard model",
+      "elementary equivalence",
+      "Tarski truth definition",
+      "closed formula is satisfiable",
+      "canonical model",
+      "categoricity"
+    ],
+    "checker_questions": [
+      "Is a specific interpretation (domain plus symbol assignments) given, or is the claim about all interpretations?",
+      "Is the formula closed (no free variables), so truth in a structure is well-defined?",
+      "Is the passage distinguishing semantic entailment (⊨) from syntactic derivability (⊢)?",
+      "Does the claim of validity or entailment quantify over all models, or only one?",
+      "Is the domain assumed nonempty and are symbol interpretations specified?"
+    ],
+    "pass_example": "Let L = {R} with R a binary relation. In structure M with domain {1,2} and R^M = {(1,2)}, the closed formula ∃x∃y R(x,y) is satisfied, so M ⊨ ∃x∃y R(x,y); hence the formula is satisfiable.",
+    "fail_example": "'The formula ∀x P(x) is true because it holds in the structure with domain {a} and P^M = {a}.' This fails: truth in one interpretation does not establish validity; ∀x P(x) is not valid since it fails in a structure with domain {a,b} and P^M = {a}.",
+    "relations": {
+      "rival_of": [
+        "05.05"
+      ],
+      "specializes": [
+        "01.06"
+      ],
+      "generalizes": [],
+      "requires": [
+        "05.02",
+        "01.06"
+      ],
+      "tested_by": [
+        "05.09",
+        "05.12"
+      ]
+    },
+    "framework_use": "For a framework arguing from a single axiom 'God is' with Lean 4 proofs, model theory supplies the semantic check: one must specify an interpretation (domain and assignment for the predicate 'God') in which the axiom is satisfied, and distinguish 'the axiom is satisfiable in some model' from 'the axiom is valid in all models' or 'provable in Lean'. Lean 4 formalization is syntactic (proof-theoretic); model-theoretic satisfaction of the axiom requires an explicit structure, so the framework should not conflate Lean derivability with semantic truth in a model.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Model Theory'",
+      "Chang, C. C. & Keisler, H. J., Model Theory (1973)",
+      "Hodges, W., A Shorter Model Theory (1997)",
+      "Tarski, A., 'The Concept of Truth in Formalized Languages' (1935/1956)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "05.05",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Proof Theory",
+    "input_description": "Mathematical analysis of proofs",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "choose syntax, inference rules, proof objects and proof theory target",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+    "plain_definition": "Proof theory is the mathematical study of formal proofs as syntactic objects—their structure, transformations, and the metatheoretic properties of proof systems such as consistency, completeness, cut elimination, and proof-theoretic strength.",
+    "formal_form": "A proof system P = (Σ, Γ, R, ⊢) where Σ is a signature, Γ a set of formulas, R inference rules, and ⊢ ⊆ P(Γ) × Γ the derivability relation; metatheorems concern properties of ⊢ such as Γ ⊢ φ iff Γ ⊨ φ (completeness) or the existence of normal forms (cut elimination).",
+    "family": "Deductive",
+    "lineage": [
+      "David Hilbert — Hilbert's program and proof-theoretic finitism (1920s)",
+      "Gerhard Gentzen — sequent calculus and natural deduction, cut elimination, consistency of arithmetic (1934–1936)",
+      "Kurt Gödel — incompleteness theorems delimiting proof-theoretic strength (1931)",
+      "Dag Prawitz — natural deduction and normalization (1965)",
+      "Jean-Yves Girard — linear logic and proof nets (1987)"
+    ],
+    "conclusion_strength": "certain — results are established by rigorous metatheoretic proof within a specified formal system, conditional on that system's axioms and rules.",
+    "use_when": "A paper analyzes the structure or properties of formal derivations, compares proof systems, establishes consistency/completeness/cut elimination, or reasons about proof objects and proof-theoretic strength.",
+    "do_not_use_when": "The paper is only checking semantic validity of a formula or model satisfaction (use 05.04 Model Theory), or is doing machine-checked verification of software/hardware (use 05.08 Formal Verification), or is searching for proofs automatically (use 05.11 Automated Theorem Proving).",
+    "inputs_required": [
+      "A specified formal language/signature",
+      "A specified set of inference rules or proof calculus",
+      "A statement of the metatheoretic property or proof transformation being studied",
+      "Axioms or assumptions of the object theory"
+    ],
+    "outputs": [
+      "Does the passage specify a formal proof system (syntax and inference rules)?",
+      "Does it state a metatheoretic property (consistency, completeness, cut elimination, normalization)?",
+      "Does it distinguish object-level proofs from metatheoretic claims?",
+      "Does it identify the proof-theoretic strength or ordinal of the theory?"
+    ],
+    "failure_modes": [
+      "Conflating object-language proofs with metatheoretic reasoning about them",
+      "Claiming consistency or completeness without specifying the proof system",
+      "Ignoring incompleteness limitations when claiming a system captures all truths",
+      "Treating informal argument sketches as formal proofs",
+      "Confusing proof-theoretic strength with semantic expressive power"
+    ],
+    "related_fallacies": [
+      "Proof by assertion",
+      "Appeal to authority (treating a cited theorem as a proof without checking hypotheses)",
+      "Equivocation between object and metalanguage"
+    ],
+    "detection_cues": [
+      "sequent calculus",
+      "natural deduction",
+      "cut elimination",
+      "normalization theorem",
+      "consistency proof",
+      "proof-theoretic ordinal",
+      "Hilbert system",
+      "derivability relation",
+      "soundness and completeness",
+      "proof object",
+      "inference rule schema",
+      "Gödel numbering"
+    ],
+    "checker_questions": [
+      "Does the passage name a specific proof calculus and its inference rules?",
+      "Is the claim metatheoretic (about proofs) rather than object-level (about the world)?",
+      "Are soundness/completeness/consistency claims tied to a stated semantics or axiom set?",
+      "Does the passage respect incompleteness limits when claiming full capture of truth?",
+      "Is the distinction between proof and model-theoretic validity maintained?"
+    ],
+    "pass_example": "We present a sequent calculus for intuitionistic propositional logic and prove cut elimination by induction on the height of derivations, yielding the subformula property and decidability.",
+    "fail_example": "Our argument is valid because it feels coherent and many experts agree; therefore the theorem is proven.",
+    "relations": {
+      "rival_of": [
+        "05.04 Model Theory"
+      ],
+      "specializes": [
+        "01.05 Propositional Logic",
+        "01.06 Predicate Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "05.01 Axiomatic Method"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.11 Automated Theorem Proving"
+      ]
+    },
+    "framework_use": "For a framework arguing from a single axiom 'God is' with Lean 4 proofs, proof theory supplies the metatheoretic layer: it asks what the chosen Lean logic (e.g., dependent type theory / CIC) can and cannot prove, whether the axiom is consistent with the background theory, what proof-theoretic strength the resulting system has, and whether the formal derivation genuinely encodes the intended theological claim rather than a weakened proxy. It also flags that Lean's consistency cannot be established within Lean itself, so any claim of absolute certainty must be qualified.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy — 'Proof Theory'",
+      "Gentzen, 'Untersuchungen über das logische Schließen' (1934–1935)",
+      "Prawitz, 'Natural Deduction' (1965)",
+      "Troelstra & Schwichtenberg, 'Basic Proof Theory' (2000)",
+      "Negri & von Plato, 'Structural Proof Theory' (2001)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "05.06",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Computability Theory",
+    "input_description": "Limits of algorithmic computation",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "distinguish bounded simulation from general halting/decidability results",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+    "plain_definition": "Computability theory studies which functions and problems can be solved by an effective, finite mechanical procedure, and proves that some well-defined problems admit no such procedure. Its central results are the existence of universal machines, the undecidability of the halting problem, and the equivalence of Turing machines, lambda calculus, and recursive functions.",
+    "formal_form": "A function f: N^k ⇀ N is computable iff there is a Turing machine M such that M(x) halts with output f(x) whenever f(x) is defined, and diverges otherwise. Halting: H = {⟨M,x⟩ : M halts on x} is not decidable; H is recursively enumerable but not recursive.",
+    "family": "Deductive",
+    "lineage": [
+      "Kurt Gödel, incompleteness theorems (1931)",
+      "Alonzo Church, lambda calculus and undecidability of the Entscheidungsproblem (1936)",
+      "Alan Turing, 'On Computable Numbers' (1936–37)",
+      "Stephen Kleene, recursive function theory (1936; 1943)",
+      "Emil Post, Post correspondence problem and degrees of unsolvability (1944; 1947)",
+      "Marvin Minsky, computation: finite and infinite machines (1967)",
+      "Hartley Rogers Jr., Theory of Recursive Functions and Effective Computability (1967)"
+    ],
+    "conclusion_strength": "certain - results such as undecidability of halting are proved theorems, not empirical generalizations.",
+    "use_when": "A paper claims a problem is decidable, undecidable, or only semi-decidable; defines an effective procedure; invokes halting, Rice's theorem, reduction, or Church–Turing; or distinguishes bounded simulation from general decidability.",
+    "do_not_use_when": "The claim concerns only a bounded, finite, or resource-limited computation (use complexity analysis or 05.12 SAT/SMT Solving for concrete instances), or concerns correctness of a specific program against a specification (use 05.08 Formal Verification or 05.10 Hoare Logic).",
+    "inputs_required": [
+      "A precisely specified problem or function domain and codomain",
+      "A model of computation (Turing machine, lambda calculus, RAM, etc.)",
+      "A claim of decidability, semi-decidability, or undecidability",
+      "For undecidability claims: a reduction from a known undecidable problem, or a diagonalization argument",
+      "Explicit distinction between bounded simulation and general halting/decidability"
+    ],
+    "outputs": [
+      "Is the problem formally specified as a decision or function problem?",
+      "Is a model of computation named or assumed?",
+      "Is the decidability claim supported by a reduction or diagonalization?",
+      "Is bounded simulation being conflated with general decidability?",
+      "Does the argument invoke a standard result (halting, Rice, Church–Turing) correctly?"
+    ],
+    "failure_modes": [
+      "Conflating 'no known algorithm' with 'proven undecidable'",
+      "Treating a bounded or finite-domain simulation as a general decidability result",
+      "Misapplying Rice's theorem to a non-semantic property",
+      "Invalid or unverified reduction from an undecidable problem",
+      "Ignoring oracle or resource assumptions when claiming impossibility",
+      "Confusing undecidability with uncomputability of a specific function value"
+    ],
+    "related_fallacies": [
+      "Appeal to ignorance (no known algorithm therefore impossible)",
+      "Hasty generalization from bounded tests to general decidability",
+      "Equivocation on 'computable' and 'feasible'",
+      "False dilemma between decidable and practically solvable"
+    ],
+    "detection_cues": [
+      "halting problem",
+      "undecidable",
+      "Turing machine",
+      "recursively enumerable",
+      "Church–Turing thesis",
+      "reduction from",
+      "diagonalization",
+      "Rice's theorem",
+      "decidable",
+      "semi-decidable",
+      "computable function",
+      "oracle",
+      "universal machine",
+      "busy beaver"
+    ],
+    "checker_questions": [
+      "Is the problem stated precisely enough to be a decision or function problem?",
+      "Is the model of computation specified or standardly assumed?",
+      "Is the undecidability claim backed by a reduction or diagonalization, not just absence of a known algorithm?",
+      "Does the passage distinguish bounded simulation from general halting/decidability?",
+      "Are standard results (halting, Rice, Church–Turing) applied to the right kind of property?"
+    ],
+    "pass_example": "'The halting problem is undecidable: no Turing machine decides, for arbitrary M and x, whether M halts on x. Proof by diagonalization: assume decider D; construct M* that halts iff D says it diverges, contradiction. Bounded simulation up to n steps is decidable but does not settle the general question.'",
+    "fail_example": "'We tested our program on 10,000 inputs and it always terminated, so the halting problem is decidable for this class of programs.' This conflates finite testing with a general decidability result and offers no reduction or proof.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "05.05 Proof Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "05.02 Set Theory",
+        "01.06 Predicate Logic"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.09 Model Checking"
+      ]
+    },
+    "framework_use": "Bears directly on any Lean 4 formalization: Lean's kernel is a computable proof checker, so the framework's claims are only as strong as the decidable checking of finite proof objects. Computability theory bounds what a single-axiom 'God is' system can decide: consistency, completeness, and general theoremhood over the axiom set are subject to Gödel/Rice-style limits, so the framework must distinguish machine-checked finite proofs from undecidable general claims about the axiom's consequences.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Computability and Recursion'",
+      "Stanford Encyclopedia of Philosophy, 'Turing Machines'",
+      "Turing, A. M. (1936–37), 'On Computable Numbers, with an Application to the Entscheidungsproblem'",
+      "Rogers, H. (1967), Theory of Recursive Functions and Effective Computability",
+      "Sipser, M. (2012), Introduction to the Theory of Computation, 3rd ed."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "05.07",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Information Theory",
+    "input_description": "Quantification of information and uncertainty",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "entropy"
+    ],
+    "guard": "Shannon entropy of explicit discrete distribution",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+    "plain_definition": "Information theory quantifies the average uncertainty or surprise in a discrete probability distribution, and the reduction in that uncertainty achieved by conditioning on evidence. Shannon entropy H(X) = −Σ p(x) log p(x) is the canonical measure, with mutual information and KL divergence as derived quantities.",
+    "formal_form": "H(X) = −Σ_{x∈𝒳} p(x) log₂ p(x);  H(X|Y) = H(X,Y) − H(Y);  I(X;Y) = H(X) − H(X|Y);  D_KL(p‖q) = Σ_x p(x) log(p(x)/q(x))",
+    "family": "Probabilistic / Mathematical",
+    "lineage": [
+      "Claude Shannon, 'A Mathematical Theory of Communication', Bell System Technical Journal, 1948 — defined entropy, mutual information, channel capacity",
+      "Ralph Hartley, 'Transmission of Information', Bell System Technical Journal, 1928 — logarithmic information measure precursor",
+      "Solomon Kullback and Richard Leibler, 'On Information and Sufficiency', Annals of Mathematical Statistics, 1951 — KL divergence",
+      "Edwin Jaynes, 'Information Theory and Statistical Mechanics', Physical Review, 1957 — maximum entropy principle",
+      "Thomas Cover and Joy Thomas, 'Elements of Information Theory', 1991/2006 — standard textbook synthesis"
+    ],
+    "conclusion_strength": "conditional - entropy values are exact given a fully specified distribution and log base, but the measure says nothing about semantic content or truth of the messages.",
+    "use_when": "A paper quantifies uncertainty over an explicit discrete distribution, measures bits of surprise or redundancy, computes mutual information between variables, or justifies a maximum-entropy prior.",
+    "do_not_use_when": "The distribution is not specified or is continuous without discretization/differential-entropy caveats; when the question is about belief update rather than uncertainty magnitude (use 02.05 Bayesian Epistemology or 02.11 Belief Revision Theory); when the goal is decision-theoretic value of information (use 10.10 Value of Information); when the goal is retrieval ranking (use 08.13 Information Retrieval Theory).",
+    "inputs_required": [
+      "An explicit discrete probability distribution p(x) over a stated finite support, summing to 1",
+      "The log base (bits for log₂, nats for ln) or an explicit statement that base is irrelevant up to scaling",
+      "For conditional or mutual information: the joint distribution p(x,y) or a stated independence assumption",
+      "For KL divergence: both distributions p and q with q(x) > 0 wherever p(x) > 0"
+    ],
+    "outputs": [
+      "Is the distribution explicitly given and normalized?",
+      "Is the entropy computed with a stated log base and correct units?",
+      "Does the passage distinguish entropy (uncertainty) from information gain (reduction in uncertainty)?",
+      "Is mutual information or KL divergence used only where the joint/reference distribution is available?",
+      "Are continuous-variable claims flagged as differential entropy with its known caveats?"
+    ],
+    "failure_modes": [
+      "Treating entropy as a measure of meaning or truth rather than uncertainty",
+      "Using differential entropy for continuous variables as if it were invariant to rescaling",
+      "Computing KL divergence when q has zeros on the support of p (undefined/infinite)",
+      "Conflating Shannon entropy with thermodynamic entropy without justification",
+      "Reporting entropy without stating the log base or support",
+      "Applying maximum-entropy priors where domain constraints are actually known"
+    ],
+    "related_fallacies": [
+      "Reification of a measure (treating 'bits' as a physical substance)",
+      "Base-rate neglect when interpreting surprise without priors",
+      "Appeal to entropy as if it settled semantic or normative questions"
+    ],
+    "detection_cues": [
+      "Shannon entropy",
+      "bits of information",
+      "H(X) = −Σ p log p",
+      "mutual information",
+      "KL divergence",
+      "cross-entropy",
+      "maximum entropy principle",
+      "channel capacity",
+      "redundancy",
+      "surprisal",
+      "log base 2",
+      "conditional entropy H(X|Y)",
+      "information gain"
+    ],
+    "checker_questions": [
+      "Is the probability distribution over which entropy is computed explicitly stated and normalized?",
+      "Is the log base specified, and are units (bits/nats) consistent throughout?",
+      "Does the passage correctly distinguish entropy from information gain or mutual information?",
+      "If continuous variables are used, is differential entropy flagged as non-invariant?",
+      "Is any claim about 'meaning' or 'truth' kept separate from the uncertainty measure?"
+    ],
+    "pass_example": "Given a fair coin, p(H)=p(T)=0.5, H = −(0.5 log₂ 0.5 + 0.5 log₂ 0.5) = 1 bit. Given a biased coin p(H)=0.9, H ≈ 0.469 bits, showing reduced uncertainty.",
+    "fail_example": "'The message contains 3 bits of information, therefore it is more meaningful than a 1-bit message.' — conflates uncertainty reduction with semantic content and gives no distribution.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "05.02 Set Theory"
+      ],
+      "tested_by": [
+        "10.09 Information Gain",
+        "10.10 Value of Information"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, Shannon entropy is relevant only as a bookkeeping device: it can quantify the uncertainty of a finite hypothesis space or the compression cost of encoding proof states, but it cannot adjudicate the truth of the axiom or the theological claim. Any use must specify the discrete distribution over candidate interpretations or proof branches; otherwise the measure is undefined and should be reported as null.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "Shannon, C. E. (1948). A Mathematical Theory of Communication. Bell System Technical Journal 27:379–423, 623–656.",
+      "Cover, T. M. & Thomas, J. A. (2006). Elements of Information Theory, 2nd ed. Wiley.",
+      "Kullback, S. & Leibler, R. A. (1951). On Information and Sufficiency. Annals of Mathematical Statistics 22(1):79–86.",
+      "Jaynes, E. T. (1957). Information Theory and Statistical Mechanics. Physical Review 106(4):620–630.",
+      "Stanford Encyclopedia of Philosophy, 'Information' entry."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "05.08",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Formal Verification",
+    "input_description": "Machine-checked mathematical or system properties",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "05.09",
+      "05.10"
+    ],
+    "guard": "umbrella; selected finite checks only",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+    "plain_definition": "Formal verification is the use of machine-checked mathematical methods to establish that a formal specification of a system or mathematical claim satisfies stated properties. It produces a proof or exhaustive check relative to a model, not empirical assurance about the physical world.",
+    "formal_form": "Given specification S, property P, and model M: verify(M, S, P) ⇔ M ⊨ S → P, where the check is discharged by a proof assistant, model checker, or deductive verifier.",
+    "family": "Deductive",
+    "lineage": [
+      "Floyd (1967) and Hoare (1969) introduced axiomatic semantics and Hoare logic for program correctness.",
+      "Clarke and Emerson (1981) and Queille and Sifakis (1982) developed temporal-logic model checking.",
+      "de Bruijn (1970) and the Automath project initiated machine-checked mathematics; the LCF theorem prover (Gordon, Milner, Wadsworth, 1979) established the LCF proof-assistant architecture.",
+      "The Coq proof assistant (Coquand and Huet, 1986 onward) and Lean (de Moura et al., 2015 onward) are widely used for machine-checked mathematics."
+    ],
+    "conclusion_strength": "conditional - the result is certain only relative to the formal specification, the model, and the soundness of the checker; it does not by itself establish correspondence with reality.",
+    "use_when": "A paper claims a system, protocol, algorithm, or mathematical theorem has been machine-checked against an explicit specification, or when such a check is needed to rule out counterexamples within a formal model.",
+    "do_not_use_when": "The claim concerns empirical behavior, physical implementation, or informal natural-language argument; use empirical testing, 04.12 Replication, or 03.01 Deduction as appropriate. For bounded state-space exploration use 05.09 Model Checking; for program-correctness proofs use 05.10 Hoare Logic; for general theorem search use 05.11 Automated Theorem Proving.",
+    "inputs_required": [
+      "An explicit formal specification or property to be verified",
+      "A formal model of the system or mathematical statement",
+      "The verification tool or proof assistant used (e.g., Lean, Coq, Z3, TLA+)",
+      "The machine-checked artifact or proof script, or a precise description of the check",
+      "The assumptions and scope of the verification (e.g., bounded, unbounded, trusted base)"
+    ],
+    "outputs": [
+      "Was the property machine-checked against an explicit specification?",
+      "Is the verification bounded or unbounded?",
+      "Are the trusted base and assumptions stated?",
+      "Does the claim distinguish formal correctness from empirical correctness?"
+    ],
+    "failure_modes": [
+      "Specification error: the formal property does not capture the intended requirement.",
+      "Model-reality gap: the verified model omits relevant physical or environmental behavior.",
+      "Bounded verification presented as unbounded proof.",
+      "Unstated trusted computing base or axioms (e.g., unchecked axioms, oracle assumptions).",
+      "Overclaiming: treating a machine-checked proof as empirical or theological evidence."
+    ],
+    "related_fallacies": [
+      "Proof by assertion (when verification is claimed without an artifact)",
+      "Appeal to authority (citing a tool name without the check)",
+      "False precision / misplaced concreteness (treating formal correctness as real-world correctness)"
+    ],
+    "detection_cues": [
+      "machine-checked proof",
+      "Lean 4 verification",
+      "Coq proof script",
+      "formal specification",
+      "verified against property",
+      "model checker",
+      "theorem prover",
+      "soundness relative to specification",
+      "trusted computing base",
+      "bounded model checking",
+      "proof assistant",
+      "axiomatic semantics",
+      "invariant established",
+      "no counterexample found"
+    ],
+    "checker_questions": [
+      "What exactly is the formal specification or property being verified?",
+      "Which tool performed the check, and is the artifact or proof script available?",
+      "Is the verification bounded or unbounded, and what is the trusted base?",
+      "Are the assumptions and scope of the formal model stated?",
+      "Does the passage distinguish formal correctness from empirical or theological truth?"
+    ],
+    "pass_example": "The authors specify a mutual-exclusion protocol in TLA+ and report that TLC exhaustively checked the mutual-exclusion invariant for all interleavings up to three processes, with the model and configuration included in the artifact.",
+    "fail_example": "The authors assert that their algorithm is 'formally verified' because it passed unit tests and a code review, without a formal specification, tool, or machine-checked artifact.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "05.01 Axiomatic Method",
+        "05.05 Proof Theory"
+      ],
+      "generalizes": [
+        "05.09 Model Checking",
+        "05.10 Hoare Logic",
+        "05.11 Automated Theorem Proving",
+        "05.12 SAT/SMT Solving",
+        "05.13 Abstract Interpretation"
+      ],
+      "requires": [
+        "01.05 Propositional Logic",
+        "01.06 Predicate Logic",
+        "01.16 Type Theory"
+      ],
+      "tested_by": [
+        "11.10 Adversarial Testing"
+      ]
+    },
+    "framework_use": "For a framework arguing from a single axiom 'God is' with Lean 4 proofs, formal verification can establish only that stated consequences follow from the formalized axiom and definitions within Lean's logic. It cannot establish the truth of the axiom, the adequacy of the formalization of 'God', or any empirical or theological conclusion; the trusted base (Lean's kernel, axioms, and definitions) and the specification-to-intended-meaning gap must be stated explicitly.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "SEP entry: 'Formal Verification' (if available; verify before citing)",
+      "Hoare, C. A. R. (1969). An Axiomatic Basis for Computer Programming. Communications of the ACM.",
+      "Clarke, E. M., and Emerson, E. A. (1981). Design and Synthesis of Synchronization Skeletons Using Branching-Time Temporal Logic.",
+      "de Moura, L., et al. (2015). The Lean Theorem Prover."
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "05.09",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Model Checking",
+    "input_description": "Verification of system states and behavior",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "reachability"
+    ],
+    "guard": "finite-state safety with shortest witness; not general liveness",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+    "plain_definition": "Model checking is an automated formal verification technique that exhaustively explores a finite-state model of a system to determine whether a temporal-logic specification holds, returning a counterexample trace when it fails. It is used to verify safety and reachability properties of hardware, protocols, and software designs.",
+    "formal_form": "Given a Kripke structure M = (S, S0, R, L) and a temporal formula φ (e.g., CTL or LTL), decide M ⊨ φ; if false, return a path s0 → s1 → ... → sn with s0 ∈ S0 and sn violating φ (shortest witness for reachability/safety).",
+    "family": "Deductive",
+    "lineage": [
+      "Emerson and Clarke (1981) introduced the idea of model checking for branching-time temporal logic (CTL).",
+      "Queille and Sifakis (1982) independently developed a similar verification method for concurrent systems.",
+      "Clarke, Emerson, and Sistla (1986) established the complexity of CTL model checking and the automata-theoretic approach.",
+      "Vardi and Wolper (1986) developed automata-theoretic LTL model checking.",
+      "McMillan (1992) introduced symbolic model checking with BDDs, enabling verification of larger state spaces.",
+      "Biere et al. (1999) and later work introduced bounded model checking using SAT solvers."
+    ],
+    "conclusion_strength": "certain - within the assumed finite-state model and specification, the result is exhaustive and deductively sound; it is conditional on the model faithfully representing the system.",
+    "use_when": "A paper claims or should claim that a finite-state design, protocol, or controller satisfies a safety or reachability property, and an exhaustive automated check with a counterexample trace is appropriate.",
+    "do_not_use_when": "The property is a general liveness or unbounded fairness requirement, the state space is infinite or not finitely abstractable, or the system is not modeled; use temporal logic proof methods, Hoare logic (05.10), abstract interpretation (05.13), or theorem proving (05.11) instead.",
+    "inputs_required": [
+      "A finite-state transition model (states, initial states, transitions, labeling)",
+      "A formal temporal specification (e.g., CTL/LTL formula or safety/reachability property)",
+      "A stated abstraction or fidelity argument linking the model to the real system"
+    ],
+    "outputs": [
+      "Does the model satisfy the specification? (yes/no)",
+      "If not, is there a shortest counterexample trace? (yes/no, with trace)",
+      "Is the property a safety/reachability property within the finite-state scope? (yes/no)"
+    ],
+    "failure_modes": [
+      "State-space explosion makes exhaustive exploration infeasible without abstraction or symbolic methods",
+      "Model does not faithfully represent the real system (abstraction gap)",
+      "Specification is misformalized or omits critical properties",
+      "Counterexample is spurious due to over-approximation",
+      "Claiming general liveness or unbounded correctness from a bounded or finite check"
+    ],
+    "related_fallacies": [
+      "Affirming the consequent (treating a passing check as proof of the real system without model fidelity)",
+      "Hasty generalization (extrapolating finite-state results to unbounded or infinite systems)",
+      "False precision (overstating guarantees from a bounded model check)"
+    ],
+    "detection_cues": [
+      "finite-state model",
+      "Kripke structure",
+      "temporal logic specification",
+      "CTL or LTL",
+      "counterexample trace",
+      "exhaustive state exploration",
+      "safety property",
+      "reachability",
+      "bounded model checking",
+      "symbolic model checking",
+      "state-space explosion",
+      "automated verification"
+    ],
+    "checker_questions": [
+      "Is a finite-state model explicitly given or clearly implied?",
+      "Is the specification formalized in a temporal logic or as a safety/reachability property?",
+      "Does the passage claim exhaustive verification rather than bounded or partial checking?",
+      "If a counterexample is reported, is it a trace from an initial state?",
+      "Is the scope limited to safety/reachability rather than general liveness?"
+    ],
+    "pass_example": "We model the mutual-exclusion protocol as a finite Kripke structure with 12 states and check the CTL property AG(¬(crit1 ∧ crit2)). Model checking returns true, establishing safety for all reachable states; the model is justified as an abstraction of the protocol.",
+    "fail_example": "We ran a bounded model check up to depth 5 and found no violation, so the protocol is correct for all executions. This fails because bounded checking does not establish unbounded safety or liveness, and no finite-state model or fidelity argument is given.",
+    "relations": {
+      "rival_of": [
+        "05.10 Hoare Logic",
+        "05.11 Automated Theorem Proving"
+      ],
+      "specializes": [
+        "05.08 Formal Verification"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.08 Temporal Logic",
+        "05.02 Set Theory"
+      ],
+      "tested_by": [
+        "05.12 SAT/SMT Solving",
+        "05.13 Abstract Interpretation"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, model checking is not directly applicable to the axiom or its theological consequences, which are not finite-state transition systems. It could only be used if the framework includes a finite-state computational model (e.g., of a protocol or controller) whose safety properties are to be verified; otherwise Lean 4 theorem proving (05.11) is the appropriate formal tool.",
+    "formalizable_in": [
+      "Python",
+      "Z3"
+    ],
+    "sources": [
+      "Clarke, E. M., Grumberg, O., and Peled, D. A. Model Checking. MIT Press, 1999.",
+      "Baier, C. and Katoen, J.-P. Principles of Model Checking. MIT Press, 2008.",
+      "Emerson, E. A. and Clarke, E. M. 'Using Branching Time Temporal Logic to Synthesize Synchronization Skeletons.' Science of Computer Programming, 1982.",
+      "Queille, J.-P. and Sifakis, J. 'Specification and Verification of Concurrent Systems in CESAR.' 1982.",
+      "Vardi, M. Y. and Wolper, P. 'An Automata-Theoretic Approach to Automatic Program Verification.' 1986.",
+      "McMillan, K. L. Symbolic Model Checking. Kluwer, 1993."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "05.10",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Hoare Logic",
+    "input_description": "Reasoning about program correctness",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "finite_hoare"
+    ],
+    "guard": "partial correctness over modeled terminating transitions; not total correctness",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+    "plain_definition": "A deductive method for reasoning about program correctness by attaching assertions (preconditions, postconditions, loop invariants) to program statements and proving that each statement preserves them. Partial correctness says that if the precondition holds and the program terminates, the postcondition holds; termination must be established separately.",
+    "formal_form": "{P} S {Q}  —  for every state σ satisfying P, if execution of S from σ terminates in σ', then σ' satisfies Q.  Rules: assignment {P[x↦E]} x:=E {P}; composition {P} S1 {R}, {R} S2 {Q} ⊢ {P} S1;S2 {Q}; conditional; while {I ∧ B} S {I} ⊢ {I} while B do S {I ∧ ¬B}; consequence (weakening/strengthening). Total correctness adds a variant/ranking function: {P} S {Q} plus termination.",
+    "family": "Deductive",
+    "lineage": [
+      "C. A. R. Hoare, 'An Axiomatic Basis for Computer Programming', Communications of the ACM, 1969 — introduced the {P} S {Q} triple and the axiomatic semantics.",
+      "Robert W. Floyd, 'Assigning Meanings to Programs', 1967 — earlier flowchart-based inductive assertions method.",
+      "Edsger W. Dijkstra, 'A Discipline of Programming', 1976 — weakest-precondition calculus, a dual formulation.",
+      "John C. Reynolds, 'The Craft of Programming', 1981, and later separation logic (Reynolds 2002) — extensions for pointers and heap.",
+      "Mike Gordon and colleagues, 1970s–1980s — mechanization in LCF/HOL, precursor to modern verification tools."
+    ],
+    "conclusion_strength": "conditional - the conclusion holds only relative to the stated precondition, the assumed semantics of the modeled transitions, and (for total correctness) a separate termination argument.",
+    "use_when": "A paper specifies or verifies the behavior of an imperative program, loop, or transition system by stating pre/postconditions and invariants, or claims correctness of an algorithm over a modeled state space.",
+    "do_not_use_when": "The claim is about termination or liveness (use total-correctness variants or 01.08 Temporal Logic), about concurrent/interleaving behavior without a suitable program logic, about properties of an abstract specification rather than code (use 05.14 Algebraic Specification), or when exhaustive state exploration is intended (use 05.09 Model Checking).",
+    "inputs_required": [
+      "A program or transition system with explicit statements/transitions",
+      "A precondition P and postcondition Q (or an invariant I for loops)",
+      "A semantics or model of the state space and transition relation",
+      "For total correctness: a variant/ranking function or separate termination proof"
+    ],
+    "outputs": [
+      "Does the triple {P} S {Q} hold under the stated semantics?",
+      "Is the loop invariant preserved by the loop body and sufficient to imply the postcondition on exit?",
+      "Is the precondition actually satisfied at the call site / entry?",
+      "Is termination established separately (total vs. partial correctness)?"
+    ],
+    "failure_modes": [
+      "Proving partial correctness but presenting it as total correctness (termination assumed, not shown).",
+      "Choosing a loop invariant that is preserved but too weak to imply the postcondition.",
+      "Ignoring aliasing, integer overflow, or undefined behavior not captured by the modeled semantics.",
+      "Applying the logic to concurrent code without a concurrency-aware program logic.",
+      "Treating the formal model as the program: the proof is only as faithful as the model."
+    ],
+    "related_fallacies": [
+      "Affirming the consequent (treating 'if it terminates then Q' as 'Q holds')",
+      "Proof by assertion (claiming correctness without discharging the obligations)",
+      "Hasty generalization (extrapolating from a few tested inputs to all inputs)"
+    ],
+    "detection_cues": [
+      "precondition",
+      "postcondition",
+      "loop invariant",
+      "Hoare triple",
+      "{P} S {Q}",
+      "partial correctness",
+      "weakest precondition",
+      "inductive assertion",
+      "assertion preserved by the body",
+      "termination measure",
+      "variant function"
+    ],
+    "checker_questions": [
+      "Are the precondition and postcondition explicitly stated, and over what state model?",
+      "Is a loop invariant given, and is it shown to be preserved and strong enough for the postcondition?",
+      "Is the claim partial or total correctness, and if total, where is termination proved?",
+      "Does the formal model faithfully capture the actual program's semantics (aliasing, overflow, concurrency)?"
+    ],
+    "pass_example": "Claim: {x ≥ 0} while x > 0 do x := x − 1 {x = 0}, partial correctness. Invariant I: x ≥ 0. Body preserves I since x > 0 implies x − 1 ≥ 0; on exit x ≤ 0, so I ∧ ¬(x > 0) gives x = 0. Termination is asserted separately via the variant x.",
+    "fail_example": "Claim: 'The loop terminates and returns the sorted array, because the invariant a[0..i] is sorted is preserved.' The invariant is preserved but does not imply the whole array is sorted on exit, and no variant is given for termination — so neither the postcondition nor termination is established.",
+    "relations": {
+      "rival_of": [
+        "05.09 Model Checking"
+      ],
+      "specializes": [
+        "05.08 Formal Verification"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.06 Predicate Logic",
+        "05.05 Proof Theory"
+      ],
+      "tested_by": [
+        "05.12 SAT/SMT Solving",
+        "05.11 Automated Theorem Proving"
+      ]
+    },
+    "framework_use": "For a Lean 4 formalization, Hoare-style triples are the natural specification idiom for any imperative or state-transition fragment of the framework (e.g., a proof-checking or axiom-propagation procedure): state the precondition (the single axiom 'God is' and derived facts), the postcondition (the claimed theorem), and discharge the obligations in Lean. Note the guard: this establishes partial correctness over the modeled transitions only; any claim that the procedure terminates or that the model faithfully captures the theological argument must be argued separately.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Hoare, C. A. R. (1969). An Axiomatic Basis for Computer Programming. Communications of the ACM 12(10), 576–580.",
+      "Floyd, R. W. (1967). Assigning Meanings to Programs. Proceedings of Symposia in Applied Mathematics 19, 19–32.",
+      "Dijkstra, E. W. (1976). A Discipline of Programming. Prentice-Hall.",
+      "Apt, K. R., de Boer, F. S., & Olderog, E.-R. (2009). Verification of Sequential and Concurrent Programs. Springer.",
+      "Nielson, H. R., & Nielson, F. (2005). Semantics with Applications: A Formal Introduction. Wiley."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "05.11",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Automated Theorem Proving",
+    "input_description": "Computational derivation of proofs",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "use a named calculus and independently verified proof certificates or countermodels",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+    "plain_definition": "Automated theorem proving is the computational search for formal proofs of conjectures within a specified logical calculus, where a proof is accepted only if it is a valid derivation or is independently checkable by a trusted proof checker.",
+    "formal_form": "Given a formal language L, axioms A, inference rules R, and conjecture φ: find a finite derivation D such that D ⊢_{A,R} φ, or a countermodel M with M ⊨ A and M ⊭ φ.",
+    "family": "Deductive",
+    "lineage": [
+      "Martin Davis, 'A Computing Procedure for Quantification Theory' (1960) — early machine-oriented proof procedure",
+      "John Alan Robinson, 'A Machine-Oriented Logic Based on the Resolution Principle' (1965) — resolution calculus",
+      "Lawrence Wos, George Robinson, Daniel Carson, and Leon Shalla, 'The Concept of Demodulation in Theorem Proving' (1967) — equational reasoning in ATP",
+      "Robert S. Boyer and J Strother Moore, 'A Computational Logic' (1979) — Boyer–Moore theorem prover",
+      "J. Strother Moore, 'A Mechanically Verified Correctness Proof of the Boyer–Moore Theorem Prover' (1989) — verified ATP",
+      "Lawrence C. Paulson, 'Isabelle: A Generic Theorem Prover' (1994) — generic interactive/automated prover",
+      "Tobias Nipkow, Lawrence C. Paulson, and Markus Wenzel, 'Isabelle/HOL: A Proof Assistant for Higher-Order Logic' (2002)",
+      "Leonardo de Moura and Nikolaj Bjørner, 'Z3: An Efficient SMT Solver' (2008) — SMT-based automation",
+      "Jasmin Christian Blanchette, Sascha Böhme, and Lawrence C. Paulson, 'Extending Sledgehammer with SMT Solvers' (2011) — automation inside Isabelle"
+    ],
+    "conclusion_strength": "certain — a proof is accepted only relative to a named calculus and a verified certificate; the conclusion is as strong as the soundness of that calculus and checker.",
+    "use_when": "A paper claims a theorem was established by a machine-checked derivation, or proposes an ATP/SMT/proof-assistant workflow with a named calculus and independently checkable proof certificate or countermodel.",
+    "do_not_use_when": "The task is finite-domain satisfiability or constraint solving without proof search (use 05.12 SAT/SMT Solving), or the goal is checking a program against a specification (use 05.08 Formal Verification or 05.10 Hoare Logic), or the claim is empirical/statistical rather than deductive.",
+    "inputs_required": [
+      "A named formal calculus (e.g., first-order resolution, HOL, dependent type theory)",
+      "Explicit axioms and inference rules",
+      "The conjecture to be proved, stated in the calculus's language",
+      "A proof certificate or derivation trace, or a countermodel",
+      "Identification of the trusted proof checker or kernel",
+      "Statement of soundness/completeness assumptions and any trusted computing base"
+    ],
+    "outputs": [
+      "Is the conjecture formally stated in a named calculus?",
+      "Is a proof certificate or countermodel provided?",
+      "Is the certificate independently checkable by a trusted kernel?",
+      "Are the axioms and inference rules explicitly listed?",
+      "Is the trusted computing base (checker, kernel, hardware) acknowledged?"
+    ],
+    "failure_modes": [
+      "Trusting an unverified prover output without an independent proof checker",
+      "Using an unsound or inconsistent axiom set, making every conjecture provable",
+      "Conflating 'the prover did not find a proof' with 'no proof exists'",
+      "Hiding large trusted computing bases (kernel, compiler, hardware) that are not verified",
+      "Encoding errors between the informal conjecture and its formal statement",
+      "Resource exhaustion or timeout misreported as a negative result",
+      "Using automation whose completeness is only for a fragment while claiming full generality"
+    ],
+    "related_fallacies": [
+      "Argument from ignorance (treating prover failure as disproof)",
+      "Appeal to authority (treating prover output as self-certifying)",
+      "Begging the question (assuming the conjecture as an axiom)",
+      "Equivocation (informal and formal statements diverge)"
+    ],
+    "detection_cues": [
+      "resolution refutation",
+      "proof certificate",
+      "proof checker",
+      "kernel",
+      "Sledgehammer",
+      "Vampire prover",
+      "E prover",
+      "Coq tactic",
+      "Isabelle/HOL",
+      "Lean 4 theorem",
+      "countermodel found",
+      "saturation",
+      "superposition calculus",
+      "trusted computing base",
+      "machine-checked proof"
+    ],
+    "checker_questions": [
+      "What named calculus and inference rules are used, and is the conjecture stated in that language?",
+      "Is there an independently checkable proof certificate or countermodel, and which checker verifies it?",
+      "Are the axioms explicitly listed and shown consistent (or is consistency assumed)?",
+      "What is the trusted computing base, and is it acknowledged?",
+      "Does the paper distinguish 'no proof found' from 'no proof exists'?"
+    ],
+    "pass_example": "The paper states a first-order conjecture φ, lists axioms A in FOL, reports a resolution refutation produced by E prover, and includes the proof certificate verified by an independent checker (e.g., Isabelle's kernel or a standalone proof checker), noting the trusted computing base.",
+    "fail_example": "The paper says 'our prover found a proof of φ' without naming the calculus, without listing axioms, and without an independently checkable certificate; or it treats a timeout as evidence that φ is unprovable.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        {
+          "id": "05.05",
+          "name": "Proof Theory"
+        },
+        {
+          "id": "05.01",
+          "name": "Axiomatic Method"
+        }
+      ],
+      "generalizes": [],
+      "requires": [
+        {
+          "id": "01.05",
+          "name": "Propositional Logic"
+        },
+        {
+          "id": "01.06",
+          "name": "Predicate Logic"
+        },
+        {
+          "id": "05.05",
+          "name": "Proof Theory"
+        }
+      ],
+      "tested_by": [
+        {
+          "id": "05.08",
+          "name": "Formal Verification"
+        },
+        {
+          "id": "05.09",
+          "name": "Model Checking"
+        }
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, ATP is the relevant route only if the axiom is formally stated in a named calculus (e.g., a Lean 4 type-theoretic encoding), the derivation is machine-checked by Lean's kernel, and the trusted computing base is acknowledged. ATP cannot by itself establish the truth or theological adequacy of the axiom; it only certifies that the conclusion follows from the axiom within the chosen calculus. Consistency of the axiom set must be separately argued, since an inconsistent axiom set makes every conclusion derivable.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Automated Reasoning'",
+      "John Alan Robinson, 'A Machine-Oriented Logic Based on the Resolution Principle' (1965)",
+      "Lawrence C. Paulson, 'Isabelle: A Generic Theorem Prover' (1994)",
+      "Tobias Nipkow, Lawrence C. Paulson, and Markus Wenzel, 'Isabelle/HOL: A Proof Assistant for Higher-Order Logic' (2002)",
+      "Leonardo de Moura and Nikolaj Bjørner, 'Z3: An Efficient SMT Solver' (2008)",
+      "Jasmin Christian Blanchette, Sascha Böhme, and Lawrence C. Paulson, 'Extending Sledgehammer with SMT Solvers' (2011)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "05.12",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "SAT/SMT Solving",
+    "input_description": "Testing satisfiability of logical constraints",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.05"
+    ],
+    "guard": "truth-table bounded Boolean SAT ingredients; no general SMT",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+    "plain_definition": "SAT/SMT solving decides whether a set of logical constraints has a satisfying assignment: SAT for Boolean formulas, SMT for formulas over richer theories such as arithmetic, arrays, or bit-vectors. In this atlas entry the scope is bounded truth-table Boolean SAT ingredients only, not general SMT.",
+    "formal_form": "SAT: given CNF F = ∧ᵢ Cᵢ over Boolean variables x₁,…,xₙ, decide ∃x ∈ {0,1}ⁿ such that F(x) = 1. SMT (out of scope here): decide satisfiability of a quantifier-free formula in a background theory T, e.g. ∃x ∈ ℤ. φ(x).",
+    "family": "Deductive",
+    "lineage": [
+      "Stephen Cook (1971) and Leonid Levin (1973) established the NP-completeness of Boolean satisfiability.",
+      "Martin Davis and Hilary Putnam (1960) introduced the DP procedure; Davis, Logemann, and Loveland (1962) gave DPLL, the basis of modern SAT solvers.",
+      "Matthew Moskewicz et al. (2001) introduced conflict-driven clause learning (CDCL) in Chaff; Niklas Eén and Niklas Sörensson (2003) released MiniSat.",
+      "Greg Nelson and Derek Oppen (1979) introduced the Nelson–Oppen combination method underlying SMT; Clark Barrett, Aaron Stump, and Cesare Tinelli (2010) surveyed SMT.",
+      "Leonardo de Moura and Nikolaj Bjørner (2008) released Z3, a widely used SMT solver."
+    ],
+    "conclusion_strength": "certain - a SAT/SMT solver returns a definitive satisfiable/unsatisfiable verdict for the encoded formula, subject to correct encoding and solver soundness.",
+    "use_when": "A paper encodes a finite set of logical or combinatorial constraints as a Boolean formula (or, outside this entry's guard, a theory formula) and asks whether some assignment satisfies all of them, or extracts a witness assignment.",
+    "do_not_use_when": "The constraints involve quantifiers, arithmetic over infinite domains, or theory reasoning beyond bounded Boolean truth tables; use 05.11 Automated Theorem Proving or a full SMT solver instead. If the goal is exhaustive state-space exploration of a transition system, use 05.09 Model Checking.",
+    "inputs_required": [
+      "A finite set of Boolean variables with declared domains",
+      "A well-formed constraint formula (e.g. CNF clauses) over those variables",
+      "An explicit statement of what 'satisfiable' means for the encoding",
+      "For any claimed witness, the assignment itself"
+    ],
+    "outputs": [
+      "Is the constraint set satisfiable? (yes/no)",
+      "If satisfiable, what assignment satisfies it?",
+      "If unsatisfiable, is an unsatisfiable core or proof certificate provided?"
+    ],
+    "failure_modes": [
+      "Encoding error: the formula does not faithfully represent the intended constraints",
+      "Treating a bounded truth-table check as a general SMT decision procedure",
+      "Claiming unsatisfiability without a checkable certificate or independent verification",
+      "Combinatorial blow-up on large instances mistaken for a logical result",
+      "Confusing satisfiability (∃ model) with validity (∀ models)"
+    ],
+    "related_fallacies": [
+      "Affirming the consequent (treating a satisfying assignment as proof of the intended claim)",
+      "Hasty generalization (extrapolating a bounded SAT result to unbounded SMT)",
+      "Argument from ignorance (claiming unsatisfiability without a certificate)"
+    ],
+    "detection_cues": [
+      "CNF",
+      "clause",
+      "satisfiable",
+      "unsatisfiable",
+      "SAT solver",
+      "DPLL",
+      "CDCL",
+      "truth table",
+      "Boolean assignment",
+      "witness model",
+      "UNSAT core",
+      "Z3",
+      "MiniSat"
+    ],
+    "checker_questions": [
+      "Is the constraint set explicitly encoded as a Boolean formula over declared variables?",
+      "Is the satisfiability question distinguished from validity and from entailment?",
+      "If a witness assignment is claimed, is it exhibited and checkable?",
+      "If unsatisfiability is claimed, is a certificate or independent check provided?",
+      "Does the passage stay within bounded Boolean SAT rather than claiming general SMT?"
+    ],
+    "pass_example": "Encode 'at most one of three sensors fires' as pairwise clauses (¬s₁∨¬s₂), (¬s₁∨¬s₃), (¬s₂∨¬s₃) plus (s₁∨s₂∨s₃); a SAT solver returns the witness s₁=1, s₂=0, s₃=0, confirming satisfiability.",
+    "fail_example": "A passage asserts 'the constraints are unsatisfiable' after running a bounded truth-table check on 8 variables, but the intended constraints range over unbounded integers; the claim exceeds the Boolean SAT guard and no UNSAT certificate is given.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "01.05 Propositional Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.09 Model Checking"
+      ]
+    },
+    "framework_use": "For a framework arguing from the single axiom 'God is' with Lean 4 proofs, SAT/SMT solving is not the primary engine: Lean's kernel already checks the proofs. SAT/SMT can serve only as a bounded auxiliary check, e.g. verifying that a finite set of propositional side-constraints extracted from the axiom system is consistent, or sanity-checking a finite case split; it cannot discharge the theological or modal content of 'God is' and must not be presented as doing so.",
+    "formalizable_in": [
+      "Python",
+      "Z3",
+      "Lean"
+    ],
+    "sources": [
+      "Cook, S. A. (1971). The complexity of theorem-proving procedures.",
+      "Davis, M., Logemann, G., & Loveland, D. (1962). A machine program for theorem-proving.",
+      "Moskewicz, M. et al. (2001). Chaff: Engineering an efficient SAT solver.",
+      "Eén, N., & Sörensson, N. (2003). An extensible SAT-solver (MiniSat).",
+      "Nelson, G., & Oppen, D. (1979). Simplification by cooperating decision procedures.",
+      "Barrett, C., Stump, A., & Tinelli, C. (2010). The SMT-LIB standard.",
+      "de Moura, L., & Bjørner, N. (2008). Z3: An efficient SMT solver."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "05.13",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Abstract Interpretation",
+    "input_description": "Sound approximation of program behavior",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify abstract domain, transfer functions and soundness relation",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+    "plain_definition": "A theory of sound static approximation of program behavior: concrete program states are mapped to elements of an abstract domain, and abstract transfer functions compute over-approximations of reachable states so that any property proven in the abstract domain holds for all concrete executions.",
+    "formal_form": "Given concrete domain C with ordering ⊑_C and abstraction α: C → A, concretization γ: A → C, the pair (α, γ) is a Galois connection (or at least a sound approximation) iff ∀c ∈ C: c ⊑_C γ(α(c)). Soundness of an abstract transformer F#: A → A requires α(F(c)) ⊑_A F#(α(c)), hence by induction any abstract invariant I# with α(init) ⊑_A I# and F#(I#) ⊑_A I# satisfies γ(I#) ⊇ {c | c reachable}.",
+    "family": "Deductive",
+    "lineage": [
+      "Patrick Cousot and Radhia Cousot, 'Abstract Interpretation: A Unified Lattice Model for Static Analysis of Programs by Construction or Approximation of Fixpoints', POPL 1977 — founding paper introducing the lattice-theoretic framework",
+      "Patrick Cousot and Radhia Cousot, 'Systematic Design of Program Analysis Frameworks', POPL 1979 — Galois connections and systematic derivation of analyses",
+      "Patrick Cousot, 'Semantics Foundations of Program Analysis', 1981 — semantic foundations",
+      "Patrick Cousot and Radhia Cousot, 'Abstract Interpretation Frameworks', Journal of Logic and Computation, 1992 — widening/narrowing and framework formalization",
+      "Patrick Cousot, 'Abstract Interpretation Based Formal Methods and Future Challenges', 2001 — modern survey"
+    ],
+    "conclusion_strength": "conditional - soundness of any conclusion is conditional on the specified abstract domain, transfer functions, and soundness relation (Galois connection or simulation); results are certain only relative to that specification.",
+    "use_when": "A paper claims to statically prove a safety, reachability, or invariant property of all executions of a program (or model) by computing over an abstract domain, and must justify that the abstraction over-approximates concrete behavior.",
+    "do_not_use_when": "When the goal is exhaustive state-space exploration of a finite model (use 05.09 Model Checking), deductive proof of program correctness via pre/post-conditions (use 05.10 Hoare Logic), or proving properties of a specification in a proof assistant (use 05.08 Formal Verification / 05.11 Automated Theorem Proving).",
+    "inputs_required": [
+      "A concrete semantics or operational model of the program",
+      "An explicitly specified abstract domain (e.g., intervals, octagons, polyhedra, sign/parity lattices)",
+      "Abstract transfer functions for each program construct",
+      "A soundness relation (Galois connection, concretization function, or simulation relation) linking abstract and concrete domains",
+      "A fixpoint computation strategy, including widening/narrowing if loops are present"
+    ],
+    "outputs": [
+      "Does the analysis over-approximate all concrete executions (soundness)?",
+      "Is the abstract domain and its ordering explicitly defined?",
+      "Are transfer functions specified for every construct in the language?",
+      "Is the fixpoint iteration guaranteed to terminate (e.g., via widening)?",
+      "Does the claimed invariant hold for all concrete states in the concretization of the abstract result?"
+    ],
+    "failure_modes": [
+      "Unsound abstraction: abstract result does not over-approximate concrete behavior (missing cases, wrong transfer function)",
+      "Imprecision explosion: abstract domain too coarse, yielding vacuous invariants (e.g., top element)",
+      "Non-termination of fixpoint iteration without widening",
+      "Widening too aggressive, losing precision needed for the target property",
+      "Confusing soundness with completeness: claiming the analysis proves absence of a bug when it only fails to find one",
+      "Ignoring the soundness relation and asserting correctness from an ad hoc domain"
+    ],
+    "related_fallacies": [
+      "Affirming the consequent (treating 'analysis found no violation' as 'no violation exists')",
+      "Hasty generalization (extrapolating from bounded abstract runs to all executions)",
+      "False precision (reporting abstract bounds as exact concrete values)"
+    ],
+    "detection_cues": [
+      "abstract domain",
+      "Galois connection",
+      "concretization function",
+      "over-approximation",
+      "soundness relation",
+      "transfer function",
+      "fixpoint iteration",
+      "widening",
+      "narrowing",
+      "invariant",
+      "abstract interpretation",
+      "lattice of abstract values",
+      "reachable states",
+      "static analysis",
+      "sound approximation"
+    ],
+    "checker_questions": [
+      "Is the abstract domain explicitly specified with its ordering and lattice structure?",
+      "Is a soundness relation (Galois connection or concretization) stated between concrete and abstract domains?",
+      "Are abstract transfer functions given for each program construct, and is their soundness argued?",
+      "Is termination of the fixpoint computation addressed (e.g., widening)?",
+      "Does the claimed property follow from the concretization of the computed abstract invariant?"
+    ],
+    "pass_example": "A paper defines an interval domain [l,u] over integers, gives α and γ with c ∈ γ(α(c)), specifies sound transfer functions for assignment, sequencing, and conditional, uses widening at loop heads, and concludes that the computed invariant x ∈ [0,10] holds for all reachable states at the loop exit.",
+    "fail_example": "A paper runs a bounded model checker for 10 steps, finds no assertion failure, and concludes the program is safe for all inputs, without defining an abstract domain, transfer functions, or soundness relation.",
+    "relations": {
+      "rival_of": [
+        "05.09 Model Checking",
+        "05.10 Hoare Logic"
+      ],
+      "specializes": [
+        "05.08 Formal Verification"
+      ],
+      "generalizes": [],
+      "requires": [
+        "05.02 Set Theory",
+        "05.05 Proof Theory"
+      ],
+      "tested_by": [
+        "05.12 SAT/SMT Solving"
+      ]
+    },
+    "framework_use": "For a Lean 4 framework arguing from the single axiom 'God is', abstract interpretation is not directly applicable to the axiom itself; it would apply only if the framework includes executable or state-transition models (e.g., of a reasoning process or agent) whose safety properties must be soundly over-approximated. Lean 4 proofs are deductive, not abstract-interpretation-based, so the entry bears on the framework only as a complementary static-analysis technique for any computational components, not as a proof method for the axiom.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Cousot, P. and Cousot, R., 'Abstract Interpretation: A Unified Lattice Model for Static Analysis of Programs by Construction or Approximation of Fixpoints', POPL 1977",
+      "Cousot, P. and Cousot, R., 'Abstract Interpretation Frameworks', Journal of Logic and Computation 2(4), 1992",
+      "Cousot, P., 'Abstract Interpretation Based Formal Methods and Future Challenges', 2001",
+      "Nielson, F., Nielson, H.R., and Hankin, C., 'Principles of Program Analysis', Springer, 1999"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "05.14",
+    "folder": "05_Mathematical_and_Formal_Verification",
+    "entry": "Algebraic Specification",
+    "input_description": "Formal description of system operations",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify signatures, sorts and laws; validate supplied algebra separately from derivation",
+    "github_map": "05_Mathematical_and_Formal_Verification/GITHUB.md",
+    "plain_definition": "Algebraic specification is a formal method for describing a system's operations by declaring sorts (data types), operation signatures, and equational laws that the operations must satisfy, independently of any particular implementation.",
+    "formal_form": "Spec = (Σ, E) where Σ = (S, Ω) is a signature with sorts S and operation symbols Ω with arities, and E is a set of axioms (usually conditional equations) over Σ; a model is a Σ-algebra satisfying E, and implementation correctness means the concrete algebra is a model of Spec.",
+    "family": "Deductive",
+    "lineage": [
+      "Joseph Goguen, James Thatcher, Eric Wagner, and Jesse Wright, 'Initial Algebra Semantics and Continuous Algebras' (1977) — initial-algebra semantics for algebraic specifications",
+      "Hartmut Ehrig and Bernd Mahr, 'Fundamentals of Algebraic Specification 1' (1985) — systematic theory of specifications and parameterization",
+      "Donald Sannella and Andrzej Tarlecki, 'Foundations of Algebraic Specification and Formal Software Development' (2012) — modern monograph",
+      "Michel Bidoit and Peter Mosses, 'CASL User Manual' (2004) — Common Algebraic Specification Language standard"
+    ],
+    "conclusion_strength": "conditional — laws hold of an implementation only relative to the stated signature and axioms, and only if the implementation is shown to be a model of the specification.",
+    "use_when": "A paper defines abstract data types, interfaces, or system operations by giving sorts, operation signatures, and equational laws, and then argues correctness or refinement from those laws rather than from code.",
+    "do_not_use_when": "The claim is about concrete program states and pre/post-conditions on imperative code (use 05.10 Hoare Logic), about temporal behavior of a running system (use 01.08 Temporal Logic), or about proving a specific implementation correct without an abstract spec (use 05.08 Formal Verification).",
+    "inputs_required": [
+      "A declared set of sorts (data types) for the system",
+      "Operation signatures with argument and result sorts",
+      "A set of equational or conditional-equational laws over those operations",
+      "A statement of which algebra (implementation) is claimed to satisfy the laws",
+      "Separation of the specification from any derivation or proof that uses it"
+    ],
+    "outputs": [
+      "Are the sorts and operation signatures explicitly stated?",
+      "Are the equational laws stated and are they consistent (do models exist)?",
+      "Is the claimed implementation shown to be a model of the specification?",
+      "Is the specification validated separately from the derivation that relies on it?"
+    ],
+    "failure_modes": [
+      "Laws are asserted informally without signatures, so the specification is not checkable",
+      "Inconsistent axioms admit no model, making every claim vacuously true",
+      "The specification is validated only by the same derivation that depends on it (circularity)",
+      "Over-specification excludes intended implementations; under-specification admits unintended ones",
+      "Confusing initial-algebra semantics with loose semantics when arguing uniqueness of implementation"
+    ],
+    "related_fallacies": [
+      "Circular reasoning (validating the spec with the derivation that uses it)",
+      "Vacuous truth from inconsistent axioms",
+      "Equivocation between specification-level and implementation-level claims"
+    ],
+    "detection_cues": [
+      "sorts and operation signatures",
+      "equational axioms",
+      "abstract data type specification",
+      "initial algebra semantics",
+      "signature Σ and axioms E",
+      "laws that operations must satisfy",
+      "model of the specification",
+      "refinement or implementation relation",
+      "CASL or OBJ specification",
+      "conditional equations over a signature"
+    ],
+    "checker_questions": [
+      "Does the passage state the sorts and operation signatures explicitly, or only describe operations in prose?",
+      "Are the equational laws listed, and is consistency (existence of a model) addressed?",
+      "Is the claimed implementation shown to satisfy the laws, or merely asserted to?",
+      "Is the specification validated independently of the derivation that relies on it?",
+      "Does the passage distinguish specification-level laws from implementation-level behavior?"
+    ],
+    "pass_example": "A stack is specified with sort Stack and operations empty: → Stack, push: Elem × Stack → Stack, pop: Stack → Stack, top: Stack → Elem, with laws pop(push(x,s)) = s and top(push(x,s)) = x for all x, s; a linked-list implementation is then shown to satisfy these equations, and the specification is checked for consistency before any proof uses the laws.",
+    "fail_example": "The paper says 'the queue operations obey the usual queue laws' without giving sorts, signatures, or equations, and then uses those unspecified laws to prove a correctness claim, validating the laws only by the proof that depends on them.",
+    "relations": {
+      "rival_of": [
+        "05.10 Hoare Logic"
+      ],
+      "specializes": [
+        "05.01 Axiomatic Method"
+      ],
+      "generalizes": [],
+      "requires": [
+        "05.02 Set Theory",
+        "01.06 Predicate Logic"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.11 Automated Theorem Proving"
+      ]
+    },
+    "framework_use": "For a framework arguing from a single axiom 'God is' with Lean 4 proofs, algebraic specification is relevant only if the framework defines its objects (sorts) and operations with equational laws and then shows the Lean encoding is a model of those laws; it does not by itself justify the axiom or the theological interpretation, and the specification must be validated separately from the Lean derivation that uses it.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "SEP entry: 'The Algebra of Logic Tradition' (background only; no dedicated SEP entry on algebraic specification)",
+      "Goguen, Thatcher, Wagner, Wright, 'Initial Algebra Semantics and Continuous Algebras', JACM (1977)",
+      "Ehrig and Mahr, 'Fundamentals of Algebraic Specification 1' (1985)",
+      "Sannella and Tarlecki, 'Foundations of Algebraic Specification and Formal Software Development' (2012)",
+      "Bidoit and Mosses, 'CASL User Manual' (2004)"
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  }
+]

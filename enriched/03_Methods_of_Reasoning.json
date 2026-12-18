@@ -1,0 +1,1470 @@
+[
+  {
+    "id": "03.01",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Deduction",
+    "input_description": "Necessary conclusions from premises",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.05"
+    ],
+    "guard": "alias to classical finite entailment for this scope only",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+    "plain_definition": "Deduction is reasoning in which the conclusion follows necessarily from the premises: if the premises are true, the conclusion cannot be false. In this atlas entry it is scoped as an alias for classical finite entailment, i.e. validity in propositional (and, where noted, first-order) logic over finite premise sets.",
+    "formal_form": "Γ ⊨ φ iff every valuation (or model) satisfying all γ ∈ Γ also satisfies φ; equivalently, Γ ∪ {¬φ} is unsatisfiable. For finite propositional Γ, this is decidable by truth tables, natural deduction, or SAT.",
+    "family": "Deductive",
+    "lineage": [
+      "Aristotle, Prior Analytics (c. 350 BCE): first systematic theory of syllogistic deduction.",
+      "Stoic logicians (Chrysippus, c. 3rd century BCE): propositional inference schemata (modus ponens, modus tollens).",
+      "Gottlob Frege, Begriffsschrift (1879): first full axiomatic predicate logic with a formal notion of proof.",
+      "Bertrand Russell and Alfred North Whitehead, Principia Mathematica (1910–1913): formalization of deduction in logic.",
+      "Gerhard Gentzen, 'Untersuchungen über das logische Schließen' (1934–1935): natural deduction and sequent calculus.",
+      "Alfred Tarski (1936): semantic definition of logical consequence (entailment)."
+    ],
+    "conclusion_strength": "certain — the conclusion is guaranteed conditional on the premises being true; validity transfers truth, it does not establish it.",
+    "use_when": "A paper derives a conclusion from explicitly stated premises by a valid inference rule or formal proof, and the claim is that the conclusion is entailed (not merely supported) by those premises.",
+    "do_not_use_when": "The support is ampliative, probabilistic, or defeasible rather than truth-preserving; use 03.02 Induction, 03.03 Abduction, 02.05 Bayesian Epistemology, or 03.12 Defeasible Reasoning instead. Also wrong when premises are merely plausible and the conclusion is asserted as certain.",
+    "inputs_required": [
+      "An explicit set of premises (stated or reconstructable from the text)",
+      "A stated conclusion",
+      "An identifiable inference rule, proof step, or entailment claim linking premises to conclusion",
+      "Indication that the inference is claimed to be truth-preserving (not probabilistic)"
+    ],
+    "outputs": [
+      "Does the conclusion follow necessarily from the stated premises?",
+      "Is the inference truth-preserving (valid) rather than merely supportive?",
+      "Are all premises explicitly available in the text?",
+      "Is the argument's strength claimed as certain rather than probable?"
+    ],
+    "failure_modes": [
+      "Hidden or unstated premises (enthymeme) that are false or unsupported",
+      "Invalid inference form (affirming the consequent, denying the antecedent)",
+      "Equivocation on a term between premises and conclusion",
+      "Treating a valid deduction as establishing the truth of its premises",
+      "Scope creep: applying classical entailment where the domain is paraconsistent, intuitionistic, or defeasible",
+      "Confusing validity (form) with soundness (form plus true premises)"
+    ],
+    "related_fallacies": [
+      "Affirming the consequent",
+      "Denying the antecedent",
+      "Equivocation",
+      "Begging the question (when a premise presupposes the conclusion)",
+      "Non sequitur"
+    ],
+    "detection_cues": [
+      "therefore",
+      "it follows that",
+      "necessarily",
+      "must be",
+      "entails",
+      "if ... then ...",
+      "given that",
+      "since",
+      "hence",
+      "we conclude",
+      "by modus ponens",
+      "proof",
+      "QED",
+      "valid argument",
+      "logically implies"
+    ],
+    "checker_questions": [
+      "Are the premises explicitly stated or reconstructable without invention?",
+      "Does the conclusion follow by a valid rule (e.g. modus ponens, syllogism, natural deduction)?",
+      "Is the claim of necessity (entailment) rather than probability or plausibility?",
+      "Are there hidden premises whose truth is assumed but not argued?",
+      "Is the logic classical (this entry's scope) or does the passage rely on non-classical semantics?"
+    ],
+    "pass_example": "Premise 1: If it rained, the ground is wet. Premise 2: It rained. Conclusion: Therefore the ground is wet. This is modus ponens: the conclusion is entailed by the premises.",
+    "fail_example": "Premise 1: If it rained, the ground is wet. Premise 2: The ground is wet. Conclusion: Therefore it rained. This affirms the consequent; the conclusion does not follow necessarily (the ground could be wet for another reason).",
+    "relations": {
+      "rival_of": [
+        "03.02 Induction",
+        "03.03 Abduction"
+      ],
+      "specializes": [
+        "01.05 Propositional Logic",
+        "01.06 Predicate Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.02 Law of Noncontradiction"
+      ],
+      "tested_by": [
+        "05.05 Proof Theory",
+        "05.11 Automated Theorem Proving",
+        "05.12 SAT/SMT Solving"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, deduction is the operative inference: each theorem must be a Lean-checked entailment from the axiom and definitions. The checker should verify that every step is a valid derivation in the proof assistant and that no extra premises are smuggled in; the axiom's truth is a separate question outside deduction's scope.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Logical Consequence'",
+      "Stanford Encyclopedia of Philosophy, 'Aristotle's Logic'",
+      "Aristotle, Prior Analytics",
+      "Gentzen, 'Untersuchungen über das logische Schließen' (1934–1935)",
+      "Tarski, 'Über den Begriff der logischen Folgerung' (1936)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "03.02",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Induction",
+    "input_description": "Generalizations from observations",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "choose the sampling process, target population and inferential model",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+    "plain_definition": "Induction is the inference from a finite set of observations to a general claim or a probabilistic prediction about unobserved cases. It is ampliative: the premises support but do not entail the conclusion.",
+    "formal_form": "Observed: P(a1), ..., P(an) over a sample S drawn from population U under sampling process M; infer: ∀x∈U, P(x) with confidence c, or P(x_new) = p, where c or p is licensed by M and an inferential model (e.g., enumerative, statistical, Bayesian).",
+    "family": "Inductive",
+    "lineage": [
+      "Aristotle, Prior Analytics (c. 350 BCE): induction (epagōgē) as movement from particulars to universals",
+      "Francis Bacon, Novum Organum (1620): systematic inductive method and eliminative induction",
+      "David Hume, A Treatise of Human Nature (1739–40) and An Enquiry Concerning Human Understanding (1748): the problem of induction",
+      "John Stuart Mill, A System of Logic (1843): Mill's Methods of experimental inquiry",
+      "Rudolf Carnap, Logical Foundations of Probability (1950): inductive logic and confirmation",
+      "Nelson Goodman, Fact, Fiction, and Forecast (1955): the new riddle of induction (grue)",
+      "Karl Popper, The Logic of Scientific Discovery (1934/1959): critique of inductive confirmation",
+      "David Lewis, 'A Subjectivist's Guide to Objective Chance' (1980): principal principle linking chance and credence"
+    ],
+    "conclusion_strength": "probable — inductive conclusions are ampliative and defeasible, warranted only to the degree licensed by the sampling process and inferential model.",
+    "use_when": "A paper generalizes from observed cases to a population, predicts unobserved cases, estimates a rate or effect, or updates credence from evidence; also when assessing whether such a generalization is warranted.",
+    "do_not_use_when": "The conclusion is claimed to follow necessarily from the premises (use 03.01 Deduction), the inference is to the best explanation of an anomaly (use 03.03 Abduction), or the move is case-to-case similarity (use 03.04 Analogical Reasoning).",
+    "inputs_required": [
+      "Explicit statement of the observations or sample",
+      "Target population or scope of generalization",
+      "Sampling process or selection mechanism",
+      "Inferential model (enumerative, statistical, Bayesian, eliminative)",
+      "Stated confidence, error rate, or uncertainty"
+    ],
+    "outputs": [
+      "Does the passage generalize from observations to a population or unobserved cases?",
+      "Is the sampling process specified and relevant to the target population?",
+      "Is an inferential model named or reconstructible?",
+      "Is the conclusion's strength calibrated to the evidence?",
+      "Are defeaters or counterexamples acknowledged?"
+    ],
+    "failure_modes": [
+      "Hasty generalization from a small or unrepresentative sample",
+      "Selection bias or survivorship bias in the sampling process",
+      "Ignoring base rates and prior probabilities",
+      "Overgeneralizing beyond the sampled population or conditions",
+      "Treating inductive support as deductive certainty",
+      "Goodman-style projectibility problems (arbitrary predicates)",
+      "Confusing correlation with causation in the generalization"
+    ],
+    "related_fallacies": [
+      "Hasty generalization",
+      "Biased sample / unrepresentative sample",
+      "Survivorship bias",
+      "Base rate fallacy",
+      "Anecdotal evidence",
+      "False analogy (when induction is stretched to analogy)",
+      "Affirming the consequent (when inductive support is misread as entailment)"
+    ],
+    "detection_cues": [
+      "in all observed cases",
+      "therefore generally",
+      "sample of",
+      "on average",
+      "tends to",
+      "in the population",
+      "confidence interval",
+      "estimated rate",
+      "extrapolate",
+      "based on the data",
+      "we infer that most",
+      "generalizing from"
+    ],
+    "checker_questions": [
+      "What exactly is the sample, and how was it selected?",
+      "What population or scope does the conclusion claim to cover?",
+      "Which inferential model licenses the move from sample to conclusion?",
+      "Is the stated confidence or error rate consistent with the sample size and design?",
+      "Are there known defeaters or counterexamples that the passage ignores?"
+    ],
+    "pass_example": "In a random sample of 1,000 registered voters, 52% support the policy (95% CI: 49–55%). We estimate that support among all registered voters is about 52%, with uncertainty given by the interval.",
+    "fail_example": "I interviewed three customers at our downtown store and all loved the product, so 90% of all customers nationwide love it.",
+    "relations": {
+      "rival_of": [
+        "03.01 Deduction",
+        "03.03 Abduction"
+      ],
+      "specializes": [
+        "04.06 Mill's Methods",
+        "04.07 Randomized Controlled Trials",
+        "04.09 Meta-Analysis"
+      ],
+      "generalizes": [],
+      "requires": [
+        "02.05 Bayesian Epistemology",
+        "02.07 Fallibilism"
+      ],
+      "tested_by": [
+        "04.12 Replication",
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "In a framework that derives theorems from the single axiom 'God is' in Lean 4, induction cannot establish the axiom or any deductive consequence of it; Lean proofs are deductive. Induction bears only on empirical or probabilistic premises (e.g., evidence for design, fine-tuning, or religious experience) that might be added alongside the axiom, and any such use must specify sample, population, and inferential model rather than being folded into the formal proof.",
+    "formalizable_in": [
+      "Bayesian",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'The Problem of Induction'",
+      "Stanford Encyclopedia of Philosophy, 'Inductive Logic'",
+      "Stanford Encyclopedia of Philosophy, 'Confirmation'",
+      "Hume, An Enquiry Concerning Human Understanding (1748)",
+      "Mill, A System of Logic (1843)",
+      "Goodman, Fact, Fiction, and Forecast (1955)",
+      "Carnap, Logical Foundations of Probability (1950)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "03.03",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Abduction",
+    "input_description": "Inference to the best explanation",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "explaining_candidates"
+    ],
+    "guard": "observation coverage filter, not automatic best explanation",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+    "plain_definition": "Abduction is inference to the best explanation: from an observed or puzzling fact, one infers a hypothesis that, if true, would explain it, and that is judged preferable to available alternatives. It yields a plausible hypothesis for further testing, not a guaranteed conclusion.",
+    "formal_form": "Given observation O and candidate hypotheses H = {h1, ..., hn}, infer h* = argmax_{h in H} ExplanatoryScore(h, O), where ExplanatoryScore may combine coverage, consistency, simplicity, scope, and prior plausibility; the inference is defeasible: O, h -> O does not entail h.",
+    "family": "Abductive",
+    "lineage": [
+      "Charles Sanders Peirce introduced abduction (also called retroduction or hypothesis) as a third mode of inference alongside deduction and induction, in writings from the 1860s–1900s (e.g., 'Deduction, Induction, and Hypothesis', 1878; later 'Lectures on Pragmatism', 1903).",
+      "Gilbert Harman coined the phrase 'inference to the best explanation' in 'The Inference to the Best Explanation' (Philosophical Review, 1965).",
+      "Peter Lipton developed a detailed account in 'Inference to the Best Explanation' (1991; 2nd ed. 2004), distinguishing 'loveliest' from 'likeliest' explanations.",
+      "Formal and computational treatments include Josephson & Josephson (eds.), 'Abductive Inference' (1994), and probabilistic/ranking accounts such as Poole (1989) and Pearl's causal-abduction work."
+    ],
+    "conclusion_strength": "plausible — the conclusion is a defeasible hypothesis selected as best among candidates, not a certain or merely probable entailment.",
+    "use_when": "A paper diagnoses an observation, anomaly, or body of evidence and proposes a hypothesis that would explain it, especially when multiple candidate explanations must be compared and the best is selected for further testing.",
+    "do_not_use_when": "When the conclusion is claimed to follow necessarily from premises (use 03.01 Deduction), when one is generalizing from sample to population (use 03.02 Induction), when hypotheses are being tested against predictions (use 04.03 Hypothetico-Deductive Method or 04.02 Popperian Falsification), or when the task is root-cause tracing with causal structure (use 06.06 Root Cause Analysis).",
+    "inputs_required": [
+      "An explicit observation, anomaly, or set of facts to be explained",
+      "At least two candidate explanations (or an explicit claim that alternatives were considered)",
+      "Criteria or evidence used to compare candidates (coverage, consistency, simplicity, scope, prior plausibility)",
+      "An explicit statement that the selected hypothesis is tentative/defeasible"
+    ],
+    "outputs": [
+      "Does the passage identify a specific observation or puzzle to be explained?",
+      "Does it propose a hypothesis that would explain that observation?",
+      "Does it compare the hypothesis against at least one alternative?",
+      "Does it state the criteria or evidence for preferring the chosen hypothesis?",
+      "Does it mark the conclusion as tentative rather than proven?"
+    ],
+    "failure_modes": [
+      "Treating the best available explanation as the true one (affirming the consequent: O, h -> O, therefore h)",
+      "Ignoring or failing to generate rival hypotheses, so the 'best' is best only among a biased set",
+      "Overweighting simplicity or elegance at the expense of empirical coverage",
+      "Confusing explanatory power with predictive success or with truth",
+      "Unfalsifiable hypotheses that explain everything and therefore nothing",
+      "Selection bias in which observations are admitted as needing explanation"
+    ],
+    "related_fallacies": [
+      "Affirming the consequent",
+      "Confirmation bias",
+      "Cherry-picking / selective evidence",
+      "Argument from ignorance",
+      "Occam's razor misapplied (over-simplification)",
+      "Unfalsifiability"
+    ],
+    "detection_cues": [
+      "best explanation",
+      "would explain",
+      "the most plausible hypothesis",
+      "inference to the best explanation",
+      "this suggests that",
+      "the anomaly is explained by",
+      "among competing explanations",
+      "abductive",
+      "retroduction",
+      "explanatory power",
+      "simplest explanation",
+      "consistent with the evidence"
+    ],
+    "checker_questions": [
+      "What specific observation or anomaly is being explained?",
+      "What candidate hypotheses are on the table, and is more than one considered?",
+      "What criteria or evidence justify calling one hypothesis 'best'?",
+      "Is the conclusion presented as tentative and testable, or as established fact?",
+      "Does the passage avoid affirming the consequent by treating the hypothesis as defeasible?"
+    ],
+    "pass_example": "The detector recorded a 5-sigma excess at 750 GeV that no Standard Model process predicts. Two candidate explanations were considered: a statistical fluctuation and a new resonance. The resonance hypothesis covers the excess, is consistent with background estimates, and makes testable predictions for the next run; the fluctuation hypothesis requires an unlikely tail. We therefore adopt the resonance as the working hypothesis, pending independent data.",
+    "fail_example": "The detector recorded a 5-sigma excess, and a new resonance would explain it; therefore a new resonance exists. No alternative explanations were considered and no test was proposed.",
+    "relations": {
+      "rival_of": [
+        "03.01 Deduction",
+        "03.02 Induction"
+      ],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "01.14 Nonmonotonic Logic",
+        "02.07 Fallibilism"
+      ],
+      "tested_by": [
+        "04.03 Hypothetico-Deductive Method",
+        "04.02 Popperian Falsification",
+        "02.05 Bayesian Epistemology"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, abduction is the natural method for moving from observed features of the world (contingency, fine-tuning, order) to the hypothesis 'God is' as best explanation — but Lean 4 can only verify the deductive consequences of the axiom, not the abductive selection itself. The framework should therefore mark the abductive step explicitly as defeasible, compare it against rival explanations (e.g., multiverse, necessity), and avoid presenting the Lean-verified deductions as if they established the axiom abductively. Abduction supplies the hypothesis; Lean checks what follows from it.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian",
+      "Lean"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Abduction'",
+      "Stanford Encyclopedia of Philosophy, 'Inference to the Best Explanation'",
+      "Peirce, C. S., 'Deduction, Induction, and Hypothesis' (1878)",
+      "Harman, G., 'The Inference to the Best Explanation', Philosophical Review (1965)",
+      "Lipton, P., 'Inference to the Best Explanation' (1991; 2nd ed. 2004)",
+      "Josephson, J. R. & Josephson, S. G. (eds.), 'Abductive Inference' (1994)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "03.04",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Analogical Reasoning",
+    "input_description": "Structural comparison across domains",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "explicit mappings, preserved relations and relevant disanalogies",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+    "plain_definition": "Analogical reasoning infers that a target domain shares a further property with a source domain because the two domains share a system of structural relations, while explicitly tracking the mapping and its disanalogies.",
+    "formal_form": "Source S has relations R1…Rn and property P; Target T has corresponding relations R1'…Rn' under mapping M: S→T; therefore, defeasibly, T has corresponding property P', subject to relevant disanalogies D.",
+    "family": "Inductive",
+    "lineage": [
+      "Aristotle, Prior Analytics and Topics (c. 350 BCE): analogy (paradeigma) as a rhetorical and dialectical inference from similar cases.",
+      "Mary Hesse, Models and Analogies in Science (1966): structural analogy and the role of models in scientific theory.",
+      "Dedre Gentner, Structure-Mapping: A Theoretical Framework for Analogy (1983): systematicity and relational mapping in analogical inference.",
+      "Keith Holyoak and Paul Thagard, Mental Leaps (1995): constraint-based account of analogy and analogical inference."
+    ],
+    "conclusion_strength": "plausible — the conclusion is defeasible and depends on the depth and relevance of the shared structure and on the absence of defeating disanalogies.",
+    "use_when": "A paper transfers a model, mechanism, or explanatory structure from a well-understood source domain to a less-understood target domain and makes the mapping and relevant disanalogies explicit.",
+    "do_not_use_when": "The inference is purely deductive from premises, purely statistical, or based on surface similarity without shared relational structure; use Deduction, Induction, or Case-Based Reasoning instead as appropriate.",
+    "inputs_required": [
+      "Identification of source and target domains",
+      "Explicit correspondence mapping between elements or relations",
+      "Statement of the shared relational structure",
+      "Statement of the inferred property or conclusion",
+      "Acknowledgement of relevant disanalogies or limits"
+    ],
+    "outputs": [
+      "Is the source domain identified?",
+      "Is the target domain identified?",
+      "Is an explicit mapping between source and target given?",
+      "Are shared relations distinguished from surface similarities?",
+      "Are relevant disanalogies acknowledged?",
+      "Is the conclusion marked as defeasible rather than certain?"
+    ],
+    "failure_modes": [
+      "Surface similarity mistaken for structural correspondence",
+      "Selective mapping that ignores disanalogies",
+      "Overextension of a local analogy to unrelated properties",
+      "Treating a defeasible analogical conclusion as deductively certain",
+      "Unclear or implicit mapping that cannot be checked"
+    ],
+    "related_fallacies": [
+      "False analogy",
+      "Weak analogy",
+      "Hasty generalization",
+      "Appeal to similarity"
+    ],
+    "detection_cues": [
+      "just as in",
+      "by analogy",
+      "similarly",
+      "likewise",
+      "corresponds to",
+      "parallel between",
+      "in the same way",
+      "mapping from",
+      "structural similarity",
+      "unlike the source case"
+    ],
+    "checker_questions": [
+      "Does the passage identify both a source and a target domain?",
+      "Is there an explicit mapping of relations rather than mere surface resemblance?",
+      "Are relevant disanalogies stated or addressed?",
+      "Is the conclusion presented as defeasible rather than certain?",
+      "Does the inferred property depend on the shared structure rather than on incidental features?"
+    ],
+    "pass_example": "Just as a river network's flow is governed by conservation at junctions, a vascular network's flow is governed by conservation at branch points; because both are directed networks with conserved flow, the vascular case can be modeled with the same junction equations, though the analogy does not extend to pressure regulation.",
+    "fail_example": "A company is like a family, so employees should be treated like children. No relational mapping or disanalogy is given, and the conclusion rests on surface resemblance.",
+    "relations": {
+      "rival_of": [
+        "03.01 Deduction",
+        "03.02 Induction"
+      ],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "08.05 Semantic Networks",
+        "08.04 Knowledge Graphs"
+      ],
+      "tested_by": [
+        "03.11 Case-Based Reasoning",
+        "03.10 Thought Experiments"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, analogical reasoning can only be heuristic: it may suggest candidate models or structural correspondences (e.g., between theological and physical relations), but any conclusion used in a Lean proof must be independently axiomatized or deductively derived; the analogy itself is not a proof and must be flagged as defeasible.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Analogy and Analogical Reasoning'",
+      "Aristotle, Prior Analytics and Topics",
+      "Mary Hesse, Models and Analogies in Science (1966)",
+      "Dedre Gentner, 'Structure-Mapping: A Theoretical Framework for Analogy' (1983)",
+      "Keith Holyoak and Paul Thagard, Mental Leaps (1995)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "03.05",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "First-Principles Reasoning",
+    "input_description": "Decomposition into fundamental assumptions",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "make premises explicit; independently motivate the stopping point",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+    "plain_definition": "First-principles reasoning derives a conclusion by decomposing a claim into its most basic assumptions or axioms and rebuilding the argument from those foundations. It requires making every premise explicit and independently justifying why reasoning stops at the chosen fundamentals.",
+    "formal_form": "Given claim C, find premises P1,...,Pn such that (P1 ∧ ... ∧ Pn) ⊢ C, each Pi is treated as primitive or independently justified, and no Pi is itself derived from C (non-circularity).",
+    "family": "Deductive",
+    "lineage": [
+      "Aristotle, Posterior Analytics (c. 350 BCE): demonstration from first principles (archai) in a demonstrative science",
+      "Euclid, Elements (c. 300 BCE): axiomatic derivation from definitions, postulates, and common notions",
+      "René Descartes, Discourse on the Method (1637) and Meditations (1641): method of doubt and clear and distinct foundations",
+      "Gottlob Frege, Begriffsschrift (1879) and Grundlagen der Arithmetik (1884): reduction of arithmetic to logical foundations",
+      "Bertrand Russell and Alfred North Whitehead, Principia Mathematica (1910–1913): derivation of mathematics from logical axioms",
+      "David Hilbert, Grundlagen der Geometrie (1899): explicit axiomatization and independence of foundations"
+    ],
+    "conclusion_strength": "conditional - the conclusion is only as strong as the explicit premises and the independent justification of the stopping point; if premises are merely asserted, the result is conditional on them.",
+    "use_when": "A paper derives a claim from explicitly stated primitive assumptions, axioms, or definitions and justifies why those are the stopping point rather than further reducible.",
+    "do_not_use_when": "When the argument is empirical generalization from data (use 03.02 Induction), inference to the best explanation (03.03 Abduction), or when foundations are contested and the paper should instead use 02.02 Coherentism or 03.06 Socratic Method to interrogate premises.",
+    "inputs_required": [
+      "An explicit list of premises or axioms",
+      "A statement of which premises are treated as primitive/fundamental",
+      "A justification for why reasoning stops at those premises (independent motivation)",
+      "A derivation linking premises to the conclusion",
+      "Evidence of non-circularity (conclusion not assumed in premises)"
+    ],
+    "outputs": [
+      "Are all premises explicitly stated?",
+      "Is the stopping point (primitive assumptions) independently motivated?",
+      "Is the derivation from premises to conclusion valid?",
+      "Is the argument non-circular?",
+      "Are any hidden assumptions left unstated?"
+    ],
+    "failure_modes": [
+      "Hidden or unstated premises smuggled into the derivation",
+      "Arbitrary stopping point: premises asserted without independent justification",
+      "Circularity: conclusion presupposed in the 'first principles'",
+      "Infinite regress disguised as foundationalism",
+      "Confusing definitional stipulation with substantive justification",
+      "Over-claiming certainty from premises that are themselves fallible"
+    ],
+    "related_fallacies": [
+      "Begging the question (circularity)",
+      "False premise / unsupported assertion",
+      "Infinite regress",
+      "Appeal to axiom / dogmatic assertion",
+      "Munchausen trilemma (Agrippa's trilemma)"
+    ],
+    "detection_cues": [
+      "from first principles",
+      "starting from the basic assumptions",
+      "axiomatically",
+      "we take as primitive",
+      "fundamental premise",
+      "strip away assumptions",
+      "derive from the ground up",
+      "self-evident foundation",
+      "cannot be reduced further",
+      "root assumption",
+      "build from the basics",
+      "first principles derivation",
+      "primitive notion",
+      "independently justified premise"
+    ],
+    "checker_questions": [
+      "Does the passage explicitly list the premises it treats as fundamental?",
+      "Is there an independent justification for why reasoning stops at those premises rather than continuing?",
+      "Is the derivation from premises to conclusion valid and non-circular?",
+      "Are any assumptions left implicit that the conclusion depends on?",
+      "Does the passage distinguish definitional stipulation from substantive justification?"
+    ],
+    "pass_example": "We take as primitive the axioms of a vector space (closure, associativity, identity, inverses, distributivity, scalar compatibility), justified because they characterize exactly the structures needed for linear algebra; from these we derive that the zero vector is unique. The stopping point is independently motivated by the target structure, and the derivation is explicit and non-circular.",
+    "fail_example": "We reason from first principles: 'God is' is self-evident, therefore everything follows. No independent justification is given for why 'God is' is the stopping point, the derivation is unspecified, and the conclusion is effectively assumed in the premise.",
+    "relations": {
+      "rival_of": [
+        "02.02 Coherentism",
+        "02.06 Critical Rationalism"
+      ],
+      "specializes": [
+        "03.01 Deduction",
+        "05.01 Axiomatic Method"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.04 Principle of Sufficient Reason",
+        "02.01 Foundationalism"
+      ],
+      "tested_by": [
+        "03.08 Reductio ad Absurdum",
+        "05.08 Formal Verification"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, first-principles reasoning is the natural fit only if the framework explicitly states 'God is' as a primitive axiom, independently motivates why that is the stopping point (rather than deriving it or treating it as a definition), and shows the Lean 4 derivations are non-circular and do not smuggle in additional assumptions. The guard applies directly: make premises explicit and independently motivate the stopping point; otherwise the Lean proofs establish only conditional theorems from an unjustified axiom.",
+    "formalizable_in": [
+      "Lean",
+      "Z3"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Aristotle's Logic'",
+      "Stanford Encyclopedia of Philosophy, 'Foundationalist Theories of Epistemic Justification'",
+      "Aristotle, Posterior Analytics",
+      "Euclid, Elements",
+      "Descartes, Discourse on the Method (1637)",
+      "Frege, Grundlagen der Arithmetik (1884)",
+      "Hilbert, Grundlagen der Geometrie (1899)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "03.06",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Socratic Method",
+    "input_description": "Examination through disciplined questioning",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "encode question and response logs, not an automatic truth verdict",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+    "plain_definition": "A disciplined practice of examining beliefs and claims through a structured sequence of questions and answers, aiming to expose assumptions, contradictions, and gaps in understanding rather than to deliver a verdict. The questioner typically probes definitions, implications, and counterexamples while the respondent clarifies and defends their position.",
+    "formal_form": "Q1 → A1 → Q2(A1) → A2 → ... → (aporia | refined thesis), where each Qi targets a definition, entailment, or counterexample of Ai-1; no automatic truth predicate is assigned.",
+    "family": "Dialectical",
+    "lineage": [
+      "Socrates (as depicted in Plato's early dialogues, e.g. Euthyphro, Apology, Meno, c. 399–380 BCE) — elenchus as refutation through questioning",
+      "Plato (Meno, Republic) — development of dialectic as a method of inquiry",
+      "Aristotle (Topics, c. 350 BCE) — systematization of dialectical argument and question-answer exchange",
+      "Richard Robinson, Plato's Earlier Dialectic (1953) — modern reconstruction of the elenchus",
+      "Gregory Vlastos, 'The Socratic Elenchus' (1983) — influential analysis of elenctic method",
+      "Nelson & Heckmann, The Socratic Method (1922/1929) — modern pedagogical formulation"
+    ],
+    "conclusion_strength": "conditional — the method yields refined theses, exposed inconsistencies, or aporia, not established truth; conclusions hold only relative to the answers given and the questions asked.",
+    "use_when": "A paper is reconstructing or applying Socratic questioning to clarify definitions, test consistency of a position, or structure a dialogue that surfaces hidden assumptions and counterexamples.",
+    "do_not_use_when": "The goal is to establish a formal proof, quantify uncertainty, or adjudicate empirical claims; use Deduction (03.01), Bayesian Epistemology (02.05), or Scientific Method (04.01) instead. Also avoid when the aim is adversarial refutation for its own sake — consider Red Teaming (07.13) or Dialectical Method (03.07).",
+    "inputs_required": [
+      "A stated thesis or definition under examination",
+      "A logged sequence of questions and responses",
+      "Identification of the target concept being clarified or tested",
+      "At least one probe of assumptions, entailments, or counterexamples"
+    ],
+    "outputs": [
+      "Does the passage contain a structured question-answer sequence?",
+      "Are questions targeted at definitions, assumptions, or implications?",
+      "Is a contradiction or gap in the respondent's position identified?",
+      "Is the outcome a refined thesis or an acknowledged aporia rather than a truth verdict?",
+      "Are question and response logs preserved rather than summarized into a verdict?"
+    ],
+    "failure_modes": [
+      "Leading or loaded questions that smuggle in the conclusion",
+      "Questioner dominates and the respondent cannot clarify or revise",
+      "Strawmanning the respondent's position instead of steelmanning it",
+      "Treating aporia as proof of the opposite thesis",
+      "Confusing pedagogical Socratic questioning with adversarial cross-examination",
+      "No record of the question-answer exchange, so the reasoning cannot be audited"
+    ],
+    "related_fallacies": [
+      "Loaded question",
+      "Begging the question",
+      "Straw man",
+      "False dilemma (from forced binary questions)",
+      "Appeal to ignorance (treating aporia as refutation)"
+    ],
+    "detection_cues": [
+      "What do you mean by",
+      "Let us examine",
+      "Suppose that were true",
+      "Can you give a counterexample",
+      "Would you agree that",
+      "Is it not the case that",
+      "Then it follows that",
+      "I do not know",
+      "aporia",
+      "elenchus",
+      "question and answer",
+      "Socratic dialogue"
+    ],
+    "checker_questions": [
+      "Is there an explicit sequence of questions and answers, not just rhetorical questions?",
+      "Do the questions target definitions, assumptions, entailments, or counterexamples of the respondent's claims?",
+      "Does the passage identify a specific inconsistency, gap, or need for revision in the position examined?",
+      "Is the outcome framed as a refined thesis or acknowledged aporia rather than an automatic truth verdict?",
+      "Are the question and response logs preserved so the exchange can be audited?"
+    ],
+    "pass_example": "Socrates asks Euthyphro what piety is; Euthyphro defines it as what the gods love. Socrates asks whether the gods love the pious because it is pious or whether it is pious because they love it, exposing a circularity in the definition and prompting Euthyphro to revise. The exchange is logged question by question and ends in aporia, not a verdict.",
+    "fail_example": "A passage asserts 'Socrates refuted Euthyphro, therefore piety is not what the gods love' without recording the questions, the respondent's answers, or the specific inconsistency; the conclusion is asserted as a truth verdict rather than a refined thesis or aporia.",
+    "relations": {
+      "rival_of": [
+        "03.07 Dialectical Method",
+        "07.13 Red Teaming"
+      ],
+      "specializes": [
+        "03.07 Dialectical Method"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.02 Law of Noncontradiction"
+      ],
+      "tested_by": [
+        "07.12 Steelmanning",
+        "07.08 Pragma-Dialectics"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, the Socratic method is not a proof engine but a pre-formal audit: it can be used to interrogate what 'is' means in the axiom, what the axiom entails, and which counterexamples or alternative readings would force revision before formalization. Question and response logs should be kept separate from Lean proofs, and aporia should not be treated as a Lean refutation.",
+    "formalizable_in": [
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Socrates'",
+      "Stanford Encyclopedia of Philosophy, 'Plato'",
+      "Richard Robinson, Plato's Earlier Dialectic (1953)",
+      "Gregory Vlastos, 'The Socratic Elenchus', Oxford Studies in Ancient Philosophy (1983)",
+      "Leonard Nelson, The Socratic Method (1922/1929)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "03.07",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Dialectical Method",
+    "input_description": "Examination through opposing positions",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "keep thesis, objection and response separate with proof burden and context",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+    "plain_definition": "A method of inquiry that examines a claim by developing its strongest opposing positions, clarifying the conflict, and seeking a resolution or higher-order synthesis through reasoned response rather than mere assertion.",
+    "formal_form": "Thesis T; Objection O (often ¬T or a rival T′); Response R; Resolution S (retain/revise/withdraw T, or synthesize T and O). Schema: T ⊢ O; O ⊢ R; (T, O, R) ⊢ S, with explicit proof burdens and context for each move.",
+    "family": "Dialectical",
+    "lineage": [
+      "Zeno of Elea (c. 5th c. BCE): paradoxes and opposing arguments as a precursor to dialectical examination",
+      "Plato (c. 4th c. BCE): Socratic elenchus and dialectic in the dialogues",
+      "Aristotle (c. 4th c. BCE): Topics and Sophistical Refutations on dialectical argument and endoxa",
+      "G. W. F. Hegel (1807, Phenomenology of Spirit; 1812–1816, Science of Logic): thesis–antithesis–synthesis dialectic (the triadic formulation is often attributed to later commentators such as Chalybäus)",
+      "Karl Marx (1867, Capital): materialist dialectic",
+      "Theodor W. Adorno (1966, Negative Dialectics): critique of identity-thinking",
+      "Nicholas Rescher (1977, Dialectics: A Controversy-Oriented Approach to the Theory of Knowledge): contemporary dialectical epistemology"
+    ],
+    "conclusion_strength": "conditional — a dialectical resolution is only as strong as the objections considered, the proof burdens met, and the context specified; it does not by itself yield certainty.",
+    "use_when": "A paper examines a contested claim by explicitly stating a thesis, constructing serious objections, and offering responses or a synthesis, especially in philosophy, argumentation theory, or conceptual analysis.",
+    "do_not_use_when": "When the task is formal proof from fixed premises (use 03.01 Deduction or 05.05 Proof Theory), empirical hypothesis testing (use 04.01 Scientific Method), or when only a single position is being elaborated without genuine opposition (use 03.05 First-Principles Reasoning or 07.02 Toulmin Argument Model).",
+    "inputs_required": [
+      "An explicit thesis or claim under examination",
+      "At least one substantive objection or opposing position",
+      "A response, revision, or synthesis addressing the objection",
+      "Stated proof burden for each side",
+      "Context or scope conditions in which the exchange applies"
+    ],
+    "outputs": [
+      "Is the thesis clearly stated?",
+      "Is the objection a genuine opposing position rather than a straw man?",
+      "Is a response or resolution offered?",
+      "Are proof burdens and context kept separate for thesis, objection, and response?"
+    ],
+    "failure_modes": [
+      "Straw-manning the objection instead of steelmanning it",
+      "Treating synthesis as automatic victory without argument",
+      "Conflating thesis, objection, and response into one undifferentiated narrative",
+      "Ignoring context or scope conditions",
+      "Infinite regress of objections with no resolution criterion",
+      "Using dialectic as rhetoric rather than inquiry"
+    ],
+    "related_fallacies": [
+      "Straw man",
+      "False dilemma",
+      "Begging the question",
+      "Appeal to authority",
+      "Equivocation",
+      "Argument from ignorance"
+    ],
+    "detection_cues": [
+      "on the one hand ... on the other hand",
+      "the objection is that",
+      "a defender might respond",
+      "thesis and antithesis",
+      "synthesis",
+      "counterargument",
+      "rebuttal",
+      "dialectical tension",
+      "opposing position",
+      "resolution of the contradiction"
+    ],
+    "checker_questions": [
+      "Does the passage state a thesis and at least one genuine objection?",
+      "Is the objection represented fairly, or is it a straw man?",
+      "Is there an explicit response or synthesis, and does it address the objection?",
+      "Are proof burdens and context assigned separately to thesis, objection, and response?",
+      "Does the passage avoid collapsing the exchange into mere assertion?"
+    ],
+    "pass_example": "Thesis: free will is compatible with determinism. Objection: if every action is caused, no action could have been otherwise, so agents lack alternative possibilities. Response: compatibilists distinguish alternative possibilities from sourcehood; an action can be free if it flows from the agent's own deliberative capacities even when determined. Resolution: the thesis survives in a sourcehood sense but not in a leeway sense, with scope conditions specified.",
+    "fail_example": "Someone says 'Some people claim free will exists, but that's obviously wrong because science.' No thesis is examined, no genuine objection is developed, no response is offered, and no proof burdens or context are stated.",
+    "relations": {
+      "rival_of": [
+        "03.01 Deduction",
+        "03.05 First-Principles Reasoning"
+      ],
+      "specializes": [
+        "03.06 Socratic Method"
+      ],
+      "generalizes": [
+        "07.08 Pragma-Dialectics",
+        "07.12 Steelmanning"
+      ],
+      "requires": [
+        "01.02 Law of Noncontradiction",
+        "01.04 Principle of Sufficient Reason"
+      ],
+      "tested_by": [
+        "07.03 Dung's Argumentation Framework",
+        "07.05 Structured Argumentation (ASPIC+)",
+        "07.11 Defeater Theory"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, dialectical method is useful at the meta-level: it can structure objections to the axiom (e.g., equivocation on 'is', modal scope, or inference from axiom to physical claims) and require explicit responses and proof burdens before formalization. It does not replace Lean 4 proof checking; it complements it by keeping thesis, objection, and response separate and by exposing hidden assumptions that formal proofs may encode.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Dialectic'",
+      "Stanford Encyclopedia of Philosophy, 'Aristotle's Logic'",
+      "Stanford Encyclopedia of Philosophy, 'Hegel's Dialectics'",
+      "Aristotle, Topics and Sophistical Refutations",
+      "Nicholas Rescher, Dialectics: A Controversy-Oriented Approach to the Theory of Knowledge (1977)"
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "03.08",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Reductio ad Absurdum",
+    "input_description": "Testing propositions through contradiction",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.02",
+      "01.05"
+    ],
+    "guard": "classical inconsistency of explicit assumptions; distinguish constructive variants",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+    "plain_definition": "A deductive method that establishes a proposition by assuming its negation (or, in the positive form, assuming a hypothesis) and deriving a contradiction, thereby showing the assumption cannot hold. In classical logic this yields the conclusion; in constructive logic only the negation of the assumption follows.",
+    "formal_form": "Classical reductio: from Γ ∪ {¬P} ⊢ ⊥ infer Γ ⊢ P. Positive (indirect) form: from Γ ∪ {P} ⊢ ⊥ infer Γ ⊢ ¬P. Constructive variant: only Γ ⊢ ¬P is licensed; deriving P from ¬P requires classical negation elimination (or LEM).",
+    "family": "Deductive",
+    "lineage": [
+      "Zeno of Elea (c. 5th century BCE) — early paradox-based arguments by reductio",
+      "Aristotle, Prior Analytics (c. 350 BCE) — reductio ad impossibile as a syllogistic proof pattern",
+      "Euclid, Elements (c. 300 BCE) — Book IX, Proposition 20 (infinitude of primes) as a canonical reductio",
+      "Gottlob Frege, Begriffsschrift (1879) — formal treatment of negation and contradiction in a proof system",
+      "Gerhard Gentzen, Untersuchungen über das logische Schließen (1934–35) — natural deduction with reductio/negation-introduction rules",
+      "Arend Heyting (1930) and L. E. J. Brouwer — intuitionistic restriction: reductio yields only negation"
+    ],
+    "conclusion_strength": "certain — in classical logic, a valid derivation of ⊥ from ¬P entails P; in constructive settings the conclusion is only ¬P (conditional on the classical/constructive framework).",
+    "use_when": "A paper argues for a proposition by showing that its denial (or a rival hypothesis) leads to a contradiction with explicit, accepted assumptions; or refutes a hypothesis by deriving an absurdity from it.",
+    "do_not_use_when": "The contradiction depends on unstated premises, equivocation, or a merely implausible (not contradictory) consequence; or when the target logic is intuitionistic and the conclusion is a positive proposition rather than a negation — use 01.11 Intuitionistic Logic or direct/constructive proof instead. For empirical refutation of a hypothesis use 04.02 Popperian Falsification; for dialectical exchange use 03.07 Dialectical Method.",
+    "inputs_required": [
+      "The proposition P being tested (or the hypothesis H being refuted)",
+      "The explicit assumption set Γ (including ¬P or H)",
+      "A derivation showing Γ ∪ {¬P} ⊢ ⊥ (or Γ ∪ {H} ⊢ ⊥)",
+      "Identification of which assumptions are used in the derivation",
+      "Statement of the logical framework (classical vs constructive)"
+    ],
+    "outputs": [
+      "Does the passage assume the negation of the target proposition (or the hypothesis) explicitly?",
+      "Does the passage derive a contradiction from that assumption?",
+      "Is the contradiction with an explicit premise or with the assumption itself?",
+      "Does the passage conclude P (classical) or only ¬P (constructive)?",
+      "Are all premises used in the derivation stated?"
+    ],
+    "failure_modes": [
+      "Deriving a merely surprising or implausible consequence and calling it absurd",
+      "Using an unstated or contested premise in the contradiction",
+      "Equivocation on a term so the 'contradiction' is verbal, not logical",
+      "Applying classical reductio in a constructive/intuitionistic context to conclude a positive proposition",
+      "Circularity: assuming the conclusion's negation in a way that presupposes the conclusion",
+      "Confusing reductio with proof by contradiction of a conditional (which is just modus tollens)"
+    ],
+    "related_fallacies": [
+      "Straw man (refuting a distorted version of the target)",
+      "False dilemma (treating a non-contradictory consequence as absurd)",
+      "Begging the question (smuggling the conclusion into a premise)",
+      "Equivocation (verbal contradiction mistaken for logical contradiction)",
+      "Argument from ignorance (treating inability to see a way out as contradiction)"
+    ],
+    "detection_cues": [
+      "suppose for contradiction",
+      "assume the contrary",
+      "assume not-P",
+      "this leads to a contradiction",
+      "which is absurd",
+      "reductio ad absurdum",
+      "contradicts the assumption",
+      "impossible given",
+      "therefore the assumption is false",
+      "QED by contradiction",
+      "on pain of contradiction",
+      "cannot consistently hold"
+    ],
+    "checker_questions": [
+      "What exactly is assumed, and is the negation of the target proposition (or the hypothesis) stated explicitly?",
+      "Which premises are used to derive the contradiction, and are they all explicit and accepted?",
+      "Is the derived 'absurdity' a genuine logical contradiction (⊥) or merely an implausible consequence?",
+      "Does the conclusion match the logic used — P under classical logic, or only ¬P under constructive logic?",
+      "Is the derivation non-circular, i.e., does it avoid presupposing the conclusion?"
+    ],
+    "pass_example": "Claim: there are infinitely many primes. Assume finitely many, p1,…,pn. Let N = p1·…·pn + 1. N is divisible by some prime q among the list, but N ≡ 1 (mod q), contradiction. Hence infinitely many primes. (Classical reductio; premises explicit.)",
+    "fail_example": "Claim: P. 'Suppose not-P. Then taxes would rise, which is absurd. Therefore P.' The consequence is merely undesirable, not a logical contradiction, and no explicit premise set is given — this is not a valid reductio.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "03.01 Deduction"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.02 Law of Noncontradiction",
+        "01.05 Propositional Logic"
+      ],
+      "tested_by": [
+        "05.05 Proof Theory",
+        "05.11 Automated Theorem Proving"
+      ]
+    },
+    "framework_use": "In a Lean 4 framework arguing from the single axiom 'God is', reductio is available only where the logic is classical (e.g., via Classical.em / by_contra). Lean's default kernel is constructive, so `by_contra` requires classical axioms; a proof that assumes ¬P and derives False yields P only under classical logic, whereas `intro h; ...; exact False.elim` yields ¬P constructively. The framework should therefore declare its classical/constructive stance explicitly and avoid claiming constructive validity for positive conclusions obtained by reductio.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Aristotle's Logic' (reductio ad impossibile)",
+      "Stanford Encyclopedia of Philosophy, 'Intuitionistic Logic' (reductio vs. constructive negation)",
+      "Gentzen, G. (1935), 'Untersuchungen über das logische Schließen', Mathematische Zeitschrift",
+      "Euclid, Elements, Book IX, Proposition 20"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "03.09",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Counterfactual Reasoning",
+    "input_description": "Examining alternative circumstances",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "06.05"
+    ],
+    "guard": "same deterministic SCM operation, not all counterfactual accounts",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+    "plain_definition": "Counterfactual reasoning asks what would have happened had some actual circumstance been different, typically by holding fixed a specified causal model and intervening on one variable. In the scoped sense here, it is the deterministic structural-causal-model operation of computing an alternative outcome under a hypothetical intervention.",
+    "formal_form": "Given SCM M = (U, V, F) and actual evidence E, counterfactual Y_{X=x} is evaluated by abduction (infer P(U|E)), action (replace f_X with x), and prediction (compute Y under modified M). In deterministic form: Y_{X=x}(u) = Y_M(u) with f_X := x, for the u consistent with E.",
+    "family": "Causal",
+    "lineage": [
+      "David Hume, An Enquiry Concerning Human Understanding (1748), on causal necessity and contrary-to-fact conditionals.",
+      "David Lewis, 'Counterfactuals' (1973), possible-worlds semantics for counterfactuals.",
+      "Judea Pearl, Causality (2000; 2nd ed. 2009), structural causal models and the abduction-action-prediction procedure for counterfactuals.",
+      "James Robins and Sander Greenland (1989; 2000), potential-outcomes framing of counterfactual contrasts.",
+      "Joseph Halpern and Judea Pearl, 'Causes and Explanations: A Structural-Model Approach' (2005), actual causation via counterfactuals."
+    ],
+    "conclusion_strength": "conditional - the counterfactual conclusion holds only relative to the assumed SCM, the specified intervention, and the evidence used for abduction.",
+    "use_when": "A paper asks what outcome would have obtained under a hypothetical intervention or alternative circumstance, and supplies (or should supply) a causal model, an intervention, and the evidence used to identify the actual world.",
+    "do_not_use_when": "When the question is merely associational prediction under the observed distribution (use 06.01 Pearl's Causal Calculus or 02.05 Bayesian Epistemology), when no causal model is available (use 03.10 Thought Experiments for exploratory reasoning), or when the aim is to explain an observed outcome's causes (use 06.06 Root Cause Analysis).",
+    "inputs_required": [
+      "A specified structural causal model or explicit causal assumptions (DAG plus functional forms or equivalent).",
+      "A named intervention or alternative circumstance (which variable is set, and to what value).",
+      "The actual evidence or observed facts used to constrain the unobserved variables (abduction step).",
+      "A target outcome variable whose counterfactual value is queried."
+    ],
+    "outputs": [
+      "Does the passage specify a counterfactual question (what would have happened if X had been x)?",
+      "Is a causal model or explicit causal assumptions given that licenses the counterfactual?",
+      "Is the intervention or alternative circumstance clearly identified?",
+      "Is the actual-world evidence used to anchor the counterfactual stated?",
+      "Is the counterfactual conclusion distinguished from an associational or merely hypothetical claim?"
+    ],
+    "failure_modes": [
+      "Treating a correlation as a counterfactual without a causal model (confounding).",
+      "Ignoring the abduction step, so the counterfactual is evaluated at an arbitrary world rather than the actual one.",
+      "Intervening on a variable that is not manipulable or is downstream of the outcome.",
+      "Overgeneralizing a deterministic SCM result to stochastic or unknown-model settings.",
+      "Confusing counterfactual with counterpossible or with a bare subjunctive conditional lacking causal content."
+    ],
+    "related_fallacies": [
+      "Post hoc ergo propter hoc (inferring counterfactual causation from temporal succession).",
+      "Confusing correlation with causation.",
+      "Affirming the consequent when back-inferring causes from outcomes.",
+      "Hindsight bias in constructing the 'actual' world."
+    ],
+    "detection_cues": [
+      "would have happened if",
+      "had X been",
+      "counterfactual",
+      "but for",
+      "intervention do(X=x)",
+      "abduction-action-prediction",
+      "structural causal model",
+      "potential outcome Y(x)",
+      "alternative circumstance",
+      "contrary-to-fact",
+      "what if we set",
+      "actual causation",
+      "nearest possible world"
+    ],
+    "checker_questions": [
+      "Does the passage pose a clear counterfactual question with a named intervention and target outcome?",
+      "Is a causal model or explicit causal assumptions supplied that makes the counterfactual well-defined?",
+      "Is the actual-world evidence used to anchor the counterfactual (abduction) stated?",
+      "Is the counterfactual conclusion kept distinct from associational prediction and from mere speculation?",
+      "Are the limits of the deterministic SCM operation acknowledged (e.g., model dependence, non-manipulable variables)?"
+    ],
+    "pass_example": "Given the SCM with edges Smoking -> Tar -> Cancer and the observed evidence that a patient smoked and developed cancer, we compute the counterfactual: had Smoking been set to 0 (do(Smoking=0)), the patient's Tar and Cancer values would have been lower, holding the inferred exogenous variables fixed.",
+    "fail_example": "The passage says 'if the patient had not smoked, they would not have developed cancer' but provides only a correlation between smoking and cancer, no causal model, no intervention specification, and no evidence anchoring the actual world; the counterfactual is asserted rather than derived.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "06.02 Structural Causal Models",
+        "06.05 Counterfactual Analysis"
+      ],
+      "generalizes": [],
+      "requires": [
+        "06.02 Structural Causal Models",
+        "06.03 Directed Acyclic Graphs"
+      ],
+      "tested_by": [
+        "04.07 Randomized Controlled Trials",
+        "04.10 Sensitivity Analysis"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, counterfactual reasoning is only applicable if the framework supplies an explicit causal or model-theoretic structure over which interventions can be defined; a bare axiom and deductive Lean proofs do not by themselves license counterfactuals, so the method should be flagged as inapplicable unless such a structure is added.",
+    "formalizable_in": [
+      "Python",
+      "Lean",
+      "Bayesian"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Counterfactuals'",
+      "Stanford Encyclopedia of Philosophy, 'Causal Models'",
+      "Judea Pearl, Causality (2000; 2nd ed. 2009)",
+      "David Lewis, Counterfactuals (1973)",
+      "Halpern & Pearl, 'Causes and Explanations: A Structural-Model Approach' (2005)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "03.10",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Thought Experiments",
+    "input_description": "Testing conceptual implications",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "state scenario and inference bridge, separate possibility from actuality",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+    "plain_definition": "A thought experiment is a structured imaginative scenario used to test the consistency or consequences of a concept, theory, or principle by reasoning through what would follow if the scenario obtained. It is a device for exploring conceptual implications, not for establishing empirical actuality.",
+    "formal_form": "Given theory T and hypothetical scenario S: if S is coherent with T's commitments, derive implications I(S); assess whether I(S) conflicts with T, with background constraints, or with modal intuitions; conclude only about what T entails or permits under S, not about whether S is actual.",
+    "family": "Conceptual / Modal / Dialectical",
+    "lineage": [
+      "Galileo Galilei, thought experiments on motion and the ship (1632, 1638), often cited as early modern exemplars",
+      "Ernst Mach, 'Über Gedankenexperimente' (1897), early systematic treatment of Gedankenexperiment",
+      "Albert Einstein, elevator and train thought experiments (1907–1916), used to probe relativity",
+      "Thomas Kuhn, 'A Function for Thought Experiments' (1964), argued thought experiments can expose conceptual conflict and drive paradigm change",
+      "James Robert Brown, 'The Laboratory of the Mind' (1991), defended thought experiments as a priori knowledge of nature",
+      "John D. Norton, 'Thought Experiments in Einstein's Work' (1991) and later work, defended an empiricist/argument view of thought experiments"
+    ],
+    "conclusion_strength": "conditional - a thought experiment yields conclusions conditional on the scenario's coherence and the theory's commitments; it does not by itself establish actuality or empirical truth.",
+    "use_when": "A paper is probing whether a concept, definition, or theory has coherent implications under an imagined but well-specified scenario, or is testing modal intuitions (possibility, necessity, conceivability) against a theory.",
+    "do_not_use_when": "The question is about what actually happens in the world, or about empirical frequency or causal effect; use 04.01 Scientific Method, 04.07 Randomized Controlled Trials, or 06.01 Pearl's Causal Calculus instead. If the aim is to refute a claim by deriving a contradiction, use 03.08 Reductio ad Absurdum; if the aim is to reason about what would have happened under a specified alternative, use 03.09 Counterfactual Reasoning.",
+    "inputs_required": [
+      "A clearly stated scenario or hypothetical setup",
+      "The concept, theory, or principle being tested",
+      "An explicit inference bridge from scenario to implication",
+      "A statement separating possibility/conceivability from actuality",
+      "The conclusion drawn and its scope (conceptual vs empirical)"
+    ],
+    "outputs": [
+      "Does the passage state a hypothetical scenario clearly enough to reason about?",
+      "Is the inference from scenario to conclusion made explicit?",
+      "Does the passage distinguish what is possible/conceivable from what is actual?",
+      "Is the conclusion scoped to conceptual implications rather than empirical claims?"
+    ],
+    "failure_modes": [
+      "Scenario is underspecified, so multiple incompatible implications can be drawn",
+      "Inference bridge is asserted rather than argued",
+      "Conceivability is treated as proof of possibility or actuality",
+      "Intuition pumps are mistaken for empirical evidence",
+      "Background assumptions smuggled into the scenario without notice",
+      "Conclusion overreaches from a single imagined case to a general claim"
+    ],
+    "related_fallacies": [
+      "Appeal to imagination / conceivability fallacy",
+      "False dilemma introduced by a rigged scenario",
+      "Begging the question via scenario setup",
+      "Hasty generalization from a single imagined case",
+      "Appeal to intuition"
+    ],
+    "detection_cues": [
+      "suppose that",
+      "imagine a case where",
+      "consider a scenario in which",
+      "what would happen if",
+      "if we imagine",
+      "in this hypothetical",
+      "this suggests that the concept",
+      "it seems conceivable that",
+      "the intuition is that",
+      "this would show that"
+    ],
+    "checker_questions": [
+      "Is the hypothetical scenario stated explicitly and coherently?",
+      "Is the inference from the scenario to the conclusion spelled out, or merely asserted?",
+      "Does the passage distinguish possibility/conceivability from actuality?",
+      "Is the conclusion appropriately scoped to conceptual implications rather than empirical fact?",
+      "Are background assumptions in the scenario made explicit?"
+    ],
+    "pass_example": "Suppose a person is gradually replaced neuron by neuron with functionally identical silicon devices, preserving all memories and behavior. If personal identity is constituted by psychological continuity, then identity persists through the replacement; if it requires biological continuity, it does not. The scenario tests which theory of identity is committed to which implication; it does not claim such replacement is actual.",
+    "fail_example": "Imagine a world where water is not H2O. Therefore water is not essentially H2O in the actual world. This moves from conceivability in an imagined scenario to a claim about actual essence without an explicit bridge, and conflates possibility with actuality.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "03.09 Counterfactual Reasoning"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.07 Modal Logic"
+      ],
+      "tested_by": [
+        "03.08 Reductio ad Absurdum"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, thought experiments can serve as informal conceptual probes of what the axiom entails or permits under imagined scenarios, but they cannot substitute for formal derivation. Any thought-experiment conclusion should be treated as a hypothesis to be formalized and checked in Lean, with the scenario's assumptions made explicit as premises; the axiom's modal and conceptual implications should be separated from claims about actuality.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Thought Experiments'",
+      "Mach, E. 'Über Gedankenexperimente' (1897)",
+      "Kuhn, T. 'A Function for Thought Experiments' (1964)",
+      "Brown, J. R. 'The Laboratory of the Mind' (1991)",
+      "Norton, J. D. 'Thought Experiments in Einstein's Work' (1991)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "03.11",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Case-Based Reasoning",
+    "input_description": "Applying knowledge from previous cases",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "nearest_cases"
+    ],
+    "guard": "equal-weight Hamming distance over explicit complete features",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+    "plain_definition": "Case-based reasoning solves a new problem by retrieving previously solved cases that are similar on explicit features, adapting their solutions, and reusing them. It is a memory-driven, analogical method rather than a rule-based deduction.",
+    "formal_form": "Given case base C = {(x_i, y_i)} and query x_q with feature set F, define d(x_q, x_i) = (1/|F|) Σ_{f∈F} 1[x_q(f) ≠ x_i(f)]; retrieve N_k(x_q) = argmin_{i} d(x_q, x_i); output ŷ = Adapt(y_j : j ∈ N_k(x_q)).",
+    "family": "Analogical / Inductive (memory-based)",
+    "lineage": [
+      "Roger Schank, Dynamic Memory: A Theory of Reminding and Learning in Computers and People (1982) — early case-based memory model",
+      "Janet Kolodner, Case-Based Reasoning (1993) — foundational textbook systematizing CBR",
+      "Agnar Aamodt & Enric Plaza, 'Case-Based Reasoning: Foundational Issues, Methodological Variations, and System Approaches', AI Communications (1994) — canonical four-step retrieve–reuse–revise–retain cycle",
+      "David W. Aha, 'Case-Based Reasoning' in the Encyclopedia of Machine Learning (2010) — modern survey"
+    ],
+    "conclusion_strength": "plausible — the retrieved solution is a defeasible analogy, not a proof; strength depends on case similarity and coverage.",
+    "use_when": "A paper reasons from precedent, prior solved instances, or a case library to a new problem where explicit features allow similarity comparison and no complete rule set exists.",
+    "do_not_use_when": "The domain has complete formal rules or axioms (use 03.01 Deduction or 05.01 Axiomatic Method), or the inference is purely structural mapping without a case base (use 03.04 Analogical Reasoning), or the task is statistical generalization over a population (use 03.02 Induction).",
+    "inputs_required": [
+      "An explicit case base or set of prior cases with outcomes",
+      "A defined feature set used for similarity comparison",
+      "A query case to be matched",
+      "A stated similarity metric or matching rule (e.g., equal-weight Hamming distance)",
+      "An adaptation or reuse step from retrieved case(s) to the new case"
+    ],
+    "outputs": [
+      "Does the passage retrieve prior cases by explicit feature similarity?",
+      "Is the similarity metric specified or at least stated as equal-weight over complete features?",
+      "Is the retrieved solution adapted rather than copied verbatim?",
+      "Are the cases and features complete enough to compute distance?"
+    ],
+    "failure_modes": [
+      "Surface similarity mistaken for causal relevance (spurious feature matching)",
+      "Incomplete or missing features silently treated as matches",
+      "Case base too small or unrepresentative, so nearest case is not informative",
+      "No adaptation step — verbatim reuse of an ill-fitting precedent",
+      "Metric sensitivity: equal-weight Hamming ignores feature importance",
+      "Overfitting to salient but irrelevant attributes"
+    ],
+    "related_fallacies": [
+      "False analogy",
+      "Hasty generalization",
+      "Appeal to precedent / tradition",
+      "Cherry-picking favorable cases"
+    ],
+    "detection_cues": [
+      "previous case",
+      "similar case",
+      "case base",
+      "precedent",
+      "retrieve and reuse",
+      "nearest case",
+      "most similar prior",
+      "analogous situation",
+      "adapt the solution",
+      "case library",
+      "matching features",
+      "distance between cases",
+      "solved before",
+      "reuse the outcome"
+    ],
+    "checker_questions": [
+      "Does the passage identify a case base of prior solved cases with outcomes?",
+      "Is the similarity between the query and retrieved cases computed over explicit, complete features?",
+      "Is a similarity metric or matching rule stated (e.g., equal-weight Hamming distance)?",
+      "Is there an adaptation step, or is the prior solution reused unchanged?",
+      "Could the conclusion be defeated by a closer or more relevant case?"
+    ],
+    "pass_example": "A diagnostic system stores 200 prior fault cases, each labeled with 12 binary sensor features and a repair action. For a new fault, it computes equal-weight Hamming distance over all 12 features, retrieves the 3 nearest cases, and adapts their common repair action to the new sensor readings.",
+    "fail_example": "'This patient resembles a previous patient I treated, so the same drug will work.' No case base, no explicit features, no similarity metric, and no adaptation are given; the resemblance is asserted on unspecified grounds.",
+    "relations": {
+      "rival_of": [
+        "03.01 Deduction",
+        "03.02 Induction"
+      ],
+      "specializes": [
+        "03.04 Analogical Reasoning"
+      ],
+      "generalizes": [],
+      "requires": [
+        "03.04 Analogical Reasoning"
+      ],
+      "tested_by": [
+        "08.13 Information Retrieval Theory",
+        "08.14 BM25"
+      ]
+    },
+    "framework_use": "Limited. A framework arguing from a single axiom 'God is' with Lean 4 proofs is deductive and axiomatic; case-based reasoning cannot establish the axiom or its consequences. It could only serve as a heuristic for selecting proof strategies or analogies from prior formalizations, and any such suggestion must be re-proved in Lean rather than accepted by similarity.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "Aamodt & Plaza, 'Case-Based Reasoning: Foundational Issues, Methodological Variations, and System Approaches', AI Communications 7(1), 1994",
+      "Kolodner, Case-Based Reasoning, Morgan Kaufmann, 1993",
+      "Schank, Dynamic Memory, Cambridge University Press, 1982",
+      "Aha, 'Case-Based Reasoning', Encyclopedia of Machine Learning, 2010"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "03.12",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Defeasible Reasoning",
+    "input_description": "Conclusions subject to overriding evidence",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.14"
+    ],
+    "guard": "shares stable-model implementation; broader defeasibility is not one semantics",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+    "plain_definition": "Defeasible reasoning draws conclusions that hold provisionally and can be withdrawn or overridden when new evidence or exceptions appear. It is nonmonotonic: adding premises can invalidate a previously supported conclusion.",
+    "formal_form": "A defeasible rule r: A ⇒ B (read: if A then normally B) supports B unless an overriding rule or exception E defeats r; conclusion B is warranted iff no undefeated defeater of r is active. In default logic: (A : B / B); in ASPIC+: r = (A → B, d) with attacks from rebutting/undercutting defeaters.",
+    "family": "Nonmonotonic / Defeasible",
+    "lineage": [
+      "Aristotle, Topics and Rhetoric (c. 350 BCE) — early treatment of arguments that hold 'for the most part' (epieikeia, endoxa).",
+      "H. L. A. Hart, 'The Ascription of Responsibility and Rights' (1949) — introduced 'defeasibility' into philosophy of law.",
+      "John L. Pollock, 'Defeasible Reasoning' (Cognitive Science, 1987) and Knowledge and Justification (1974) — defeasible reasons and defeaters.",
+      "Raymond Reiter, 'A Logic for Default Reasoning' (Artificial Intelligence, 1980) — default logic.",
+      "Drew McDermott & Jon Doyle, 'Non-Monotonic Logic I' (Artificial Intelligence, 1980).",
+      "Robert Kowalski & Marek Sergot, 'Logic Programming' / negation as failure (1980s) — stable-model semantics for defeasible inference.",
+      "Henry Prakken & Giovanni Sartor, 'Argument-based extended logic programming with defeasible priorities' (Journal of Applied Non-Classical Logics, 1997) — ASPIC+ lineage.",
+      "Gerhard Brewka, 'Preferred subtheories' (1989) and Brewka, Eiter & Truszczyński, 'Answer set programming at a glance' (2011)."
+    ],
+    "conclusion_strength": "conditional — the conclusion is warranted only relative to the currently undefeated set of rules and evidence, and can be retracted when a defeater is added.",
+    "use_when": "A paper reasons from general rules or default assumptions (e.g., 'birds fly', 'witnesses are reliable') while explicitly allowing exceptions, priorities among rules, or retraction under new evidence; or when formalizing argumentation with rebutting/undercutting attacks.",
+    "do_not_use_when": "The domain requires monotonic entailment from fixed axioms (use 03.01 Deduction or 01.05 Propositional Logic), or the uncertainty is purely probabilistic and should be modeled by 02.05 Bayesian Epistemology, or belief change over a fixed belief set is the target (use 02.11 Belief Revision Theory (AGM)).",
+    "inputs_required": [
+      "At least one defeasible rule or default with an explicit 'normally' / 'unless' / 'presumably' qualifier",
+      "A statement of what would defeat or override the rule (exception, contrary evidence, higher-priority rule)",
+      "The current evidence set against which the conclusion is evaluated",
+      "Any priority ordering among competing rules, if conflicts are resolved"
+    ],
+    "outputs": [
+      "Is the conclusion warranted given the current undefeated rules?",
+      "Is there an active defeater (rebutting or undercutting) that blocks the conclusion?",
+      "Does adding a new premise retract a previously supported conclusion (nonmonotonicity check)?",
+      "Are rule priorities applied consistently when two defeasible rules conflict?"
+    ],
+    "failure_modes": [
+      "Treating a defeasible conclusion as deductively certain and ignoring available exceptions",
+      "Failing to specify defeaters, so the rule is silently treated as strict",
+      "Ad hoc priority assignment used to force a preferred conclusion",
+      "Infinite or circular defeat chains without a grounded semantics",
+      "Conflating defeasibility with probabilistic uncertainty (mixing 03.12 with 02.05)",
+      "Ignoring that different defeasible formalisms (default logic, ASP, argumentation) are not equivalent"
+    ],
+    "related_fallacies": [
+      "Hasty generalization (treating a defeasible default as a universal rule)",
+      "Accident (applying a general rule without checking for exceptions)",
+      "Secundum quid / converse accident",
+      "Appeal to ignorance (treating absence of a defeater as proof of the conclusion)",
+      "Slippery slope (chaining defeasible steps without checking each link's defeaters)"
+    ],
+    "detection_cues": [
+      "normally",
+      "presumably",
+      "unless",
+      "except when",
+      "prima facie",
+      "all else being equal",
+      "ceteris paribus",
+      "defeater",
+      "overridden",
+      "retracted",
+      "default rule",
+      "rebutting",
+      "undercutting",
+      "nonmonotonic",
+      "subject to revision",
+      "provisionally",
+      "in the absence of contrary evidence"
+    ],
+    "checker_questions": [
+      "Does the passage state a rule or default that admits exceptions, rather than a strict universal?",
+      "Does it identify what evidence would defeat or override the conclusion?",
+      "Is the conclusion presented as provisional/retractable rather than certain?",
+      "If two defeasible rules conflict, is a priority or defeat relation specified?",
+      "Would adding a new premise change the conclusion (nonmonotonicity), and is that acknowledged?"
+    ],
+    "pass_example": "Normally, if a bird is a penguin it does not fly; Tweety is a penguin, so Tweety does not fly. If evidence later shows Tweety is a mechanical penguin with a jetpack, the conclusion is retracted. The rule is defeasible and the exception is explicit.",
+    "fail_example": "All birds fly; Tweety is a bird; therefore Tweety flies with certainty. No exception for penguins or injured birds is considered, and the conclusion is treated as deductively guaranteed — this is monotonic reasoning mislabeled as defeasible.",
+    "relations": {
+      "rival_of": [
+        "03.01 Deduction",
+        "01.05 Propositional Logic"
+      ],
+      "specializes": [
+        "01.14 Nonmonotonic Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.14 Nonmonotonic Logic"
+      ],
+      "tested_by": [
+        "07.11 Defeater Theory",
+        "07.05 Structured Argumentation (ASPIC+)"
+      ]
+    },
+    "framework_use": "A framework arguing from a single axiom 'God is' with Lean 4 proofs is monotonic: Lean's kernel checks deductive consequences of the axiom and cannot retract a theorem when new premises are added. Defeasible reasoning is therefore not the proof mechanism for the axiom's consequences; it is relevant only at the meta-level — e.g., for provisional theological or interpretive claims ('normally, if God is, then ...') that are not Lean theorems, and for tracking which informal arguments are overridden by stronger scriptural or philosophical evidence. Mixing defeasible defaults into Lean proofs would require encoding them as explicit conditional axioms with defeat predicates, which changes the logic and should be flagged.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Defeasible Reasoning'",
+      "Stanford Encyclopedia of Philosophy, 'Non-monotonic Logic'",
+      "Reiter, R. (1980), 'A Logic for Default Reasoning', Artificial Intelligence 13:81–132",
+      "Pollock, J. L. (1987), 'Defeasible Reasoning', Cognitive Science 11:481–518",
+      "Prakken, H. & Sartor, G. (1997), 'Argument-based extended logic programming with defeasible priorities', Journal of Applied Non-Classical Logics 7:25–75",
+      "Brewka, G., Eiter, T. & Truszczyński, M. (2011), 'Answer Set Programming at a Glance', Communications of the ACM 54(12):92–103"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "03.13",
+    "folder": "03_Methods_of_Reasoning",
+    "entry": "Constraint-Based Reasoning",
+    "input_description": "Finding solutions within defined boundaries",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "finite_constraints"
+    ],
+    "guard": "finite extensional table constraints only",
+    "github_map": "03_Methods_of_Reasoning/GITHUB.md",
+    "plain_definition": "Constraint-based reasoning finds assignments to variables that satisfy a set of explicitly stated restrictions, often by propagating restrictions and backtracking over finite domains. It reasons from boundaries and feasibility rather than from a single inference rule.",
+    "formal_form": "Given variables X = {x1,...,xn} with finite domains D_i, and constraints C = {c1,...,cm} where each c_j ⊆ ∏_{i∈scope(c_j)} D_i, find an assignment a ∈ ∏ D_i such that for every c_j, a|scope(c_j) ∈ c_j. A constraint satisfaction problem is CSP = (X, D, C); a solution is a satisfying assignment, and the solution set is Sol(CSP) = {a ∈ ∏ D_i : ∀c_j, a|scope(c_j) ∈ c_j}.",
+    "family": "Deductive (search/feasibility-based); constraint satisfaction is a restricted form of deductive reasoning over finite domains",
+    "lineage": [
+      "Claude Shannon (1950), 'Programming a Computer for Playing Chess' — early formulation of backtracking search over constrained choices",
+      "John McCarthy (1960s) — constraint-based problem formulation in early AI (situation calculus and advice-taker work)",
+      "Alan K. Mackworth (1977), 'Consistency in Networks of Relations' — arc consistency and constraint networks",
+      "Ugo Montanari (1974), 'Networks of Constraints' — foundational formalization of constraint networks",
+      "Alan K. Mackworth & Eugene C. Freuder (1985), 'The Complexity of Some Polynomial Network Consistency Algorithms for Constraint Satisfaction Problems'",
+      "Rina Dechter (2003), 'Constraint Processing' — standard modern synthesis",
+      "Francesca Rossi, Peter van Beek & Toby Walsh (eds., 2006), 'Handbook of Constraint Programming'"
+    ],
+    "conclusion_strength": "certain — for a finite extensional CSP, a returned assignment is verifiably a solution and exhaustive search decides satisfiability; conclusions about the modeled problem are only as good as the constraint model.",
+    "use_when": "A paper models a problem as variables with finite domains and explicit restrictions (scheduling, configuration, puzzle-like feasibility, resource allocation, finite table constraints) and asks whether a satisfying assignment exists or which assignments satisfy all constraints.",
+    "do_not_use_when": "The problem is continuous, probabilistic, or requires optimization over an objective rather than feasibility (use 10.03 Multi-Criteria Decision Analysis or 10.01 Bayesian Decision Theory); when the task is proving a general theorem rather than finding a finite assignment (use 05.11 Automated Theorem Proving or 05.05 Proof Theory); when constraints are soft/preferential rather than hard (use 03.12 Defeasible Reasoning or 10.03); when the domain is infinite or constraints are not finitely extensional (outside this entry's guard).",
+    "inputs_required": [
+      "A finite set of variables with explicitly stated finite domains",
+      "A finite set of constraints, each given extensionally (as a table/allowed tuples) or as a checkable relation over a finite scope",
+      "A statement of whether the task is satisfiability, enumeration, or optimization",
+      "The search/propagation procedure or solver used (backtracking, arc consistency, etc.)"
+    ],
+    "outputs": [
+      "Is the CSP satisfiable (does at least one assignment satisfy all constraints)?",
+      "Is a proposed assignment a valid solution (does it satisfy every constraint)?",
+      "Are all constraints finite and extensional as required by the guard?",
+      "Is the solution set complete (enumeration) or is only one witness returned?"
+    ],
+    "failure_modes": [
+      "Modeling error: constraints omit a real-world restriction or encode it incorrectly, so a 'solution' is infeasible in practice",
+      "Combinatorial explosion: naive backtracking without propagation or variable ordering fails to terminate in practical time",
+      "Silent incompleteness: heuristic search returns 'no solution' without exhaustive proof",
+      "Over-constraining: redundant or contradictory constraints make a satisfiable problem appear unsatisfiable",
+      "Scope creep beyond the guard: applying finite extensional CSP machinery to infinite or non-extensional constraints without justification",
+      "Confusing feasibility with optimality: returning any satisfying assignment when the question asked for the best one"
+    ],
+    "related_fallacies": [
+      "False dilemma (treating a constraint set as leaving only two options when more assignments exist)",
+      "Affirming the consequent (treating one satisfying assignment as the unique or necessary one)",
+      "Hasty generalization (claiming unsatisfiability from a failed heuristic search)",
+      "Overgeneralization from a single witness solution to all solutions"
+    ],
+    "detection_cues": [
+      "variables with finite domains",
+      "constraint satisfaction problem (CSP)",
+      "allowed tuples / extensional table constraint",
+      "arc consistency / propagation",
+      "backtracking search",
+      "satisfying assignment",
+      "feasible solution within bounds",
+      "all-different / alldifferent constraint",
+      "domain filtering",
+      "search space pruning",
+      "constraint network",
+      "satisfiable / unsatisfiable (SAT/UNSAT) over finite domains"
+    ],
+    "checker_questions": [
+      "Are the variables and their domains explicitly finite and stated?",
+      "Is each constraint given extensionally (a table of allowed tuples) or as a checkable finite relation?",
+      "Does the passage distinguish finding one satisfying assignment from proving unsatisfiability?",
+      "Is the search/propagation method specified, and does it guarantee completeness when claiming 'no solution'?",
+      "Is the task feasibility (satisfy all constraints) rather than optimization or probabilistic inference?"
+    ],
+    "pass_example": "Variables A, B, C ∈ {1,2,3}; constraints: A ≠ B (table of allowed pairs), B ≠ C, A + C = 4 (finite table). Backtracking with arc consistency returns A=1, B=2, C=3, which satisfies all three tables; the passage reports this as a satisfying assignment and notes the search was exhaustive over the finite domains.",
+    "fail_example": "A passage claims 'no schedule exists' after a greedy heuristic fails to place five tasks, without exhaustive search or a proof of unsatisfiability, and without stating the finite domains or the extensional constraint tables. The claim is unsupported and the method is misapplied.",
+    "relations": {
+      "rival_of": [
+        "03.01 Deduction",
+        "10.03 Multi-Criteria Decision Analysis"
+      ],
+      "specializes": [
+        "03.01 Deduction"
+      ],
+      "generalizes": [],
+      "requires": [
+        "05.02 Set Theory"
+      ],
+      "tested_by": [
+        "05.09 Model Checking",
+        "05.12 SAT/SMT Solving"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, constraint-based reasoning is only marginally relevant: it can model finite consistency checks on the axiom's consequences (e.g., checking that a finite set of derived propositions is jointly satisfiable under stated table constraints), but it cannot establish the axiom's truth, handle infinite or intensional theological claims, or replace the deductive proof obligations in Lean. It should be used, if at all, as a finite feasibility check on a bounded fragment, not as the framework's core inference engine.",
+    "formalizable_in": [
+      "Python",
+      "Z3",
+      "Lean"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Constraint' (if present) — verify before citing",
+      "Mackworth, A. K. (1977), 'Consistency in Networks of Relations', Artificial Intelligence 8(1): 99–118",
+      "Montanari, U. (1974), 'Networks of Constraints: Fundamental Properties and Applications to Picture Processing', Information Sciences 7: 95–132",
+      "Dechter, R. (2003), Constraint Processing, Morgan Kaufmann",
+      "Rossi, F., van Beek, P., & Walsh, T. (eds.) (2006), Handbook of Constraint Programming, Elsevier"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  }
+]

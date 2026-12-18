@@ -1,0 +1,1323 @@
+[
+  {
+    "id": "02.01",
+    "folder": "02_Epistemology",
+    "entry": "Foundationalism",
+    "input_description": "Knowledge built upon foundational beliefs",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "name the proposed basic beliefs and independently justify the stopping rule",
+    "github_map": "02_Epistemology/GITHUB.md",
+    "plain_definition": "Foundationalism holds that knowledge is justified by a structure of beliefs resting on basic beliefs that are justified without inference from other beliefs. All other justified beliefs derive their justification, directly or indirectly, from these foundations.",
+    "formal_form": "J(p) iff p ∈ B (basic, non-inferentially justified) or p is inferentially supported by a chain terminating in B; with a stopping rule S(B) that independently licenses B as regress-terminating.",
+    "family": "Epistemic",
+    "lineage": [
+      "Aristotle, Posterior Analytics (c. 350 BCE): first principles (archai) as indemonstrable starting points of demonstration",
+      "René Descartes, Meditations on First Philosophy (1641): clear and distinct ideas and the cogito as indubitable foundations",
+      "John Locke, An Essay Concerning Human Understanding (1690): simple ideas as the foundation of knowledge",
+      "Bertrand Russell, The Problems of Philosophy (1912): knowledge by acquaintance as a foundation",
+      "C. I. Lewis, An Analysis of Knowledge and Valuation (1946): the given in experience as basic",
+      "Roderick Chisholm, Theory of Knowledge (1966; 3rd ed. 1989): classical foundationalism and the epistemic regress argument",
+      "Laurence BonJour, The Structure of Empirical Knowledge (1985): critique of foundationalism from a coherentist standpoint",
+      "Laurence BonJour and Ernest Sosa, Epistemic Justification (2003): debate over the given and the structure of justification"
+    ],
+    "conclusion_strength": "conditional - the justification of any non-basic belief is only as strong as the independently licensed stopping rule and the basic beliefs it certifies.",
+    "use_when": "A paper claims that some beliefs are self-justifying, non-inferentially justified, or indubitable, and that other beliefs inherit justification from them; or when assessing an epistemic regress argument that terminates in basic beliefs.",
+    "do_not_use_when": "When justification is claimed to arise from mutual support among beliefs with no privileged stopping point (use 02.02 Coherentism), from reliable belief-forming processes (02.03 Reliabilism), or from the total evidence (02.04 Evidentialism); also avoid when the regress is simply left unaddressed.",
+    "inputs_required": [
+      "An explicit identification of the proposed basic beliefs (what they are)",
+      "An independent justification of the stopping rule (why the regress terminates there)",
+      "A stated inference or support relation from basic to non-basic beliefs",
+      "A claim about the epistemic status (certainty, indubitability, non-inferential justification) of the basics"
+    ],
+    "outputs": [
+      "Does the passage name specific basic beliefs?",
+      "Does the passage independently justify why the regress stops at those beliefs?",
+      "Is the derivation of non-basic beliefs from the basics specified?",
+      "Is the claimed strength of the foundations consistent with the stopping rule?"
+    ],
+    "failure_modes": [
+      "Dogmatism: asserting basic beliefs without any independent justification of the stopping rule",
+      "The given myth: treating sensory or introspective states as self-certifying when they are conceptually laden",
+      "Infinite regress disguised: calling a belief 'basic' merely to halt the regress",
+      "Overclaiming certainty for foundations that are only defeasibly justified",
+      "Neglect of defeaters that undermine allegedly basic beliefs"
+    ],
+    "related_fallacies": [
+      "Begging the question (assuming the foundations without justification)",
+      "Dogmatic assertion / appeal to authority when basics are asserted",
+      "Infinite regress (committed when the stopping rule is not justified)",
+      "False dilemma (foundationalism vs. coherentism as the only options)"
+    ],
+    "detection_cues": [
+      "basic beliefs",
+      "self-evident",
+      "self-justifying",
+      "non-inferentially justified",
+      "indubitable",
+      "foundations of knowledge",
+      "regress argument",
+      "first principles",
+      "the given",
+      "incorrigible",
+      "epistemic regress",
+      "stopping point"
+    ],
+    "checker_questions": [
+      "What exactly are the proposed basic beliefs, and are they named?",
+      "What independent reason is given for why the justificatory regress stops at these beliefs?",
+      "How do non-basic beliefs inherit justification from the basics?",
+      "Are the basics claimed to be certain, indubitable, or merely defeasibly justified, and is that claim defended?",
+      "Are possible defeaters to the basic beliefs acknowledged?"
+    ],
+    "pass_example": "The paper identifies perceptual beliefs about one's own current experience as basic, argues that these are non-inferentially justified because they are directly given in experience and cannot be coherently doubted, and shows how empirical beliefs are inferred from them; it explicitly defends the stopping rule by arguing that any attempt to justify the given would presuppose it.",
+    "fail_example": "The paper asserts that 'basic beliefs are self-evident' and that all knowledge rests on them, but never says which beliefs are basic and offers no independent reason why the regress terminates there; it simply labels some beliefs 'foundational' to end the regress.",
+    "relations": {
+      "rival_of": [
+        "02.02 Coherentism"
+      ],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "01.04 Principle of Sufficient Reason"
+      ],
+      "tested_by": [
+        "02.04 Evidentialism",
+        "02.07 Fallibilism"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, foundationalism is the natural epistemic structure: the axiom functions as the basic belief and all theorems are derived from it. The guard applies directly: the framework must name the axiom as the basic belief and independently justify the stopping rule (why 'God is' is accepted without proof), otherwise the Lean proofs establish only conditional theorems, not knowledge. Lean 4 formalizes the derivation relation but cannot itself justify the axiom; the stopping rule must be argued separately.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Foundationalist Theories of Epistemic Justification'",
+      "Stanford Encyclopedia of Philosophy, 'The Epistemic Regress Argument'",
+      "Roderick Chisholm, Theory of Knowledge (1966; 3rd ed. 1989)",
+      "Laurence BonJour, The Structure of Empirical Knowledge (1985)",
+      "Laurence BonJour and Ernest Sosa, Epistemic Justification (2003)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "02.02",
+    "folder": "02_Epistemology",
+    "entry": "Coherentism",
+    "input_description": "Justification through mutually supporting beliefs",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define coherence and test incompatible coherent rivals; coherence alone does not establish truth",
+    "github_map": "02_Epistemology/GITHUB.md",
+    "plain_definition": "Coherentism holds that a belief is justified when it belongs to a sufficiently coherent system of mutually supporting beliefs, rather than by resting on a foundation of basic beliefs. Coherence is typically understood as consistency plus inferential or explanatory interconnection among the beliefs.",
+    "formal_form": "For belief set B = {b1,...,bn}, Justified(bi) iff bi ∈ B and Coherent(B), where Coherent(B) = Consistency(B) ∧ Connectedness(B) ∧ (optionally) ExplanatoryPower(B); no subset of B is privileged as basic.",
+    "family": "Epistemic",
+    "lineage": [
+      "F. H. Bradley, Appearance and Reality (1893) — early holistic idealist version",
+      "Brand Blanshard, The Nature of Thought (1939) — coherence as the criterion of truth",
+      "Laurence BonJour, The Structure of Empirical Knowledge (1985) — coherentist account of empirical justification",
+      "Keith Lehrer, Theory of Knowledge (1990) — coherence and the 'acceptance' system",
+      "Jonathan Kvanvig and others — coherence theories of truth and justification"
+    ],
+    "conclusion_strength": "conditional — justification is conditional on the coherence of the whole belief system; coherence alone does not entail truth.",
+    "use_when": "A paper evaluates justification holistically, treats beliefs as mutually supporting within a system, or compares coherentist against foundationalist accounts of epistemic support.",
+    "do_not_use_when": "A paper needs a non-circular grounding of basic beliefs or a truth-conducive external criterion; use Foundationalism (02.01) or Reliabilism (02.03) instead. For probabilistic support use Bayesian Epistemology (02.05).",
+    "inputs_required": [
+      "A specified set of beliefs or propositions claimed to be mutually supporting",
+      "An explicit definition or criterion of coherence (consistency, connectedness, explanatory power)",
+      "Evidence that no belief is treated as basic or self-justifying",
+      "A test or argument addressing incompatible coherent rival systems"
+    ],
+    "outputs": [
+      "Is the belief set internally consistent?",
+      "Are the beliefs inferentially or explanatorily connected?",
+      "Is justification assigned holistically rather than to a privileged foundation?",
+      "Does the account address the possibility of incompatible coherent rivals?"
+    ],
+    "failure_modes": [
+      "Circularity: mutual support collapses into question-begging",
+      "Isolation objection: a coherent system may be disconnected from experience",
+      "Incompatible coherent rivals: multiple mutually inconsistent systems can each be coherent",
+      "Vagueness of 'coherence' — no operational test is specified",
+      "Truth-conduciveness gap: coherence does not establish truth"
+    ],
+    "related_fallacies": [
+      "Circular reasoning / begging the question",
+      "Confirmation bias (coherence mistaken for truth)",
+      "Isolation fallacy (system insulated from counter-evidence)"
+    ],
+    "detection_cues": [
+      "mutually supporting beliefs",
+      "holistic justification",
+      "web of belief",
+      "no foundational beliefs",
+      "coherence criterion",
+      "system of beliefs",
+      "inferential interconnectedness",
+      "explanatory integration",
+      "circular support",
+      "whole-system justification"
+    ],
+    "checker_questions": [
+      "Does the passage define what 'coherence' means (consistency, connectedness, explanatory power)?",
+      "Does it treat justification as holistic rather than grounded in basic beliefs?",
+      "Does it acknowledge or test incompatible coherent rival systems?",
+      "Does it avoid claiming that coherence alone establishes truth?",
+      "Are the mutual support relations specified rather than merely asserted?"
+    ],
+    "pass_example": "A paper argues that a scientific belief is justified because it coheres with a consistent, explanatorily interconnected network of beliefs, explicitly defines coherence as consistency plus inferential connectedness, and notes that coherence is necessary but not sufficient for truth, testing rival coherent systems against empirical constraints.",
+    "fail_example": "A paper asserts that a belief is justified 'because it fits with everything else I believe' without defining coherence, without addressing whether an incompatible rival system could also be coherent, and without any check against experience.",
+    "relations": {
+      "rival_of": [
+        "02.01 Foundationalism",
+        "02.03 Reliabilism"
+      ],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "01.02 Law of Noncontradiction"
+      ],
+      "tested_by": [
+        "02.07 Fallibilism",
+        "02.09 Social Epistemology"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, coherentism bears on how the axiom and derived theorems form a mutually supporting system: the framework must define coherence (consistency plus inferential connectedness in Lean), show that the axiom is not merely assumed as a foundation, and test whether incompatible coherent rival axiom systems exist. Coherence alone cannot establish the truth of 'God is'; it can only show internal systematic support.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Coherentist Theories of Epistemic Justification'",
+      "Laurence BonJour, The Structure of Empirical Knowledge (1985)",
+      "Keith Lehrer, Theory of Knowledge (1990)",
+      "F. H. Bradley, Appearance and Reality (1893)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "02.03",
+    "folder": "02_Epistemology",
+    "entry": "Reliabilism",
+    "input_description": "Justification through reliable belief-forming processes",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define the belief-forming process, reference class and independent error measurements",
+    "github_map": "02_Epistemology/GITHUB.md",
+    "plain_definition": "A belief is justified when it is produced by a belief-forming process that reliably yields true beliefs, rather than by the belief's standing in a foundational or coherentist structure. Justification depends on the actual reliability of the process, not on the agent's ability to prove that reliability.",
+    "formal_form": "J(S, p) iff p is produced by process P and Rel(P) is high, where Rel(P) = lim_{n→∞} (true outputs of P / total outputs of P) over a specified reference class; often stated as: P is reliable iff Pr(p | P produces belief that p) > threshold.",
+    "family": "Epistemic",
+    "lineage": [
+      "Alvin Goldman, 'What Is Justified Belief?' (1979) — process reliabilism",
+      "Fred Dretske, Knowledge and the Flow of Information (1981) — information-theoretic reliability",
+      "Robert Nozick, Philosophical Explanations (1981) — tracking and reliability conditions",
+      "Ernest Sosa, 'The Raft and the Pyramid' (1980) — reliabilist virtue epistemology",
+      "Alvin Plantinga, Warrant and Proper Function (1993) — proper-function reliabilism",
+      "Juan Comesaña, 'A Well-Founded Solution to the Generality Problem' (2006) — reference-class problem"
+    ],
+    "conclusion_strength": "conditional — justification is asserted only relative to a specified process and reference class whose reliability is independently measured or assumed.",
+    "use_when": "A paper claims a belief, judgment, or inference is justified because it was produced by a specified cognitive or computational process (perception, memory, induction, a calibrated model, a validated instrument) whose error rate is independently established.",
+    "do_not_use_when": "The paper offers only internal coherence among beliefs (use 02.02 Coherentism), grounds justification in basic self-evident beliefs (use 02.01 Foundationalism), or appeals to the evidence the agent possesses without a process-reliability claim (use 02.04 Evidentialism).",
+    "inputs_required": [
+      "A named belief-forming process (e.g., perception, memory, induction, a specific algorithm or instrument)",
+      "A specified reference class over which reliability is assessed",
+      "Independent error or truth-rate measurements for that process in that class",
+      "The target belief identified as an output of that process"
+    ],
+    "outputs": [
+      "Is the belief-forming process explicitly identified?",
+      "Is the reference class for reliability specified?",
+      "Is reliability supported by independent error measurements rather than assumed?",
+      "Does the target belief count as an output of that process?"
+    ],
+    "failure_modes": [
+      "Generality problem: the reference class is chosen post hoc to make the process look reliable",
+      "Circularity: reliability is established using the very process under evaluation",
+      "Ignoring defeaters: a reliable process can still yield an unjustified belief when the agent has counter-evidence",
+      "Conflating process reliability with the agent's ability to demonstrate it",
+      "Overgeneralizing from a narrow validated domain to a broad reference class"
+    ],
+    "related_fallacies": [
+      "Circular reasoning (bootstrapping reliability)",
+      "Appeal to authority (treating a source as reliable without error measurement)",
+      "Hasty generalization (overbroad reference class)",
+      "Cherry-picking (post hoc reference-class selection)"
+    ],
+    "detection_cues": [
+      "reliable belief-forming process",
+      "truth-conducive",
+      "process reliability",
+      "reference class",
+      "error rate",
+      "calibrated",
+      "produced by a mechanism",
+      "independent measurement",
+      "track record",
+      "low false-positive rate"
+    ],
+    "checker_questions": [
+      "What exactly is the belief-forming process, and is it named?",
+      "Over what reference class is reliability claimed, and why that class?",
+      "What independent evidence measures the process's error or truth rate?",
+      "Is the target belief actually an output of that process?",
+      "Are there defeaters the agent possesses that the reliability claim ignores?"
+    ],
+    "pass_example": "The reading is justified because it was produced by a calibrated thermometer whose error rate was independently measured at ±0.1 °C across 10,000 trials in the relevant temperature range.",
+    "fail_example": "The belief is justified because it is part of a maximally coherent set of the agent's beliefs, with no claim about any truth-conducive process or its error rate.",
+    "relations": {
+      "rival_of": [
+        "02.01 Foundationalism",
+        "02.02 Coherentism",
+        "02.04 Evidentialism"
+      ],
+      "specializes": [
+        "02.08 Formal Epistemology"
+      ],
+      "generalizes": [
+        "02.10 Virtue Epistemology"
+      ],
+      "requires": [
+        "11.09 Calibration Theory",
+        "11.12 Metrology"
+      ],
+      "tested_by": [
+        "04.12 Replication",
+        "11.08 Signal Detection Theory"
+      ]
+    },
+    "framework_use": "For a framework deriving claims from the single axiom 'God is' with Lean 4 proofs, reliabilism bears on the justification of the belief-forming processes used to move from the axiom to derived claims (e.g., the proof checker, the interpretation of the axiom, the inference rules). It requires specifying each process, its reference class, and independent error measurements; Lean 4 kernel soundness can supply reliability evidence for the proof-checking process, but not for the semantic interpretation of 'God is', which would need separate treatment.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Reliabilism'",
+      "Goldman, A. (1979), 'What Is Justified Belief?'",
+      "Goldman, A. & Beddor, B., 'Reliabilist Epistemology', SEP",
+      "Comesaña, J. (2006), 'A Well-Founded Solution to the Generality Problem'"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "02.04",
+    "folder": "02_Epistemology",
+    "entry": "Evidentialism",
+    "input_description": "Beliefs justified by evidence",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify admissible evidence, contrary evidence and the justification standard",
+    "github_map": "02_Epistemology/GITHUB.md",
+    "plain_definition": "Evidentialism is the epistemic view that a belief is justified if and only if it is supported by the evidence the subject possesses (or, in some versions, by the total evidence available). It makes justification a matter of the fit between a belief and the evidence for and against it.",
+    "formal_form": "Justified(S, p) ↔ Support(E_S, p) ∧ ¬Undermined(E_S, p), where E_S is the total evidence possessed by S and Support is relative to a specified justification standard (e.g., logical entailment, probabilistic support, or explanatory fit).",
+    "family": "Epistemic",
+    "lineage": [
+      "John Locke, An Essay Concerning Human Understanding (1689) — early evidentialist account of assent proportioned to evidence",
+      "W. K. Clifford, 'The Ethics of Belief' (1877) — evidentialist norm that belief without sufficient evidence is wrong",
+      "Roderick Chisholm, Theory of Knowledge (1966, 1977) — developed evidentialist internalist epistemology",
+      "Richard Feldman and Earl Conee, 'Evidentialism' (1985) — canonical contemporary formulation: justification depends on the evidence one has",
+      "Timothy Williamson, Knowledge and Its Limits (2000) — influential critique of evidentialism (E = K thesis)"
+    ],
+    "conclusion_strength": "conditional — justification is conditional on the specified evidence base and justification standard; evidentialism itself does not fix whether support is deductive, probabilistic, or explanatory.",
+    "use_when": "A paper is assessing whether a belief, claim, or model output is epistemically justified by the evidence cited, and the evidence base and justification standard can be made explicit.",
+    "do_not_use_when": "The question is about the reliability of the belief-forming process rather than the evidence relation (use 02.03 Reliabilism), about coherence among beliefs (use 02.02 Coherentism), about updating degrees of belief (use 02.05 Bayesian Epistemology), or about social/collective justification (use 02.09 Social Epistemology).",
+    "inputs_required": [
+      "The belief or proposition being justified",
+      "The evidence base the subject possesses (admissible evidence specified)",
+      "Any contrary or undermining evidence in the subject's possession",
+      "The justification standard (entailment, probabilistic threshold, explanatory support, etc.)"
+    ],
+    "outputs": [
+      "Is the belief supported by the specified evidence?",
+      "Is contrary evidence acknowledged and addressed?",
+      "Is the justification standard explicitly stated?",
+      "Does the justification depend only on evidence the subject possesses?"
+    ],
+    "failure_modes": [
+      "Unspecified evidence base — 'the evidence' is invoked without saying what counts as admissible",
+      "Ignoring contrary evidence or defeaters in the subject's possession",
+      "Shifting the justification standard mid-argument (e.g., from entailment to plausibility)",
+      "Confusing evidential support with causal or reliabilist grounding",
+      "Treating mere assertion or testimony as evidence without provenance"
+    ],
+    "related_fallacies": [
+      "Appeal to ignorance",
+      "Begging the question",
+      "Cherry-picking / selective evidence",
+      "Appeal to authority (when testimony is treated as evidence without provenance)",
+      "Hasty generalization"
+    ],
+    "detection_cues": [
+      "justified by the evidence",
+      "evidence one possesses",
+      "total evidence",
+      "proportion belief to evidence",
+      "supported by evidence",
+      "evidential support",
+      "contrary evidence",
+      "defeater",
+      "evidence base",
+      "what the evidence shows",
+      "epistemic justification",
+      "evidence available to the agent"
+    ],
+    "checker_questions": [
+      "What exactly is the evidence base, and is it specified as admissible?",
+      "Is contrary or undermining evidence in the subject's possession acknowledged?",
+      "What justification standard is being applied (entailment, probability threshold, explanatory fit)?",
+      "Does the justification depend on evidence the subject actually possesses rather than on external facts?",
+      "Is the belief's support distinguished from the reliability of the process that produced it?"
+    ],
+    "pass_example": "Given the subject's evidence — a peer-reviewed RCT showing drug X reduces symptoms (p < 0.01) and no contrary trials in their possession — the belief 'drug X is effective' is justified under a probabilistic support standard of p < 0.05.",
+    "fail_example": "The subject believes 'drug X is effective' citing only a manufacturer's press release, ignoring a published null replication they have read, and never stating what standard of support is required.",
+    "relations": {
+      "rival_of": [
+        "02.02 Coherentism",
+        "02.03 Reliabilism",
+        "02.10 Virtue Epistemology"
+      ],
+      "specializes": [
+        "02.01 Foundationalism"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.04 Principle of Sufficient Reason"
+      ],
+      "tested_by": [
+        "02.05 Bayesian Epistemology",
+        "02.08 Formal Epistemology"
+      ]
+    },
+    "framework_use": "For a framework arguing from a single axiom 'God is' with Lean 4 proofs, evidentialism applies only to the epistemic justification of adopting the axiom and of the inference rules used, not to the deductive validity of the Lean proofs themselves. The framework must specify what counts as admissible evidence for the axiom (e.g., revelation, religious experience, or argument) and what justification standard is claimed; Lean 4 can formalize the deductive consequences but cannot by itself supply evidential support for the axiom.",
+    "formalizable_in": [
+      "Lean",
+      "Bayesian"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Evidentialism'",
+      "Feldman, R. and Conee, E., 'Evidentialism', Philosophical Studies 48 (1985)",
+      "Chisholm, R., Theory of Knowledge (1966/1977)",
+      "Clifford, W. K., 'The Ethics of Belief' (1877)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "02.05",
+    "folder": "02_Epistemology",
+    "entry": "Bayesian Epistemology",
+    "input_description": "Updating degrees of belief",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "conditional_probability"
+    ],
+    "guard": "finite conditionalization; not prior selection",
+    "github_map": "02_Epistemology/GITHUB.md",
+    "plain_definition": "Bayesian epistemology models degrees of belief as probabilities and updates them by conditionalization when evidence arrives. Given a prior P(H) and likelihood P(E|H), the posterior is P(H|E) = P(H)P(E|H)/P(E).",
+    "formal_form": "P(H|E) = P(H ∧ E)/P(E) = P(H)P(E|H)/P(E), for P(E) > 0; generalized to P_new(H) = P_old(H|E) and Jeffrey conditionalization P_new(H) = Σ_i P_old(H|E_i)P_new(E_i).",
+    "family": "Probabilistic / Epistemic",
+    "lineage": [
+      "Thomas Bayes, 'An Essay towards solving a Problem in the Doctrine of Chances' (1763, posthumous)",
+      "Pierre-Simon Laplace, 'Mémoire sur la probabilité des causes par les événements' (1774) and Théorie analytique des probabilités (1812)",
+      "Richard C. Jeffrey, The Logic of Decision (1965) — Jeffrey conditionalization",
+      "Ian Hacking, 'Slightly More Realistic Personal Probability' (1967) — Dutch book arguments",
+      "David Lewis, 'Probabilities of Conditionals and Conditional Probabilities' (1976)",
+      "Judea Pearl, Probabilistic Reasoning in Intelligent Systems (1988) — Bayesian networks",
+      "Colin Howson and Peter Urbach, Scientific Reasoning: The Bayesian Approach (1989)",
+      "James M. Joyce, The Foundations of Causal Decision Theory (1999) and 'A Nonpragmatic Vindication of Probabilism' (1998)"
+    ],
+    "conclusion_strength": "probable — posterior degrees of belief are graded and conditional on the prior and likelihoods, not certain.",
+    "use_when": "A paper assigns or updates graded credences in hypotheses given evidence, reports priors and likelihoods, or uses Bayes' rule, Bayesian networks, or posterior inference.",
+    "do_not_use_when": "The task is qualitative belief revision without numeric credences (use 02.11 Belief Revision Theory (AGM)), set-valued or imprecise evidence (use 02.12 Dempster–Shafer Theory), or deductive proof from premises (use 03.01 Deduction). Also wrong when priors cannot be specified or defended and the result is presented as objective.",
+    "inputs_required": [
+      "A hypothesis or set of hypotheses H with an explicit prior P(H)",
+      "Evidence E and a likelihood P(E|H) (or a likelihood model)",
+      "A normalizing term P(E) or an equivalent marginalization over hypotheses",
+      "Statement of the update rule (strict conditionalization, Jeffrey conditionalization, or a Bayesian network)"
+    ],
+    "outputs": [
+      "Does the passage specify a prior over hypotheses?",
+      "Does it specify likelihoods P(E|H) for the evidence?",
+      "Is the posterior computed by Bayes' rule or an equivalent update?",
+      "Is the update conditional on finite, positive-probability evidence?",
+      "Does the passage distinguish prior selection from the update itself?"
+    ],
+    "failure_modes": [
+      "Prior selection is arbitrary or undisclosed, so the posterior is not reproducible",
+      "Base-rate neglect: ignoring P(H) and using only P(E|H)",
+      "Conditioning on a zero-probability event (P(E) = 0), making the update undefined",
+      "Confusing P(H|E) with P(E|H) (prosecutor's fallacy)",
+      "Treating dependent evidence as independent, inflating the likelihood product",
+      "Presenting a posterior as certain rather than graded",
+      "Ignoring model misspecification or the catch-all hypothesis"
+    ],
+    "related_fallacies": [
+      "Base-rate fallacy",
+      "Prosecutor's fallacy",
+      "Confusion of the inverse",
+      "Texas sharpshooter fallacy (post-hoc hypothesis selection)",
+      "Anchoring on an unjustified prior"
+    ],
+    "detection_cues": [
+      "prior probability",
+      "posterior probability",
+      "likelihood P(E|H)",
+      "Bayes' rule",
+      "conditionalization",
+      "credence",
+      "degree of belief",
+      "Bayesian update",
+      "Bayes factor",
+      "P(H|E)",
+      "base rate",
+      "Bayesian network"
+    ],
+    "checker_questions": [
+      "Does the passage state a prior P(H) and a likelihood P(E|H), or an explicit model from which they follow?",
+      "Is the posterior obtained by Bayes' rule or an equivalent conditionalization, with P(E) > 0?",
+      "Does the passage avoid confusing P(H|E) with P(E|H) and avoid base-rate neglect?",
+      "Are the evidence items treated as conditionally independent only if that assumption is stated?",
+      "Is the conclusion presented as a graded posterior rather than as certainty?"
+    ],
+    "pass_example": "A diagnostic test has sensitivity P(+|D) = 0.9 and false-positive rate P(+|¬D) = 0.1, with prevalence P(D) = 0.01. Then P(D|+) = (0.01 × 0.9) / (0.01 × 0.9 + 0.99 × 0.1) ≈ 0.083, so a positive test raises credence in D from 1% to about 8.3%.",
+    "fail_example": "The test is 90% accurate, so a positive result means there is a 90% chance of disease. This ignores the base rate P(D) and confuses P(+|D) with P(D|+).",
+    "relations": {
+      "rival_of": [
+        "02.11 Belief Revision Theory (AGM)",
+        "02.12 Dempster–Shafer Theory",
+        "02.06 Critical Rationalism"
+      ],
+      "specializes": [
+        "02.08 Formal Epistemology",
+        "02.04 Evidentialism"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic",
+        "05.07 Information Theory"
+      ],
+      "tested_by": [
+        "11.09 Calibration Theory",
+        "10.09 Information Gain",
+        "10.10 Value of Information"
+      ]
+    },
+    "framework_use": "For a framework arguing from a single axiom 'God is' with Lean 4 proofs, Bayesian epistemology is relevant only to the evidential layer: it can model how observational evidence should shift credence in the axiom's consequences, but it cannot establish the axiom itself, since priors over 'God is' are not derivable from the axiom and Lean proofs are deductive, not probabilistic. Use it to separate deductive proof from graded evidential support and to make prior assumptions explicit.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Bayesian Epistemology'",
+      "Stanford Encyclopedia of Philosophy, 'Bayes' Theorem'",
+      "Stanford Encyclopedia of Philosophy, 'Interpretations of Probability'",
+      "Howson, C. and Urbach, P., Scientific Reasoning: The Bayesian Approach (1989)",
+      "Jeffrey, R. C., The Logic of Decision (1965)",
+      "Pearl, J., Probabilistic Reasoning in Intelligent Systems (1988)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "02.06",
+    "folder": "02_Epistemology",
+    "entry": "Critical Rationalism",
+    "input_description": "Knowledge through conjecture and criticism",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "supply risky conjectures, tests, auxiliaries and revision history",
+    "github_map": "02_Epistemology/GITHUB.md",
+    "plain_definition": "Critical rationalism holds that knowledge grows not by proving theories true but by proposing bold conjectures and subjecting them to severe criticism and attempted falsification. A theory is retained provisionally only while it survives tests; it is never conclusively verified.",
+    "formal_form": "Conjecture C → derive observable consequences O via auxiliary assumptions A → test: if ¬O then reject (C ∧ A); otherwise retain C provisionally. Knowledge growth: P1 → TT → EE → P2 (Popper's schema).",
+    "family": "Epistemic (fallibilist, normative methodology of science)",
+    "lineage": [
+      "Karl Popper, Logik der Forschung (1934/1959), The Open Society and Its Enemies (1945), Conjectures and Refutations (1963)",
+      "Hans Albert, Treatise on Critical Reason (1968), extending fallibilism to all domains",
+      "Imre Lakatos, 'Falsification and the Methodology of Scientific Research Programmes' (1970), refining naive falsification",
+      "William W. Bartley III, 'On the Criticizability of Logic' (1962), non-justificational epistemology",
+      "David Miller, Critical Rationalism: A Restatement and Defence (1994)"
+    ],
+    "conclusion_strength": "conditional — a conjecture is accepted only provisionally, conditional on surviving criticism and tests; no positive conclusion is ever certain.",
+    "use_when": "A paper proposes a bold hypothesis, specifies risky testable predictions, reports attempted refutations, and treats survival as provisional corroboration rather than proof.",
+    "do_not_use_when": "When the aim is to assign graded credences to hypotheses (use 02.05 Bayesian Epistemology), to justify beliefs by foundations or coherence (02.01, 02.02), or when the claim is a mathematical theorem proved deductively (03.01 Deduction, 05.05 Proof Theory).",
+    "inputs_required": [
+      "An explicit conjecture or hypothesis stated so it could be false",
+      "Risky observable predictions derived from the conjecture",
+      "Auxiliary assumptions used in the derivation",
+      "Description of tests or criticism attempted and outcomes",
+      "Revision history: what was modified or rejected after failure"
+    ],
+    "outputs": [
+      "Is the conjecture stated in a falsifiable form?",
+      "Are risky predictions specified in advance?",
+      "Are auxiliary assumptions made explicit?",
+      "Is the outcome of attempted refutation reported?",
+      "Is the theory treated as provisional rather than proven?"
+    ],
+    "failure_modes": [
+      "Ad hoc rescue: saving a theory by unfalsifiable auxiliary assumptions (conventionalist stratagem)",
+      "Naive falsification: rejecting a theory without checking whether an auxiliary assumption failed",
+      "Immunizing moves: reinterpreting terms so no observation could count against the theory",
+      "Confirmation bias: seeking only supporting instances instead of severe tests",
+      "Pseudo-falsifiability: claiming testability while predictions are vague or post hoc"
+    ],
+    "related_fallacies": [
+      "Affirming the consequent (treating survival of a test as proof)",
+      "Ad hoc hypothesis",
+      "Immunizing strategy / unfalsifiability",
+      "Confirmation bias",
+      "Argument from ignorance (absence of refutation as proof)"
+    ],
+    "detection_cues": [
+      "bold conjecture",
+      "severe test",
+      "attempted refutation",
+      "falsifiable prediction",
+      "survives criticism",
+      "provisional acceptance",
+      "conjectures and refutations",
+      "auxiliary hypothesis",
+      "corroboration not verification",
+      "error elimination",
+      "risky prediction",
+      "refuted and revised"
+    ],
+    "checker_questions": [
+      "Does the passage state a conjecture that could, in principle, be shown false?",
+      "Are the predictions risky (unlikely under rival theories) rather than safe?",
+      "Are auxiliary assumptions identified when a prediction fails?",
+      "Does the passage treat survival as provisional corroboration rather than proof?",
+      "Is there a record of revision or rejection after failed tests?"
+    ],
+    "pass_example": "We conjecture that the anomaly is caused by a new particle X. This predicts a resonance at 750 GeV with cross-section σ. Auxiliary assumption: detector calibration is correct. The 2016 run found no resonance; we therefore reject the original conjecture and revise to a lower-mass variant, which remains provisional pending further tests.",
+    "fail_example": "Our theory is confirmed because every observation is consistent with it; when data conflicted, we redefined the central term so the conflict disappeared. The theory is now proven true.",
+    "relations": {
+      "rival_of": [
+        "02.01 Foundationalism",
+        "02.02 Coherentism",
+        "02.05 Bayesian Epistemology"
+      ],
+      "specializes": [
+        "02.07 Fallibilism"
+      ],
+      "generalizes": [
+        "04.02 Popperian Falsification"
+      ],
+      "requires": [
+        "03.01 Deduction",
+        "04.03 Hypothetico-Deductive Method"
+      ],
+      "tested_by": [
+        "04.12 Replication",
+        "11.10 Adversarial Testing",
+        "07.13 Red Teaming"
+      ]
+    },
+    "framework_use": "For a framework deriving consequences from the single axiom 'God is' with Lean 4 proofs: Lean can verify deductive validity of derivations from the axiom, but critical rationalism insists the axiom itself is a conjecture, not a foundation. The framework should state the axiom as a bold conjecture, derive risky empirical or conceptual predictions, expose auxiliary assumptions (e.g., interpretation of 'God', mapping of terms), and record attempted refutations and revisions. Lean proofs establish conditional theorems ('if God is, then ...'), not truth of the axiom; survival of criticism yields only provisional corroboration.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Karl Popper'",
+      "Stanford Encyclopedia of Philosophy, 'Historicist Theories of Scientific Rationality'",
+      "Popper, K. (1959). The Logic of Scientific Discovery",
+      "Popper, K. (1963). Conjectures and Refutations",
+      "Lakatos, I. (1970). Falsification and the Methodology of Scientific Research Programmes",
+      "Miller, D. (1994). Critical Rationalism: A Restatement and Defence"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "02.07",
+    "folder": "02_Epistemology",
+    "entry": "Fallibilism",
+    "input_description": "Recognition that justified beliefs may be mistaken",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "track revisability and known defeaters; fallible does not mean currently false",
+    "github_map": "02_Epistemology/GITHUB.md",
+    "plain_definition": "The view that a belief can be justified and still be false, because justification is not a guarantee of truth. Fallibilism requires tracking how beliefs could be revised and what defeaters are known, without treating 'fallible' as meaning 'currently false'.",
+    "formal_form": "Justified(K, p) ∧ ¬(Justified(K, p) → p) ; i.e. ◇(Justified(K, p) ∧ ¬p), with revision condition: if D is a known defeater for p, then Justified(K, p) is withdrawn or downgraded.",
+    "family": "Epistemic",
+    "lineage": [
+      "Charles Sanders Peirce, fallibilism as the rejection of intuitive certainty and the openness of inquiry to error correction (pragmatist writings, 1860s–1900s)",
+      "Karl Popper, fallibilism as the core of critical rationalism: all knowledge is conjectural and subject to falsification (The Logic of Scientific Discovery, 1934/1959; Conjectures and Refutations, 1963)",
+      "W. V. O. Quine, fallibilism extended to logic and mathematics via holistic revisability (Two Dogmas of Empiricism, 1951)",
+      "Edmund Gettier, cases showing justified true belief is not sufficient for knowledge, reinforcing fallibilist epistemology (1963)",
+      "Alvin Goldman and reliabilist/evidentialist developments of fallible justification (1970s–1980s)"
+    ],
+    "conclusion_strength": "conditional - a fallibly justified belief is warranted but defeasible, so its conclusion is held conditionally on the absence of undefeated defeaters.",
+    "use_when": "Use when a paper claims knowledge, justification, or warranted assertion while acknowledging that evidence is incomplete, error is possible, and beliefs are revisable in light of new evidence or defeaters.",
+    "do_not_use_when": "Do not use when the paper needs certainty, deductive validity, or infallible foundations; use 02.01 Foundationalism for infallible base beliefs, 03.01 Deduction for truth-preserving inference, or 02.06 Critical Rationalism when the emphasis is on falsification rather than justification.",
+    "inputs_required": [
+      "A claim that a belief is justified or warranted",
+      "Explicit acknowledgment that the belief could be mistaken or is revisable",
+      "Identification of possible defeaters or error sources",
+      "A stated condition under which the belief would be withdrawn or downgraded"
+    ],
+    "outputs": [
+      "Does the passage treat justification as compatible with error?",
+      "Does the passage identify revisability conditions or defeaters?",
+      "Does the passage avoid equating 'fallible' with 'currently false'?",
+      "Is the conclusion strength appropriately conditional rather than certain?"
+    ],
+    "failure_modes": [
+      "Conflating fallibility with actual falsity ('it might be wrong, so it is wrong')",
+      "Using fallibilism as a license for unconstrained skepticism or relativism",
+      "Failing to specify what evidence would revise the belief",
+      "Ignoring known defeaters while still claiming justification",
+      "Treating fallible justification as if it were infallible certainty"
+    ],
+    "related_fallacies": [
+      "Appeal to ignorance (treating unproven error as proof of error)",
+      "False dilemma (certainty or nothing)",
+      "Hasty generalization from possible error to actual error",
+      "Motte-and-bailey shifting between fallible and certain claims"
+    ],
+    "detection_cues": [
+      "justified but possibly mistaken",
+      "revisable in light of new evidence",
+      "defeasible justification",
+      "could be wrong yet warranted",
+      "open to correction",
+      "no guarantee of truth",
+      "fallible knowledge",
+      "subject to defeaters",
+      "provisional warrant",
+      "error-correcting inquiry"
+    ],
+    "checker_questions": [
+      "Does the passage claim justification while explicitly allowing that the belief may be false?",
+      "Does it name defeaters or conditions under which the belief would be revised?",
+      "Does it avoid treating fallibility as equivalent to current falsity?",
+      "Is the conclusion stated conditionally rather than as certain?",
+      "Is the justification grounded in evidence or reliable process rather than mere assertion?"
+    ],
+    "pass_example": "'Our measurement supports the hypothesis, though the calibration could drift; if a later check reveals drift, we would withdraw the claim.' This is fallibilist: justified, revisable, and a defeater is specified.",
+    "fail_example": "'The theory might be wrong, therefore we cannot claim any justification for it.' This fails because it equates fallibility with lack of justification and slides toward skepticism.",
+    "relations": {
+      "rival_of": [
+        "02.01 Foundationalism"
+      ],
+      "specializes": [
+        "02.06 Critical Rationalism"
+      ],
+      "generalizes": [],
+      "requires": [
+        "02.04 Evidentialism"
+      ],
+      "tested_by": [
+        "02.11 Belief Revision Theory (AGM)",
+        "07.11 Defeater Theory"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, fallibilism applies to the empirical and interpretive premises linking the axiom to physical claims, not to the formal derivations themselves. Lean 4 proofs establish conditional theorems given the axiom; fallibilism requires marking which premises are defeasible and what evidence would revise them, preventing the axiom's formal status from being conflated with empirical certainty.",
+    "formalizable_in": [
+      "Lean",
+      "Bayesian"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Fallibilism'",
+      "Stanford Encyclopedia of Philosophy, 'Epistemology'",
+      "Peirce, 'The Fixation of Belief' (1877)",
+      "Popper, The Logic of Scientific Discovery (1934/1959)",
+      "Quine, 'Two Dogmas of Empiricism' (1951)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "02.08",
+    "folder": "02_Epistemology",
+    "entry": "Formal Epistemology",
+    "input_description": "Mathematical treatment of knowledge and belief",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "conditional_probability",
+      "02.11",
+      "02.12"
+    ],
+    "guard": "umbrella, not an additional truth operation",
+    "github_map": "02_Epistemology/GITHUB.md",
+    "plain_definition": "Formal epistemology is the mathematical and logical study of knowledge, belief, evidence, and rational change of belief. It builds models of epistemic states and their dynamics using probability, modal logic, belief revision, and related formal tools.",
+    "formal_form": "Epistemic state E = (W, R, P) with knowledge K_i φ ↔ ∀w' (R_i(w,w') → φ(w')), belief via probability P_i(φ) or plausibility ordering ≤_i; dynamics via conditionalization P(φ|e) = P(φ∧e)/P(e) or AGM revision *.",
+    "family": "Epistemic",
+    "lineage": [
+      "Jaakko Hintikka, Knowledge and Belief (1962) — modal logic of knowledge and belief",
+      "Richard Jeffrey, The Logic of Decision (1965) — probability kinematics",
+      "Carlos Alchourrón, Peter Gärdenfors, David Makinson (1985) — AGM belief revision",
+      "Judea Pearl, Probabilistic Reasoning in Intelligent Systems (1988) — graphical probabilistic models",
+      "Johan van Benthem, Dynamic Logic for Belief Revision (2007) — dynamic epistemic logic"
+    ],
+    "conclusion_strength": "conditional — formal results hold relative to the chosen model, axioms, and interpretation of the epistemic operators.",
+    "use_when": "A paper models knowledge, belief, evidence, or rational belief change with explicit formal structures (probability, modal logic, plausibility orderings, revision operators) and states the semantics and update rule.",
+    "do_not_use_when": "The paper makes only informal epistemic claims without a formal model (use 02.01 Foundationalism, 02.02 Coherentism, or 02.04 Evidentialism), or the task is purely about belief revision operators (use 02.11) or imprecise evidence combination (use 02.12).",
+    "inputs_required": [
+      "Explicit formal representation of epistemic states (worlds, accessibility relations, probability functions, or plausibility orderings)",
+      "Definition of the epistemic operators (K, B) or belief/credence semantics",
+      "Specification of the update or revision rule (conditionalization, AGM, dynamic operator)",
+      "Statement of the axioms or constraints on the model"
+    ],
+    "outputs": [
+      "Does the passage specify a formal model of epistemic states?",
+      "Are the semantics of knowledge/belief operators defined?",
+      "Is the belief-update or revision rule explicitly stated?",
+      "Are the model's axioms or constraints identified?"
+    ],
+    "failure_modes": [
+      "Treating an informal epistemic claim as if it were a formal result",
+      "Using a probability model without specifying the prior or update rule",
+      "Conflating knowledge and belief operators without semantic justification",
+      "Ignoring logical omniscience assumptions built into standard modal models",
+      "Applying AGM revision where the evidence is probabilistic or imprecise"
+    ],
+    "related_fallacies": [
+      "Argument from ignorance (treating absence of formal model as absence of knowledge)",
+      "Appeal to probability (asserting a formal result without stating the model)",
+      "False precision (formal notation without defined semantics)"
+    ],
+    "detection_cues": [
+      "epistemic model",
+      "accessibility relation",
+      "probability function",
+      "conditionalization",
+      "plausibility ordering",
+      "knowledge operator K",
+      "belief operator B",
+      "possible worlds",
+      "prior and posterior",
+      "update rule",
+      "AGM revision",
+      "dynamic epistemic logic",
+      "credence",
+      "Bayesian update",
+      "formal semantics of knowledge"
+    ],
+    "checker_questions": [
+      "Does the passage define a formal structure for epistemic states (worlds, relations, probabilities, or orderings)?",
+      "Are the semantics of the knowledge or belief operators explicitly given?",
+      "Is the update or revision rule stated and applied consistently?",
+      "Are the model's axioms or assumptions identified and justified?",
+      "Does the conclusion follow from the formal model rather than from informal assertion?"
+    ],
+    "pass_example": "Let W be a finite set of worlds, R_i an equivalence relation on W, and P a probability function on W. Agent i knows φ at w iff φ holds at all w' with R_i(w,w'). After observing e with P(e) > 0, the agent updates P to P(·|e). The passage then derives that K_i φ implies P_i(φ) = 1 under the stated assumptions.",
+    "fail_example": "The passage asserts that 'rational agents must believe the evidence' and mentions probability informally, but never defines the epistemic state, the belief operator, or any update rule, and draws a conclusion about knowledge without a formal model.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "01.10 Epistemic Logic",
+        "02.05 Bayesian Epistemology"
+      ],
+      "generalizes": [
+        "02.11 Belief Revision Theory (AGM)",
+        "02.12 Dempster–Shafer Theory"
+      ],
+      "requires": [
+        "01.05 Propositional Logic",
+        "01.07 Modal Logic"
+      ],
+      "tested_by": [
+        "05.04 Model Theory",
+        "05.05 Proof Theory"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, formal epistemology supplies the semantics for any epistemic claims (e.g., what a proof establishes, what an agent can know from the axiom) and clarifies that Lean 4 formalizes derivability, not knowledge or belief; epistemic operators would need separate modal or probabilistic modeling and should not be conflated with the proof checker's output.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Formal Epistemology'",
+      "Stanford Encyclopedia of Philosophy, 'Epistemic Logic'",
+      "Stanford Encyclopedia of Philosophy, 'Bayesian Epistemology'",
+      "Hintikka, Knowledge and Belief (1962)",
+      "Alchourrón, Gärdenfors, and Makinson, 'On the Logic of Theory Change' (1985)",
+      "van Benthem, 'Dynamic Logic for Belief Revision' (2007)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "02.09",
+    "folder": "02_Epistemology",
+    "entry": "Social Epistemology",
+    "input_description": "Evaluation of testimony and collective knowledge",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "track testimony provenance and shared sources before treating agreement as independent",
+    "github_map": "02_Epistemology/GITHUB.md",
+    "plain_definition": "Social epistemology studies how knowledge is produced, evaluated, and distributed across groups, focusing on testimony, trust, disagreement, and collective inquiry. It asks when reliance on others' reports and shared evidence yields justified belief rather than mere agreement.",
+    "formal_form": "For agent i, belief p is socially justified iff there is a reliable testimonial/collective process T such that i's acceptance of p is based on T, and T's reliability is assessed with provenance tracking: P(p | T, provenance) > threshold; independence condition: sources s1,...,sn are independent iff no common ancestor in provenance graph G.",
+    "family": "Epistemic",
+    "lineage": [
+      "David Hume, An Enquiry Concerning Human Understanding (1748) — early analysis of testimony and its limits",
+      "John Hardwig, 'Epistemic Dependence' (Journal of Philosophy, 1985) — testimony and epistemic dependence",
+      "Alvin Goldman, Knowledge in a Social World (1999) — foundational social epistemology",
+      "Miranda Fricker, Epistemic Injustice (2007) — testimonial and hermeneutical injustice",
+      "Jennifer Lackey, Learning from Words (2008) — testimony as a source of knowledge",
+      "Cailin O'Connor & James Owen Weatherall, The Misinformation Age (2019) — social networks and belief propagation"
+    ],
+    "conclusion_strength": "conditional — social justification depends on reliability of testimony sources and independence of evidence, so conclusions are conditional on those provenance assumptions.",
+    "use_when": "A paper relies on testimony, expert consensus, peer disagreement, or collective evidence, and needs to assess whether agreement reflects independent corroboration or shared-source dependence.",
+    "do_not_use_when": "The claim rests on direct observation, formal proof, or first-hand measurement with no testimonial or collective component; use Evidentialism (02.04) or Foundationalism (02.01) instead. For purely individual reliability, use Reliabilism (02.03).",
+    "inputs_required": [
+      "Identification of testimonial or collective sources",
+      "Provenance or citation chain for each source",
+      "Independence assessment (shared origin, common ancestor)",
+      "Trust/reliability basis for each source",
+      "Statement of how agreement is being used as evidence"
+    ],
+    "outputs": [
+      "Are the cited sources independent or do they share a common origin?",
+      "Is testimony being treated as evidence without reliability assessment?",
+      "Does the passage distinguish mere agreement from corroboration?",
+      "Is epistemic dependence on experts acknowledged and justified?",
+      "Are testimonial injustices (credibility discounting) present?"
+    ],
+    "failure_modes": [
+      "Treating correlated sources as independent corroboration (echo chamber)",
+      "Appeal to consensus without provenance tracking",
+      "Ignoring credibility and trustworthiness of testifiers",
+      "Credibility discounting based on identity (testimonial injustice)",
+      "Conflating group belief with distributed individual belief",
+      "Uncritical deference to expertise without reliability checks"
+    ],
+    "related_fallacies": [
+      "Appeal to authority",
+      "Appeal to popularity / argumentum ad populum",
+      "Echo chamber / circular reporting",
+      "False consensus effect",
+      "Testimonial injustice"
+    ],
+    "detection_cues": [
+      "expert consensus",
+      "according to sources",
+      "peer-reviewed literature agrees",
+      "multiple studies confirm",
+      "widely accepted",
+      "testimony",
+      "collective knowledge",
+      "shared source",
+      "independent corroboration",
+      "credibility",
+      "trust the experts",
+      "citation chain"
+    ],
+    "checker_questions": [
+      "Does the passage track the provenance of each testimonial source?",
+      "Are sources treated as independent when they may share a common origin?",
+      "Is agreement among sources used as evidence without assessing reliability?",
+      "Does the passage acknowledge epistemic dependence on others?",
+      "Is there any credibility discounting or testimonial injustice?"
+    ],
+    "pass_example": "The claim cites three meta-analyses; the passage notes that two draw on the same cohort study, so only two independent evidence lines support the conclusion, and it assesses each source's reliability before treating agreement as corroboration.",
+    "fail_example": "The passage says 'many experts agree' and cites five blog posts that all quote the same press release, treating this as independent confirmation without provenance tracking.",
+    "relations": {
+      "rival_of": [
+        "02.01 Foundationalism",
+        "02.03 Reliabilism"
+      ],
+      "specializes": [
+        "02.04 Evidentialism"
+      ],
+      "generalizes": [
+        "02.08 Formal Epistemology"
+      ],
+      "requires": [
+        "08.11 Provenance Graphs",
+        "11.11 Data Provenance"
+      ],
+      "tested_by": [
+        "04.13 Triangulation",
+        "04.14 Adversarial Collaboration"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, social epistemology is largely orthogonal: the axiom and proofs are formal, not testimonial. It bears only on how the framework's claims are received and cited by a community — e.g., whether agreement among theologians or physicists reflects independent argument or shared-source dependence — and on guarding against treating consensus as proof. It does not validate or invalidate the Lean proofs themselves.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Social Epistemology'",
+      "Goldman, Knowledge in a Social World (1999)",
+      "Fricker, Epistemic Injustice (2007)",
+      "Lackey, Learning from Words (2008)",
+      "Hardwig, 'Epistemic Dependence' (1985)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "02.10",
+    "folder": "02_Epistemology",
+    "entry": "Virtue Epistemology",
+    "input_description": "Intellectual responsibility and reasoning competence",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "operationalize the proposed virtue; ratings alone cannot establish epistemic justification",
+    "github_map": "02_Epistemology/GITHUB.md",
+    "plain_definition": "Virtue epistemology evaluates knowledge and justified belief by the intellectual character and competences of the knower—such as open-mindedness, intellectual courage, care in inquiry, and reliable perceptual or inferential skill—rather than by belief alone or by a purely external causal process.",
+    "formal_form": "Belief B is epistemically justified/virtuous for agent A iff B arises from A's exercise of an intellectual virtue V (a stable, truth-conducive character trait or competence) in the relevant epistemic situation; schematically: Virtuous(A, B, V, S) → Justified(A, B).",
+    "family": "Epistemic",
+    "lineage": [
+      "Aristotle, Nicomachean Ethics (c. 340 BCE) — intellectual virtues (sophia, phronesis, episteme) as character excellences",
+      "Ernest Sosa, 'The Raft and the Pyramid' (1980) — reliabilist virtue epistemology and 'apt belief'",
+      "Linda Zagzebski, Virtues of the Mind (1996) — virtue-based account of knowledge and justification",
+      "Jonathan Kvanvig, The Intellectual Virtues and the Life of the Mind (1992)",
+      "Jason Baehr, The Inquiring Mind (2011) — character-based virtue epistemology"
+    ],
+    "conclusion_strength": "conditional — the verdict depends on whether the text actually operationalizes a specific virtue or competence and shows it was exercised, not merely asserted.",
+    "use_when": "A paper attributes epistemic credit or justification to an agent's intellectual character, competence, or responsible inquiry (e.g., open-mindedness, diligence, perceptual reliability), or critiques reliabilism/foundationalism by appeal to agent virtues.",
+    "do_not_use_when": "The paper only reports a belief's truth or a process's reliability without any agent-level virtue attribution (use 02.03 Reliabilism), or only cites evidence for a proposition (use 02.04 Evidentialism), or only analyzes social/collective knowledge (use 02.09 Social Epistemology).",
+    "inputs_required": [
+      "A named intellectual virtue or competence (e.g., open-mindedness, intellectual courage, care, perceptual skill)",
+      "An agent (individual or group) who exercises it",
+      "A belief or inquiry outcome attributed to that exercise",
+      "Some indication of the epistemic situation or task in which the virtue operates"
+    ],
+    "outputs": [
+      "Does the passage attribute justification/knowledge to an agent's intellectual virtue or competence?",
+      "Is the virtue operationalized (defined or tied to observable behavior), or merely named?",
+      "Is the virtue actually exercised in the case, rather than merely possessed?",
+      "Does the passage avoid reducing the verdict to a bare reliability or evidential claim?"
+    ],
+    "failure_modes": [
+      "Virtue-name dropping: citing 'open-mindedness' or 'care' without operationalizing it",
+      "Confusing possession of a virtue with its exercise in the specific case",
+      "Circularity: defining justification by virtues that are themselves defined by producing justification",
+      "Ignoring situational/structural factors that block virtue exercise",
+      "Treating a rating or self-report of virtue as establishing epistemic justification"
+    ],
+    "related_fallacies": [
+      "Ad hominem (inverse: crediting a claim because of the agent's supposed virtue)",
+      "Appeal to authority (virtue of the speaker substituted for evidence)",
+      "Hasty generalization (from one virtuous act to a stable trait)",
+      "Circular reasoning (virtue defined by the justification it is meant to explain)"
+    ],
+    "detection_cues": [
+      "intellectual virtue",
+      "epistemic virtue",
+      "open-mindedness",
+      "intellectual courage",
+      "care in inquiry",
+      "epistemic responsibility",
+      "agent's competence",
+      "virtuous belief",
+      "apt belief",
+      "character trait",
+      "responsible inquiry",
+      "epistemic diligence"
+    ],
+    "checker_questions": [
+      "Does the passage name a specific intellectual virtue or competence rather than a generic 'good reasoning'?",
+      "Is the virtue operationalized—tied to observable behavior, criteria, or a defined competence?",
+      "Is the virtue shown to be exercised in the case at hand, not merely possessed by the agent?",
+      "Does the justification verdict rest on the agent's virtue exercise rather than on reliability or evidence alone?",
+      "Does the passage avoid treating a virtue rating or self-report as sufficient for epistemic justification?"
+    ],
+    "pass_example": "The reviewer withheld judgment on the replication until she had independently re-analyzed the raw data and sought disconfirming evidence; her open-mindedness and diligence, exercised in that inquiry, ground the justification of her eventual belief that the effect was fragile.",
+    "fail_example": "The team is open-minded, so their conclusion that the drug works is justified. (Virtue named but not operationalized, not shown to be exercised in this case, and the verdict rests on a trait label rather than on the inquiry.)",
+    "relations": {
+      "rival_of": [
+        "02.01 Foundationalism",
+        "02.02 Coherentism",
+        "02.03 Reliabilism",
+        "02.04 Evidentialism"
+      ],
+      "specializes": [
+        "02.03 Reliabilism"
+      ],
+      "generalizes": [],
+      "requires": [
+        "02.09 Social Epistemology"
+      ],
+      "tested_by": [
+        "11.09 Calibration Theory",
+        "11.10 Adversarial Testing"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, virtue epistemology bears on the human inquirer's responsibility and competence in axiom selection, formalization choices, and interpretation of proof outputs—but it cannot itself justify the axiom, since Lean 4 checks formal derivations, not the intellectual virtues of the formalizer. It functions as a meta-level guard: ratings of the team's diligence or open-mindedness do not establish the epistemic justification of 'God is'.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Virtue Epistemology'",
+      "Zagzebski, Virtues of the Mind (1996)",
+      "Sosa, 'The Raft and the Pyramid' (1980)",
+      "Baehr, The Inquiring Mind (2011)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "02.11",
+    "folder": "02_Epistemology",
+    "entry": "Belief Revision Theory (AGM)",
+    "input_description": "Rational modification of existing beliefs",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "revise_ranked_models"
+    ],
+    "guard": "fixed total preorder over finite models; no arbitrary or iterated AGM claim",
+    "github_map": "02_Epistemology/GITHUB.md",
+    "plain_definition": "Belief revision theory (AGM) models how a rational agent should modify a belief set when new information conflicts with it, using expansion, contraction, and revision operations constrained by postulates. In the ranked-model formulation, revision selects the most plausible models of the new information according to a fixed total preorder over finite models.",
+    "formal_form": "Let B be a belief set (a set of sentences closed under consequence), φ a sentence, and ≤ a total preorder over finite models M. Expansion: B+φ = Cn(B ∪ {φ}). Contraction: B÷φ satisfies AGM contraction postulates (closure, inclusion, vacuity, success, extensionality, recovery). Revision: B*φ = (B÷¬φ)+φ, with AGM revision postulates (closure, inclusion, vacuity, success, extensionality, superexpansion, subexpansion). Ranked-model revision: B*φ = {ψ : min_≤(Mod(φ)) ⊆ Mod(ψ)}, where min_≤(Mod(φ)) are the ≤-minimal models satisfying φ.",
+    "family": "Epistemic / Formal Epistemology",
+    "lineage": [
+      "Carlos Alchourrón, Peter Gärdenfors, and David Makinson, 'On the Logic of Theory Change: Partial Meet Contraction and Revision Functions', Journal of Symbolic Logic, 1985 — the AGM postulates.",
+      "Peter Gärdenfors, 'Knowledge in Flux: Modeling the Dynamics of Epistemic States', 1988 — book-length development.",
+      "Hirofumi Katsuno and Alberto Mendelzon, 'Propositional Knowledge Base Revision and Minimal Change', Artificial Intelligence, 1991 — ranked-model/entrenchment formulations.",
+      "Wolfgang Spohn, 'Ordinal Conditional Functions', 1988 — ranking-function semantics for belief revision.",
+      "Hans Rott, 'Change, Choice and Inference', 2001 — systematic treatment of AGM and iterated revision."
+    ],
+    "conclusion_strength": "conditional — the revised belief set is rational only relative to the stipulated AGM postulates and the fixed plausibility ordering; it is not a claim of truth or of iterated convergence.",
+    "use_when": "A paper models how an agent's belief set should change upon receiving new evidence that may contradict prior beliefs, and the analysis is restricted to a single revision step over a finite model space with a fixed total preorder or entrenchment ordering.",
+    "do_not_use_when": "The paper needs iterated or multi-step revision, non-prioritized revision, or revision over infinite/uncertain model spaces without a fixed ordering — use 02.05 Bayesian Epistemology for probabilistic updating, 01.14 Nonmonotonic Logic for defeasible inference, or 08.12 Truth Maintenance Systems for computational dependency-based revision. Also do not use it to model belief change driven by social testimony (02.09 Social Epistemology).",
+    "inputs_required": [
+      "An explicit initial belief set B (or ranked model set) stated in the text",
+      "The incoming sentence φ or evidence that may conflict with B",
+      "A stated plausibility ordering, entrenchment ranking, or total preorder over models",
+      "A specification of which AGM operation (expansion, contraction, or revision) is applied",
+      "A finite model space or an explicit restriction to finite models"
+    ],
+    "outputs": [
+      "Does the passage specify an initial belief set and an incoming conflicting sentence?",
+      "Does the passage state a plausibility ordering or entrenchment ranking used to resolve the conflict?",
+      "Is the revision operation one of expansion, contraction, or revision as defined by AGM?",
+      "Does the passage restrict the claim to a single revision step rather than iterated AGM?",
+      "Are the AGM postulates (closure, success, inclusion, vacuity, extensionality) respected or explicitly invoked?"
+    ],
+    "failure_modes": [
+      "Applying AGM revision iteratively without specifying an iterated-revision policy (e.g., Darwiche–Pearl, lexicographic, restrained) — AGM alone does not determine iterated revision.",
+      "Assuming a fixed total preorder over models when the text provides no ordering or provides an inconsistent one.",
+      "Confusing contraction with revision, or omitting the Levi identity step (B÷¬φ)+φ.",
+      "Treating AGM success as a truth guarantee rather than a postulate-relative rationality constraint.",
+      "Using AGM over an infinite or unspecified model space where the minimal-model selection is not well-defined.",
+      "Ignoring the recovery postulate's known controversies (e.g., the 'recovery' objection raised by Hansson and others)."
+    ],
+    "related_fallacies": [
+      "Dogmatism (refusing to revise beliefs in the face of contrary evidence)",
+      "Belief perseverance / confirmation bias (retaining beliefs despite defeating evidence)",
+      "Ad hoc rescue (modifying auxiliary beliefs without a principled entrenchment ordering)",
+      "Inconsistency acceptance (failing the success postulate)"
+    ],
+    "detection_cues": [
+      "AGM postulates",
+      "belief set revision",
+      "contraction and expansion",
+      "Levi identity",
+      "entrenchment ordering",
+      "plausibility ranking over models",
+      "minimal change",
+      "success postulate",
+      "recovery postulate",
+      "ranked models",
+      "total preorder over models",
+      "epistemic state change",
+      "Katsuno–Mendelzon",
+      "belief base revision"
+    ],
+    "checker_questions": [
+      "Does the passage state an initial belief set and a new sentence that may contradict it?",
+      "Is a plausibility ordering, entrenchment ranking, or total preorder over models explicitly given?",
+      "Is the operation identified as expansion, contraction, or revision, and does it follow the AGM postulates?",
+      "Does the passage avoid claiming iterated AGM revision without an iterated-revision policy?",
+      "Is the model space finite or explicitly restricted, so minimal-model selection is well-defined?"
+    ],
+    "pass_example": "Let B = Cn({p → q, p}) and let the agent learn ¬q. With the entrenchment ordering p → q ≺ p (so p is more entrenched), AGM revision B*¬q = (B÷q)+¬q yields Cn({p, ¬q, ¬(p → q)}), retaining p and dropping p → q. The revision is a single step over the finite model space {p,q} with a fixed total preorder, satisfying closure, success, inclusion, vacuity, and extensionality.",
+    "fail_example": "The agent believes p → q and p, learns ¬q, and the text says 'the agent revises its beliefs' without stating any entrenchment ordering or plausibility ranking, then applies revision three times in sequence without an iterated-revision policy. This fails because no ordering is given to select minimal models and iterated AGM is not determined by the postulates alone.",
+    "relations": {
+      "rival_of": [
+        "02.05 Bayesian Epistemology",
+        "01.14 Nonmonotonic Logic"
+      ],
+      "specializes": [
+        "02.08 Formal Epistemology"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic",
+        "05.04 Model Theory"
+      ],
+      "tested_by": [
+        "08.12 Truth Maintenance Systems"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, AGM revision is relevant only as a meta-level account of how the framework's belief set should change when empirical or logical evidence conflicts with derived claims. It does not validate the axiom itself; it constrains how auxiliary theological or physical commitments may be contracted or revised while preserving the core axiom, provided an explicit entrenchment ordering over the framework's commitments is stated. Without such an ordering, AGM adds no normative force to the framework.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Logic of Belief Revision'",
+      "Alchourrón, Gärdenfors, and Makinson, 'On the Logic of Theory Change', Journal of Symbolic Logic, 1985",
+      "Gärdenfors, 'Knowledge in Flux', 1988",
+      "Katsuno and Mendelzon, 'Propositional Knowledge Base Revision and Minimal Change', Artificial Intelligence, 1991",
+      "Rott, 'Change, Choice and Inference', 2001"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "02.12",
+    "folder": "02_Epistemology",
+    "entry": "Dempster–Shafer Theory",
+    "input_description": "Representing evidence, uncertainty and ignorance",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:belief_bounds",
+      "ref:dempster_combine"
+    ],
+    "guard": "exact masses; total conflict and source-distinctness assumptions visible",
+    "github_map": "02_Epistemology/GITHUB.md",
+    "plain_definition": "Dempster–Shafer theory represents evidence as a mass function over a frame of discernment, assigning belief to sets of possibilities rather than to single hypotheses. It yields belief and plausibility bounds that explicitly encode ignorance, and combines independent sources via Dempster's rule.",
+    "formal_form": "Frame Θ; mass m: 2^Θ → [0,1], m(∅)=0, Σ_{A⊆Θ} m(A)=1. Bel(A)=Σ_{B⊆A} m(B); Pl(A)=Σ_{B∩A≠∅} m(B). Dempster's rule: (m1⊕m2)(C)=Σ_{A∩B=C} m1(A)m2(B)/(1−K), K=Σ_{A∩B=∅} m1(A)m2(B), defined for K<1.",
+    "family": "Probabilistic / Epistemic (evidence-based uncertainty representation)",
+    "lineage": [
+      "Arthur P. Dempster, 'Upper and Lower Probabilities Induced by a Multivalued Mapping', Annals of Mathematical Statistics, 1967",
+      "Glenn Shafer, A Mathematical Theory of Evidence, Princeton University Press, 1976",
+      "Judea Pearl, 'Reasoning with Belief Functions: An Analysis of Compatibility', International Journal of Approximate Reasoning, 1990 (critique of Dempster's rule)",
+      "Philippe Smets and Robert Kennes, 'The Transferable Belief Model', Artificial Intelligence, 1994",
+      "Thierry Denœux, 'The Dempster–Shafer Theory of Evidence', in Intelligent Decision Support, 2008 (survey)"
+    ],
+    "conclusion_strength": "conditional - belief and plausibility bounds are only as warranted as the mass assignments and the independence/source-distinctness assumptions behind Dempster's rule.",
+    "use_when": "A paper combines evidence from multiple partially reliable, source-distinct reports, needs to represent ignorance explicitly (mass on disjunctions or on Θ), or reports belief/plausibility intervals rather than a single posterior.",
+    "do_not_use_when": "Sources are not independent or are highly conflicting (Dempster's rule can produce counterintuitive results; consider Bayesian Epistemology 02.05 with explicit likelihoods, or a cautious/credal approach), or when only a single sharp probability is needed and ignorance need not be represented.",
+    "inputs_required": [
+      "An explicit frame of discernment Θ (the set of mutually exclusive hypotheses)",
+      "Mass assignments m(A) for focal sets A ⊆ Θ, summing to 1 with m(∅)=0",
+      "Statement of source distinctness/independence for any combination step",
+      "Reported conflict K (or 1−K) when Dempster's rule is applied"
+    ],
+    "outputs": [
+      "Does the passage define a frame of discernment and mass function?",
+      "Are belief Bel(A) and plausibility Pl(A) bounds reported for the hypotheses of interest?",
+      "Is total conflict K reported and is the combination rule defined (K<1)?",
+      "Are source-distinctness/independence assumptions made explicit?",
+      "Is ignorance (mass on Θ or on disjunctions) represented rather than forced onto singletons?"
+    ],
+    "failure_modes": [
+      "Applying Dempster's rule to highly conflicting sources (Zadeh's paradox) yielding a counterintuitive certain conclusion",
+      "Treating non-independent or duplicated sources as independent, inflating belief",
+      "Ignoring total conflict K or silently renormalizing when K≈1",
+      "Assigning masses without justification, making bounds arbitrary",
+      "Conflating belief functions with probabilities and reporting Bel as if it were a posterior"
+    ],
+    "related_fallacies": [
+      "False precision / unwarranted certainty (when ignorance mass is dropped)",
+      "Appeal to authority aggregation (treating correlated sources as independent)",
+      "Base-rate neglect (when masses are set without reference to prior evidence)"
+    ],
+    "detection_cues": [
+      "frame of discernment",
+      "mass function",
+      "belief and plausibility",
+      "Dempster's rule of combination",
+      "focal elements",
+      "conflict K",
+      "basic probability assignment",
+      "ignorance represented explicitly",
+      "upper and lower probabilities",
+      "transferable belief model",
+      "evidence combination",
+      "m(∅)=0"
+    ],
+    "checker_questions": [
+      "Is the frame of discernment Θ stated, and are the mass assignments given over subsets of Θ?",
+      "Are belief Bel(A) and plausibility Pl(A) reported as bounds, and is ignorance (mass on Θ or disjunctions) visible?",
+      "When sources are combined, is Dempster's rule used with total conflict K reported and K<1?",
+      "Are the sources asserted to be distinct/independent, and is that assumption justified?",
+      "Does the conclusion respect the belief–plausibility interval rather than claiming a sharp probability?"
+    ],
+    "pass_example": "With Θ={H1,H2,H3}, source A gives m({H1})=0.6, m(Θ)=0.4; source B gives m({H2})=0.5, m(Θ)=0.5. Combining via Dempster's rule (K=0) yields m({H1})=0.3, m({H2})=0.25, m({H1,H2})=0.2, m(Θ)=0.25; Bel(H1)=0.3, Pl(H1)=0.75, explicitly preserving ignorance.",
+    "fail_example": "Two sources give m1({H1})=0.99, m1(Θ)=0.01 and m2({H2})=0.99, m2(Θ)=0.01; Dempster's rule (K≈0.98) yields m({H1})=m({H2})=0.5 with no discussion of conflict or source independence, and the paper reports 'H1 is certain'.",
+    "relations": {
+      "rival_of": [
+        "02.05 Bayesian Epistemology"
+      ],
+      "specializes": [
+        "02.08 Formal Epistemology"
+      ],
+      "generalizes": [],
+      "requires": [
+        "05.02 Set Theory"
+      ],
+      "tested_by": [
+        "11.06 Uncertainty Quantification",
+        "11.09 Calibration Theory"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, Dempster–Shafer is relevant only if the framework aggregates multiple independent evidential reports (e.g., scriptural, cosmological, phenomenological) into belief/plausibility bounds over competing hypotheses. It cannot validate the axiom itself; Lean proofs establish deductive consequences, not evidential masses. Use it to make ignorance and source-distinctness explicit when combining evidence, and flag total conflict rather than forcing a single posterior.",
+    "formalizable_in": [
+      "Python",
+      "Lean",
+      "Z3"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Formal Epistemology' (section on belief functions)",
+      "Dempster, A. P. (1967), 'Upper and Lower Probabilities Induced by a Multivalued Mapping', Annals of Mathematical Statistics 38(2)",
+      "Shafer, G. (1976), A Mathematical Theory of Evidence, Princeton University Press",
+      "Denœux, T. (2008), 'The Dempster–Shafer Theory of Evidence', in Intelligent Decision Support"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  }
+]

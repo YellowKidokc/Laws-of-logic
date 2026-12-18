@@ -1,0 +1,1320 @@
+[
+  {
+    "id": "11.01",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Logical Fallacy Taxonomy",
+    "input_description": "Identification of defective arguments",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.05"
+    ],
+    "guard": "countermodel for encoded formal fallacies, not informal taxonomy classification",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+    "plain_definition": "A taxonomy of recurring patterns of defective inference, used to identify and name arguments whose premises fail to support their conclusion. It covers both formal fallacies (invalid inference forms) and informal fallacies (defects of relevance, ambiguity, presumption, or evidence).",
+    "formal_form": "For formal fallacies: an argument schema A1,...,An ⊢ C is fallacious iff there is a valuation (or model) in which all Ai are true and C is false. Informal fallacies lack a single uniform formal schema and are classified by type of defect (relevance, ambiguity, presumption, weak induction).",
+    "family": "Dialectical / Informal Logic (with formal-fallacy subfamily in Deductive logic)",
+    "lineage": [
+      "Aristotle, Sophistical Refutations (c. 350 BCE) — first systematic list of fallacies (elenchi)",
+      "Richard Whately, Elements of Logic (1826) — modern division into logical, material, and verbal fallacies",
+      "Charles Hamblin, Fallacies (1970) — critique of the 'standard treatment' and revival of dialectical analysis",
+      "Douglas Walton, Informal Logic: A Handbook for Critical Argumentation (1989) and Argumentation Schemes (2008) — pragmatic/dialectical taxonomy",
+      "John Woods, The Death of Argument (2004) — naturalized fallacy theory",
+      "Hans Hansen & Robert Pinto (eds.), Fallacies: Classical and Contemporary Readings (1995)"
+    ],
+    "conclusion_strength": "conditional — a fallacy diagnosis is only as strong as the reconstruction of the argument and the identification of the specific defect; formal fallacies can be shown invalid with certainty via countermodel, informal ones are typically defeasible judgments.",
+    "use_when": "When a paper evaluates or criticizes an argument's inferential structure, names a fallacy, or needs a checklist to audit reasoning for relevance, ambiguity, presumption, or weak support.",
+    "do_not_use_when": "When the task is to check validity of a fully formalized argument (use 01.05 Propositional Logic or 01.06 Predicate Logic with a countermodel), to model defeasible argumentation (use 07.03 Dung's Argumentation Framework or 07.05 ASPIC+), or to diagnose cognitive biases in the reasoner rather than the argument (use 11.02 Cognitive Bias Taxonomy).",
+    "inputs_required": [
+      "The argument text with explicit premises and conclusion",
+      "The inferential link claimed between premises and conclusion",
+      "Any implicit premises or unstated assumptions",
+      "The context/standard of proof (deductive, inductive, practical)"
+    ],
+    "outputs": [
+      "Is the argument formally invalid (countermodel exists)?",
+      "Does the argument commit a relevance fallacy (e.g., ad hominem, appeal to authority)?",
+      "Does the argument commit an ambiguity fallacy (equivocation, amphiboly)?",
+      "Does the argument commit a presumption fallacy (begging the question, false dilemma)?",
+      "Does the argument commit a weak-induction fallacy (hasty generalization, false cause)?"
+    ],
+    "failure_modes": [
+      "Labeling a fallacy without reconstructing the argument (fallacy-hunting / 'fallacy fallacy')",
+      "Misclassifying a valid but rhetorically forceful argument as fallacious",
+      "Treating informal taxonomy labels as formal proofs of invalidity",
+      "Ignoring implicit premises that would repair the argument",
+      "Overlapping categories (e.g., false cause vs. post hoc) leading to inconsistent labels",
+      "Applying deductive standards to inductive or defeasible arguments"
+    ],
+    "related_fallacies": [
+      "Affirming the consequent",
+      "Denying the antecedent",
+      "Begging the question (petitio principii)",
+      "Equivocation",
+      "Ad hominem",
+      "Appeal to authority",
+      "False dilemma",
+      "Hasty generalization",
+      "Post hoc ergo propter hoc",
+      "Straw man",
+      "Slippery slope",
+      "Fallacy fallacy"
+    ],
+    "detection_cues": [
+      "commits the fallacy of",
+      "this argument is invalid because",
+      "affirming the consequent",
+      "denying the antecedent",
+      "begs the question",
+      "equivocates on",
+      "ad hominem",
+      "false dilemma",
+      "hasty generalization",
+      "post hoc",
+      "appeal to authority",
+      "straw man",
+      "non sequitur",
+      "countermodel shows",
+      "the inference does not follow"
+    ],
+    "checker_questions": [
+      "What are the explicit premises and the conclusion, and what inferential link is claimed?",
+      "Is the alleged defect formal (a countermodel exists) or informal (relevance, ambiguity, presumption, weak induction)?",
+      "Is the named fallacy actually committed, or is the label being used as a substitute for argument?",
+      "Are there implicit premises that, if supplied, would make the argument valid or cogent?",
+      "Does the standard of proof (deductive vs. inductive vs. practical) match the fallacy standard being applied?"
+    ],
+    "pass_example": "Argument: 'If it rained, the street is wet. The street is wet. Therefore it rained.' Checker reconstructs the schema (P→Q, Q ⊢ P), exhibits a countermodel (P=false, Q=true), and correctly labels it affirming the consequent — a formal fallacy with a demonstrated countermodel.",
+    "fail_example": "Argument: 'Dr. Smith argues that the policy will reduce emissions; but Dr. Smith is a known crank, so the policy won't work.' A checker that merely labels 'ad hominem' without reconstructing the implicit premise ('cranks are always wrong') and without noting that the conclusion concerns the policy, not Dr. Smith's character, fails to distinguish the fallacy from a legitimate credibility challenge.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "07.09 Informal Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic",
+        "01.06 Predicate Logic"
+      ],
+      "tested_by": [
+        "05.12 SAT/SMT Solving",
+        "05.04 Model Theory"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, the taxonomy is relevant only at the informal-reconstruction layer: it can flag equivocation on 'is' (existence vs. predication vs. identity), begging the question when the axiom is used to derive its own consequences, and false-dilemma moves in theological disjunctions. Formal validity of the Lean proofs themselves is checked by 01.05/01.06 and 05.08 Formal Verification, not by this taxonomy; the taxonomy should not be used to certify or refute the Lean derivations.",
+    "formalizable_in": [
+      "Python",
+      "Z3"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Fallacies' (Hans Hansen)",
+      "Aristotle, Sophistical Refutations",
+      "Charles Hamblin, Fallacies (1970)",
+      "Douglas Walton, Informal Logic: A Handbook for Critical Argumentation (1989)",
+      "Hans Hansen & Robert Pinto (eds.), Fallacies: Classical and Contemporary Readings (1995)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "11.02",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Cognitive Bias Taxonomy",
+    "input_description": "Identification of systematic reasoning errors",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "use operational evidence and comparison conditions, no mind-reading",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+    "plain_definition": "A cognitive bias taxonomy is a structured classification of systematic, predictable patterns of judgment and decision error, organized by mechanism (e.g., attention, memory, probability estimation, social influence) rather than by surface topic. It is used to identify and name recurring reasoning errors in a passage while requiring operational evidence of the error rather than attributing mental states to the author.",
+    "formal_form": "BiasReport = ⟨passage, bias_class, trigger_condition, observed_inference, comparison_condition, deviation_measure⟩; classification is defeasible: Bias(passage, b) unless CounterEvidence(passage, b).",
+    "family": "Epistemic / Probabilistic (error-detection taxonomy)",
+    "lineage": [
+      "Amos Tversky and Daniel Kahneman, 'Judgment under Uncertainty: Heuristics and Biases', Science, 1974 — heuristics-and-biases programme",
+      "Daniel Kahneman, Paul Slovic, and Amos Tversky (eds.), Judgment under Uncertainty: Heuristics and Biases, 1982",
+      "Richard Nisbett and Lee Ross, Human Inference: Strategies and Shortcomings of Social Judgment, 1980",
+      "Robyn Dawes, 'The Robust Beauty of Improper Linear Models in Decision Making', American Psychologist, 1979 — critique of over-attribution to bias",
+      "Gerd Gigerenzer, 'How to Make Cognitive Illusions Disappear: Beyond Heuristics and Biases', European Review of Social Psychology, 1991 — ecological-rationality critique",
+      "Jonathan Baron, Thinking and Deciding, 1988/2008 — bias taxonomy for judgment",
+      "Daniel Kahneman, Thinking, Fast and Slow, 2011 — popular synthesis"
+    ],
+    "conclusion_strength": "conditional — a bias label is a defeasible diagnostic hypothesis that holds only given operational evidence and a comparison condition; it is not a proof of error.",
+    "use_when": "A paper makes or diagnoses a systematic judgment error (anchoring, base-rate neglect, confirmation bias, availability, overconfidence, framing, hindsight, sunk-cost, etc.) and the text supplies an observable inference plus a comparison condition showing the deviation.",
+    "do_not_use_when": "The passage merely disagrees with a conclusion, or the error is a formal invalidity rather than a systematic judgment pattern — use 11.01 Logical Fallacy Taxonomy for argument-form errors, 02.05 Bayesian Epistemology for probability-updating errors, or 11.09 Calibration Theory for confidence-accuracy mismatch. Do not use it to infer an author's motives or mental states.",
+    "inputs_required": [
+      "A named or identifiable bias class",
+      "The specific inference or judgment in the passage alleged to be biased",
+      "An operational trigger condition (e.g., an anchor value, a salient exemplar, a framing of gains vs losses)",
+      "A comparison condition or normative benchmark (what an unbiased reasoner would do)",
+      "Evidence that the deviation is systematic rather than a one-off slip"
+    ],
+    "outputs": [
+      "Does the passage exhibit a recognizable cognitive bias pattern?",
+      "Is the bias label supported by operational evidence rather than mind-reading?",
+      "Is a comparison condition or normative benchmark stated?",
+      "Is the alleged bias systematic and predictable rather than idiosyncratic?",
+      "Is the bias diagnosis distinguishable from a logical fallacy or a statistical artifact?"
+    ],
+    "failure_mes": null,
+    "failure_modes": [
+      "Mind-reading: attributing a bias to the author's psychology without observable evidence",
+      "Label-slinging: applying a bias name to any disagreement",
+      "Missing comparison condition: no benchmark showing the deviation",
+      "Over-attribution: treating a single slip as a systematic bias",
+      "Ignoring ecological rationality: calling a heuristic a bias when it is adaptive in context",
+      "Conflating bias with logical fallacy or with statistical noise",
+      "Reification: treating taxonomy categories as natural kinds rather than diagnostic tools"
+    ],
+    "related_fallacies": [
+      "Ad hominem (when bias is asserted without evidence)",
+      "Genetic fallacy (dismissing a claim because of its source's alleged bias)",
+      "Base-rate fallacy",
+      "Anchoring",
+      "Confirmation bias",
+      "Availability heuristic",
+      "Hindsight bias",
+      "Sunk-cost fallacy",
+      "Overconfidence",
+      "Framing effect"
+    ],
+    "detection_cues": [
+      "anchoring",
+      "base-rate neglect",
+      "confirmation bias",
+      "availability heuristic",
+      "representativeness",
+      "overconfidence",
+      "hindsight bias",
+      "sunk cost",
+      "framing effect",
+      "status quo bias",
+      "systematic error",
+      "predictable deviation",
+      "heuristic",
+      "compared with a benchmark",
+      "under uncertainty"
+    ],
+    "checker_questions": [
+      "Is a specific bias class named or identifiable, and is it tied to an observable inference in the passage?",
+      "Is there an operational trigger condition (anchor, exemplar, frame) rather than a psychological attribution?",
+      "Is a comparison condition or normative benchmark stated that shows the deviation?",
+      "Is the deviation presented as systematic and predictable rather than a one-off error?",
+      "Is the diagnosis distinguished from a logical fallacy (11.01) or a statistical artifact?"
+    ],
+    "pass_example": "The report estimates project cost at $4.2M after being told the sponsor's initial figure was $4.0M, while an independent bottom-up estimate without that anchor gives $6.1M; the text labels this anchoring and cites the anchor as the trigger and the independent estimate as the comparison condition.",
+    "fail_example": "The author disagrees with the policy conclusion, so the passage asserts 'the author is clearly suffering from confirmation bias' with no observable inference, no trigger condition, and no comparison benchmark.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "11.01 Logical Fallacy Taxonomy"
+      ],
+      "generalizes": [],
+      "requires": [
+        "11.08 Signal Detection Theory",
+        "11.09 Calibration Theory"
+      ],
+      "tested_by": [
+        "11.10 Adversarial Testing",
+        "04.12 Replication"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, the taxonomy is relevant only as a guard on the human reasoning around the formal core: it can flag anchoring on the axiom's wording, confirmation bias in selecting proof obligations, and overconfidence in informal glosses of 'God is'. It cannot certify or refute the Lean proofs themselves; formal validity is checked by 05.08 Formal Verification and 05.11 Automated Theorem Proving, and any bias claim about the framework's advocates must rest on operational evidence, not mind-reading.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Tversky, A. & Kahneman, D. (1974). 'Judgment under Uncertainty: Heuristics and Biases.' Science 185(4157): 1124–1131.",
+      "Kahneman, D., Slovic, P., & Tversky, A. (eds.) (1982). Judgment under Uncertainty: Heuristics and Biases. Cambridge University Press.",
+      "Nisbett, R. & Ross, L. (1980). Human Inference: Strategies and Shortcomings of Social Judgment. Prentice-Hall.",
+      "Gigerenzer, G. (1991). 'How to Make Cognitive Illusions Disappear: Beyond Heuristics and Biases.' European Review of Social Psychology 2: 83–115.",
+      "Baron, J. (2008). Thinking and Deciding, 4th ed. Cambridge University Press.",
+      "Kahneman, D. (2011). Thinking, Fast and Slow. Farrar, Straus and Giroux.",
+      "Stanford Encyclopedia of Philosophy, 'Bounded Rationality' entry."
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "11.03",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Anomaly Detection",
+    "input_description": "Identification of unexpected patterns",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "robust_z"
+    ],
+    "guard": "univariate MAD-based diagnostic, flags are not proof of error",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+    "plain_definition": "Anomaly detection identifies observations or patterns that deviate sufficiently from an expected baseline to warrant investigation. In this atlas entry it is a univariate, MAD-based diagnostic that flags unusual values but does not by itself prove error.",
+    "formal_form": "For observations x_i with median m and MAD = median(|x_i - m|), robust z_i = 0.6745(x_i - m)/MAD (or a scaled MAD); flag i if |z_i| > k, with k a stated threshold. Flags are diagnostic candidates, not error verdicts.",
+    "family": "Statistical / Inductive diagnostic",
+    "lineage": [
+      "Francis Galton, 'Statistics by Intercomparison, with Remarks on the Law of Frequency of Error' (1875), introduced the term 'anomaly' in statistical discussion of outliers.",
+      "F. J. Anscombe and I. Guttman, 'Rejection of Outliers' (Technometrics, 1960), formalized outlier rejection questions.",
+      "Vic Barnett and Toby Lewis, 'Outliers in Statistical Data' (1978; later editions), standard reference on outlier/anomaly analysis.",
+      "Peter J. Rousseeuw and Christophe Croux, 'Alternatives to the Median Absolute Deviation' (JASA, 1993), developed robust scale estimators including MAD alternatives.",
+      "Varun Chandola, Arindam Banerjee, and Vipin Kumar, 'Anomaly Detection: A Survey' (ACM Computing Surveys, 2009), broad survey of anomaly detection methods."
+    ],
+    "conclusion_strength": "conditional - a flag is only a candidate anomaly conditional on the baseline, scale estimate, and threshold; it is not proof of error.",
+    "use_when": "A paper screens univariate data for unexpected values before analysis, reports a robust baseline and threshold, and treats flagged points as candidates for inspection rather than as established errors.",
+    "do_not_use_when": "The task is to decide whether a flagged value is a genuine error, to model multivariate or contextual anomalies, or to estimate uncertainty; use 11.04 Statistical Outlier Analysis for outlier interpretation, 11.06 Uncertainty Quantification for uncertainty, or 06.06 Root Cause Analysis for causal diagnosis.",
+    "inputs_required": [
+      "A stated expected baseline or reference distribution for the variable",
+      "The variable and unit of analysis",
+      "The robust scale estimate (e.g., MAD) and threshold rule",
+      "The list or count of flagged observations",
+      "An explicit statement that flags are diagnostic candidates, not proof of error"
+    ],
+    "outputs": [
+      "Does the passage identify unexpected patterns relative to a stated baseline?",
+      "Is the anomaly rule univariate and MAD-based (or otherwise robustly specified)?",
+      "Are flagged observations treated as candidates rather than proven errors?",
+      "Is the threshold and scale estimate reported so the flag can be reproduced?"
+    ],
+    "failure_modes": [
+      "Treating a flag as proof of data error without independent verification",
+      "Using a non-robust mean/SD baseline that is itself distorted by the anomaly",
+      "Applying a univariate rule to multivariate or contextual anomalies",
+      "Failing to report the threshold, scale estimate, or baseline",
+      "Ignoring that MAD is zero or unstable for small or heavily tied samples",
+      "Multiple-testing inflation when many variables are screened without correction"
+    ],
+    "related_fallacies": [
+      "Base-rate neglect when interpreting flag rates",
+      "Texas sharpshooter fallacy when thresholds are chosen after seeing the data",
+      "Affirming the consequent when a flag is treated as proof of error",
+      "Cherry-picking flagged cases while ignoring unflagged ones"
+    ],
+    "detection_cues": [
+      "robust z-score",
+      "median absolute deviation",
+      "MAD-based flag",
+      "unexpected value",
+      "outlier screen",
+      "threshold k",
+      "deviation from baseline",
+      "candidate anomaly",
+      "diagnostic flag",
+      "anomaly score",
+      "flagged observation",
+      "robust scale estimate"
+    ],
+    "checker_questions": [
+      "What baseline and scale estimate define 'expected' in this passage?",
+      "Is the anomaly rule univariate and robust (e.g., MAD-based), and is the threshold stated?",
+      "Does the passage treat flags as candidates for investigation rather than as proven errors?",
+      "Are multivariate or contextual anomalies being claimed from a univariate rule?",
+      "Is the flag rate interpreted against a base rate or multiple-testing context?"
+    ],
+    "pass_example": "We screened each log-transformed concentration for anomalies using a robust z-score with median and MAD; values with |z| > 3.5 were flagged as candidates for manual review, not as errors. Three of 412 observations were flagged and subsequently checked against lab records.",
+    "fail_example": "We computed z-scores using the sample mean and standard deviation and declared every value beyond 2 SD to be a data error, removing them without inspection.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "11.04 Statistical Outlier Analysis",
+        "11.06 Uncertainty Quantification"
+      ],
+      "tested_by": [
+        "11.08 Signal Detection Theory",
+        "11.09 Calibration Theory"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, anomaly detection is not a proof method and cannot validate or refute the axiom. It could only serve as a diagnostic on empirical or textual data feeding the framework, and any flag would remain a candidate for investigation rather than evidence about the axiom.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "Barnett, V. and Lewis, T., Outliers in Statistical Data (1978; 3rd ed. 1994)",
+      "Rousseeuw, P. J. and Croux, C., 'Alternatives to the Median Absolute Deviation', JASA (1993)",
+      "Chandola, V., Banerjee, A., and Kumar, V., 'Anomaly Detection: A Survey', ACM Computing Surveys (2009)",
+      "Anscombe, F. J. and Guttman, I., 'Rejection of Outliers', Technometrics (1960)",
+      "Galton, F., 'Statistics by Intercomparison, with Remarks on the Law of Frequency of Error' (1875)"
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "11.04",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Statistical Outlier Analysis",
+    "input_description": "Identification of unusual observations",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "11.03"
+    ],
+    "guard": "shared robust diagnostic; judgment not automatic",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+    "plain_definition": "Statistical outlier analysis identifies observations that are unusually far from the bulk of a dataset under a stated model or robust summary, then treats them as candidates for inspection rather than automatic errors. It quantifies extremeness (e.g., z-scores, robust z-scores, Mahalanobis distance, IQR fences, influence diagnostics) and requires judgment about whether an outlier reflects error, a rare but real event, or model misspecification.",
+    "formal_form": "Given data x_1,...,x_n and a location/scale estimate (μ̂, σ̂) or robust equivalents (median, MAD), flag x_i if |x_i − μ̂|/σ̂ > k (e.g., k=3), or if x_i lies outside [Q1 − 1.5·IQR, Q3 + 1.5·IQR]; multivariate: D_i = sqrt((x_i − μ̂)^T Σ̂^{-1} (x_i − μ̂)) compared to a χ² or robust threshold. Flagging is a screening decision, not a verdict of error.",
+    "family": "Probabilistic / Statistical (diagnostic)",
+    "lineage": [
+      "Francis Galton (1880s–1890s) — early use of 'outlier' and robust central tendency in anthropometric data",
+      "Frank E. Grubbs (1950, 'Sample Criteria for Testing Outlying Observations', Annals of Mathematical Statistics) — Grubbs' test for a single outlier",
+      "Rupert G. Miller (1968, 'Simultaneous Statistical Inference') — multiple-outlier and simultaneous testing",
+      "Peter J. Rousseeuw & Annick M. Leroy (1987, 'Robust Regression and Outlier Detection') — robust distances, minimum covariance determinant, leverage diagnostics",
+      "Peter J. Rousseeuw & Mia Hubert (2011, 'Robust Statistics for Outlier Detection', WIREs Data Mining and Knowledge Discovery) — modern robust outlier detection review",
+      "Vic Barnett & Toby Lewis (1994, 'Outliers in Statistical Data', 3rd ed.) — standard reference"
+    ],
+    "conclusion_strength": "conditional — an outlier flag is a model-relative screening result; whether the observation is an error, a rare true value, or evidence of model misspecification depends on domain judgment and follow-up.",
+    "use_when": "A paper reports summary statistics, regressions, or experimental measurements and needs to justify excluding, down-weighting, or separately analyzing unusual observations; or a reviewer suspects that reported results are driven by a few extreme data points.",
+    "do_not_use_when": "The goal is to detect anomalies in unlabeled high-dimensional or streaming data without a distributional model (use 11.03 Anomaly Detection); or the concern is measurement uncertainty propagation (use 11.05 Error Propagation / 11.06 Uncertainty Quantification); or the concern is whether a result survives reasonable analytic choices (use 04.10 Sensitivity Analysis / 04.11 Robustness Analysis).",
+    "inputs_required": [
+      "The dataset or summary statistics (n, mean/median, SD/MAD, quartiles, or full values)",
+      "The stated outlier criterion or threshold (e.g., |z|>3, IQR fences, Mahalanobis distance, Cook's D)",
+      "Whether the analysis is univariate or multivariate, and the assumed distribution or robust estimator",
+      "The handling decision: retain, exclude, winsorize, down-weight, or model separately, with justification",
+      "Any sensitivity check showing results with and without flagged observations"
+    ],
+    "outputs": [
+      "Which observations are flagged as statistically unusual under the stated criterion?",
+      "Is the outlier criterion pre-specified or chosen post hoc?",
+      "Does the paper distinguish statistical extremeness from data error?",
+      "Are conclusions robust to retaining versus excluding the flagged observations?",
+      "Is the outlier analysis appropriate for the data type and dimensionality?"
+    ],
+    "failure_modes": [
+      "Treating a statistical flag as proof of data error (reification of the threshold)",
+      "Post hoc threshold tuning to remove inconvenient observations",
+      "Masking and swamping in multiple-outlier settings when using non-robust estimates",
+      "Applying univariate z-score rules to skewed, heavy-tailed, or multivariate data",
+      "Ignoring that outliers may be the scientifically interesting signal (e.g., discovery, rare event)",
+      "No sensitivity analysis showing whether conclusions depend on the exclusion"
+    ],
+    "related_fallacies": [
+      "Cherry-picking / selective reporting (excluding outliers without justification)",
+      "Texas sharpshooter (post hoc threshold choice)",
+      "Base-rate neglect (ignoring prior probability that a flagged point is a true rare event)",
+      "Reification of a statistical threshold as an error verdict"
+    ],
+    "detection_cues": [
+      "z-score",
+      "robust z-score",
+      "MAD",
+      "IQR fence",
+      "Grubbs' test",
+      "Mahalanobis distance",
+      "Cook's distance",
+      "leverage",
+      "winsorize",
+      "trimmed mean",
+      "outlier removal",
+      "boxplot outlier",
+      "3-sigma rule",
+      "influence diagnostics",
+      "sensitivity to exclusion"
+    ],
+    "checker_questions": [
+      "What outlier criterion is stated, and was it pre-specified or chosen after seeing the data?",
+      "Does the paper treat flagged observations as errors, or as candidates requiring domain judgment?",
+      "Is the method appropriate for the data's distribution and dimensionality (univariate vs multivariate, robust vs non-robust)?",
+      "Are results reported both with and without the flagged observations?",
+      "Could the flagged points be genuine rare events or evidence of model misspecification rather than data errors?"
+    ],
+    "pass_example": "Before analysis we pre-specified a robust criterion (|x − median|/MAD > 3.5) and flagged 4 of 500 measurements. We report results with and without these 4 points; conclusions are unchanged, and the 4 points are retained in the main analysis with a note that they warrant instrument re-check.",
+    "fail_example": "After running the regression, the authors removed three observations because they were 'outliers' using an unspecified z > 2 cutoff, did not report results with them included, and concluded the effect is robust. No distributional check or sensitivity analysis is given.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "11.03 Anomaly Detection"
+      ],
+      "generalizes": [],
+      "requires": [
+        "11.06 Uncertainty Quantification"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, statistical outlier analysis is largely orthogonal: Lean proofs are deductive and do not involve sampling distributions. It could bear only on the empirical premises or data used to motivate the axiom (e.g., cosmological or fine-tuning datasets), where flagged outliers must be handled transparently and results shown to be robust to their exclusion; it cannot validate or invalidate the axiom itself.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Barnett, V. & Lewis, T. (1994). Outliers in Statistical Data, 3rd ed. Wiley.",
+      "Grubbs, F. E. (1950). Sample Criteria for Testing Outlying Observations. Annals of Mathematical Statistics 21(1): 27–58.",
+      "Rousseeuw, P. J. & Leroy, A. M. (1987). Robust Regression and Outlier Detection. Wiley.",
+      "Rousseeuw, P. J. & Hubert, M. (2011). Robust Statistics for Outlier Detection. WIREs Data Mining and Knowledge Discovery 1(1): 73–79.",
+      "NIST/SEMATECH e-Handbook of Statistical Methods, Section 1.3.5.17 (Detection of Outliers)."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "11.05",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Error Propagation",
+    "input_description": "Tracking downstream effects of uncertainty",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "independent_uncertainty"
+    ],
+    "guard": "first-order propagation, independent inputs only",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+    "plain_definition": "Error propagation is the calculation of how uncertainty in input quantities combines to produce uncertainty in a derived output. In its first-order, independent-input form, it uses the chain rule and variance addition to estimate output uncertainty from input uncertainties and sensitivities.",
+    "formal_form": "For y = f(x_1,...,x_n) with independent inputs: σ_y² ≈ Σ_i (∂f/∂x_i)² σ_{x_i}²; first-order relative form: (σ_y/y)² ≈ Σ_i (∂ln f/∂ln x_i)² (σ_{x_i}/x_i)².",
+    "family": "Probabilistic",
+    "lineage": [
+      "Carl Friedrich Gauss, Theoria Combinationis Observationum Erroribus Minimis Obnoxiae (1823) — least-squares error theory and propagation of observational errors",
+      "Harry H. Ku, 'Notes on the Use of Propagation of Error Formulas', Journal of Research of the National Bureau of Standards C (1966) — standard engineering treatment",
+      "Joint Committee for Guides in Metrology, Guide to the Expression of Uncertainty in Measurement (GUM, 1993/2008) — law of propagation of uncertainty"
+    ],
+    "conclusion_strength": "conditional — the propagated uncertainty is only as valid as the linearization, independence, and input-variance assumptions.",
+    "use_when": "A paper computes a derived quantity from measured or estimated inputs and needs to state how input uncertainties combine into output uncertainty, especially when inputs are independent and the function is approximately linear over the uncertainty range.",
+    "do_not_use_when": "Inputs are correlated, the function is strongly nonlinear over the uncertainty range, or distributions are non-Gaussian and tails matter; use Monte Carlo Methods (10.08) or Uncertainty Quantification (11.06) instead. If the goal is to attribute uncertainty to sources rather than combine it, use Sensitivity Analysis (04.10).",
+    "inputs_required": [
+      "The functional relationship y = f(x_1,...,x_n) or an explicit formula for the derived quantity",
+      "An uncertainty estimate (standard deviation, standard uncertainty, or confidence interval) for each input",
+      "A statement or defensible assumption that inputs are independent (or a covariance term)",
+      "Sensitivity coefficients (partial derivatives or relative sensitivities) or enough information to compute them"
+    ],
+    "outputs": [
+      "Does the passage state an output uncertainty for the derived quantity?",
+      "Are input uncertainties and their independence (or covariance) explicitly given?",
+      "Is the linearization/first-order approximation justified for the stated uncertainty range?",
+      "Are sensitivity coefficients or derivatives reported or derivable?",
+      "Is the resulting uncertainty consistent with the stated confidence level or coverage factor?"
+    ],
+    "failure_modes": [
+      "Treating correlated inputs as independent, understating or overstating output uncertainty",
+      "Applying first-order linearization to a strongly nonlinear function, especially near a zero derivative or singularity",
+      "Using relative-error formulas when the quantity can be zero or negative",
+      "Mixing standard uncertainties with expanded uncertainties or confidence intervals without conversion",
+      "Ignoring systematic errors that do not average down",
+      "Reporting an output uncertainty without stating the coverage factor or distributional assumption"
+    ],
+    "related_fallacies": [
+      "False precision (spurious precision in derived quantities)",
+      "Appeal to ignorance (treating unquantified uncertainty as zero)",
+      "Correlation–causation confusion when independence is assumed without justification"
+    ],
+    "detection_cues": [
+      "propagated uncertainty",
+      "standard uncertainty",
+      "partial derivative",
+      "sensitivity coefficient",
+      "relative error",
+      "quadrature sum",
+      "root-sum-square",
+      "independent inputs",
+      "first-order approximation",
+      "coverage factor",
+      "combined standard uncertainty",
+      "error bars on derived quantity"
+    ],
+    "checker_questions": [
+      "Does the passage identify the input quantities and their uncertainties?",
+      "Is independence of inputs stated or justified, or is a covariance term included?",
+      "Are sensitivity coefficients or derivatives given or derivable from the stated formula?",
+      "Is the first-order linear approximation appropriate over the stated uncertainty range?",
+      "Is the output uncertainty reported with a clear coverage factor or confidence level?"
+    ],
+    "pass_example": "For density ρ = m/V with m = 10.0 ± 0.1 g and V = 5.00 ± 0.05 cm³, assumed independent, the relative uncertainties are 1% and 1%, so σ_ρ/ρ ≈ √(0.01² + 0.01²) ≈ 1.4%, giving ρ = 2.00 ± 0.03 g/cm³ (k = 1).",
+    "fail_example": "A paper reports that a derived index has '±0.02' uncertainty but gives no input uncertainties, no formula, and no independence assumption; or it applies the quadrature formula to two inputs known to be strongly correlated without a covariance term.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "11.12 Metrology"
+      ],
+      "tested_by": [
+        "10.08 Monte Carlo Methods",
+        "04.10 Sensitivity Analysis"
+      ]
+    },
+    "framework_use": "In a physics-theology framework deriving consequences from a single axiom 'God is' with Lean 4 proofs, error propagation applies only to any empirical or quantitative premises attached to the argument, not to the deductive validity of the Lean proofs themselves. It would flag where measured physical inputs carry uncertainty into downstream quantitative claims, and it cannot substitute for proof checking or for uncertainty quantification of the axiom's interpretation.",
+    "formalizable_in": [
+      "Python",
+      "Lean",
+      "Bayesian"
+    ],
+    "sources": [
+      "Gauss, Theoria Combinationis Observationum Erroribus Minimis Obnoxiae (1823)",
+      "Ku, 'Notes on the Use of Propagation of Error Formulas', J. Res. NBS C (1966)",
+      "JCGM, Guide to the Expression of Uncertainty in Measurement (GUM, 1993/2008)",
+      "Taylor, An Introduction to Error Analysis (2nd ed., 1997)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "11.06",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Uncertainty Quantification",
+    "input_description": "Measuring uncertainty",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "11.05"
+    ],
+    "guard": "one propagation case, not full UQ",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+    "plain_definition": "Uncertainty quantification (UQ) is the systematic characterization and propagation of uncertainty in model inputs, parameters, and structure to produce probabilistic or interval statements about model outputs. It goes beyond a single error-propagation calculation by identifying uncertainty sources, assigning distributions or bounds, and validating the resulting uncertainty estimates.",
+    "formal_form": "Given model f: X → Y and uncertain inputs X ~ P_X (or X ∈ B_X), output uncertainty is P_Y = f_* P_X (pushforward) or Y ∈ f(B_X); UQ reports P_Y or bounds plus a validation metric (e.g., coverage, calibration error).",
+    "family": "Probabilistic",
+    "lineage": [
+      "GUM (JCGM 100:2008) — Guide to the Expression of Uncertainty in Measurement, formalized uncertainty propagation in metrology",
+      "Kennedy & O'Hagan (2001), 'Bayesian calibration of computer models', JRSS-B — foundational Bayesian UQ for computer models",
+      "Saltelli et al. (2008), Global Sensitivity Analysis: The Primer — variance-based sensitivity and UQ practice",
+      "Smith (2014), Uncertainty Quantification: Theory, Implementation, and Applications — standard textbook synthesis"
+    ],
+    "conclusion_strength": "probable — UQ yields probabilistic or bounded claims conditional on the assumed input distributions and model structure, not certainty.",
+    "use_when": "A paper reports a model prediction, measurement, or inference and needs to state how uncertainty in inputs, parameters, or model form propagates to the output, with explicit assumptions and validation.",
+    "do_not_use_when": "Only a single deterministic error-propagation step is needed (use 11.05 Error Propagation), or the issue is measurement traceability and calibration (use 11.12 Metrology or 11.09 Calibration Theory), or the concern is decision under uncertainty (use 10.01 Bayesian Decision Theory).",
+    "inputs_required": [
+      "Explicit identification of uncertainty sources (aleatory vs epistemic)",
+      "Assumed distributions, bounds, or intervals for uncertain inputs/parameters",
+      "Model or function mapping inputs to outputs",
+      "Propagation method (Monte Carlo, polynomial chaos, interval analysis, etc.)",
+      "Validation or calibration evidence for the resulting uncertainty estimate"
+    ],
+    "outputs": [
+      "Does the passage identify and distinguish uncertainty sources?",
+      "Are input distributions or bounds stated explicitly?",
+      "Is a propagation method specified and appropriate?",
+      "Is the output uncertainty reported with a validation or coverage check?"
+    ],
+    "failure_modes": [
+      "Treating epistemic uncertainty as aleatory (or vice versa) without justification",
+      "Assigning distributions with no empirical or expert basis",
+      "Reporting a single interval without stating coverage or confidence level",
+      "Ignoring model-form (structural) uncertainty",
+      "Conflating sensitivity analysis with full UQ",
+      "Presenting UQ output as if it were a guarantee rather than conditional on assumptions"
+    ],
+    "related_fallacies": [
+      "False precision",
+      "Appeal to probability",
+      "Misleading vividness of point estimates",
+      "Confusing absence of evidence with evidence of absence (when uncertainty is ignored)"
+    ],
+    "detection_cues": [
+      "Monte Carlo propagation",
+      "posterior predictive distribution",
+      "confidence interval coverage",
+      "epistemic vs aleatory uncertainty",
+      "polynomial chaos expansion",
+      "sensitivity indices (Sobol)",
+      "credible interval",
+      "uncertainty budget",
+      "input distribution assumptions",
+      "validation of uncertainty estimates"
+    ],
+    "checker_questions": [
+      "Does the passage distinguish aleatory from epistemic uncertainty, or justify treating them uniformly?",
+      "Are the input distributions or bounds explicitly stated and sourced?",
+      "Is the propagation method named and appropriate to the model?",
+      "Is the reported output uncertainty accompanied by a coverage, calibration, or validation check?",
+      "Is model-form uncertainty acknowledged or explicitly excluded with justification?"
+    ],
+    "pass_example": "We assign lognormal priors to the three rate parameters based on historical data, run 10,000 Monte Carlo samples through the ODE model, and report a 95% posterior predictive interval for the output; posterior predictive coverage on held-out data is 94.2%.",
+    "fail_example": "We ran the model once with best-guess parameters and report the output as 'approximately 4.2 ± 0.1' without stating where the ±0.1 comes from or what it covers.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "11.05 Error Propagation"
+      ],
+      "generalizes": [
+        "11.05 Error Propagation"
+      ],
+      "requires": [
+        "11.12 Metrology",
+        "11.09 Calibration Theory"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, UQ is largely orthogonal: Lean proofs establish deductive certainty conditional on axioms and definitions, not probabilistic uncertainty. UQ would apply only if the framework makes empirical or model-based predictions (e.g., cosmological parameter estimates) and must state how measurement or model uncertainty propagates; it cannot quantify uncertainty in the axiom itself, which is a theological/interpretive commitment rather than a probabilistic quantity.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "JCGM 100:2008, Evaluation of measurement data — Guide to the expression of uncertainty in measurement (GUM)",
+      "Kennedy, M. C., & O'Hagan, A. (2001). Bayesian calibration of computer models. JRSS-B, 63(3), 425–464.",
+      "Saltelli, A., et al. (2008). Global Sensitivity Analysis: The Primer. Wiley.",
+      "Smith, R. C. (2014). Uncertainty Quantification: Theory, Implementation, and Applications. SIAM.",
+      "SEP entry: 'Bayesian Epistemology' (for probabilistic uncertainty framing)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "11.07",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Failure Mode and Effects Analysis",
+    "input_description": "Systematic failure identification",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "record failure modes, effects and detectability; avoid overinterpreting ordinal products",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+    "plain_definition": "A structured, prospective method for identifying the ways a system, process, or argument can fail, the effects of those failures, and how detectable they are, so that risks can be prioritized and mitigated. It is a qualitative-to-semi-quantitative hazard analysis, not a proof of correctness.",
+    "formal_form": "For each failure mode f: (component/step c, failure mode f, effect e, cause k, detection d, severity S, occurrence O, detection D, RPN = S×O×D); aggregate over f to rank risks; mitigation m maps f → reduced (S,O,D).",
+    "family": "Inductive / Engineering risk analysis (systematic failure identification)",
+    "lineage": [
+      "U.S. military reliability engineering, MIL-P-1629 (1949) — early formal FMEA procedure",
+      "NASA Apollo program, 1960s — FMEA applied to spacecraft systems",
+      "Ford Motor Company, 1970s — FMEA adopted after Pinto safety issues; later standardized in automotive practice",
+      "AIAG FMEA manuals (1990s–2000s) and IEC 60812 — standardization of FMEA/FMECA",
+      "SAE J1739 and AIAG-VDA FMEA Handbook (2019) — action-priority revisions and criticism of RPN"
+    ],
+    "conclusion_strength": "conditional — outputs are prioritized risk judgments conditional on the completeness of the failure-mode enumeration and the validity of severity/occurrence/detection ratings; they are not deductive conclusions.",
+    "use_when": "A paper proposes or evaluates a system, process, protocol, or argument pipeline and needs a systematic, prospective enumeration of failure modes, their effects, causes, detectability, and mitigations before deployment or review.",
+    "do_not_use_when": "When the task is retrospective causal diagnosis of an already-observed failure (use 06.06 Root Cause Analysis or 06.08 Fault Tree Analysis), when quantifying uncertainty probabilistically (use 11.06 Uncertainty Quantification or 10.08 Monte Carlo Methods), or when the goal is adversarial probing of a claim (use 11.10 Adversarial Testing or 07.13 Red Teaming).",
+    "inputs_required": [
+      "A defined system, process, or argument pipeline with identifiable components or steps",
+      "An explicit enumeration of candidate failure modes per component/step",
+      "Stated effects (local and system-level) for each failure mode",
+      "Stated causes or triggering conditions",
+      "Detection mechanism or detectability rating",
+      "Severity, occurrence, and detection ratings (or equivalent ordinal scales) with justification",
+      "Mitigations or controls proposed for high-priority modes"
+    ],
+    "outputs": [
+      "Does the passage enumerate failure modes per component or step?",
+      "Are effects of each failure mode stated?",
+      "Are causes and detection mechanisms identified?",
+      "Are severity/occurrence/detection ratings justified rather than asserted?",
+      "Are mitigations tied to the highest-priority failure modes?",
+      "Does the passage avoid treating RPN or ordinal products as interval-scale quantities?"
+    ],
+    "failure_modes": [
+      "Incomplete enumeration of failure modes (omission bias)",
+      "Treating ordinal severity/occurrence/detection products (RPN) as cardinal quantities and overinterpreting rank differences",
+      "Anchoring on a single high-RPN item and neglecting low-RPN but catastrophic modes",
+      "Detection ratings inflated by optimism about monitoring",
+      "Failure modes described vaguely ('system fails') without component-level specificity",
+      "No linkage from identified modes to concrete mitigations or verification",
+      "Confusing FMEA with fault tree or root cause analysis (wrong direction of inference)"
+    ],
+    "related_fallacies": [
+      "Appeal to probability / optimism bias",
+      "Survivorship bias (omitting failure modes that have not yet been observed)",
+      "False precision (overinterpreting ordinal RPN scores)",
+      "Hasty generalization from a partial failure-mode list"
+    ],
+    "detection_cues": [
+      "failure mode",
+      "effects analysis",
+      "severity occurrence detection",
+      "RPN",
+      "risk priority number",
+      "detectability",
+      "mitigation",
+      "FMECA",
+      "component failure",
+      "hazard analysis",
+      "failure enumeration",
+      "criticality"
+    ],
+    "checker_questions": [
+      "Does the passage list failure modes at the component or step level, not just at the system level?",
+      "For each failure mode, are effect, cause, and detection mechanism stated?",
+      "Are severity, occurrence, and detection ratings justified with evidence or rationale?",
+      "Does the passage avoid treating RPN or ordinal products as interval-scale measurements?",
+      "Are mitigations explicitly linked to the highest-priority failure modes?"
+    ],
+    "pass_example": "A paper on an automated peer-review pipeline lists failure modes per stage (e.g., 'reviewer-assignment step: reviewer with conflict of interest assigned'), states effects (biased recommendation), causes (missing COI metadata), detection (manual audit of 10% of assignments), assigns ordinal S/O/D ratings with rationale, and proposes a COI-check gate as mitigation. It notes RPN is used only for ranking, not as a cardinal risk measure.",
+    "fail_example": "A paper states 'the system could fail in various ways' and reports a single RPN of 240 for 'system failure' without component-level modes, effects, causes, detection, or justification of ratings, then concludes the system is 'high risk' from the RPN alone.",
+    "relations": {
+      "rival_of": [
+        "06.06 Root Cause Analysis",
+        "06.08 Fault Tree Analysis"
+      ],
+      "specializes": [
+        "11.03 Anomaly Detection"
+      ],
+      "generalizes": [],
+      "requires": [
+        "08.01 Taxonomy"
+      ],
+      "tested_by": [
+        "11.10 Adversarial Testing",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, FMEA is applicable to the formalization pipeline rather than to the axiom's truth: enumerate failure modes of the Lean encoding (e.g., ambiguous axiom statement, type-class mis-instantiation, hidden assumptions in imported libraries, proof-term errors, unverified semantics of 'God'), their effects on soundness claims, detectability via proof checking and axiom auditing, and mitigations (explicit axiom listing, kernel-checked proofs, independent re-formalization). It does not evaluate the theological claim itself and should not be presented as evidence for or against 'God is'.",
+    "formalizable_in": [
+      "Python",
+      "Z3"
+    ],
+    "sources": [
+      "IEC 60812:2018 — Failure modes and effects analysis (FMEA and FMECA)",
+      "MIL-P-1629 (1949) — Procedures for Performing a Failure Mode, Effects and Criticality Analysis",
+      "SAE J1739 — Potential Failure Mode and Effects Analysis (FMEA)",
+      "AIAG-VDA FMEA Handbook (2019)",
+      "NASA Reliability Centered Maintenance / FMEA guidance (e.g., NASA-STD-3001 related reliability documents)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "11.08",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Signal Detection Theory",
+    "input_description": "Separating meaningful signals from noise",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "signal_detection"
+    ],
+    "guard": "equal-variance d-prime with half-count correction",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+    "plain_definition": "Signal Detection Theory is a framework for separating a meaningful signal from background noise by jointly estimating sensitivity (how distinguishable signal and noise are, e.g. d′) and response bias (the tendency to say 'signal' or 'noise'). It treats detection as a decision under uncertainty rather than a simple yes/no accuracy score.",
+    "formal_form": "d′ = z(H) − z(F), with H = hits/(hits + misses), F = false alarms/(false alarms + correct rejections); equal-variance Gaussian model; half-count correction (e.g. add 0.5 to counts) when H or F is 0 or 1; criterion c = −½[z(H) + z(F)].",
+    "family": "Probabilistic",
+    "lineage": [
+      "W. P. Tanner Jr. and J. A. Swets, 'A decision-making theory of visual detection', Psychological Review, 1954",
+      "D. M. Green and J. A. Swets, Signal Detection Theory and Psychophysics, 1966",
+      "N. A. Macmillan and C. D. Creelman, Detection Theory: A User's Guide, 2nd ed., 2005"
+    ],
+    "conclusion_strength": "probable - d′ and criterion are statistical estimates from finite trials, so conclusions are probabilistic and depend on distributional assumptions.",
+    "use_when": "A paper reports or should report hit and false-alarm rates for a binary detection task (e.g. diagnostic tests, alarms, perceptual judgments, classifier evaluation) and needs to separate sensitivity from response bias, or compare observers/conditions on d′ and criterion.",
+    "do_not_use_when": "When only overall accuracy or a single proportion is available without signal-absent trials, or when the task is not a binary signal-vs-noise decision; use 11.09 Calibration Theory for probability calibration, 11.03 Anomaly Detection for unsupervised outlier flagging, or 10.01 Bayesian Decision Theory for full utility-based decisions.",
+    "inputs_required": [
+      "Counts or rates of hits, misses, false alarms, and correct rejections (or equivalent 2×2 confusion matrix)",
+      "Explicit statement of signal-present vs signal-absent conditions",
+      "Assumption or check of equal-variance Gaussian distributions (or stated alternative model)",
+      "Handling rule for extreme rates (e.g. half-count correction)"
+    ],
+    "outputs": [
+      "Is sensitivity (d′) reported separately from response bias (c or β)?",
+      "Are hit and false-alarm rates computed from a proper 2×2 signal-detection table?",
+      "Is the equal-variance Gaussian assumption stated or tested?",
+      "Are extreme rates (0 or 1) corrected before z-transformation?"
+    ],
+    "failure_modes": [
+      "Conflating overall accuracy with sensitivity, ignoring response bias",
+      "Applying z-transform to rates of exactly 0 or 1 without correction, producing infinite d′",
+      "Assuming equal-variance Gaussian distributions when the underlying distributions are skewed or unequal-variance",
+      "Using too few trials per cell, making d′ and criterion unstable",
+      "Treating d′ as a pure perceptual measure when criterion shifts across conditions"
+    ],
+    "related_fallacies": [
+      "Base rate fallacy (ignoring prior probability of signal)",
+      "Confusing sensitivity with bias (criterion shift misread as perceptual change)",
+      "Overconfidence in small-sample detection rates"
+    ],
+    "detection_cues": [
+      "hit rate and false alarm rate",
+      "d-prime or d′",
+      "criterion c or response bias β",
+      "signal present vs signal absent trials",
+      "z-transformed proportions",
+      "equal-variance Gaussian assumption",
+      "confusion matrix with hits and false alarms",
+      "receiver operating characteristic (ROC)",
+      "sensitivity vs bias separation",
+      "half-count correction for extreme rates"
+    ],
+    "checker_questions": [
+      "Does the passage report both hit and false-alarm rates from signal-present and signal-absent trials?",
+      "Is sensitivity (d′) distinguished from response bias (c or β)?",
+      "Is the equal-variance Gaussian assumption stated or justified?",
+      "Are extreme rates (0 or 1) corrected before z-transformation?",
+      "Are sample sizes per cell sufficient to make d′ stable?"
+    ],
+    "pass_example": "In a 200-trial detection task, observers had 80 hits, 20 misses, 30 false alarms, and 70 correct rejections. With half-count correction, H = 80.5/101 ≈ 0.797 and F = 30.5/101 ≈ 0.302, giving d′ = z(0.797) − z(0.302) ≈ 0.83 − (−0.52) = 1.35 and criterion c ≈ −0.16, separating sensitivity from a slight bias toward reporting 'signal'.",
+    "fail_example": "A paper reports '85% accuracy' on a detection task without signal-absent trials, does not separate hits from false alarms, and computes d′ from a single proportion of 1.0 without correction, yielding an infinite d′ and no estimate of response bias.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "10.01 Bayesian Decision Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "11.06 Uncertainty Quantification"
+      ],
+      "tested_by": [
+        "11.09 Calibration Theory",
+        "11.10 Adversarial Testing"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, SDT is not a proof method and cannot validate the axiom itself; it is relevant only if the framework makes empirical detection claims (e.g. distinguishing purported signals of divine action or religious experience from noise) and must then report hit/false-alarm rates, d′, and criterion rather than treating detection as certain. Lean 4 proofs of the axiom's consequences do not supply signal-absent trials, so SDT applies to empirical evidence layers, not to the formal derivation.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Green, D. M., & Swets, J. A. (1966). Signal Detection Theory and Psychophysics.",
+      "Macmillan, N. A., & Creelman, C. D. (2005). Detection Theory: A User's Guide (2nd ed.).",
+      "Tanner, W. P., Jr., & Swets, J. A. (1954). A decision-making theory of visual detection. Psychological Review, 61(6), 401–409.",
+      "Stanislaw, H., & Todorov, N. (1999). Calculation of signal detection theory measures. Behavior Research Methods, Instruments, & Computers, 31(1), 137–149."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "11.09",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Calibration Theory",
+    "input_description": "Comparing confidence against actual accuracy",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "brier_score"
+    ],
+    "guard": "probabilistic score, not a pure calibration measure",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+    "plain_definition": "Calibration theory studies whether stated confidence levels match observed frequencies of correctness, so that among predictions made with 80% confidence about 80% should be correct. It distinguishes calibration from discrimination and from proper scoring rules such as the Brier score.",
+    "formal_form": "For a forecaster with confidence p_i in {0,1} and outcome y_i in {0,1}, calibration requires E[y | p] = p; empirical reliability is the bin-wise mean outcome versus mean confidence, and calibration error is often summarized by ECE = sum_b (n_b/N) |acc(b) - conf(b)|. The Brier score is BS = (1/N) sum_i (p_i - y_i)^2, a proper scoring rule that rewards both calibration and discrimination but is not itself a pure calibration measure.",
+    "family": "Probabilistic",
+    "lineage": [
+      "Brier (1950), 'Verification of forecasts expressed in terms of probability', Monthly Weather Review — introduced the Brier score.",
+      "Murphy (1973), 'A New Vector Partition of the Probability Score', Journal of Applied Meteorology — decomposed the Brier score into reliability, resolution, and uncertainty.",
+      "Dawid (1982), 'The Well-Calibrated Bayesian', Journal of the American Statistical Association — formal treatment of calibration for probabilistic forecasts.",
+      "DeGroot & Fienberg (1983), 'The Comparison and Evaluation of Forecasters', The Statistician — calibration and refinement framework.",
+      "Gneiting, Balabdaoui & Raftery (2007), 'Probabilistic forecasts, calibration and sharpness', JRSS-B — calibration and sharpness as joint desiderata.",
+      "Guo et al. (2017), 'On Calibration of Modern Neural Networks', ICML — modern expected calibration error and temperature scaling for ML models."
+    ],
+    "conclusion_strength": "probable — calibration is an empirical, frequency-based property assessed with sampling error, not a deductive certainty.",
+    "use_when": "A paper reports probabilistic predictions, confidence intervals, or subjective probabilities and claims they are trustworthy, well-calibrated, or reliable; or when evaluating forecasters, classifiers, or expert elicitations against outcomes.",
+    "do_not_use_when": "When the task is discrimination/ranking rather than probability accuracy (use ROC/AUC-style discrimination or 11.08 Signal Detection Theory), when only a single prediction is available (calibration is a population-level property), or when the claim is about uncertainty propagation through a model rather than forecast reliability (use 11.06 Uncertainty Quantification). Do not treat the Brier score alone as a pure calibration measure.",
+    "inputs_required": [
+      "A set of probabilistic predictions or confidence statements p_i",
+      "Corresponding binary outcomes y_i (or a defined outcome event)",
+      "A stated calibration procedure: reliability diagram, binning scheme, ECE, or Brier decomposition",
+      "Sample size and, ideally, uncertainty/confidence intervals on calibration estimates"
+    ],
+    "outputs": [
+      "Are stated confidence levels empirically matched by observed frequencies?",
+      "Is the reported score a proper scoring rule (e.g., Brier) rather than a pure calibration measure?",
+      "Is calibration distinguished from discrimination/resolution?",
+      "Is the calibration claim supported by an adequate sample and binning scheme?"
+    ],
+    "failure_modes": [
+      "Conflating the Brier score with a pure calibration measure (it also rewards discrimination).",
+      "Using ECE with arbitrary binning, which is sensitive to bin count and bin boundaries.",
+      "Small samples producing noisy reliability diagrams and overconfident calibration claims.",
+      "Calibration on a test set that was used for temperature scaling or recalibration (leakage).",
+      "Ignoring base rates and class imbalance when interpreting reliability.",
+      "Claiming calibration from a single forecast or a handful of predictions.",
+      "Calibration in the large (mean confidence equals mean accuracy) mistaken for full calibration across confidence levels."
+    ],
+    "related_fallacies": [
+      "Overconfidence bias",
+      "Base-rate neglect",
+      "Illusion of validity",
+      "Appeal to probability",
+      "Misleading precision / false precision"
+    ],
+    "detection_cues": [
+      "reliability diagram",
+      "expected calibration error",
+      "ECE",
+      "Brier score",
+      "calibration curve",
+      "confidence vs accuracy",
+      "temperature scaling",
+      "well-calibrated",
+      "overconfident predictions",
+      "proper scoring rule",
+      "Murphy decomposition",
+      "calibration in the large",
+      "sharpness",
+      "posterior probability matches frequency"
+    ],
+    "checker_questions": [
+      "Does the passage report both stated confidence and observed outcome frequencies, not just an accuracy number?",
+      "Is the Brier score being used as if it were a pure calibration measure, without acknowledging its discrimination component?",
+      "Is the calibration estimate accompanied by sample size and binning or decomposition details?",
+      "Is calibration distinguished from discrimination/resolution and from sharpness?",
+      "Was the calibration set independent of any recalibration procedure?"
+    ],
+    "pass_example": "On 1,000 held-out predictions, the model stated 80% confidence on 200 cases and was correct on 158 (79%); a reliability diagram across ten bins tracks the diagonal, ECE = 0.02, and the Brier score is reported separately as a proper scoring rule. The authors note calibration is distinct from discrimination.",
+    "fail_example": "The authors report a Brier score of 0.18 and conclude 'the model is well calibrated', with no reliability diagram, no binning, no sample size, and no separation of calibration from discrimination.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "11.06 Uncertainty Quantification"
+      ],
+      "generalizes": [],
+      "requires": [
+        "02.05 Bayesian Epistemology"
+      ],
+      "tested_by": [
+        "11.08 Signal Detection Theory",
+        "11.10 Adversarial Testing"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, calibration theory applies only to any empirical or probabilistic claims attached to the framework (e.g., likelihoods assigned to empirical consequences), not to the deductive Lean proofs themselves. Lean proofs establish formal validity, not calibration; if the framework makes probabilistic empirical predictions, those should be scored with proper scoring rules and reliability diagrams, and the axiom's deductive consequences should be kept separate from calibrated empirical confidence.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. Monthly Weather Review, 78(1), 1–3.",
+      "Murphy, A. H. (1973). A New Vector Partition of the Probability Score. Journal of Applied Meteorology, 12(4), 595–600.",
+      "Dawid, A. P. (1982). The Well-Calibrated Bayesian. Journal of the American Statistical Association, 77(379), 605–610.",
+      "DeGroot, M. H., & Fienberg, S. E. (1983). The Comparison and Evaluation of Forecasters. The Statistician, 32(1/2), 12–22.",
+      "Gneiting, T., Balabdaoui, F., & Raftery, A. E. (2007). Probabilistic forecasts, calibration and sharpness. Journal of the Royal Statistical Society: Series B, 69(2), 243–268.",
+      "Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. ICML.",
+      "Stanford Encyclopedia of Philosophy: 'Epistemology > Formal Epistemology' (for calibration in formal epistemology context)."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "11.10",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Adversarial Testing",
+    "input_description": "Deliberately exposing vulnerabilities",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.05",
+      "05.09"
+    ],
+    "guard": "finite counterexample search only, not a universal adversarial process",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+    "plain_definition": "Adversarial testing deliberately probes a claim, model, or system with hostile inputs or counterexamples to expose hidden vulnerabilities and failure modes. In this atlas it is scoped to finite counterexample search, not a universal adversarial process.",
+    "formal_form": "Given hypothesis H and finite input domain D, search for x ∈ D such that ¬P(H, x); report a witness x or 'no counterexample in D'.",
+    "family": "Epistemic / Methodological",
+    "lineage": [
+      "Karl Popper, The Logic of Scientific Discovery (1934/1959), on conjecture and refutation as adversarial testing of hypotheses",
+      "Ian Goodfellow, Jonathon Shlens, and Christian Szegedy, 'Explaining and Harnessing Adversarial Examples' (2014), on adversarial inputs to machine-learning models",
+      "David Lowe, logic and reasoning atlas entry 11.10 (n.d.), scoping adversarial testing to finite counterexample search"
+    ],
+    "conclusion_strength": "conditional - a found counterexample refutes the tested claim within the searched domain, but absence of a counterexample does not establish universality.",
+    "use_when": "A paper claims a rule, model, proof, or system is robust or universally valid and the claim can be probed with finite, explicit counterexample search or hostile test cases.",
+    "do_not_use_when": "The claim is not finitely testable, or the goal is to establish universal validity rather than find counterexamples; use formal verification (05.08), model checking (05.09), or automated theorem proving (05.11) instead.",
+    "inputs_required": [
+      "The target claim, model, or system under test",
+      "A specified finite domain or set of adversarial test cases",
+      "A pass/fail criterion or property being probed",
+      "The reported search procedure or witness counterexample"
+    ],
+    "outputs": [
+      "Does the passage specify a finite domain or test set for adversarial probing?",
+      "Does it report a concrete counterexample or witness input?",
+      "Does it distinguish failure to find a counterexample from proof of universal validity?"
+    ],
+    "failure_modes": [
+      "Treating absence of a counterexample in a finite search as universal proof",
+      "Choosing a biased or too-narrow test domain that misses real vulnerabilities",
+      "Overfitting adversarial cases to the test set rather than the underlying claim",
+      "Conflating adversarial testing with formal verification or exhaustive proof"
+    ],
+    "related_fallacies": [
+      "Hasty generalization",
+      "Appeal to ignorance",
+      "Cherry-picking",
+      "Survivorship bias"
+    ],
+    "detection_cues": [
+      "adversarial example",
+      "counterexample search",
+      "stress test",
+      "hostile input",
+      "red-team probe",
+      "failure witness",
+      "edge case",
+      "robustness test",
+      "probe the claim",
+      "break the model"
+    ],
+    "checker_questions": [
+      "Is the target claim or system explicitly identified?",
+      "Is the adversarial domain finite and specified?",
+      "Is a concrete counterexample or witness reported?",
+      "Does the passage avoid claiming universal validity from a finite search?",
+      "Is the pass/fail criterion clear and applied?"
+    ],
+    "pass_example": "The authors test the sorting rule on all 2^4 binary inputs of length four and report input 1010 as a counterexample where the rule misorders the output.",
+    "fail_example": "The authors test the model on ten random inputs, find no failures, and conclude the model is universally robust.",
+    "relations": {
+      "rival_of": [
+        "04.14 Adversarial Collaboration"
+      ],
+      "specializes": [
+        "03.08 Reductio ad Absurdum",
+        "05.09 Model Checking"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic"
+      ],
+      "tested_by": [
+        "05.09 Model Checking",
+        "05.12 SAT/SMT Solving"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, adversarial testing would mean finite counterexample search against candidate formalizations or derived claims, not a universal adversarial process; Lean proofs establish theoremhood relative to the formalization, while adversarial testing probes whether the formalization or its interpretations survive hostile cases.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Karl Popper'",
+      "Goodfellow, Shlens, and Szegedy, 'Explaining and Harnessing Adversarial Examples' (2014)"
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "11.11",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Data Provenance",
+    "input_description": "Tracking the origin of evidence",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "checksum_matches"
+    ],
+    "guard": "byte-integrity primitive; never asserts origin or honest replacement",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+    "plain_definition": "Data provenance is the recorded lineage of a piece of evidence—where it came from, who or what produced it, and how it was transformed—so that claims can be traced back to their sources. In this atlas entry it is scoped narrowly to a byte-integrity primitive (e.g. checksum matching), which can confirm that data has not changed but cannot establish its origin or that a replacement was honest.",
+    "formal_form": "Provenance record P(e) = ⟨source, agent, timestamp, transformation chain, hash⟩; integrity check: H(e_now) = H(e_recorded) ⇒ unchanged bytes, but H equality ⊬ authentic origin.",
+    "family": "Epistemic",
+    "lineage": [
+      "Buneman, Khanna & Tan, 'Why and Where: A Characterization of Data Provenance' (ICDT 2001)",
+      "Cui, Widom & Wiener, 'Tracing the Lineage of View Data in a Warehousing Environment' (ACM TODS 2000)",
+      "W3C PROV Data Model and Ontology (PROV-O), 2013",
+      "Simmhan, Plale & Goble, 'A Survey of Data Provenance in e-Science' (SIGMOD Record 2005)"
+    ],
+    "conclusion_strength": "conditional - a checksum match supports only the conditional claim that bytes are unchanged since hashing, not that the source is authentic or the replacement honest.",
+    "use_when": "A paper asserts that data, code, or artifacts are traceable to a source, or reports hash/checksum verification, version control history, or a provenance graph to support reproducibility or integrity claims.",
+    "do_not_use_when": "The claim concerns the causal or epistemic reliability of the source, the honesty of a replacement, or the truth of the content; use 02.03 Reliabilism, 02.04 Evidentialism, or 08.11 Provenance Graphs for richer lineage semantics, and 11.10 Adversarial Testing for tamper resistance.",
+    "inputs_required": [
+      "Identifier of the artifact or dataset",
+      "Recorded hash/checksum or version identifier",
+      "Stated source or producing agent",
+      "Transformation or version history, if claimed",
+      "The verification procedure or tool used"
+    ],
+    "outputs": [
+      "Does the passage specify a source for the evidence?",
+      "Is a hash/checksum or version identifier reported?",
+      "Does the reported check match the recorded value?",
+      "Does the passage overclaim origin or honesty from integrity alone?"
+    ],
+    "failure_modes": [
+      "Treating a checksum match as proof of authentic origin",
+      "Hash recorded after tampering (no trusted anchor or timestamp)",
+      "Provenance chain with missing or unverifiable links",
+      "Conflating version control history with truth of content",
+      "Silent replacement of a file with a re-hashed substitute"
+    ],
+    "related_fallacies": [
+      "Appeal to authority (treating a source label as sufficient warrant)",
+      "Genetic fallacy (accepting or rejecting a claim solely from its origin)",
+      "False sense of security from integrity checks",
+      "Circular provenance (source cites the artifact it supposedly grounds)"
+    ],
+    "detection_cues": [
+      "checksum",
+      "SHA-256",
+      "hash match",
+      "provenance record",
+      "version history",
+      "commit hash",
+      "source dataset",
+      "traceable to",
+      "lineage",
+      "recorded at",
+      "retrieved from",
+      "archived copy",
+      "DOI and repository",
+      "git log",
+      "audit trail"
+    ],
+    "checker_questions": [
+      "Does the passage name a concrete source and a verifiable identifier (hash, DOI, commit) for the evidence?",
+      "Is the integrity check (checksum match) actually reported, or only asserted?",
+      "Does the passage claim more than byte-integrity—e.g. authentic origin or honest replacement—from the check alone?",
+      "Is the hash anchored to a trusted timestamp or independent record, or only self-reported?",
+      "Are transformation steps between source and current artifact documented?"
+    ],
+    "pass_example": "'Dataset D was retrieved from repository R at commit abc123; its SHA-256 is 9f2c…, which matches the value recorded in the 2024-03-01 archive manifest. We therefore treat D as byte-identical to the archived version; we make no claim about the honesty of the original uploader.'",
+    "fail_example": "'The file's checksum matches our records, so the data is authentic and the replacement was made honestly by the original authors.' — integrity is asserted to establish origin and honesty, which a checksum cannot do.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "08.11 Provenance Graphs"
+      ],
+      "generalizes": [],
+      "requires": [
+        "11.12 Metrology"
+      ],
+      "tested_by": [
+        "11.10 Adversarial Testing"
+      ]
+    },
+    "framework_use": "For a Lean 4 framework arguing from the single axiom 'God is', provenance tracking applies to the axiom's textual and formal sources: record the exact source text, the Lean file hash, and the commit of the axiom declaration, and verify byte-integrity of the formalization. It cannot establish that the axiom is true or that its source is authoritative—only that the formal statement matches the recorded source bytes.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "W3C PROV Data Model (2013)",
+      "W3C PROV-O Ontology (2013)",
+      "Buneman, Khanna & Tan, 'Why and Where: A Characterization of Data Provenance' (ICDT 2001)",
+      "Simmhan, Plale & Goble, 'A Survey of Data Provenance in e-Science' (SIGMOD Record 2005)",
+      "SEP entry: 'Epistemology' (for evidential warrant context)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "11.12",
+    "folder": "11_Error_Detection_and_Intellectual_Integrity",
+    "entry": "Metrology",
+    "input_description": "Measurement standards and uncertainty",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "11.05"
+    ],
+    "guard": "numeric primitive only; units, traceability and calibration remain external",
+    "github_map": "11_Error_Detection_and_Intellectual_Integrity/GITHUB.md",
+    "plain_definition": "Metrology is the science of measurement: it establishes units, measurement standards, traceability chains, calibration procedures, and uncertainty statements so that a measured value can be compared meaningfully across instruments, laboratories, and time. It is not merely numerical error propagation; it is the institutional and physical infrastructure that makes a number a measurement of something.",
+    "formal_form": "y = x + δ, with δ ~ U(δ) and |δ| ≤ U(δ) at coverage factor k; traceability chain: y → standard S₁ → S₂ → … → SI unit, each link carrying a calibrated uncertainty budget u_c(y) = sqrt(Σ (∂y/∂x_i)² u²(x_i) + 2Σ_{i<j} (∂y/∂x_i)(∂y/∂x_j) u(x_i,x_j)).",
+    "family": "Epistemic / Empirical (measurement science)",
+    "lineage": [
+      "Nicolas-Louis de Lacaille and the 18th-century French metrication movement (1790s) — first systematic unit standards",
+      "BIPM (Bureau International des Poids et Mesures), established 1875 by the Metre Convention — international traceability infrastructure",
+      "ISO/IEC Guide 98-3:2008 (GUM) — Guide to the Expression of Uncertainty in Measurement, JCGM 100:2008",
+      "JCGM 200:2012 (VIM) — International Vocabulary of Metrology",
+      "Barry N. Taylor and Chris E. Kuyatt, NIST Technical Note 1297 (1994) — guidelines for evaluating and expressing uncertainty",
+      "SI redefinition (CGPM 2018, effective 2019) — units defined by fixed constants rather than artefacts"
+    ],
+    "conclusion_strength": "conditional — a metrological claim is only as strong as its stated uncertainty budget, traceability chain, and calibration validity; it is never 'certain' in the deductive sense.",
+    "use_when": "A paper reports a physical quantity, compares measurements across instruments or labs, claims a detection near a threshold, or asserts that a value is 'accurate' or 'precise' without stating units, calibration, traceability, or uncertainty.",
+    "do_not_use_when": "The claim is purely mathematical or definitional with no empirical measurement (use 05.01 Axiomatic Method or 01.05 Propositional Logic); or the issue is statistical inference from noisy data rather than measurement standards (use 11.06 Uncertainty Quantification or 02.05 Bayesian Epistemology); or the issue is instrument drift/failure diagnosis (use 11.09 Calibration Theory or 11.07 FMEA).",
+    "inputs_required": [
+      "Explicit unit of the reported quantity",
+      "Reference standard or SI traceability path",
+      "Calibration status/date of the instrument",
+      "Uncertainty statement (type A/B, coverage factor, confidence level)",
+      "Resolution and repeatability of the measurement",
+      "Environmental or operating conditions if relevant"
+    ],
+    "outputs": [
+      "Is the reported value accompanied by a unit?",
+      "Is traceability to a standard stated?",
+      "Is an uncertainty budget given with coverage factor?",
+      "Is calibration current and documented?",
+      "Are precision and accuracy distinguished?"
+    ],
+    "failure_modes": [
+      "Reporting a number with no unit or with an implicit unit",
+      "Conflating precision (repeatability) with accuracy (closeness to true value)",
+      "Omitting uncertainty or reporting only statistical (type A) uncertainty while ignoring systematic (type B) contributions",
+      "Claiming traceability without a documented calibration chain",
+      "Using an expired calibration or an instrument outside its validated range",
+      "Treating a rounded value as exact",
+      "Ignoring correlated uncertainties between inputs"
+    ],
+    "related_fallacies": [
+      "False precision / spurious precision",
+      "Appeal to numbers without units",
+      "Reification of a measurement artefact as the quantity itself",
+      "Confusing precision with accuracy",
+      "Unstated systematic error treated as random noise"
+    ],
+    "detection_cues": [
+      "reported value with unit",
+      "calibration certificate",
+      "traceable to SI",
+      "uncertainty budget",
+      "coverage factor k",
+      "type A / type B uncertainty",
+      "standard uncertainty",
+      "reference standard",
+      "measurement resolution",
+      "repeatability",
+      "BIPM / NIST / NPL",
+      "GUM",
+      "expanded uncertainty",
+      "instrument drift",
+      "accuracy class"
+    ],
+    "checker_questions": [
+      "Does the passage state the unit and the reference standard for the reported quantity?",
+      "Is an uncertainty value given, and does it specify coverage factor or confidence level?",
+      "Is calibration status or traceability to a national/international standard documented?",
+      "Does the passage distinguish precision from accuracy, and type A from type B uncertainty?",
+      "Are systematic and random contributions both accounted for in the uncertainty budget?"
+    ],
+    "pass_example": "The cavity length was measured as L = 1.000 000 12 m with an expanded uncertainty U = 0.000 000 05 m (k = 2, ≈95% coverage), traceable to the NIST 633 nm iodine-stabilized HeNe standard; the interferometer was calibrated 2024-03-11 and operated at 20.0 ± 0.1 °C.",
+    "fail_example": "The cavity length was measured as 1.00000012, which is very accurate because the instrument is high-precision. No unit, no uncertainty, no calibration record, and no traceability chain are given.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "11.09 Calibration Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "11.05 Error Propagation",
+        "11.11 Data Provenance"
+      ],
+      "tested_by": [
+        "11.06 Uncertainty Quantification",
+        "04.12 Replication"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, metrology is largely orthogonal: Lean proofs are formal and carry no measurement uncertainty, so metrology applies only where the framework makes empirical claims (e.g., cosmological constants, fine-tuning values, dating). Any such empirical premise must carry units, traceability, and uncertainty, and the framework should not treat a measured constant as an exact axiom; conversely, metrology cannot adjudicate the formal axiom itself.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "JCGM 100:2008 — Evaluation of measurement data: Guide to the expression of uncertainty in measurement (GUM)",
+      "JCGM 200:2012 — International Vocabulary of Metrology (VIM)",
+      "NIST Technical Note 1297 (Taylor & Kuyatt, 1994) — Guidelines for Evaluating and Expressing the Uncertainty of NIST Measurement Results",
+      "BIPM — The International System of Units (SI Brochure, 9th ed., 2019)",
+      "ISO/IEC Guide 98-3:2008 — Uncertainty of measurement"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  }
+]

@@ -1,0 +1,1213 @@
+[
+  {
+    "id": "06.01",
+    "folder": "06_Causality",
+    "entry": "Pearl's Causal Calculus",
+    "input_description": "Mathematical causal inference",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "evaluate_scm"
+    ],
+    "guard": "explicit do intervention on supplied deterministic SCM; no general do-calculus calculus/identification",
+    "github_map": "06_Causality/GITHUB.md",
+    "plain_definition": "Pearl's causal calculus is a formal framework for reasoning about cause and effect using structural causal models and the do-operator, with rules for transforming interventional and observational probabilities. It distinguishes seeing from doing and supports counterfactual inference when the causal model is identified.",
+    "formal_form": "P(y | do(x)) = sum_z P(y | x, z) P(z) under the back-door criterion; do-calculus rules: (1) insertion/deletion of observations, (2) action/observation exchange, (3) insertion/deletion of actions, subject to d-separation conditions in the mutilated graph G_{\\bar{X}}.",
+    "family": "Causal",
+    "lineage": [
+      "Judea Pearl, 'Causal Diagrams for Empirical Research' (Biometrika, 1995), introduced do-calculus and graphical identification",
+      "Judea Pearl, 'Causality: Models, Reasoning, and Inference' (Cambridge University Press, 2000; 2nd ed. 2009), systematized SCMs and do-calculus",
+      "Peter Spirtes, Clark Glymour, and Richard Scheines, 'Causation, Prediction, and Search' (1993), graphical causal discovery",
+      "Jamie Robins, 'A New Approach to Causal Inference in Mortality Studies with a Sustained Exposure Period' (1986), g-computation and time-varying confounding"
+    ],
+    "conclusion_strength": "conditional - interventional and counterfactual conclusions are only as valid as the assumed causal graph and structural equations; identification is conditional on d-separation and model assumptions.",
+    "use_when": "A paper estimates or reasons about the effect of an intervention, distinguishes observational from interventional distributions, or uses a DAG/SCM to justify adjustment sets, mediation, or counterfactual claims.",
+    "do_not_use_when": "The causal graph is unknown or unjustified, or the question is purely associational prediction; use 06.03 Directed Acyclic Graphs for graph representation, 06.02 Structural Causal Models for model specification, 06.04 Potential Outcomes Framework for Rubin-style estimands, or 02.05 Bayesian Epistemology for belief updating without causal structure.",
+    "inputs_required": [
+      "A specified causal graph or structural causal model with variables and directed edges",
+      "A target interventional or counterfactual query, e.g. P(Y | do(X))",
+      "Assumptions justifying the graph (temporal order, no unmeasured confounding, functional form if needed)",
+      "Identification argument or adjustment set (back-door, front-door, instrumental variable, or do-calculus derivation)"
+    ],
+    "outputs": [
+      "Is the causal effect identified from the available observational distribution?",
+      "Is the proposed adjustment set valid under the back-door criterion?",
+      "Does the do-calculus derivation correctly apply the three rules?",
+      "Is the distinction between P(Y | X) and P(Y | do(X)) respected?"
+    ],
+    "failure_modes": [
+      "Treating an observational association as an interventional effect without justification",
+      "Assuming a causal graph that omits unmeasured confounders",
+      "Applying do-calculus rules without checking d-separation in the mutilated graph",
+      "Confusing conditioning on a collider with controlling for a confounder",
+      "Overgeneralizing from a deterministic SCM evaluation to a general identification claim"
+    ],
+    "related_fallacies": [
+      "Post hoc ergo propter hoc",
+      "Correlation implies causation",
+      "Confounding / omitted variable bias",
+      "Selection bias via conditioning on a collider",
+      "Simpson's paradox misinterpretation"
+    ],
+    "detection_cues": [
+      "do-operator",
+      "do(X)",
+      "interventional distribution",
+      "back-door criterion",
+      "front-door criterion",
+      "d-separation",
+      "mutilated graph",
+      "structural causal model",
+      "adjustment set",
+      "confounder",
+      "collider",
+      "counterfactual",
+      "P(Y | do(X))",
+      "causal graph",
+      "identifiability"
+    ],
+    "checker_questions": [
+      "Does the passage specify a causal graph or SCM and justify its edges?",
+      "Does it distinguish P(Y | X) from P(Y | do(X))?",
+      "Is the adjustment set or do-calculus derivation checked against d-separation conditions?",
+      "Are unmeasured confounders and model assumptions acknowledged?",
+      "Is the conclusion scoped to the assumed model rather than claimed as assumption-free?"
+    ],
+    "pass_example": "Given DAG X -> Z -> Y and X -> Y, with Z a mediator, the paper computes P(Y | do(X=x)) = sum_z P(Y | X=x, Z=z) P(Z=z) and justifies that no back-door path remains after conditioning on Z, explicitly noting the no-unmeasured-confounder assumption.",
+    "fail_example": "A paper reports that X and Y are correlated in observational data and concludes 'X causes Y' without a causal graph, without distinguishing P(Y | X) from P(Y | do(X)), and without addressing confounding.",
+    "relations": {
+      "rival_of": [
+        "06.04 Potential Outcomes Framework"
+      ],
+      "specializes": [
+        "06.02 Structural Causal Models",
+        "06.03 Directed Acyclic Graphs"
+      ],
+      "generalizes": [],
+      "requires": [
+        "06.02 Structural Causal Models",
+        "06.03 Directed Acyclic Graphs"
+      ],
+      "tested_by": [
+        "04.07 Randomized Controlled Trials",
+        "04.10 Sensitivity Analysis"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, Pearl's causal calculus is largely orthogonal: it governs empirical interventional claims, not deductive consequences of an axiom. It would only bear on the framework if the framework made causal claims about physical or historical effects of divine action, in which case a causal graph and identification argument would be required; the Lean proofs themselves establish logical validity, not causal identification.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Pearl, J. (2009). Causality: Models, Reasoning, and Inference, 2nd ed. Cambridge University Press.",
+      "Pearl, J. (1995). Causal Diagrams for Empirical Research. Biometrika 82(4): 669-688.",
+      "Spirtes, P., Glymour, C., & Scheines, R. (1993). Causation, Prediction, and Search. Springer.",
+      "Stanford Encyclopedia of Philosophy, 'Causal Models' entry"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "06.02",
+    "folder": "06_Causality",
+    "entry": "Structural Causal Models",
+    "input_description": "Explicit causal mechanisms",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "evaluate_scm"
+    ],
+    "guard": "evaluate declared acyclic structural equations",
+    "github_map": "06_Causality/GITHUB.md",
+    "plain_definition": "A Structural Causal Model (SCM) is a formal representation of a system by a set of endogenous variables, exogenous noise variables, and structural equations that assign each endogenous variable a value from its causes and noise. It supports counterfactual and interventional reasoning by evaluating the declared equations under interventions or fixed exogenous values.",
+    "formal_form": "M = (U, V, F) where V = {V_1,...,V_n} endogenous, U = {U_1,...,U_m} exogenous, F = {f_i : Pa(V_i) × U_i → V_i}; acyclic if the induced graph is a DAG. Intervention do(X=x): replace f_i for X with constant x and evaluate the remaining equations. Counterfactual: given evidence E=e, solve for U consistent with e, then apply intervention and re-evaluate.",
+    "family": "Causal",
+    "lineage": [
+      "Judea Pearl, 'Causality: Models, Reasoning, and Inference' (2000; 2nd ed. 2009), formalized SCMs and counterfactuals",
+      "Peter Spirtes, Clark Glymour, Richard Scheines, 'Causation, Prediction, and Search' (1993/2000), graphical causal models and d-separation",
+      "Joseph Halpern and Judea Pearl, 'Causes and Explanations: A Structural-Model Approach' (2001/2005), actual causation in SCMs",
+      "Ilya Shpitser and Judea Pearl, 'Identification of Joint Interventional Distributions in Recursive Semi-Markovian Causal Models' (2006), identification in SCMs"
+    ],
+    "conclusion_strength": "conditional - conclusions hold only relative to the declared structural equations, acyclicity, and exogeneity assumptions; they are deductive given the model but model-dependent.",
+    "use_when": "A paper specifies explicit causal mechanisms as structural equations over variables, needs to evaluate interventions (do-operator) or counterfactuals, or checks identification and consistency of a causal model.",
+    "do_not_use_when": "Only associational or correlational claims are made with no causal mechanism (use Bayesian Epistemology or statistical analysis); or the question is purely about graph structure without equations (use Directed Acyclic Graphs); or the target is potential-outcome contrasts without structural equations (use Potential Outcomes Framework).",
+    "inputs_required": [
+      "A declared set of endogenous variables V",
+      "A declared set of exogenous variables U (or noise terms)",
+      "Structural equations f_i mapping parents and noise to each endogenous variable",
+      "An acyclicity claim or topological ordering of the induced graph",
+      "Any intervention do(X=x) or counterfactual evidence/query specification"
+    ],
+    "outputs": [
+      "Is the structural equation system declared and acyclic?",
+      "Are the parents of each variable explicitly specified?",
+      "Is the intervention or counterfactual query well-defined on the model?",
+      "Does the evaluation respect the declared equations rather than substituting correlational estimates?",
+      "Are exogeneity and noise assumptions stated?"
+    ],
+    "failure_modes": [
+      "Cycles or undeclared feedback in the structural equations",
+      "Omitting confounders or treating endogenous variables as exogenous",
+      "Evaluating counterfactuals without specifying the evidence-consistent exogenous values",
+      "Confusing an SCM with a purely statistical regression model",
+      "Unstated functional forms that make identification or counterfactual evaluation non-identifiable",
+      "Ignoring model misspecification and sensitivity to functional form"
+    ],
+    "related_fallacies": [
+      "Post hoc ergo propter hoc (treating correlation as structural causation)",
+      "Confusing necessary and sufficient conditions in structural equations",
+      "Reification of a model as the mechanism itself",
+      "Omitted-variable / confounding fallacy"
+    ],
+    "detection_cues": [
+      "structural equations",
+      "endogenous variables",
+      "exogenous variables",
+      "do-operator",
+      "do(X = x)",
+      "intervention",
+      "counterfactual",
+      "acyclic",
+      "parent set Pa(",
+      "noise terms U",
+      "structural causal model",
+      "SCM",
+      "abduction-action-prediction",
+      "twin network",
+      "functional mechanism"
+    ],
+    "checker_questions": [
+      "Does the passage declare endogenous variables, exogenous noise, and structural equations f_i?",
+      "Is acyclicity (or a topological order) explicitly asserted or checkable?",
+      "Is any intervention or counterfactual query defined relative to the declared equations?",
+      "Are exogeneity and functional-form assumptions stated rather than assumed silently?",
+      "Does the evaluation follow the declared equations rather than substituting correlational or regression estimates?"
+    ],
+    "pass_example": "Let V = {X, Y, Z}, U = {U_X, U_Y, U_Z}, with f_X = U_X, f_Y = 2X + U_Y, f_Z = Y + U_Z, acyclic in order X→Y→Z. Under do(X = 1), evaluate Y = 2·1 + U_Y and Z = Y + U_Z; the counterfactual for a unit with observed (X=0, Y=1, Z=2) solves U_Y = 1, U_Z = 1, then under do(X=1) gives Y=3, Z=4.",
+    "fail_example": "A passage claims 'X causes Y' and reports a regression coefficient of X on Y, but declares no structural equations, no exogenous variables, and no acyclicity; it then asserts a counterfactual 'had X been 1, Y would be 3' without specifying the noise values consistent with the observed evidence.",
+    "relations": {
+      "rival_of": [
+        "06.04 Potential Outcomes Framework"
+      ],
+      "specializes": [
+        "06.01 Pearl's Causal Calculus"
+      ],
+      "generalizes": [
+        "06.03 Directed Acyclic Graphs"
+      ],
+      "requires": [
+        "06.03 Directed Acyclic Graphs",
+        "01.06 Predicate Logic"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.09 Model Checking",
+        "04.10 Sensitivity Analysis"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, an SCM is not directly applicable to the axiom itself (which is a definitional or metaphysical claim, not a causal mechanism). It could be used only if the framework posits explicit causal mechanisms (e.g., God's action → physical variables) as structural equations; otherwise the framework should rely on deductive proof (Lean) and avoid causal claims that lack declared mechanisms.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Z3"
+    ],
+    "sources": [
+      "Pearl, J. (2009). Causality: Models, Reasoning, and Inference, 2nd ed. Cambridge University Press.",
+      "Spirtes, P., Glymour, C., & Scheines, R. (2000). Causation, Prediction, and Search, 2nd ed. MIT Press.",
+      "Halpern, J. Y., & Pearl, J. (2005). Causes and Explanations: A Structural-Model Approach. Part I: Causes. British Journal for the Philosophy of Science.",
+      "Stanford Encyclopedia of Philosophy, 'Causal Models' entry."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "06.03",
+    "folder": "06_Causality",
+    "entry": "Directed Acyclic Graphs",
+    "input_description": "Representation of causal dependencies",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "topological_order"
+    ],
+    "guard": "DAG structural check; not an identification or arrow-validity test",
+    "github_map": "06_Causality/GITHUB.md",
+    "plain_definition": "A directed acyclic graph (DAG) is a finite set of nodes connected by directed edges with no directed cycles, used to represent causal dependencies among variables. In causal inference, an edge X → Y encodes that X is a direct cause of Y relative to the modeled variables.",
+    "formal_form": "G = (V, E), E ⊆ V × V, with no directed cycle v₀ → v₁ → … → vₖ = v₀; a topological order π satisfies (u,v) ∈ E ⇒ π(u) < π(v).",
+    "family": "Causal",
+    "lineage": [
+      "Sewall Wright introduced path diagrams and directed graphs for causal analysis in genetics (1918–1921).",
+      "Judea Pearl formalized Bayesian networks and causal DAGs, including d-separation and do-calculus (1988, 1995, 2000).",
+      "Peter Spirtes, Clark Glymour, and Richard Scheines developed DAG-based causal discovery in Causation, Prediction, and Search (1993)."
+    ],
+    "conclusion_strength": "conditional - a DAG encodes assumptions; structural claims hold only relative to the specified variables and the assumed absence of unmeasured confounding and cycles.",
+    "use_when": "A paper represents causal dependencies among variables as a graph, needs a topological ordering for computation, or uses d-separation/backdoor-style reasoning to justify an identification strategy.",
+    "do_not_use_when": "The passage treats the DAG as automatically validated by data, ignores unmeasured confounders, or needs cyclic feedback; use 06.01 Pearl's Causal Calculus or 06.02 Structural Causal Models for identification, 06.11 System Dynamics for feedback loops, and 09.06 Graph Theory for purely structural graph claims.",
+    "inputs_required": [
+      "A finite set of named variables (nodes)",
+      "A set of directed edges between variables",
+      "An explicit statement that the graph is acyclic (or a check that it is)",
+      "A stated causal interpretation of edges, not merely statistical association"
+    ],
+    "outputs": [
+      "Is the graph acyclic?",
+      "Does a topological ordering exist?",
+      "Are the claimed causal dependencies consistent with the DAG's d-separation implications?",
+      "Is the DAG being used only as a structural check rather than as an identification or arrow-validity test?"
+    ],
+    "failure_modes": [
+      "Confusing a DAG with a validated causal model; acyclicity does not establish arrow direction or absence of confounding",
+      "Omitting unmeasured common causes, producing biased d-separation and identification claims",
+      "Cycles or feedback loops forced into a DAG by arbitrary time-indexing",
+      "Reversing or adding edges to fit data without independent justification",
+      "Treating statistical independence as proof of no edge"
+    ],
+    "related_fallacies": [
+      "Post hoc ergo propter hoc (mistaking temporal order for causation)",
+      "Cum hoc ergo propter hoc (mistaking correlation for causation)",
+      "Reification of a model (treating the DAG as the world)"
+    ],
+    "detection_cues": [
+      "directed acyclic graph",
+      "causal diagram",
+      "topological order",
+      "d-separation",
+      "backdoor path",
+      "parent node",
+      "collider",
+      "confounder",
+      "edge X → Y",
+      "no directed cycles"
+    ],
+    "checker_questions": [
+      "Does the passage specify the node set and directed edge set explicitly?",
+      "Is acyclicity asserted or checked, and is a topological order produced or used?",
+      "Are edges given a causal interpretation rather than a merely correlational one?",
+      "Does the passage avoid claiming that the DAG alone identifies effects or validates arrow directions?",
+      "Are unmeasured confounders and possible feedback loops acknowledged?"
+    ],
+    "pass_example": "We model X → M → Y and X → Y with no other edges; the graph is acyclic, a topological order is (X, M, Y), and d-separation implies M ⊥ Y | X only if the direct edge is removed, so we retain it.",
+    "fail_example": "The data correlate X and Y, so we draw X → Y and conclude X causes Y; the graph is called a DAG but no acyclicity check, no confounder discussion, and no identification argument is given.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "09.06 Graph Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "06.02 Structural Causal Models"
+      ],
+      "tested_by": [
+        "06.01 Pearl's Causal Calculus",
+        "05.09 Model Checking"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, a DAG could only represent dependency structure among derived propositions or physical variables; it cannot validate the axiom, establish divine causation, or substitute for the Lean proof. It would be a structural bookkeeping device at most, and its acyclicity check says nothing about theological or metaphysical arrow validity.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Causal Models'",
+      "Pearl, Causality: Models, Reasoning, and Inference (2000)",
+      "Spirtes, Glymour, and Scheines, Causation, Prediction, and Search (1993)",
+      "Wright, 'Correlation and Causation' (1921)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "06.04",
+    "folder": "06_Causality",
+    "entry": "Potential Outcomes Framework",
+    "input_description": "Comparing intervention outcomes",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "paired_potential_outcomes"
+    ],
+    "guard": "arithmetic on supplied paired outcomes, not identification in observational data",
+    "github_map": "06_Causality/GITHUB.md",
+    "plain_definition": "The potential outcomes framework defines a causal effect for a unit as the difference between the outcome that would occur under treatment and the outcome that would occur under control, with at most one of these potential outcomes observed per unit. It is a framework for stating and estimating causal effects, not a license to infer them from observational associations without identification assumptions.",
+    "formal_form": "For unit i, treatment A_i ∈ {0,1}, potential outcomes Y_i(1), Y_i(0), observed outcome Y_i = A_i Y_i(1) + (1−A_i) Y_i(0); individual causal effect τ_i = Y_i(1) − Y_i(0); average treatment effect ATE = E[Y(1) − Y(0)]; under randomization or conditional ignorability, ATE is identified from observed data.",
+    "family": "Causal",
+    "lineage": [
+      "Neyman (1923) introduced potential outcomes for randomized experiments and the average treatment effect.",
+      "Rubin (1974) formalized the framework for causal inference in observational studies, including the stable unit treatment value assumption.",
+      "Holland (1986) articulated the framework's assumptions and limits in 'Statistics and Causal Inference'.",
+      "Imbens and Rubin (2015) gave a comprehensive modern treatment in 'Causal Inference for Statistics, Social, and Biomedical Sciences'."
+    ],
+    "conclusion_strength": "conditional - causal conclusions require identification assumptions such as randomization, ignorability, consistency, and no interference; arithmetic on supplied paired outcomes is exact but does not establish identification.",
+    "use_when": "A paper defines treatment and control potential outcomes, states identification assumptions, or computes effects from randomized or otherwise identified paired outcomes.",
+    "do_not_use_when": "The paper has only observational associations and no identification strategy, or is modeling structural mechanisms and interventions; use 06.01 Pearl's Causal Calculus, 06.02 Structural Causal Models, or 06.03 Directed Acyclic Graphs instead.",
+    "inputs_required": [
+      "A defined treatment or intervention and control condition",
+      "Potential outcomes Y(1) and Y(0) or a stated estimand such as ATE",
+      "Identification assumptions: randomization, ignorability, consistency, SUTVA/no interference",
+      "Observed outcome data or supplied paired potential outcomes"
+    ],
+    "outputs": [
+      "Does the passage define treatment and control potential outcomes?",
+      "Does it state an identification assumption for the causal effect?",
+      "Does it compute an effect from paired potential outcomes or identified data?",
+      "Does it avoid claiming causation from association alone?"
+    ],
+    "failure_modes": [
+      "Fundamental problem of causal inference: only one potential outcome per unit is observed",
+      "Ignoring confounding in observational data",
+      "Violating SUTVA through interference or multiple treatment versions",
+      "Post-treatment conditioning or selection bias",
+      "Treating a statistical association as an identified causal effect"
+    ],
+    "related_fallacies": [
+      "Post hoc ergo propter hoc",
+      "Confusing correlation with causation",
+      "Selection bias",
+      "Survivorship bias"
+    ],
+    "detection_cues": [
+      "potential outcomes",
+      "counterfactual outcome",
+      "treatment effect",
+      "average treatment effect",
+      "ATE",
+      "Y(1) and Y(0)",
+      "randomization",
+      "ignorability",
+      "SUTVA",
+      "no interference",
+      "fundamental problem of causal inference",
+      "treated versus control"
+    ],
+    "checker_questions": [
+      "Are treatment and control potential outcomes explicitly defined?",
+      "Is an identification assumption stated or is the data randomized?",
+      "Is the effect computed from paired potential outcomes or identified observed data?",
+      "Does the passage avoid inferring causation from association alone?",
+      "Are interference and multiple treatment versions addressed?"
+    ],
+    "pass_example": "In a randomized trial, each unit has Y(1) under treatment and Y(0) under control; randomization identifies the ATE as E[Y|A=1] − E[Y|A=0], and the observed difference estimates it.",
+    "fail_example": "A study observes that people who take a vitamin have better health and concludes the vitamin causes better health, without randomization, ignorability, or paired potential outcomes.",
+    "relations": {
+      "rival_of": [
+        "06.01 Pearl's Causal Calculus",
+        "06.02 Structural Causal Models"
+      ],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "04.07 Randomized Controlled Trials"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, the potential outcomes framework is not directly applicable unless the framework defines an intervention, a control condition, and observable outcomes; it cannot by itself identify causal effects from the axiom or from observational associations.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "SEP entry: Causation and Manipulability",
+      "Rubin, D. B. (1974). Estimating causal effects of treatments in randomized and nonrandomized studies.",
+      "Holland, P. W. (1986). Statistics and Causal Inference.",
+      "Imbens, G. W., & Rubin, D. B. (2015). Causal Inference for Statistics, Social, and Biomedical Sciences."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "06.05",
+    "folder": "06_Causality",
+    "entry": "Counterfactual Analysis",
+    "input_description": "Testing alternative causal histories",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "06.02"
+    ],
+    "guard": "hold exogenous background fixed and compare interventions; no abduction from partial evidence",
+    "github_map": "06_Causality/GITHUB.md",
+    "plain_definition": "Counterfactual analysis asks what would have happened under a specified alternative to the actual causal history, holding exogenous background conditions fixed and comparing the consequences of interventions. It evaluates 'if X had been different' questions within an explicit causal model rather than inferring hidden causes from partial evidence.",
+    "formal_form": "For an SCM M = (U, V, F) and intervention do(X = x'), the counterfactual Y_{X=x'}(u) is the value of Y in the submodel M_{x'} evaluated at the actual exogenous state u. Abduction–action–prediction: infer P(U | evidence), apply do(X = x'), then compute P(Y_{X=x'} | evidence).",
+    "family": "Causal",
+    "lineage": [
+      "David Hume, An Enquiry Concerning Human Understanding (1748), on causation and counterfactual dependence",
+      "David Lewis, 'Counterfactuals' (1973) and 'Causation' (1973), possible-worlds semantics for counterfactuals",
+      "Judea Pearl, Causality (2000; 2nd ed. 2009), structural counterfactuals and the abduction–action–prediction procedure",
+      "James Robins and Sander Greenland (1989; 2000), counterfactual/potential-outcomes framing in epidemiology",
+      "Halpern and Pearl (2005), 'Causes and Explanations: A Structural-Model Approach'"
+    ],
+    "conclusion_strength": "conditional - the answer is only as valid as the assumed structural model and the fixed exogenous background; it is not a bare factual claim.",
+    "use_when": "A paper asks what would have happened had an intervention, exposure, or decision been different, and supplies an explicit causal model or identifying assumptions (SCM, DAG, potential outcomes) plus a stated exogenous background.",
+    "do_not_use_when": "When no causal model or identifying assumptions are given and the text merely speculates about an alternative past; use 03.09 Counterfactual Reasoning for informal modal reasoning, 06.06 Root Cause Analysis for diagnosis, or 06.04 Potential Outcomes Framework when only average treatment effects are at issue.",
+    "inputs_required": [
+      "An explicit causal model (SCM, DAG, or potential-outcomes specification) linking variables",
+      "A named intervention or antecedent change (do(X = x'))",
+      "A statement that exogenous background conditions U are held fixed",
+      "The observed evidence used for abduction, if the counterfactual is evaluated at a specific case",
+      "The outcome variable and the comparison (actual vs. counterfactual)"
+    ],
+    "outputs": [
+      "Does the passage specify a well-defined intervention or antecedent change?",
+      "Are exogenous background conditions explicitly held fixed?",
+      "Is the counterfactual outcome derived from a stated model rather than asserted?",
+      "Is abduction from partial evidence avoided or explicitly justified?",
+      "Is the actual-vs-counterfactual comparison identified and reported?"
+    ],
+    "failure_modes": [
+      "Asserting a counterfactual without any causal model or identifying assumptions",
+      "Changing exogenous background conditions between actual and counterfactual worlds (inconsistent worlds)",
+      "Abduction from partial evidence: inferring unobserved U without justification",
+      "Confusing counterfactual with interventional or observational quantities",
+      "Overfitting the model to the observed case so the counterfactual is unfalsifiable",
+      "Ignoring model uncertainty and reporting a single counterfactual as fact"
+    ],
+    "related_fallacies": [
+      "Post hoc ergo propter hoc",
+      "Counterfactual fallacy (unwarranted 'if not X then not Y')",
+      "Hindsight bias",
+      "Affirming the consequent when back-inferring causes"
+    ],
+    "detection_cues": [
+      "had X been",
+      "would have happened if",
+      "counterfactual outcome",
+      "do(X = x')",
+      "holding background fixed",
+      "abduction-action-prediction",
+      "actual vs. counterfactual",
+      "structural causal model",
+      "potential outcome under alternative",
+      "exogenous variables fixed"
+    ],
+    "checker_questions": [
+      "Does the passage name a specific intervention or antecedent change rather than a vague 'what if'?",
+      "Are exogenous background conditions explicitly held fixed across actual and counterfactual worlds?",
+      "Is the counterfactual outcome computed from a stated causal model or identifying assumptions?",
+      "Does the passage avoid inferring unobserved exogenous states from partial evidence without justification?",
+      "Is the actual-versus-counterfactual comparison clearly reported?"
+    ],
+    "pass_example": "Using the fitted SCM with exogenous noise U held fixed at the observed case, we apply do(smoking = 0) and compute the counterfactual lung-cancer probability for this patient; the model and fixed U are stated, and the result is compared with the observed outcome.",
+    "fail_example": "The patient would not have developed cancer if they had never smoked, because smoking causes cancer; no model, no fixed background, and no identification of the counterfactual are given.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "06.02 Structural Causal Models",
+        "06.04 Potential Outcomes Framework"
+      ],
+      "generalizes": [],
+      "requires": [
+        "06.02 Structural Causal Models",
+        "06.03 Directed Acyclic Graphs"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, counterfactual analysis applies only to explicitly modeled causal claims (e.g., 'had the initial conditions differed, would the argument's conclusion still follow?'). It cannot evaluate the axiom itself, and Lean proofs of deductive consequences are not counterfactuals unless an intervention and fixed background are specified.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Counterfactuals'",
+      "Stanford Encyclopedia of Philosophy, 'Causal Models'",
+      "Judea Pearl, Causality (2009)",
+      "David Lewis, Counterfactuals (1973)",
+      "Halpern and Pearl, 'Causes and Explanations' (2005)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "06.06",
+    "folder": "06_Causality",
+    "entry": "Root Cause Analysis",
+    "input_description": "Identifying underlying causes",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "record alternative mechanisms and independent diagnostic evidence",
+    "github_map": "06_Causality/GITHUB.md",
+    "plain_definition": "Root cause analysis is a structured causal-inference practice that identifies the underlying, actionable conditions or mechanisms responsible for an observed failure or outcome, rather than stopping at proximate symptoms. It combines causal hypotheses, evidence, and counterfactual or eliminative reasoning to justify a root-cause attribution.",
+    "formal_form": "RCA(e, H) = argmax_{h ∈ H} [CausalSufficiency(h, e) ∧ Necessity(h, e) ∧ Actionability(h) ∧ Evidence(h)] under alternative-mechanism and independent-evidence constraints; often represented as a causal graph G with intervention do(·) and counterfactual test: e would not have occurred (or would differ) under ¬h.",
+    "family": "Causal",
+    "lineage": [
+      "Aristotle, Physics and Metaphysics (c. 350 BCE): four-cause analysis and the idea of explaining why something is as it is.",
+      "John Stuart Mill, A System of Logic (1843): methods of agreement, difference, and concomitant variation for causal elimination.",
+      "Kaoru Ishikawa, Guide to Quality Control (1968): cause-and-effect (fishbone) diagrams in industrial quality control.",
+      "Taiichi Ohno, Toyota Production System (1978): the Five Whys as a practical root-cause questioning method.",
+      "Judea Pearl, Causality (2000/2009): structural causal models, do-calculus, and counterfactual foundations for causal attribution.",
+      "James Reason, Human Error (1990) and Swiss Cheese Model: systems-level root-cause analysis in safety and accident investigation."
+    ],
+    "conclusion_strength": "conditional — a root-cause attribution is only as strong as the causal model, evidence, and elimination of alternative mechanisms; it is rarely certain and typically probable or plausible.",
+    "use_when": "A paper investigates why an event, failure, anomaly, or outcome occurred and needs to move from symptoms to underlying mechanisms, especially when interventions, safety, quality, or accountability are at stake.",
+    "do_not_use_when": "The goal is only to estimate an average causal effect, predict outcomes, or test a pre-specified hypothesis; use 06.01 Pearl's Causal Calculus, 06.04 Potential Outcomes Framework, or 04.07 Randomized Controlled Trials instead. If the task is simple iterative questioning without evidence discipline, use 06.07 Five Whys; if the task is deductive failure-tree decomposition, use 06.08 Fault Tree Analysis.",
+    "inputs_required": [
+      "A clearly specified adverse event, failure, or outcome to be explained",
+      "A candidate set of causal hypotheses or mechanisms",
+      "Evidence linking candidate causes to the event (temporal order, mechanism, intervention, or counterfactual contrast)",
+      "At least one alternative mechanism considered and addressed",
+      "Independent diagnostic evidence beyond the original observation",
+      "A stated criterion for what counts as 'root' (actionable, necessary, sufficient, or system-level)"
+    ],
+    "outputs": [
+      "Is a root cause identified rather than only a proximate symptom?",
+      "Are alternative mechanisms recorded and evaluated?",
+      "Is independent diagnostic evidence cited?",
+      "Is the causal claim supported by counterfactual or interventional reasoning?",
+      "Is the proposed root cause actionable or system-level?"
+    ],
+    "failure_modes": [
+      "Stopping at the first plausible cause (proximate-cause bias)",
+      "Single-cause bias in multi-causal systems",
+      "Confusing correlation or temporal precedence with causation",
+      "Hindsight bias and outcome bias in accident investigation",
+      "Unfalsifiable or post hoc causal narratives",
+      "Ignoring alternative mechanisms and independent diagnostic evidence",
+      "Blame-focused attribution that stops at human error rather than system conditions",
+      "Overfitting to a single case without replication or triangulation"
+    ],
+    "related_fallacies": [
+      "Post hoc ergo propter hoc",
+      "Correlation implies causation",
+      "Single cause fallacy",
+      "Hindsight bias",
+      "Blame fallacy / fundamental attribution error",
+      "False dilemma in cause selection",
+      "Confirmation bias"
+    ],
+    "detection_cues": [
+      "root cause",
+      "underlying cause",
+      "contributing factors",
+      "why did this happen",
+      "causal mechanism",
+      "proximate vs. root",
+      "counterfactual",
+      "alternative explanation",
+      "diagnostic evidence",
+      "failure investigation",
+      "corrective action",
+      "systemic cause"
+    ],
+    "checker_questions": [
+      "Does the passage distinguish the root cause from proximate symptoms or triggers?",
+      "Are alternative causal mechanisms explicitly considered and evaluated?",
+      "Is independent diagnostic evidence provided beyond the original event description?",
+      "Is the causal attribution supported by counterfactual, interventional, or eliminative reasoning?",
+      "Is the identified root cause actionable or system-level rather than merely blame-assigning?"
+    ],
+    "pass_example": "A database outage is traced to a memory leak in a service. Investigators record two alternative mechanisms (traffic spike, disk failure), show that the leak preceded the outage and that a canary deployment without the leak did not fail, and cite heap profiles plus independent monitoring logs. They conclude the leak is the root cause and propose a patch plus memory-limit guardrails.",
+    "fail_example": "A server crashes and the report states 'the root cause was human error' because an operator ran a command shortly before the crash. No alternative mechanisms are considered, no logs or counterfactual evidence are cited, and no system-level condition is examined.",
+    "relations": {
+      "rival_of": [
+        "06.07 Five Whys",
+        "06.08 Fault Tree Analysis"
+      ],
+      "specializes": [
+        "06.01 Pearl's Causal Calculus",
+        "06.02 Structural Causal Models",
+        "06.05 Counterfactual Analysis"
+      ],
+      "generalizes": [
+        "06.07 Five Whys",
+        "06.08 Fault Tree Analysis",
+        "06.09 Event Tree Analysis"
+      ],
+      "requires": [
+        "03.03 Abduction",
+        "03.09 Counterfactual Reasoning",
+        "04.06 Mill's Methods",
+        "04.13 Triangulation"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis",
+        "04.12 Replication",
+        "11.07 Failure Mode and Effects Analysis"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, RCA is not a proof method and cannot establish the axiom. It is useful only as a meta-level diagnostic: when a formal argument or Lean proof fails, RCA can trace the failure to a specific axiom, definition, inference rule, or formalization choice, while recording alternative mechanisms and independent diagnostic evidence. It should not be used to infer God's existence or to replace deductive proof.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "SEP entry: Causation and Manipulability",
+      "SEP entry: Counterfactual Theories of Causation",
+      "Pearl, Causality: Models, Reasoning, and Inference (2000/2009)",
+      "Mill, A System of Logic (1843)",
+      "Ishikawa, Guide to Quality Control (1968)",
+      "Ohno, Toyota Production System (1978)",
+      "Reason, Human Error (1990)"
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "06.07",
+    "folder": "06_Causality",
+    "entry": "Five Whys",
+    "input_description": "Iterative causal investigation",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "record evidence at every proposed why, do not force five steps or a single cause",
+    "github_map": "06_Causality/GITHUB.md",
+    "plain_definition": "Five Whys is an iterative causal-inquiry technique that repeatedly asks 'why' about a problem or effect, recording evidence at each step, to trace a chain of contributing causes rather than stopping at the first plausible explanation. It is a heuristic for causal investigation, not a guarantee of exactly five steps or a single root cause.",
+    "formal_form": "Let E0 be the observed effect. For i = 0,1,...,n-1, propose Ci+1 such that Ci+1 is a candidate cause of Ci, with evidence Ei+1 supporting the link Ci+1 → Ci. Stop when further 'why' questions yield no new evidence-backed cause, when causes branch, or when the chain reaches an actionable/controllable factor. Output is a DAG-like chain or tree of evidence-annotated causal links, not a unique root.",
+    "family": "Causal",
+    "lineage": [
+      "Sakichi Toyoda (Toyota Production System, early-to-mid 20th century) — origin of the repeated-why questioning practice",
+      "Taiichi Ohno, Toyota Production System (1988 English edition) — popularized the 'ask why five times' formulation",
+      "Modern quality and root-cause literature (e.g., ASQ, Six Sigma) — codified Five Whys as a structured RCA heuristic"
+    ],
+    "conclusion_strength": "plausible — each 'why' link is an abductive/defeasible causal hypothesis that must be evidence-backed; the chain is a candidate explanation, not a proof.",
+    "use_when": "A paper or incident analysis is tracing a specific failure, defect, or event backward through a short chain of contributing causes and wants a lightweight, evidence-annotated causal narrative before or alongside formal RCA.",
+    "do_not_use_when": "When causes are multiple, interacting, or systemic, or when quantitative causal identification is needed; use 06.06 Root Cause Analysis, 06.08 Fault Tree Analysis, 06.02 Structural Causal Models, or 06.01 Pearl's Causal Calculus instead. Also wrong when the goal is to prove a single root cause.",
+    "inputs_required": [
+      "A clearly stated observed effect or problem (E0)",
+      "At least one proposed 'why' link per step",
+      "Evidence recorded for each proposed causal link",
+      "Explicit stopping rationale (no further evidence, branching, or actionable cause)"
+    ],
+    "outputs": [
+      "Is the observed effect clearly stated?",
+      "Is each proposed 'why' link supported by recorded evidence?",
+      "Does the chain avoid forcing exactly five steps or a single cause?",
+      "Are branching or multiple contributing causes acknowledged where present?",
+      "Is the stopping point justified?"
+    ],
+    "failure_modes": [
+      "Forcing exactly five 'why' steps regardless of evidence",
+      "Stopping at the first plausible cause (single-cause bias)",
+      "Treating a correlation or anecdote as a causal link",
+      "Ignoring branching, interacting, or systemic causes",
+      "Hindsight bias and confirmation bias in selecting causes",
+      "No evidence recorded at each step, producing an unfalsifiable narrative"
+    ],
+    "related_fallacies": [
+      "Post hoc ergo propter hoc",
+      "Single cause fallacy",
+      "Hindsight bias",
+      "Confirmation bias",
+      "False dilemma (forcing one root cause)"
+    ],
+    "detection_cues": [
+      "ask why five times",
+      "repeatedly asking why",
+      "why did this happen",
+      "trace back to root cause",
+      "each why step",
+      "iterative causal chain",
+      "five whys analysis",
+      "why-why analysis",
+      "causal chain of why questions"
+    ],
+    "checker_questions": [
+      "Is the initial effect stated explicitly before the first 'why'?",
+      "Is evidence recorded for each proposed causal link, not just asserted?",
+      "Does the analysis avoid forcing exactly five steps or a single root cause?",
+      "Are branching or multiple contributing causes acknowledged where they exist?",
+      "Is the stopping point justified by evidence or actionability?"
+    ],
+    "pass_example": "Effect: server outage at 14:00. Why? Disk filled (evidence: monitoring log). Why? Log rotation failed (evidence: cron error). Why? Config change removed rotation job (evidence: commit diff). Why? Change review missed it (evidence: review record). Stop: actionable process cause identified; note that a second contributing cause (unmonitored disk threshold) is also recorded.",
+    "fail_example": "Effect: server outage. Why? Because the disk filled. Why? Because logs are big. Why? Because logging is bad. Why? Because the team is careless. Why? Because management doesn't care. Stop after exactly five whys with no evidence at any step and a single blame-laden root cause.",
+    "relations": {
+      "rival_of": [
+        "06.08 Fault Tree Analysis",
+        "06.02 Structural Causal Models"
+      ],
+      "specializes": [
+        "06.06 Root Cause Analysis"
+      ],
+      "generalizes": [],
+      "requires": [
+        "03.03 Abduction"
+      ],
+      "tested_by": [
+        "06.10 Process Tracing",
+        "04.13 Triangulation"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, Five Whys is not a proof method and should not be used to derive theological conclusions; it could only serve as a heuristic for tracing causal chains in the framework's empirical or historical premises, and any such chain would need independent evidence and formalization rather than repeated 'why' questions.",
+    "formalizable_in": [
+      "Python"
+    ],
+    "sources": [
+      "Taiichi Ohno, Toyota Production System: Beyond Large-Scale Production (1988)",
+      "American Society for Quality (ASQ) — Five Whys quality tool entry",
+      "SEP entry: Causation and Manipulability (background on causal inference)"
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "06.08",
+    "folder": "06_Causality",
+    "entry": "Fault Tree Analysis",
+    "input_description": "Mapping combinations of failure conditions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "fault_tree"
+    ],
+    "guard": "Boolean gates over known events; no probability assumptions",
+    "github_map": "06_Causality/GITHUB.md",
+    "plain_definition": "Fault Tree Analysis is a top-down deductive method that represents an undesired top event as a Boolean combination of lower-level failure events connected by AND, OR, and other gates. It identifies the minimal combinations of basic events sufficient to cause the top event, without assigning probabilities unless a separate probabilistic analysis is added.",
+    "formal_form": "T = g(E1, ..., En), where g is built from Boolean gates (AND, OR, NOT, k-of-n, inhibit); minimal cut sets C satisfy ∧_{e∈C} e ⇒ T and are minimal under set inclusion.",
+    "family": "Deductive",
+    "lineage": [
+      "Bell Telephone Laboratories, 1961–1962: fault tree concept developed for the Minuteman missile launch-control system (Watson, 1961; Haasl, 1965).",
+      "U.S. Nuclear Regulatory Commission, Reactor Safety Study (WASH-1400), 1975: large-scale fault tree use in probabilistic risk assessment.",
+      "Vesely et al., NUREG-0492, Fault Tree Handbook, 1981: standard gate definitions and minimal cut set procedures.",
+      "Ericson, Fault Tree Analysis Primer, 2011; NASA and IEC 61025: contemporary practice standards."
+    ],
+    "conclusion_strength": "conditional - the Boolean structure is deductively valid given the stated gate logic and event definitions, but the top event's occurrence is only as reliable as the completeness and correctness of the tree's basic events.",
+    "use_when": "A paper analyzes how combinations of component or condition failures could produce a specified undesired top event, especially in safety, reliability, or risk assessment where the logic of failure combinations is the object of study.",
+    "do_not_use_when": "The paper needs to quantify probabilities of failure without a separate probabilistic layer (use Bayesian Decision Theory or Dempster–Shafer Theory), or needs to trace forward consequences of an initiating event (use Event Tree Analysis, 06.09), or needs causal effect estimation from data (use Pearl's Causal Calculus, 06.01, or Structural Causal Models, 06.02).",
+    "inputs_required": [
+      "A clearly defined undesired top event",
+      "A list of basic events (component failures, conditions) with defined boundaries",
+      "Boolean gate structure (AND, OR, k-of-n, inhibit) connecting events",
+      "Evidence or justification for the tree's structure and event definitions"
+    ],
+    "outputs": [
+      "Does the tree correctly represent the Boolean conditions under which the top event occurs?",
+      "Are the minimal cut sets identified and minimal?",
+      "Are all relevant basic events included, and are gate types justified?",
+      "Is the analysis kept free of unstated probability assumptions?"
+    ],
+    "failure_modes": [
+      "Omitting a basic event, producing an incomplete tree that misses a failure path",
+      "Misusing OR where AND is required (or vice versa), inflating or deflating cut sets",
+      "Treating a fault tree as a probabilistic risk assessment without adding failure rates",
+      "Confusing fault tree (deductive, top-down) with event tree (inductive, forward)",
+      "Failing to define the top event boundary, leading to scope creep or ambiguity",
+      "Ignoring common-cause failures that invalidate independence assumptions"
+    ],
+    "related_fallacies": [
+      "False dilemma (treating OR gates as exhaustive when they are not)",
+      "Affirming the consequent (inferring a specific basic event from the top event)",
+      "Hasty generalization (declaring the tree complete without systematic enumeration)"
+    ],
+    "detection_cues": [
+      "top event",
+      "minimal cut set",
+      "AND gate",
+      "OR gate",
+      "basic event",
+      "intermediate event",
+      "fault tree",
+      "undesired event",
+      "Boolean gate",
+      "k-of-n gate",
+      "inhibit gate",
+      "failure combination",
+      "deductive failure analysis"
+    ],
+    "checker_questions": [
+      "Is the top event explicitly defined and bounded?",
+      "Are gate types (AND/OR/k-of-n) specified and justified for each connection?",
+      "Are minimal cut sets derived correctly from the Boolean structure?",
+      "Does the analysis avoid unstated probability assumptions?",
+      "Is the tree distinguished from event tree analysis and from causal inference?"
+    ],
+    "pass_example": "Top event: 'Reactor coolant pump fails to deliver flow.' Tree: OR gate over 'pump motor fails' and 'power supply fails'; 'power supply fails' is an AND gate over 'grid loss' and 'backup generator fails.' Minimal cut sets: {pump motor fails}, {grid loss, backup generator fails}. No probabilities assigned.",
+    "fail_example": "Top event: 'System failure.' Tree: single OR gate over 'component A fails' and 'component B fails,' with no definition of the top event boundary, no justification for the OR gate, and a claim that the system failure probability is 0.03 without any failure-rate data.",
+    "relations": {
+      "rival_of": [
+        "06.09 Event Tree Analysis"
+      ],
+      "specializes": [
+        "01.05 Propositional Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.12 SAT/SMT Solving"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, fault tree analysis is not directly applicable: it is a deductive failure-combination method for engineered systems, not a tool for deriving consequences from an axiom. It could only serve as an auxiliary analogy for enumerating conditions under which a proof or argument fails, and even then would need to be recast as a Boolean proof-obligation tree rather than a physical fault tree.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Vesely, W. E., Goldberg, F. F., Roberts, N. H., & Haasl, D. F. (1981). Fault Tree Handbook. NUREG-0492, U.S. Nuclear Regulatory Commission.",
+      "Ericson, C. A. (2011). Fault Tree Analysis Primer. CreateSpace.",
+      "IEC 61025: Fault Tree Analysis (FTA).",
+      "NASA (2002). Fault Tree Handbook with Aerospace Applications."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "06.09",
+    "folder": "06_Causality",
+    "entry": "Event Tree Analysis",
+    "input_description": "Mapping possible consequences",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define event branches and conditional dependence before computing probabilities",
+    "github_map": "06_Causality/GITHUB.md",
+    "plain_definition": "Event Tree Analysis is a forward, inductive risk-analysis method that starts from an initiating event and maps the sequence of possible success or failure outcomes of intervening safety or control functions, producing a branching tree of consequences with conditional probabilities.",
+    "formal_form": "Let I be an initiating event and B = {b1, ..., bn} a set of binary branch (barrier/function) events with conditional probabilities P(bi | path prefix). The event tree is a rooted tree T where each node at depth i branches on bi ∈ {success, failure}, and each leaf ℓ corresponds to a consequence class Cℓ with path probability P(ℓ) = P(I) · ∏_{i=1}^{n} P(bi | b1..b_{i−1}, I).",
+    "family": "Probabilistic / Causal",
+    "lineage": [
+      "WASH-1400 Reactor Safety Study (U.S. Nuclear Regulatory Commission, 1975) — first large-scale use of event trees for nuclear risk assessment",
+      "IAEA and NRC probabilistic risk assessment (PRA) guidance, 1970s–1980s — standardized event tree / fault tree integration",
+      "Rausand & Høyland, System Reliability Theory (2004) — textbook formalization of event tree construction and quantification"
+    ],
+    "conclusion_strength": "probable — outputs are conditional probability estimates over consequence branches, contingent on the assumed branch probabilities and independence/conditional-dependence structure.",
+    "use_when": "A paper analyzes consequences of an initiating event through a sequence of safety functions, barriers, or decision points and needs to enumerate outcome paths and attach conditional probabilities.",
+    "do_not_use_when": "When the task is backward decomposition of a single top-event cause (use 06.08 Fault Tree Analysis), when causal structure must be learned from observational data (use 06.01 Pearl's Causal Calculus or 06.02 Structural Causal Models), or when only qualitative root-cause tracing is needed (use 06.06 Root Cause Analysis).",
+    "inputs_required": [
+      "A defined initiating event with an estimated or assumed probability",
+      "An ordered list of branch events (safety functions, barriers, or decision points) with success/failure states",
+      "Conditional probabilities or frequency data for each branch given the path prefix",
+      "Explicit statement of conditional dependence or independence assumptions among branches",
+      "Consequence classes assigned to terminal leaves"
+    ],
+    "outputs": [
+      "Does the passage define an initiating event and an ordered set of branch events?",
+      "Are branch probabilities stated as conditional on the path prefix rather than unconditional?",
+      "Are terminal leaves mapped to distinct consequence classes?",
+      "Is the independence or conditional-dependence assumption between branches made explicit?"
+    ],
+    "failure_modes": [
+      "Treating branch events as unconditionally independent when they share a common cause or common support system",
+      "Omitting branch events (incomplete event tree) so that some consequence paths are unrepresented",
+      "Using unconditional marginal probabilities at each branch instead of conditional probabilities given the path prefix",
+      "Conflating event tree (forward, inductive) with fault tree (backward, deductive) and double-counting",
+      "Assigning probabilities without data provenance or sensitivity analysis"
+    ],
+    "related_fallacies": [
+      "Gambler's fallacy (misreading conditional branch probabilities as unconditional)",
+      "Base-rate neglect (ignoring the initiating-event frequency)",
+      "False dilemma (forcing binary branches where a third state exists)",
+      "Post hoc ergo propter hoc (treating branch order as causal proof)"
+    ],
+    "detection_cues": [
+      "initiating event",
+      "branch point",
+      "success/failure of safety function",
+      "event tree diagram",
+      "consequence path",
+      "conditional probability given path",
+      "probabilistic risk assessment",
+      "barrier function",
+      "terminal outcome",
+      "forward branching"
+    ],
+    "checker_questions": [
+      "Is there a clearly identified initiating event with a probability or frequency?",
+      "Are branch events ordered and each assigned success/failure states?",
+      "Are branch probabilities explicitly conditional on the preceding path?",
+      "Are dependence or independence assumptions among branches stated?",
+      "Are terminal leaves mapped to consequence classes with path probabilities?"
+    ],
+    "pass_example": "Starting from a loss-of-coolant initiating event (P = 0.01/yr), the tree branches on emergency power (success 0.98 / failure 0.02), then on containment isolation (conditional success 0.95 / failure 0.05 given power state), yielding four leaves each mapped to a consequence class with path probability computed as the product of conditional probabilities.",
+    "fail_example": "A passage lists 'power failure, then cooling failure, then release' as a sequence but assigns each a standalone marginal probability, never states whether the branches are conditionally dependent, and leaves some combinations of success/failure unrepresented.",
+    "relations": {
+      "rival_of": [
+        "06.08 Fault Tree Analysis"
+      ],
+      "specializes": [
+        "06.03 Directed Acyclic Graphs"
+      ],
+      "generalizes": [],
+      "requires": [
+        "06.03 Directed Acyclic Graphs",
+        "10.08 Monte Carlo Methods"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "11.06 Uncertainty Quantification"
+      ]
+    },
+    "framework_use": "Limited: a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs is deductive and non-probabilistic, so event tree analysis does not apply to the axiom-to-theorem derivation. It could only be used in an auxiliary risk or consequence-mapping role (e.g., enumerating downstream scenarios of a modeled physical or theological claim), and even then only if branch probabilities and conditional dependence are independently justified.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "U.S. Nuclear Regulatory Commission, Reactor Safety Study (WASH-1400), 1975",
+      "Rausand, M. & Høyland, A., System Reliability Theory: Models, Statistical Methods, and Applications, 2nd ed., 2004",
+      "IAEA, Procedures for Conducting Probabilistic Safety Assessment for Nuclear Power Plants, Safety Series No. 50-P-4, 1992"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "06.10",
+    "folder": "06_Causality",
+    "entry": "Process Tracing",
+    "input_description": "Establishing causal mechanisms",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "collect temporal evidence that discriminates among mechanisms",
+    "github_map": "06_Causality/GITHUB.md",
+    "plain_definition": "Process tracing is a within-case causal inference method that uses temporal, sequential, and mechanistic evidence to test whether a hypothesized causal mechanism actually operated between a cause and an outcome. It discriminates among rival mechanisms by looking for observable implications (causal-process observations) that differ across hypotheses.",
+    "formal_form": "For rival mechanisms M1…Mn linking X to Y, evidence e is diagnostic to the degree that P(e | Mi, X, Y) differs across i; update via likelihood ratios: P(Mi | e) ∝ P(e | Mi) P(Mi). Sequential tests: hoop test (necessary but not sufficient), smoking gun (sufficient but not necessary), doubly decisive (necessary and sufficient), straw-in-the-wind (weak both ways).",
+    "family": "Causal",
+    "lineage": [
+      "Alexander L. George, 'Case Studies and Theory Development: The Method of Structured, Focused Comparison' (1979) — early formulation of process tracing in political science",
+      "Alexander L. George and Andrew Bennett, 'Case Studies and Theory Development in the Social Sciences' (2005) — codified process tracing as a distinct method",
+      "David Collier, 'Understanding Process Tracing' (PS: Political Science & Politics, 2011) — introduced the hoop/smoking-gun/doubly-decisive/straw-in-the-wind test typology",
+      "Andrew Bennett and Jeffrey T. Checkel (eds.), 'Process Tracing: From Metaphor to Analytic Tool' (2015) — Bayesian and mechanistic refinements",
+      "Derek Beach and Rasmus Brun Pedersen, 'Process-Tracing Methods: Foundations and Guidelines' (2013/2019) — theory-testing, theory-building, and explaining-outcome variants"
+    ],
+    "conclusion_strength": "conditional — process tracing yields plausible-to-probable mechanistic conclusions conditional on the diagnostic value of the evidence and the exhaustiveness of rival mechanisms considered; it rarely yields certainty.",
+    "use_when": "A paper claims a specific causal mechanism links X to Y in one or a few cases and offers temporal/sequential evidence (documents, interviews, archival traces, intermediate outcomes) that discriminates that mechanism from rivals.",
+    "do_not_use_when": "When the goal is estimating an average causal effect across a population (use 04.07 Randomized Controlled Trials or 06.04 Potential Outcomes Framework), when only cross-sectional correlational data exist (use 06.03 Directed Acyclic Graphs or 06.01 Pearl's Causal Calculus), or when the task is enumerating failure pathways rather than tracing one mechanism (use 06.08 Fault Tree Analysis or 06.09 Event Tree Analysis).",
+    "inputs_required": [
+      "An explicit hypothesized causal mechanism with intermediate steps between X and Y",
+      "At least one rival mechanism or alternative explanation to be discriminated against",
+      "Temporal/sequential evidence (causal-process observations) with dates or ordering",
+      "A stated test type or diagnostic criterion (hoop, smoking gun, doubly decisive, straw-in-the-wind)",
+      "Case boundary and scope conditions"
+    ],
+    "outputs": [
+      "Does the passage specify a mechanism with intermediate steps?",
+      "Does it identify rival mechanisms?",
+      "Does it use temporal ordering to discriminate among mechanisms?",
+      "Does it state what evidence would have falsified the mechanism?",
+      "Is the conclusion scoped to the case(s) rather than generalized to a population?"
+    ],
+    "failure_modes": [
+      "Confirmatory bias: collecting only evidence consistent with the favored mechanism",
+      "Equifinality ignored: multiple mechanisms could produce the same observations",
+      "Post hoc rationalization: mechanism invented after observing the outcome",
+      "Weak tests treated as decisive (straw-in-the-wind presented as smoking gun)",
+      "Selection on the dependent variable: only cases with the outcome are traced",
+      "Conflating temporal sequence with causation without ruling out confounders",
+      "Overgeneralizing from one case to a population"
+    ],
+    "related_fallacies": [
+      "Post hoc ergo propter hoc",
+      "Confirmation bias",
+      "Affirming the consequent",
+      "Hasty generalization",
+      "Single cause fallacy"
+    ],
+    "detection_cues": [
+      "causal process observations",
+      "smoking gun",
+      "hoop test",
+      "doubly decisive",
+      "straw-in-the-wind",
+      "mechanism was operative",
+      "temporal sequence",
+      "intermediate steps",
+      "rival explanation",
+      "within-case",
+      "archival evidence",
+      "process tracing",
+      "necessary but not sufficient",
+      "sufficient but not necessary",
+      "discriminating evidence"
+    ],
+    "checker_questions": [
+      "Does the passage name a specific mechanism with identifiable intermediate steps between cause and outcome?",
+      "Does it explicitly consider at least one rival mechanism and say what evidence would distinguish them?",
+      "Is the evidence temporal or sequential (dates, ordering, intermediate outcomes) rather than purely correlational?",
+      "Does the passage state the diagnostic strength of its evidence (necessary/sufficient/both/neither)?",
+      "Is the conclusion appropriately scoped to the case rather than generalized to a population?"
+    ],
+    "pass_example": "To test whether sanctions (X) caused the policy shift (Y) in Country A, the study traces the mechanism: sanctions → elite split → cabinet reshuffle → policy shift. Archival minutes dated March show the elite split preceded the reshuffle, and a rival 'external pressure' mechanism is ruled out because no foreign ultimatum appears in the record before the reshuffle. The reshuffle is treated as a hoop test for the elite-split mechanism and a smoking gun against the external-pressure rival.",
+    "fail_example": "The paper observes that Country A adopted sanctions and later shifted policy, and asserts that sanctions caused the shift through 'elite pressure' without dating the intermediate steps, without naming a rival mechanism, and without stating what evidence would have counted against the claim. Temporal order is asserted but not documented, and the conclusion is generalized to all sanctioned states.",
+    "relations": {
+      "rival_of": [
+        "06.04 Potential Outcomes Framework",
+        "04.07 Randomized Controlled Trials"
+      ],
+      "specializes": [
+        "03.11 Case-Based Reasoning",
+        "06.02 Structural Causal Models"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.08 Temporal Logic",
+        "03.03 Abduction"
+      ],
+      "tested_by": [
+        "04.13 Triangulation",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, process tracing is largely inapplicable: the framework's claims are deductive/axiomatic rather than within-case mechanistic, and there is no temporal causal-process evidence to trace. It could only bear on the framework's historical or biographical claims (e.g., how a theological tradition developed), not on the Lean-checked derivations themselves; for the deductive core use 03.01 Deduction and 05.08 Formal Verification instead.",
+    "formalizable_in": [
+      "Bayesian",
+      "Python"
+    ],
+    "sources": [
+      "George, A. L. & Bennett, A. (2005). Case Studies and Theory Development in the Social Sciences. MIT Press.",
+      "Collier, D. (2011). 'Understanding Process Tracing.' PS: Political Science & Politics 44(4): 823–830.",
+      "Bennett, A. & Checkel, J. T. (eds.) (2015). Process Tracing: From Metaphor to Analytic Tool. Cambridge University Press.",
+      "Beach, D. & Pedersen, R. B. (2019). Process-Tracing Methods: Foundations and Guidelines, 2nd ed. University of Michigan Press.",
+      "Mahoney, J. (2012). 'The Logic of Process Tracing Tests in the Social Sciences.' Sociological Methods & Research 41(4): 570–597."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "06.11",
+    "folder": "06_Causality",
+    "entry": "System Dynamics",
+    "input_description": "Feedback and causal behavior over time",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify state equations, initial conditions and delays; feedback is not an acyclic SCM",
+    "github_map": "06_Causality/GITHUB.md",
+    "plain_definition": "A modelling approach that represents a system as interacting stocks, flows, and feedback loops whose behaviour is simulated over time. It explains observed dynamics (growth, oscillation, overshoot, collapse) as consequences of loop structure, delays, and initial conditions rather than of acyclic cause-effect chains.",
+    "formal_form": "x(t+Δt) = x(t) + Δt·[Σ inflows(x, u, t−τ) − Σ outflows(x, u, t−τ)]; y(t) = g(x(t), u(t)); with feedback where u(t) = h(y(t−τ)) and loop polarity determined by sign of ∂ẋ/∂x",
+    "family": "Causal",
+    "lineage": [
+      "Jay W. Forrester, Industrial Dynamics (1961) — founding formulation of stocks, flows, and feedback",
+      "Forrester, Urban Dynamics (1969) and World Dynamics (1971) — applied system dynamics to social systems",
+      "Donella Meadows et al., The Limits to Growth (1972) — global modelling with feedback and delays",
+      "Peter Senge, The Fifth Discipline (1990) — causal loop diagrams and system archetypes",
+      "John Sterman, Business Dynamics (2000) — standard textbook formalizing stocks, flows, delays, and model validation"
+    ],
+    "conclusion_strength": "conditional - conclusions hold only relative to the specified state equations, parameters, delays, and initial conditions; the model is a conditional claim about behaviour, not a proof of it",
+    "use_when": "A paper explains or predicts time-varying behaviour (oscillation, exponential growth, overshoot, collapse, policy resistance) as the product of feedback loops, accumulations, and delays, and specifies or should specify the governing equations and initial conditions.",
+    "do_not_use_when": "The question is a static or acyclic causal effect estimand (use 06.02 Structural Causal Models or 06.01 Pearl's Causal Calculus), a single-event attribution (use 06.06 Root Cause Analysis), or a purely qualitative loop sketch with no state equations or initial conditions — a causal loop diagram alone is not a validated model.",
+    "inputs_required": [
+      "State variables (stocks) and their units",
+      "Flow/rate equations linking stocks to each other and to exogenous inputs",
+      "Feedback loop structure with polarity (reinforcing/balancing)",
+      "Delays and their functional form (e.g. first-order, pipeline)",
+      "Initial conditions and parameter values",
+      "Time horizon and time step, plus any calibration or validation evidence"
+    ],
+    "outputs": [
+      "Does the passage specify state equations and initial conditions?",
+      "Are feedback loops identified with polarity and delays?",
+      "Is the claimed dynamic behaviour (oscillation, growth, overshoot) derived from the model rather than asserted?",
+      "Is the model validated against data or sensitivity-tested?",
+      "Is the causal claim acyclic (SCM) or genuinely cyclic (feedback)?"
+    ],
+    "failure_modes": [
+      "Causal loop diagram presented as a model with no equations, parameters, or initial conditions",
+      "Unvalidated parameter values chosen to produce a desired behaviour (curve fitting)",
+      "Ignoring delays, producing spurious instantaneous feedback",
+      "Confusing correlation over time with loop dominance",
+      "Boundary inadequacy — omitting a loop that drives the behaviour",
+      "Treating a simulation output as a prediction rather than a conditional scenario"
+    ],
+    "related_fallacies": [
+      "Post hoc ergo propter hoc (temporal correlation read as feedback causation)",
+      "Circular reasoning (feedback loop mistaken for a proof of a claim)",
+      "False precision from unvalidated simulation parameters",
+      "Single-cause fallacy (ignoring loop structure)"
+    ],
+    "detection_cues": [
+      "stock and flow",
+      "feedback loop",
+      "reinforcing loop",
+      "balancing loop",
+      "causal loop diagram",
+      "delay",
+      "accumulation",
+      "overshoot and collapse",
+      "time step",
+      "simulation over time",
+      "initial conditions",
+      "rate equation",
+      "loop dominance",
+      "system archetype",
+      "policy resistance"
+    ],
+    "checker_questions": [
+      "Are the state variables and their governing equations stated explicitly?",
+      "Are initial conditions and parameter values given or justified?",
+      "Are feedback loops identified with polarity, and are delays specified?",
+      "Is the claimed temporal behaviour shown to follow from the model (simulation or analysis)?",
+      "Is the model validated, calibrated, or sensitivity-tested against data?"
+    ],
+    "pass_example": "A population model defines stock P(t) with birth flow b·P and death flow d·P·(P/K), initial P(0)=100, b=0.1, d=0.001, K=1000, integrated at Δt=0.1; simulation shows logistic growth saturating near K, and a sensitivity sweep over b and K is reported.",
+    "fail_example": "A diagram shows 'stress → more stress' as a reinforcing loop and concludes the system will collapse, with no state variables, no equations, no delays, no initial conditions, and no simulation.",
+    "relations": {
+      "rival_of": [
+        "06.02 Structural Causal Models",
+        "06.03 Directed Acyclic Graphs"
+      ],
+      "specializes": [
+        "09.01 General Systems Theory",
+        "09.02 Cybernetics"
+      ],
+      "generalizes": [],
+      "requires": [
+        "09.07 Dynamical Systems",
+        "09.03 Control Theory"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "Limited but usable as a guard: a framework deriving everything from a single axiom 'God is' with Lean 4 proofs is acyclic and deductive, so system dynamics does not apply to the derivation itself. It could only model a separate empirical subsystem (e.g. feedback between doctrine, institutions, and behaviour over time), and any such model would be a conditional empirical add-on, not part of the Lean proof.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "Forrester, Industrial Dynamics (1961)",
+      "Sterman, Business Dynamics: Systems Thinking and Modeling for a Complex World (2000)",
+      "Meadows, Thinking in Systems (2008)",
+      "SEP entry: Causation and Manipulability (for contrast with feedback models)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  }
+]

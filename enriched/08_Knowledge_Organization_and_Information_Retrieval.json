@@ -1,0 +1,1626 @@
+[
+  {
+    "id": "08.01",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Taxonomy",
+    "input_description": "Hierarchical classification",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "taxonomy_ancestors"
+    ],
+    "guard": "narrower-to-broader DAG closure, not a classifier",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "A taxonomy is a hierarchical classification scheme that organizes a domain's concepts into parent–child (broader–narrower) relations, usually forming a tree or a DAG when a concept has multiple parents. In this atlas entry it is treated narrowly as the operation of computing ancestor (broader) closure over a narrower-to-broader relation, not as a classifier that assigns instances to classes.",
+    "formal_form": "Let N be a finite set of nodes and R ⊆ N × N a relation read as 'x is narrower than y' (x ≺ y). Define the ancestor set Anc(x) = { y ∈ N : (x, y) ∈ R⁺ }, where R⁺ is the transitive closure of R. A taxonomy is the pair (N, R) with R acyclic (a DAG); a strict tree additionally requires each x to have at most one immediate broader parent. Consistency checks: irreflexivity (x ∉ Anc(x)), asymmetry, and coverage (every non-root has at least one parent).",
+    "family": "Knowledge organization / hierarchical classification (structural, not inferential)",
+    "lineage": [
+      "Aristotle, Categories and the Porphyrian tree (genus–species hierarchy), c. 350 BCE — earliest systematic narrower/broader classification",
+      "Carl Linnaeus, Systema Naturae (1735) — canonical biological taxonomy with ranked ranks",
+      "Melvil Dewey, Dewey Decimal Classification (1876) — first widely used enumerative library taxonomy",
+      "S. R. Ranganathan, Colon Classification (1933) — faceted alternative, motivating the split from 08.06 Faceted Classification",
+      "W3C, SKOS (Simple Knowledge Organization System, 2009) — standard broader/narrower/related vocabulary for taxonomies on the Web",
+      "Gruber (1993) and Guarino (1998) — formal distinctions between taxonomy, ontology, and mereology"
+    ],
+    "conclusion_strength": "conditional — a taxonomy asserts only membership and subsumption relations; any substantive conclusion inherits whatever evidence supports the underlying classification decisions.",
+    "use_when": "A paper needs to state or check a hierarchy of kinds, categories, or terms — e.g. 'X is a subtype of Y', 'all instances of A are B', building a controlled vocabulary, or computing all broader terms of a concept for indexing and retrieval.",
+    "do_not_use_when": "When the task is to assign a new instance to a class (use a classifier or 08.08 Description Logic reasoning), when relations are part–whole rather than kind–instance (use 08.03 Mereology), when the domain needs axioms, properties, and constraints beyond subsumption (use 08.02 Ontology or 08.09 RDF / OWL), or when multiple independent dimensions must be combined (use 08.06 Faceted Classification).",
+    "inputs_required": [
+      "An explicit set of category or term labels",
+      "An explicit narrower-to-broader (or parent–child) relation between them, stated or derivable from the text",
+      "A statement of whether the structure is a tree (single inheritance) or a DAG (multiple inheritance)",
+      "At least one query node whose broader terms are to be enumerated, if ancestor closure is claimed"
+    ],
+    "outputs": [
+      "Is the classification hierarchical (parent–child) rather than flat?",
+      "Is the narrower-to-broader relation acyclic and irreflexive?",
+      "Does each non-root node have a stated broader parent?",
+      "What is the full set of broader (ancestor) terms for a given node?",
+      "Is the hierarchy being used only for subsumption, or is it illegitimately used to classify instances?"
+    ],
+    "failure_modes": [
+      "Confusing taxonomy (is-a / subsumption) with mereology (part-of) or with association (related-to)",
+      "Cycles or self-parenting introduced by careless editing, breaking ancestor closure",
+      "Multiple inheritance left implicit, so ancestor sets are under-computed",
+      "Treating the taxonomy as a classifier and inferring instance membership without evidence",
+      "Rank confusion: mixing levels (e.g. putting an instance alongside its class)",
+      "Stale or unmaintained vocabularies where deprecated terms remain reachable"
+    ],
+    "related_fallacies": [
+      "False dilemma / false dichotomy (when a taxonomy is treated as exhaustive)",
+      "Reification of categories (treating a taxonomic node as a real entity)",
+      "Appeal to authority via canonical classification without justification",
+      "Category mistake (assigning an instance to the wrong level)"
+    ],
+    "detection_cues": [
+      "'is a kind of', 'is a type of', 'subtype of', 'subclass of'",
+      "'broader term', 'narrower term', 'BT/NT', 'parent category'",
+      "'falls under', 'belongs to the class', 'is an instance of'",
+      "'hierarchy', 'taxonomic tree', 'classification scheme'",
+      "'ancestor', 'descendant', 'root node', 'leaf node'",
+      "'controlled vocabulary', 'thesaurus', 'SKOS'",
+      "'genus and species', 'rank', 'level'"
+    ],
+    "checker_questions": [
+      "Does the passage state an explicit narrower-to-broader relation, or only assert that a hierarchy exists?",
+      "Is the relation acyclic, and is multiple inheritance acknowledged if present?",
+      "Is the hierarchy used for subsumption only, or is it used to classify specific instances?",
+      "Are part–whole and associative relations kept distinct from is-a relations?",
+      "Can the ancestor set of a named node be computed from what the text provides?"
+    ],
+    "pass_example": "'We define a taxonomy over document types: Report ≺ Document, Memo ≺ Report, Memo ≺ Document (transitively). Anc(Memo) = {Report, Document}. The relation is acyclic and Memo has a single immediate parent.' — explicit nodes, explicit narrower-to-broader edges, acyclic, ancestor closure computed.",
+    "fail_example": "'Our taxonomy classifies documents into reports, memos, and the 2023 annual report, which is a kind of memo and also a part of the archive.' — mixes an instance with classes, conflates is-a with part-of, and leaves the relation ambiguous.",
+    "relations": {
+      "rival_of": [
+        "08.06 Faceted Classification"
+      ],
+      "specializes": [],
+      "generalizes": [
+        "08.02 Ontology"
+      ],
+      "requires": [],
+      "tested_by": [
+        "08.07 Formal Concept Analysis"
+      ]
+    },
+    "framework_use": "In a Lean 4 framework built from the single axiom 'God is', a taxonomy would supply the subsumption skeleton for any derived predicates (e.g. defining 'God is a being' as a class membership) and would let the checker compute ancestor closure over declared is-a relations. It cannot itself license any theological conclusion: it only records which predicates are broader than which, so any step from 'God is' to a substantive claim must come from the axiom and the proofs, not from the taxonomy. Useful as a bookkeeping layer; dangerous if treated as a classifier that assigns God to a class without a proof of membership.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "SEP: 'Categories' (Aristotle's theory of categories)",
+      "SEP: 'Ontology' (taxonomy vs. ontology distinction)",
+      "W3C SKOS Reference (Simple Knowledge Organization System), 2009",
+      "Guarino, N. (1998), 'Formal Ontology and Information Systems'",
+      "Linnaeus, C. (1735), Systema Naturae"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "08.02",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Ontology",
+    "input_description": "Formal concepts and relationships",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define vocabulary and axioms, distinguish open- and closed-world semantics",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "An ontology is an explicit, formal specification of a shared conceptualization: a vocabulary of classes, relations, individuals, and axioms that constrains how a domain is represented and reasoned about. It fixes what terms mean and which inferences are licensed, typically under either open-world or closed-world semantics.",
+    "formal_form": "O = ⟨C, R, I, A, Sem⟩ where C = classes, R = relations (with domain/range and arity), I = individuals, A = axioms (e.g., in description logic or first-order logic), Sem ∈ {OWA, CWA}; entailment: A ⊨ φ under the chosen semantics.",
+    "family": "Deductive",
+    "lineage": [
+      "Aristotle, Categories and Metaphysics (c. 350 BCE) — early ontological classification of being and predication",
+      "Quine, 'On What There Is' (1948) — ontological commitment of a theory",
+      "Gruber, 'A Translation Approach to Portable Ontology Specifications' (1993) — the 'explicit specification of a conceptualization' definition",
+      "Borst, Construction of Engineering Ontologies (1997) — shared conceptualization refinement",
+      "Studer, Benjamins & Fensel, 'Knowledge Engineering: Principles and Methods' (1998) — formal, explicit, shared conceptualization",
+      "Baader et al., The Description Logic Handbook (2003) — formal semantics for ontology languages",
+      "W3C OWL 2 Recommendation (2012) — standardized ontology language"
+    ],
+    "conclusion_strength": "conditional — ontological entailments are certain only relative to the stated axioms and chosen semantics (OWA vs CWA); the ontology itself is a modeling commitment, not a claim about the world.",
+    "use_when": "A paper defines a domain vocabulary with classes, relations, and axioms, and needs machine-checkable consistency, subsumption, or classification; or when comparing competing conceptualizations of the same domain.",
+    "do_not_use_when": "The task is merely hierarchical grouping without axioms (use 08.01 Taxonomy), or when the goal is data-level linked assertions rather than schema (use 08.04 Knowledge Graphs), or when the concern is part-whole structure specifically (use 08.03 Mereology).",
+    "inputs_required": [
+      "An explicit list of classes/concepts with definitions",
+      "Relations with domain, range, and arity",
+      "Axioms (disjointness, subsumption, cardinality, constraints)",
+      "A declared semantics: open-world or closed-world",
+      "At least one intended inference or consistency check"
+    ],
+    "outputs": [
+      "Is the vocabulary explicitly defined?",
+      "Are relations typed with domain and range?",
+      "Are axioms stated that constrain interpretation?",
+      "Is open- vs closed-world semantics declared?",
+      "Are consistency and subsumption checks specified?"
+    ],
+    "failure_modes": [
+      "Mixing open-world and closed-world assumptions silently, producing false 'unknown' or false 'not' conclusions",
+      "Ontological commitment creep: encoding contingent empirical claims as axioms",
+      "Underspecified relations (no domain/range) leading to unintended inferences",
+      "Over-axiomatization causing inconsistency or brittleness",
+      "Conflating the ontology (schema) with the instance data",
+      "Ignoring identity criteria for individuals (e.g., sameAs ambiguity)"
+    ],
+    "related_fallacies": [
+      "Reification fallacy (treating a modeling class as a natural kind)",
+      "Category mistake",
+      "Equivocation across ontology terms",
+      "Argument from definitional fiat"
+    ],
+    "detection_cues": [
+      "defines classes and relations",
+      "axioms",
+      "subsumption",
+      "disjoint classes",
+      "open-world assumption",
+      "closed-world assumption",
+      "domain and range",
+      "consistency check",
+      "ontology language",
+      "conceptualization",
+      "TBox / ABox",
+      "reasoner entailment"
+    ],
+    "checker_questions": [
+      "Does the passage specify classes, relations, and axioms rather than only a term list?",
+      "Is the semantics (open-world vs closed-world) explicitly declared?",
+      "Are relation domains and ranges given so inferences are constrained?",
+      "Is there a stated consistency or subsumption check the ontology supports?",
+      "Does the passage distinguish the ontology schema from instance data?"
+    ],
+    "pass_example": "We define classes Person, Organization, and Agent with Person ⊑ Agent and Organization ⊑ Agent, disjoint(Person, Organization); relation employs with domain Organization and range Person; under OWA, a reasoner infers that any individual asserted as Person is an Agent and that no individual can be both Person and Organization.",
+    "fail_example": "We built an ontology of the domain: it is a list of terms like 'customer', 'order', 'product' with no relations, no axioms, and no declared semantics, so no inference or consistency check is possible.",
+    "relations": {
+      "rival_of": [
+        "08.01 Taxonomy",
+        "08.05 Semantic Networks"
+      ],
+      "specializes": [
+        "05.01 Axiomatic Method",
+        "01.06 Predicate Logic"
+      ],
+      "generalizes": [
+        "08.08 Description Logic",
+        "08.09 RDF / OWL"
+      ],
+      "requires": [
+        "01.01 Law of Identity",
+        "01.02 Law of Noncontradiction"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.12 SAT/SMT Solving",
+        "05.11 Automated Theorem Proving"
+      ]
+    },
+    "framework_use": "For a framework arguing from a single axiom 'God is' with Lean 4 proofs, an ontology would supply the typed vocabulary (e.g., Divine, Necessary, Existence) and axioms that the Lean formalization encodes, making explicit which predicates are primitive, which are defined, and which inference rules are licensed. It also forces the author to declare whether 'God is' is an existence claim under a closed-world reading or a definitional stipulation under an open-world reading — a distinction Lean's constructive type theory makes sharp, since an axiom is an assumed inhabitant of a type, not a discovered fact.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Logic and Ontology'",
+      "Stanford Encyclopedia of Philosophy, 'Descriptive vs. Revisionary Metaphysics' (for ontological commitment context)",
+      "Gruber, T. (1993), 'A Translation Approach to Portable Ontology Specifications', Knowledge Acquisition 5(2)",
+      "Studer, R., Benjamins, V.R., & Fensel, D. (1998), 'Knowledge Engineering: Principles and Methods', Data & Knowledge Engineering 25",
+      "Baader, F. et al. (eds.), The Description Logic Handbook (Cambridge, 2003)",
+      "W3C OWL 2 Web Ontology Language Document Overview (2012)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "08.03",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Mereology",
+    "input_description": "Part-to-whole relationships",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "choose axioms for parthood; do not equate membership, class subsumption and part-of",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "Mereology is the formal study of part–whole relations: what it means for one thing to be part of another, how parts compose wholes, and which axioms govern parthood. It is distinct from set membership and class subsumption, which relate individuals to collections or kinds rather than to wholes.",
+    "formal_form": "P(x,y) := x is part of y. Typical axioms: Reflexivity P(x,x); Antisymmetry (P(x,y) ∧ P(y,x)) → x=y; Transitivity (P(x,y) ∧ P(y,z)) → P(x,z); Proper part PP(x,y) := P(x,y) ∧ x≠y; Overlap O(x,y) := ∃z(P(z,x) ∧ P(z,y)); Sum/merge and fusion axioms (e.g., unrestricted composition or restricted variants); Extensionality: (∀z(PP(z,x) ↔ PP(z,y))) → x=y.",
+    "family": "Deductive",
+    "lineage": [
+      "Stanisław Leśniewski, 'Foundations of the General Theory of Sets' / mereology lectures (1916–1921), first formal mereology",
+      "Alfred North Whitehead, Process and Reality (1929), extensional mereology of events",
+      "Nelson Goodman, The Structure of Appearance (1951), calculus of individuals",
+      "Peter Simons, Parts: A Study in Ontology (1987), systematic survey and critique",
+      "Achille Varzi, 'Mereology', Stanford Encyclopedia of Philosophy (revised editions)"
+    ],
+    "conclusion_strength": "conditional - conclusions follow deductively from the chosen parthood axioms, but which axioms are appropriate is a substantive modeling choice.",
+    "use_when": "A paper analyzes composition, parthood, identity of wholes, sums/fusions, or distinguishes part-of from is-a and member-of, e.g., in ontology engineering, anatomy, artifact structure, or event decomposition.",
+    "do_not_use_when": "The relation is class subsumption or taxonomic is-a (use 08.01 Taxonomy or 08.08 Description Logic), set membership (use 05.02 Set Theory), or graph linkage without part–whole semantics (use 08.04 Knowledge Graphs or 08.05 Semantic Networks).",
+    "inputs_required": [
+      "Explicit statement of the parthood relation and its domain",
+      "Chosen axioms (reflexivity, antisymmetry, transitivity, extensionality, composition/fusion)",
+      "Distinction from membership and subsumption where both appear",
+      "Whether composition is unrestricted, restricted, or denied"
+    ],
+    "outputs": [
+      "Is the part–whole relation formally specified with axioms?",
+      "Are membership, subsumption, and part-of kept distinct?",
+      "Does the argument rely on a contested composition principle (e.g., unrestricted fusion)?",
+      "Is extensionality assumed, and is that justified?"
+    ],
+    "failure_modes": [
+      "Conflating part-of with is-a or member-of",
+      "Assuming unrestricted composition without argument",
+      "Assuming extensionality where co-located or coincident objects are at issue",
+      "Using transitive parthood where the intended relation is non-transitive (e.g., immediate part)",
+      "Ignoring time-indexed parthood for changing wholes"
+    ],
+    "related_fallacies": [
+      "Fallacy of composition",
+      "Fallacy of division",
+      "Equivocation between part-of and is-a",
+      "Category mistake (treating a class as a whole)"
+    ],
+    "detection_cues": [
+      "part of",
+      "proper part",
+      "whole and parts",
+      "composition",
+      "fusion",
+      "sum of parts",
+      "overlap",
+      "mereological",
+      "constitution",
+      "parthood axioms",
+      "extensionality of wholes",
+      "is a component of"
+    ],
+    "checker_questions": [
+      "Does the passage state which parthood axioms it assumes?",
+      "Is part-of explicitly distinguished from membership and class subsumption?",
+      "Does the argument depend on unrestricted composition or extensionality?",
+      "Are temporal or modal aspects of parthood addressed if the whole changes?",
+      "Is the conclusion deductive from the axioms or merely analogical?"
+    ],
+    "pass_example": "A paper on anatomical ontologies defines P(x,y) as 'x is part of y', adopts reflexivity, antisymmetry, and transitivity, distinguishes part-of from is-a (subsumption) and member-of (set membership), and restricts composition to biologically salient wholes rather than assuming unrestricted fusion.",
+    "fail_example": "A paper writes 'the heart is part of the circulatory system, and the circulatory system is part of the body, so the heart is a kind of body' — conflating part-of with is-a and treating transitivity of parthood as subsumption.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "01.06 Predicate Logic",
+        "05.01 Axiomatic Method"
+      ],
+      "tested_by": [
+        "05.04 Model Theory",
+        "05.11 Automated Theorem Proving"
+      ]
+    },
+    "framework_use": "For a framework deriving everything from the single axiom 'God is' with Lean 4 proofs, mereology is relevant only if the framework introduces composition claims (e.g., creatures as parts of creation, or the world as a whole). The framework should explicitly choose parthood axioms and avoid sliding from 'God is' to claims about parts via membership or subsumption; Lean 4 can formalize a mereology module, but the single axiom alone does not entail any parthood structure without additional definitions.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Mereology' (Achille Varzi)",
+      "Peter Simons, Parts: A Study in Ontology (1987)",
+      "Nelson Goodman, The Structure of Appearance (1951)",
+      "Stanisław Leśniewski, 'On the Foundations of Mathematics' (1928/1930)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "08.04",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Knowledge Graphs",
+    "input_description": "Interconnected knowledge representation",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "name edge semantics, schema, and provenance before graph traversal",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "A knowledge graph is a graph-structured knowledge base whose nodes denote entities, concepts, or values and whose typed edges denote relations, often accompanied by a schema and provenance metadata. It supports traversal, querying, and inference over interconnected facts rather than isolated records.",
+    "formal_form": "KG = (V, E, τ, σ, P) where V is a set of nodes, E ⊆ V × R × V is a set of typed edges, τ: V → C assigns node types, σ is a schema/ontology constraining τ and R, and P assigns provenance to nodes and edges; queries are graph patterns evaluated over (V, E).",
+    "family": "Knowledge Organization / Representational",
+    "lineage": [
+      "Semantic networks: Quillian (1968), 'Semantic Memory'",
+      "Conceptual graphs: Sowa (1984), 'Conceptual Structures'",
+      "RDF and the Semantic Web: Berners-Lee, Hendler, Lassila (2001), 'The Semantic Web', Scientific American",
+      "DBpedia: Auer et al. (2007)",
+      "Google Knowledge Graph (2012) popularized the term",
+      "Wikidata (2012) as a collaborative open knowledge graph",
+      "Hogan et al. (2021), 'Knowledge Graphs', ACM Computing Surveys"
+    ],
+    "conclusion_strength": "conditional - conclusions depend on the correctness of edge semantics, schema constraints, and provenance; traversal alone yields no guarantee of truth.",
+    "use_when": "A paper integrates heterogeneous entities and relations, needs multi-hop querying or inference over linked facts, or requires explicit schema and provenance for traceable retrieval.",
+    "do_not_use_when": "The task is simple tabular retrieval, free-text search, or classification without relational structure; use 08.13 Information Retrieval Theory or 08.14 BM25 instead. If the need is a strict logical vocabulary with decidable inference, use 08.08 Description Logic or 08.09 RDF / OWL. If the need is a loose associative structure without formal semantics, use 08.05 Semantic Networks.",
+    "inputs_required": [
+      "Explicit node/entity set and edge/relation set",
+      "Edge semantics (what each relation type means and its direction/arity)",
+      "Schema or ontology constraining node and edge types",
+      "Provenance metadata for asserted facts",
+      "Query or traversal specification"
+    ],
+    "outputs": [
+      "Does the passage specify what nodes and edges denote?",
+      "Are edge types given explicit semantics rather than left implicit?",
+      "Is a schema or ontology present to constrain valid relations?",
+      "Is provenance attached to asserted facts?",
+      "Is the traversal or query pattern well-defined?"
+    ],
+    "failure_modes": [
+      "Unlabeled or ambiguous edges treated as if they had fixed meaning",
+      "Schema drift or inconsistent typing across sources",
+      "Missing provenance, making assertions untraceable",
+      "Conflating graph traversal with logical entailment",
+      "Scalability and entity-resolution errors producing spurious links",
+      "Closed-world assumptions applied to open-world data"
+    ],
+    "related_fallacies": [
+      "Reification fallacy (treating graph edges as mind-independent facts)",
+      "Appeal to graph structure as evidence of truth",
+      "Equivocation across relation types with the same label"
+    ],
+    "detection_cues": [
+      "knowledge graph",
+      "entity-relation triples",
+      "typed edges",
+      "graph traversal",
+      "multi-hop query",
+      "schema/ontology constraint",
+      "provenance on edges",
+      "SPARQL",
+      "linked data",
+      "node and edge semantics"
+    ],
+    "checker_questions": [
+      "Does the passage name what the nodes and edges denote?",
+      "Are edge semantics (direction, arity, meaning) specified?",
+      "Is a schema or ontology given to constrain the graph?",
+      "Is provenance attached to the asserted facts?",
+      "Is the traversal or query pattern defined before inference is drawn?"
+    ],
+    "pass_example": "We model the corpus as a knowledge graph with typed nodes (Paper, Author, Method) and typed edges (cites, authoredBy, usesMethod), constrained by an OWL schema, with each edge carrying a source DOI and extraction timestamp; multi-hop queries retrieve methods used by papers citing a given work.",
+    "fail_example": "We built a knowledge graph of the domain and traversed it to conclude that X causes Y, without stating what the edges mean, what schema constrains them, or where the assertions came from.",
+    "relations": {
+      "rival_of": [
+        "08.05 Semantic Networks",
+        "08.13 Information Retrieval Theory"
+      ],
+      "specializes": [
+        "08.02 Ontology",
+        "08.05 Semantic Networks"
+      ],
+      "generalizes": [],
+      "requires": [
+        "08.02 Ontology",
+        "08.09 RDF / OWL",
+        "08.11 Provenance Graphs"
+      ],
+      "tested_by": [
+        "08.08 Description Logic",
+        "08.15 Semantic Retrieval"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, a knowledge graph can serve as the external, provenance-tracked index of entities, relations, and citations surrounding the axiom and its Lean artifacts, but it cannot itself carry the deductive force of the Lean proofs. The guard applies directly: edge semantics, schema, and provenance must be named before any traversal is used to support theological or physical claims; otherwise graph structure would be mistaken for entailment.",
+    "formalizable_in": [
+      "Python",
+      "Z3"
+    ],
+    "sources": [
+      "Hogan et al., 'Knowledge Graphs', ACM Computing Surveys (2021)",
+      "Berners-Lee, Hendler, Lassila, 'The Semantic Web', Scientific American (2001)",
+      "Quillian, 'Semantic Memory' (1968)",
+      "Sowa, 'Conceptual Structures' (1984)",
+      "SEP entry: 'Semantic Web' / 'Logic and Artificial Intelligence'"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "08.05",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Semantic Networks",
+    "input_description": "Meaning-based relationships",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define relation types and inheritance logic",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "A semantic network is a knowledge representation in which concepts are nodes and meaning-bearing relationships (such as is-a, part-of, causes) are labeled edges, with inference performed by traversing edges and inheriting properties along taxonomic links. It is a graph-based model of meaning rather than a document index.",
+    "formal_form": "SN = (C, R, E, L) where C is a set of concept nodes, R a set of relation types, E ⊆ C × R × C labeled edges, and L a labeling/lexicon function; inheritance: (x is-a y) ∧ P(y) ⇒ P(x) under defeasible or strict semantics.",
+    "family": "Knowledge representation / symbolic AI (declarative, graph-based)",
+    "lineage": [
+      "Quillian, 'Semantic Memory' (1968) — first computational semantic network model of memory",
+      "Collins & Quillian (1969), 'Retrieval time from semantic memory' — hierarchical inheritance experiments",
+      "Collins & Loftus (1975), 'A spreading-activation theory of semantic processing' — spreading activation",
+      "Brachman (1979), 'On the epistemological status of semantic networks' — critique and structured inheritance",
+      "Findler (ed.), Associative Networks (1979); Sowa, Conceptual Structures (1984) — conceptual graphs",
+      "Woods (1975), 'What's in a link?' — foundational critique of link semantics"
+    ],
+    "conclusion_strength": "conditional — inferences are only as reliable as the declared relation types and inheritance rules; taxonomic inheritance is defeasible when exceptions exist.",
+    "use_when": "A paper models meaning as typed concept-relation graphs, defines relation types (is-a, part-of, causes), and draws inferences by inheritance or path traversal; also when comparing symbolic knowledge representation to vector or graph-based retrieval.",
+    "do_not_use_when": "When the task is formal class/role reasoning with decidable semantics (use 08.08 Description Logic or 08.09 RDF/OWL), when the artifact is a large heterogeneous linked-data store (use 08.04 Knowledge Graphs), when only hierarchical grouping is needed (use 08.01 Taxonomy), or when retrieval is statistical (use 08.13 Information Retrieval Theory / 08.15 Semantic Retrieval).",
+    "inputs_required": [
+      "Explicit set of concept nodes",
+      "Explicit, typed relation labels (e.g., is-a, part-of, causes)",
+      "Declared inheritance logic (strict vs. defeasible, exception handling)",
+      "At least one inference or traversal rule"
+    ],
+    "outputs": [
+      "Does the passage define relation types rather than unlabeled links?",
+      "Does it specify inheritance or traversal inference?",
+      "Are exceptions/defeasibility addressed?",
+      "Is the network distinguished from a mere taxonomy or knowledge graph?"
+    ],
+    "failure_modes": [
+      "Unlabeled or ambiguous links ('related-to') with no semantics",
+      "Inheritance without exception handling, producing contradictions",
+      "Confusing is-a (subsumption) with part-of (mereology) or instance-of",
+      "Unbounded spreading activation producing spurious inferences",
+      "No distinction between intensional concept nodes and extensional instances"
+    ],
+    "related_fallacies": [
+      "Equivocation (ambiguous link labels)",
+      "False analogy via untyped association",
+      "Affirming the consequent through reversed inheritance",
+      "Composition/division fallacies from misused part-of links"
+    ],
+    "detection_cues": [
+      "is-a link",
+      "part-of relation",
+      "inheritance hierarchy",
+      "spreading activation",
+      "concept node",
+      "labeled edge",
+      "property inheritance",
+      "semantic memory",
+      "taxonomic inference",
+      "relation type",
+      "conceptual graph",
+      "slot-value",
+      "defeasible inheritance",
+      "exception link"
+    ],
+    "checker_questions": [
+      "Are the relation types explicitly named and semantically distinguished?",
+      "Is there a stated inheritance or traversal rule that yields new conclusions?",
+      "How are exceptions or conflicting inherited properties handled?",
+      "Is the structure a network of concepts, or merely a document index or taxonomy?",
+      "Does the passage avoid conflating is-a with part-of or instance-of?"
+    ],
+    "pass_example": "A model defines nodes {Bird, Penguin, CanFly} with edges Bird is-a Animal, Penguin is-a Bird, Bird --can--> CanFly, and an exception edge Penguin --not-can--> CanFly; inheritance yields CanFly(Bird) but the exception blocks CanFly(Penguin).",
+    "fail_example": "A diagram links 'God', 'love', 'physics', and 'truth' with unlabeled lines and claims 'truth' follows from 'God' by association; no relation types, no inheritance rule, no exception handling.",
+    "relations": {
+      "rival_of": [
+        "08.15 Semantic Retrieval",
+        "08.13 Information Retrieval Theory"
+      ],
+      "specializes": [
+        "08.01 Taxonomy"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.06 Predicate Logic"
+      ],
+      "tested_by": [
+        "08.07 Formal Concept Analysis"
+      ]
+    },
+    "framework_use": "For a Lean 4 framework deriving consequences from the single axiom 'God is', a semantic network is at most a pre-formal sketch: it can organize candidate relation types (is-a, causes, grounds) and flag inheritance/exception issues before encoding, but it cannot supply proof obligations. The axiom must be given predicate-logic or type-theoretic content (01.06, 01.16) and the relation semantics fixed (08.08 Description Logic or 08.09 RDF/OWL) before Lean can check anything; unlabeled 'God is related to X' edges would be rejected as non-formal.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Z3"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy: 'Semantic Networks' (J. F. Sowa)",
+      "Quillian, R. C. (1968). Semantic Memory. In Semantic Information Processing, MIT Press",
+      "Collins, A. M., & Quillian, M. R. (1969). Retrieval time from semantic memory. Journal of Verbal Learning and Verbal Behavior",
+      "Collins, A. M., & Loftus, E. F. (1975). A spreading-activation theory of semantic processing. Psychological Review",
+      "Woods, W. A. (1975). What's in a link: Foundations for semantic networks. In Representation and Understanding",
+      "Brachman, R. J. (1979). On the epistemological status of semantic networks. In Associative Networks"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "08.06",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Faceted Classification",
+    "input_description": "Classification across multiple dimensions",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define independent facets and controlled values",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "Faceted classification organizes items by combining values from several independent, explicitly defined facets (e.g., subject, form, time, place) rather than placing each item in one hierarchical class. Each facet has its own controlled vocabulary, and an item's class is the conjunction of its facet values.",
+    "formal_form": "C(x) = ⟨f₁(x) ∈ V₁, f₂(x) ∈ V₂, …, fₙ(x) ∈ Vₙ⟩ with facets F = {f₁,…,fₙ} pairwise independent and Vᵢ controlled value sets; retrieval query Q = {fᵢ = vᵢ} returns {x : ∀(fᵢ,vᵢ) ∈ Q, fᵢ(x) = vᵢ}",
+    "family": "Knowledge Organization / Classification",
+    "lineage": [
+      "S. R. Ranganathan, Colon Classification (1933) and the five PMEST facets (Personality, Matter, Energy, Space, Time)",
+      "Classification Research Group (UK, 1950s–60s) developed faceted classification theory",
+      "Brian Vickery, Faceted Classification: A Guide to Construction and Use of Special Schemes (1960)",
+      "Elaine Svenonius, The Intellectual Foundation of Information Organization (2000), on facet analysis"
+    ],
+    "conclusion_strength": "conditional - the classification is only as sound as the independence and exhaustiveness of its declared facets and controlled values",
+    "use_when": "A paper assigns items to multiple orthogonal dimensions with controlled vocabularies, or builds faceted search/filtering over a corpus, and needs to show the facets are independent and values controlled.",
+    "do_not_use_when": "The domain is genuinely hierarchical with single-inheritance subsumption (use 08.01 Taxonomy or 08.02 Ontology), or the goal is deriving implicit concepts from object-attribute tables (use 08.07 Formal Concept Analysis), or the goal is typed logical constraints (use 08.08 Description Logic).",
+    "inputs_required": [
+      "An explicit list of facets (dimensions) with names",
+      "For each facet, a controlled value set or vocabulary",
+      "A statement or evidence that facets are mutually independent (no facet value determines another)",
+      "Assignment of items to facet values (or a rule for doing so)"
+    ],
+    "outputs": [
+      "Are the facets explicitly named and independent?",
+      "Are facet values drawn from controlled vocabularies?",
+      "Is each item's class a conjunction of facet values rather than a single hierarchy node?",
+      "Does the scheme support faceted retrieval/filtering by combining facet values?"
+    ],
+    "failure_modes": [
+      "Facets are not independent (one facet's value determines another), collapsing the scheme into a disguised hierarchy",
+      "Uncontrolled or open-ended values, defeating retrieval precision",
+      "Facets are not exhaustive or mutually exclusive within a facet, causing ambiguous assignment",
+      "Facet explosion: too many facets or values making the scheme unusable",
+      "Conflating faceted classification with a single hierarchical taxonomy"
+    ],
+    "related_fallacies": [
+      "False dichotomy (when a facet is treated as exhaustive but is not)",
+      "Category mistake (mixing levels or dimensions in one facet)"
+    ],
+    "detection_cues": [
+      "facet",
+      "faceted classification",
+      "facet analysis",
+      "controlled vocabulary",
+      "independent dimensions",
+      "PMEST",
+      "faceted search",
+      "orthogonal attributes",
+      "combine facet values",
+      "multi-dimensional classification"
+    ],
+    "checker_questions": [
+      "Does the passage name the facets explicitly?",
+      "Are the values for each facet controlled or enumerated?",
+      "Is there evidence the facets are independent rather than nested?",
+      "Is an item classified by combining facet values rather than by a single class?",
+      "Does retrieval/filtering combine facet values?"
+    ],
+    "pass_example": "A film archive classifies each title by four independent facets: Genre (controlled list: drama, comedy, documentary…), Country (ISO country codes), Decade (1920s–2020s), and Format (35mm, 16mm, digital). A query 'Genre=documentary AND Country=FR AND Decade=1960s' retrieves matching titles by conjunction of facet values.",
+    "fail_example": "A scheme claims to be faceted but lists 'Fiction > Science Fiction > Cyberpunk' as one facet and 'Cyberpunk > Dystopia' as another, so the second facet's values are determined by the first; the facets are not independent and the scheme is a hierarchy in disguise.",
+    "relations": {
+      "rival_of": [
+        "08.01 Taxonomy"
+      ],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "08.01 Taxonomy"
+      ],
+      "tested_by": [
+        "08.13 Information Retrieval Theory"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, faceted classification is not a proof method; it could only serve as a metadata scheme for organizing the framework's concepts (e.g., facets for logical status, domain, and evidential role) and would require explicit independent facets and controlled values before use.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "Ranganathan, Colon Classification (1933)",
+      "Vickery, Faceted Classification (1960)",
+      "Svenonius, The Intellectual Foundation of Information Organization (2000)",
+      "SEP: Classification (if applicable)"
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "08.07",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Formal Concept Analysis",
+    "input_description": "Mathematical extraction of conceptual hierarchies",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:fca"
+    ],
+    "guard": "attribute closure on supplied complete incidence matrix, not a causal result",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "Formal Concept Analysis (FCA) is a mathematical method that derives a concept lattice from a formal context—a set of objects, a set of attributes, and a binary incidence relation—by grouping objects that share attributes and attributes that are shared by objects. Each derived concept is a pair (extent, intent) closed under the Galois connection between objects and attributes.",
+    "formal_form": "Formal context K = (G, M, I) with I ⊆ G × M. For A ⊆ G, A' = {m ∈ M | ∀g ∈ A: (g,m) ∈ I}; for B ⊆ M, B' = {g ∈ G | ∀m ∈ B: (g,m) ∈ I}. A formal concept is (A,B) with A' = B and B' = A. The concept lattice B(K) is ordered by (A1,B1) ≤ (A2,B2) iff A1 ⊆ A2 (equivalently B2 ⊆ B1).",
+    "family": "Deductive",
+    "lineage": [
+      "Rudolf Wille, 'Restructuring Lattice Theory: An Approach Based on Hierarchies of Concepts', 1982 — founding formulation of Formal Concept Analysis",
+      "Bernhard Ganter and Rudolf Wille, 'Formal Concept Analysis: Mathematical Foundations', 1999 — standard textbook",
+      "Bernhard Ganter, 'Attribute Exploration' (with Wille), 1980s–1990s — interactive closure-based knowledge acquisition",
+      "Sergei O. Kuznetsov, work on concept lattices and attribute implications, 1990s–2000s"
+    ],
+    "conclusion_strength": "certain - the concept lattice is a deterministic, provable consequence of the supplied incidence relation; it is not an empirical or causal claim.",
+    "use_when": "A paper derives a conceptual hierarchy, taxonomy, or attribute-implication structure from a complete object–attribute incidence matrix, or uses attribute exploration to elicit a domain model from an expert.",
+    "do_not_use_when": "The incidence relation is incomplete, noisy, or causal in nature, or the goal is probabilistic/semantic similarity retrieval; use 08.01 Taxonomy for informal hierarchies, 08.02 Ontology or 08.08 Description Logic for axiomatized ontologies, 08.15 Semantic Retrieval for similarity-based retrieval, or 06.01 Pearl's Causal Calculus if causal claims are intended.",
+    "inputs_required": [
+      "An explicit set of objects G",
+      "An explicit set of attributes M",
+      "A complete binary incidence relation I ⊆ G × M (or an explicit statement that it is complete)",
+      "A statement that the lattice is derived by closure, not asserted as causal or empirical"
+    ],
+    "outputs": [
+      "Does the passage define a formal context (G, M, I)?",
+      "Are formal concepts defined via the Galois connection (A' = B, B' = A)?",
+      "Is the concept lattice (or its Hasse diagram) derived rather than asserted?",
+      "Are attribute implications or closures computed from the incidence relation?"
+    ],
+    "failure_modes": [
+      "Treating an incomplete or sampled incidence matrix as complete, producing spurious concepts",
+      "Confusing the derived lattice with a causal or empirical hierarchy",
+      "Ignoring the guard that closure is relative to the supplied matrix only",
+      "Presenting a hand-drawn hierarchy as if it were an FCA lattice without computing closures",
+      "Mixing objects and attributes or failing to verify A' = B and B' = A"
+    ],
+    "related_fallacies": [
+      "Reification of a derived lattice as an ontological or causal structure",
+      "Affirming the consequent when inferring attributes from a non-closed set",
+      "Hasty generalization from an incomplete incidence matrix"
+    ],
+    "detection_cues": [
+      "formal context",
+      "incidence relation",
+      "Galois connection",
+      "concept lattice",
+      "extent and intent",
+      "attribute closure",
+      "attribute implication",
+      "Hasse diagram",
+      "formal concept",
+      "object–attribute matrix",
+      "attribute exploration",
+      "closed set of attributes"
+    ],
+    "checker_questions": [
+      "Is a formal context (G, M, I) explicitly given, and is I stated to be complete?",
+      "Are concepts defined by mutual closure (A' = B and B' = A) rather than by informal grouping?",
+      "Is the lattice derived from the incidence relation rather than asserted?",
+      "Does the passage avoid claiming causal or empirical status for the derived hierarchy?",
+      "Are attribute implications or closures computed, not merely listed?"
+    ],
+    "pass_example": "Given objects {1,2,3} and attributes {a,b,c} with I = {(1,a),(1,b),(2,a),(3,c)}, the closure of {a} is {1,2} and the closure of {1,2} is {a,b}; the concept lattice is computed from these closures and displayed as a Hasse diagram. The passage notes the lattice is relative to this incidence matrix only.",
+    "fail_example": "The paper draws a tree of 'core concepts' by intuition and calls it a concept lattice, without specifying G, M, I or computing closures, and then claims the tree reveals causal dependencies among the attributes.",
+    "relations": {
+      "rival_of": [
+        "08.01 Taxonomy",
+        "08.05 Semantic Networks"
+      ],
+      "specializes": [
+        "05.02 Set Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "05.02 Set Theory"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification"
+      ]
+    },
+    "framework_use": "For a framework arguing from a single axiom 'God is' with Lean 4 proofs, FCA is not a proof method and cannot validate the axiom; it could at most be used to organize the attribute implications derivable from a stated incidence relation between theological predicates and objects, and any such lattice would be relative to that supplied matrix, not a consequence of the axiom itself. Lean 4 would formalize the closure operator and lattice order, but the theological content would remain an input, not a result.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Wille, R. (1982). Restructuring Lattice Theory: An Approach Based on Hierarchies of Concepts.",
+      "Ganter, B. & Wille, R. (1999). Formal Concept Analysis: Mathematical Foundations. Springer.",
+      "Ganter, B. & Obiedkov, S. (2016). Conceptual Exploration. Springer."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "08.08",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Description Logic",
+    "input_description": "Formal reasoning over ontologies",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "select expressive fragment and an inference regime",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "Description Logic (DL) is a family of decidable, first-order-logic-based knowledge representation languages used to define concepts (classes), roles (relations), and individuals in an ontology, and to infer subsumption, instance membership, and consistency. A DL knowledge base consists of a TBox (terminological axioms) and an ABox (assertions), with reasoning performed by a selected inference regime (e.g., tableau, resolution, or consequence-based).",
+    "formal_form": "KB = (T, A); T ⊆ {C ⊑ D, C ≡ D, ...}, A ⊆ {C(a), R(a,b), ...}; entailment KB ⊨ α checked by a DL reasoner for a chosen fragment (e.g., EL, ALC, SROIQ) under a chosen semantics (usually standard first-order / model-theoretic).",
+    "family": "Deductive",
+    "lineage": [
+      "Ronald J. Brachman — 'What's in a Concept' (1977) and KL-ONE (1985), early structured inheritance networks and the term 'description logic'",
+      "Hector Levesque and Ronald Brachman — 'A Fundamental Tradeoff in Knowledge Representation and Reasoning' (1985), expressivity vs. tractability",
+      "Franz Baader, Diego Calvanese, Deborah McGuinness, Daniele Nardi, Peter Patel-Schneider — 'The Description Logic Handbook' (2003, 2nd ed. 2007)",
+      "Ian Horrocks, Ulrike Sattler, Stephan Tobies — tableau and complexity results for SHIQ/SHOIQ (1999–2003)",
+      "Franz Baader, Sebastian Brandt, Carsten Lutz — EL++ tractable fragment (2005)",
+      "W3C OWL Working Group — OWL 2 (2009), whose DL fragments (EL, QL, RL) are standardized DL profiles"
+    ],
+    "conclusion_strength": "certain — within a fixed DL fragment and semantics, entailment is deductively valid and decidable; conclusions are only as sound as the axioms and the reasoner's correctness.",
+    "use_when": "A paper formalizes an ontology (classes, roles, individuals) and claims entailments such as subsumption, instance classification, consistency, or satisfiability, especially when decidability and a named fragment (EL, ALC, SROIQ) are stated.",
+    "do_not_use_when": "The task is probabilistic or uncertain classification (use 02.05 Bayesian Epistemology or 01.13 Fuzzy Logic), defeasible/nonmonotonic default reasoning (use 01.14 Nonmonotonic Logic or 03.12 Defeasible Reasoning), or open-world retrieval over text (use 08.15 Semantic Retrieval). For pure first-order expressivity beyond decidable fragments, use 01.06 Predicate Logic.",
+    "inputs_required": [
+      "A named DL fragment or expressivity level (e.g., EL, ALC, SHIQ, SROIQ)",
+      "TBox axioms (concept inclusions/equivalences, role axioms)",
+      "ABox assertions (concept and role assertions on named individuals)",
+      "A stated inference regime or reasoner (tableau, consequence-based, resolution)",
+      "The query being decided (subsumption, instance check, consistency, satisfiability)"
+    ],
+    "outputs": [
+      "Is the knowledge base consistent?",
+      "Does concept C subsume concept D (T ⊨ D ⊑ C)?",
+      "Is individual a an instance of concept C (KB ⊨ C(a))?",
+      "Is the ontology satisfiable / is concept C satisfiable?",
+      "Is the fragment decidable and what is its complexity class?"
+    ],
+    "failure_modes": [
+      "Mixing fragments or using OWL constructs outside the declared profile, breaking decidability guarantees",
+      "Treating open-world DL semantics as closed-world (assuming absence of assertion means falsity)",
+      "Unstated or inconsistent TBox axioms producing trivial entailments (ex falso)",
+      "Confusing syntactic OWL/RDF serialization with the underlying DL semantics",
+      "Reasoner unsoundness or timeout reported as a negative entailment",
+      "Ignoring role hierarchy/transitivity interactions that change complexity"
+    ],
+    "related_fallacies": [
+      "Argument from ignorance (treating 'not entailed' as 'false' under open-world semantics)",
+      "Equivocation between informal class names and formal DL concepts",
+      "Affirming the consequent when inverting subsumption direction"
+    ],
+    "detection_cues": [
+      "TBox",
+      "ABox",
+      "subsumption",
+      "concept inclusion",
+      "role hierarchy",
+      "SROIQ",
+      "ALC",
+      "EL++",
+      "tableau reasoner",
+      "consistency check",
+      "OWL 2 DL profile",
+      "satisfiability of a concept",
+      "instance checking"
+    ],
+    "checker_questions": [
+      "Is a specific DL fragment or expressivity level named, and is the reasoning task decidable in it?",
+      "Are TBox and ABox axioms explicitly given or referenced, and is the query stated (subsumption, consistency, instance)?",
+      "Is the inference regime or reasoner identified, and are its soundness/completeness assumptions stated?",
+      "Does the passage respect open-world semantics rather than inferring falsity from absence?",
+      "Are complexity or termination claims consistent with the declared fragment?"
+    ],
+    "pass_example": "We formalize the ontology in SROIQ: TBox {Person ⊑ ∃hasParent.Person, Parent ≡ Person ⊓ ∃hasChild.Person}, ABox {hasParent(alice, bob), Person(bob)}. Using a tableau reasoner we check consistency (consistent) and entailment T ⊨ Person ⊑ ∃hasParent.Person (entailed).",
+    "fail_example": "The paper asserts 'since the ontology does not list x as a Person, x is not a Person' — this violates open-world semantics and confuses absence of assertion with negation; the correct check is whether KB ⊨ ¬Person(x), which is not established.",
+    "relations": {
+      "rival_of": [
+        "01.13 Fuzzy Logic",
+        "02.05 Bayesian Epistemology"
+      ],
+      "specializes": [
+        "01.06 Predicate Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "05.04 Model Theory",
+        "05.05 Proof Theory"
+      ],
+      "tested_by": [
+        "05.09 Model Checking",
+        "05.11 Automated Theorem Proving"
+      ]
+    },
+    "framework_use": "For a Lean 4 framework built on the single axiom 'God is', DL is not the natural proof vehicle: Lean's dependent type theory (01.16 Type Theory) already provides the formal substrate, and DL's TBox/ABox distinction would need to be encoded as Lean structures with a separate decidable fragment. DL is useful only if the framework wants a decidable, profile-restricted ontology layer (e.g., EL or ALC) for class-level claims about divine attributes, checked by an external DL reasoner and imported as verified facts; the single-axiom derivation itself should remain in Lean, with DL serving as a consistency/subsumption check on the attribute ontology rather than as the proof engine.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Baader, Calvanese, McGuinness, Nardi, Patel-Schneider (eds.), The Description Logic Handbook (2nd ed., 2007)",
+      "Brachman & Levesque, 'The Tractability of Subsumption in Frame-Based Description Languages' (AAAI 1984)",
+      "Baader, Brandt, Lutz, 'Pushing the EL Envelope' (IJCAI 2005)",
+      "Horrocks, Sattler, Tobies, 'Practical Reasoning for Very Expressive Description Logics' (Logic Journal of the IGPL, 2000)",
+      "W3C OWL 2 Document Overview (2009), DL profiles EL, QL, RL",
+      "Stanford Encyclopedia of Philosophy, 'Description Logics'"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "08.09",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "RDF / OWL",
+    "input_description": "Machine-readable knowledge representation",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify RDF syntax vs entailment and OWL profile; parsing alone is not reasoning",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "RDF is a graph-based data model for asserting subject–predicate–object triples, and OWL is a family of ontology languages layered on RDF that assigns formal semantics to classes, properties, and individuals. Together they provide machine-readable knowledge representation whose meaning is fixed by a model-theoretic semantics, enabling entailment rather than mere storage.",
+    "formal_form": "RDF: G = (V, E) with triples (s, p, o) ∈ (I ∪ B) × (I ∪ V) × (I ∪ B ∪ L); OWL 2 DL: an ontology O = (TBox, ABox, RBox) interpreted in a model I = (Δ^I, ·^I) with SROIQ(D) semantics; entailment O ⊨ α iff every model of O satisfies α.",
+    "family": "Deductive",
+    "lineage": [
+      "RDF 1.0 specification, W3C Recommendation (1999); RDF 1.1 (2014)",
+      "RDF Schema (RDFS), W3C Recommendation (1999; 1.1 in 2014)",
+      "OWL 1, W3C Recommendation (2004), derived from DAML+OIL (2001) and SHOE (1996)",
+      "OWL 2, W3C Recommendation (2009; 2nd ed. 2012), with profiles EL, QL, RL",
+      "SPARQL 1.1 Query Language, W3C Recommendation (2013)",
+      "Horrocks, Kutz & Sattler, 'The Even More Irresistible SROIQ' (2006), basis of OWL 2 DL",
+      "Berners-Lee, Hendler & Lassila, 'The Semantic Web', Scientific American (2001)"
+    ],
+    "conclusion_strength": "conditional — entailments are certain only relative to the stated ontology, the chosen OWL profile, and the semantics assumed (OWL 2 DL vs. RDF-based semantics differ).",
+    "use_when": "A paper publishes or consumes a machine-readable vocabulary, ontology, or linked-data graph and claims class membership, subsumption, property restrictions, or consistency results that a reasoner can check.",
+    "do_not_use_when": "The task is informal conceptual clarification without formal commitment (use 08.02 Ontology), or the reasoning is defeasible/nonmonotonic and exceptions must override defaults (use 01.14 Nonmonotonic Logic or 08.12 Truth Maintenance Systems), or the goal is retrieval ranking rather than entailment (use 08.13 Information Retrieval Theory).",
+    "inputs_required": [
+      "Explicit statement of the serialization/syntax used (Turtle, RDF/XML, JSON-LD, N-Triples, OWL/XML, Manchester)",
+      "The ontology or vocabulary with its namespace/IRI base and version IRI",
+      "The OWL profile claimed (EL, QL, RL, DL, Full) or an explicit statement that only RDFS is used",
+      "The semantics assumed (direct semantics vs. RDF-based semantics)",
+      "The specific entailment, consistency, or query being claimed, and the reasoner or SPARQL endpoint used"
+    ],
+    "outputs": [
+      "Is the representation syntactically valid RDF/OWL in the declared serialization?",
+      "Is the claimed OWL profile respected (e.g., no disjunction in EL)?",
+      "Does the stated ontology entail the claimed class membership or subsumption?",
+      "Is the ontology consistent under the declared semantics?",
+      "Is the claim about parsing/storage being conflated with a claim about reasoning?"
+    ],
+    "failure_modes": [
+      "Treating successful parsing or triple loading as evidence of reasoning or entailment",
+      "Silently using OWL Full or RDF-based semantics while claiming OWL DL decidability",
+      "Open-world assumption misread as closed-world negation (absence of a triple treated as falsity)",
+      "No unique name assumption: distinct IRIs may denote the same individual",
+      "Profile violations (e.g., unionOf or cardinality restrictions in OWL EL) that break the claimed complexity bound",
+      "Unstated ontology version or namespace drift making entailments non-reproducible",
+      "Reasoner unsoundness or incompleteness for the chosen profile reported as a proof"
+    ],
+    "related_fallacies": [
+      "Argument from ignorance (treating 'not entailed' as 'false' under open-world semantics)",
+      "Equivocation between syntax-level parsing and semantic entailment",
+      "Appeal to a tool/reasoner output without specifying profile and semantics"
+    ],
+    "detection_cues": [
+      "rdf:type",
+      "rdfs:subClassOf",
+      "owl:Class",
+      "owl:ObjectProperty",
+      "Turtle",
+      "RDF/XML",
+      "JSON-LD",
+      "SPARQL",
+      "triple store",
+      "SPARQL endpoint",
+      "OWL EL",
+      "OWL QL",
+      "OWL RL",
+      "OWL DL",
+      "SROIQ",
+      "open-world assumption",
+      "reasoner",
+      "HermiT",
+      "Pellet",
+      "ELK",
+      "entailment",
+      "consistency check",
+      "namespace IRI",
+      "ontology version IRI",
+      "linked data"
+    ],
+    "checker_questions": [
+      "Which RDF serialization and which OWL profile (or RDFS-only) are declared, and is the semantics (direct vs. RDF-based) stated?",
+      "Is the claim one of parsing/storage, or one of entailment/consistency, and is a reasoner or SPARQL query cited for the latter?",
+      "Does the passage respect the open-world and non-unique-name assumptions when drawing negative or identity conclusions?",
+      "Are the ontology IRIs and version pinned so the entailment is reproducible?",
+      "If a complexity or decidability claim is made, does the profile actually support it?"
+    ],
+    "pass_example": "The ontology (Turtle, OWL 2 EL profile, version IRI v1.2) declares :Person rdfs:subClassOf :Agent and :Employee rdfs:subClassOf :Person; the ABox asserts :alice a :Employee. Running ELK under OWL 2 EL direct semantics entails :alice a :Agent, and the ontology is reported consistent. The paper states the profile, semantics, reasoner, and version IRI.",
+    "fail_example": "The paper loads an RDF/XML file into a triple store, notes that parsing succeeded, and concludes that 'the ontology proves Alice is an Agent' without stating the profile, semantics, or any reasoner run; it also treats the absence of a :retired triple as proof that Alice is not retired, violating the open-world assumption.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "08.08 Description Logic",
+        "08.02 Ontology"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.06 Predicate Logic",
+        "05.04 Model Theory"
+      ],
+      "tested_by": [
+        "05.09 Model Checking",
+        "05.11 Automated Theorem Proving"
+      ]
+    },
+    "framework_use": "For a framework arguing from the single axiom 'God is' with Lean 4 proofs, RDF/OWL is at most a publication and interchange layer: the axiom and its consequences would be formalized in Lean (dependent type theory), and an OWL ontology could export the resulting class/property structure for machine consumption. OWL cannot host the Lean proof obligations, and OWL's open-world, non-unique-name semantics would not reproduce Lean's closed, definitional equality; any claim that OWL 'proves' the axiom would be a category error. Use OWL only to state the vocabulary and consistency constraints, and cite Lean for the proofs.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Z3"
+    ],
+    "sources": [
+      "W3C, RDF 1.1 Concepts and Abstract Syntax (2014)",
+      "W3C, RDF Schema 1.1 (2014)",
+      "W3C, OWL 2 Web Ontology Language Document Overview, 2nd ed. (2012)",
+      "W3C, OWL 2 Web Ontology Language Direct Semantics, 2nd ed. (2012)",
+      "W3C, SPARQL 1.1 Query Language (2013)",
+      "Horrocks, Kutz & Sattler, 'The Even More Irresistible SROIQ' (KR 2006)",
+      "Baader et al., The Description Logic Handbook, 2nd ed. (2007)",
+      "Hitzler et al., Foundations of Semantic Web Technologies (2009)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "08.10",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Zettelkasten",
+    "input_description": "Networked atomic knowledge",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "choose atomic notes, stable identifiers and traceable links",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "A personal knowledge-management method in which ideas are captured as small, self-contained atomic notes, each given a stable identifier, and linked to other notes so that a navigable network of knowledge emerges over time.",
+    "formal_form": "Let N be a set of notes, each n ∈ N with content c(n), a stable identifier id(n), and a set of links L(n) ⊆ N. A Zettelkasten is a tuple (N, id, c, L) where notes are atomic (one idea per note) and links are typed or annotated, traceable, and bidirectional or explicitly reciprocal.",
+    "family": "Knowledge Organization / Epistemic",
+    "lineage": [
+      "Niklas Luhmann developed the Zettelkasten (slip-box) method from the 1950s onward, building a paper-based network of roughly 90,000 notes with fixed alphanumeric addresses and cross-references.",
+      "Sönke Ahrens, How to Take Smart Notes (2017), popularized the modern English-language formulation emphasizing atomic notes, links, and writing as thinking.",
+      "Scott Scheper and others (2020s) promoted an 'antinet' analog variant; digital implementations include Obsidian, Roam Research, and Zettlr."
+    ],
+    "conclusion_strength": "conditional - the method supports retrieval and idea generation but does not by itself establish truth or validity of the linked claims.",
+    "use_when": "A paper describes a personal or team knowledge base built from atomic, uniquely identified notes linked into a traceable network for writing, research synthesis, or idea development.",
+    "do_not_use_when": "The task requires formal machine-readable semantics, shared ontologies, or queryable inference over typed relations; use 08.02 Ontology, 08.04 Knowledge Graphs, or 08.09 RDF / OWL instead. For provenance tracking of claims, use 08.11 Provenance Graphs.",
+    "inputs_required": [
+      "Evidence of atomic notes (one idea per note)",
+      "Stable identifiers or addresses for notes",
+      "Explicit links between notes, ideally annotated or typed",
+      "A traceable path from a note to its source or context"
+    ],
+    "outputs": [
+      "Are notes atomic and self-contained?",
+      "Do notes carry stable identifiers?",
+      "Are links explicit and traceable?",
+      "Can a reader follow a chain of notes to reconstruct an argument?"
+    ],
+    "failure_modes": [
+      "Notes are too long or bundle multiple ideas, breaking atomicity",
+      "Links are created without annotation, producing a link soup with no semantic value",
+      "Identifiers are unstable or renamed, breaking traceability",
+      "Collection becomes an end in itself (collector's fallacy) with no writing or synthesis",
+      "Orphan notes accumulate with no links, defeating the network purpose",
+      "Over-reliance on tooling rather than thinking"
+    ],
+    "related_fallacies": [
+      "Collector's fallacy (accumulating notes without synthesis)",
+      "Appeal to authority via unexamined linked sources",
+      "False sense of coherence from mere linking without argument"
+    ],
+    "detection_cues": [
+      "atomic notes",
+      "slip-box",
+      "zettel",
+      "permanent notes",
+      "unique identifier",
+      "backlinks",
+      "note-to-note links",
+      "literature notes",
+      "fleeting notes",
+      "index note",
+      "hub note",
+      "linked network of notes",
+      "Luhmann"
+    ],
+    "checker_questions": [
+      "Does each note contain a single atomic idea?",
+      "Does each note have a stable, unique identifier?",
+      "Are links between notes explicit and traceable to their context?",
+      "Is there evidence of synthesis or writing rather than mere collection?",
+      "Can an argument be reconstructed by following the links?"
+    ],
+    "pass_example": "A researcher keeps note 20240501-001 'Coherentism requires mutual support among beliefs' linked to 20240501-002 'Foundationalism posits basic beliefs' with an annotation 'contrast: regress argument', and both link to a literature note citing the SEP entry; a chain of links reconstructs the debate.",
+    "fail_example": "A folder of 500 unlinked PDF summaries with no identifiers and no cross-references, where each file mixes several topics; no chain of reasoning can be followed and notes cannot be cited stably.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "08.05 Semantic Networks"
+      ],
+      "generalizes": [],
+      "requires": [
+        "08.11 Provenance Graphs"
+      ],
+      "tested_by": []
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, a Zettelkasten can serve as the human-facing notebook layer: atomic notes for each lemma, definition, and objection, with stable identifiers and links to Lean module names and proof obligations. It does not replace Lean's formal kernel or a provenance graph; it complements them by making the informal argument traceable and reviewable.",
+    "formalizable_in": [
+      "Python"
+    ],
+    "sources": [
+      "Ahrens, S. (2017). How to Take Smart Notes.",
+      "Luhmann, N. Zettelkasten archive (University of Bielefeld).",
+      "SEP entry: 'Knowledge Organization' (if available) — verify before citing."
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "08.11",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Provenance Graphs",
+    "input_description": "Tracking information ancestry",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "11.11"
+    ],
+    "guard": "checksum primitive only; provenance graph and origin attestation not implemented",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "A provenance graph is a directed, typed record of how an information item came to be: which entities, activities, and agents produced or modified it, and from which prior items it was derived. It supports tracing ancestry, auditing origin, and checking that a claim or dataset can be linked back to its sources.",
+    "formal_form": "G = (V, E, τ) with V = V_E ∪ V_A ∪ V_G (entities, activities, agents), E ⊆ V × V, and τ: E → {used, wasGeneratedBy, wasDerivedFrom, wasAttributedTo, wasAssociatedWith, actedOnBehalfOf}; ancestry is the transitive closure of wasDerivedFrom.",
+    "family": "Epistemic / Knowledge Organization",
+    "lineage": [
+      "W3C PROV family of specifications (PROV-DM, PROV-O, PROV-N), 2013, standardized the entity–activity–agent provenance model",
+      "Buneman, Khanna, and Tan, 'Why and Where: A Characterization of Data Provenance' (ICDT 2001), formalized why- and where-provenance for databases",
+      "Cheney, Chiticariu, and Tan, 'Provenance in Databases: Why, How, and Where' (Foundations and Trends in Databases, 2009), survey of database provenance",
+      "Moreau et al., 'The Open Provenance Model' (2007–2011), precursor to W3C PROV",
+      "Cui, Widom, and Wiener, 'Tracing the Lineage of View Data in a Warehousing Environment' (ACM TODS 2000), early lineage tracing"
+    ],
+    "conclusion_strength": "conditional - a provenance graph certifies ancestry and attribution only relative to the completeness and honesty of the recorded edges; it does not by itself establish truth.",
+    "use_when": "A paper makes claims about where data, code, models, or assertions came from, needs to audit or reproduce a derivation chain, or must distinguish original sources from derived artifacts.",
+    "do_not_use_when": "The question is about belief revision or retraction of derived beliefs (use 08.12 Truth Maintenance Systems), about the truth of the source itself (use 02.03 Reliabilism or 02.04 Evidentialism), or about causal direction in the world rather than record-keeping (use 06.01 Pearl's Causal Calculus).",
+    "inputs_required": [
+      "A set of entities (data, documents, artifacts) with identifiers",
+      "Activities or processes that produced or transformed entities",
+      "Agents (people, software, organizations) responsible for activities",
+      "Typed edges linking entities to activities and agents (used, generated, derived, attributed)",
+      "Timestamps or ordering information sufficient to orient the graph"
+    ],
+    "outputs": [
+      "Can every asserted item be traced to a recorded source?",
+      "Is the derivation chain acyclic and temporally consistent?",
+      "Are all agents and activities attributed for each derived item?",
+      "Does the graph distinguish original from derived entities?",
+      "Are there unattributed or orphan nodes in the ancestry?"
+    ],
+    "failure_modes": [
+      "Incomplete recording: missing edges make ancestry look shorter or cleaner than it is",
+      "Provenance laundering: relabeling or re-attributing derived data as original",
+      "Cycle or timestamp inconsistency that breaks the DAG assumption",
+      "Conflating provenance (where it came from) with validity (whether it is correct)",
+      "Coarse granularity that hides which specific rows or fields were transformed",
+      "Trusting self-reported provenance without independent attestation"
+    ],
+    "related_fallacies": [
+      "Genetic fallacy (treating origin as decisive for truth)",
+      "Appeal to authority via misattributed provenance",
+      "Circular sourcing / citogenesis",
+      "False attribution"
+    ],
+    "detection_cues": [
+      "wasDerivedFrom",
+      "wasGeneratedBy",
+      "wasAttributedTo",
+      "lineage",
+      "data provenance",
+      "origin attestation",
+      "audit trail",
+      "chain of custody",
+      "ancestry trace",
+      "source tracking",
+      "PROV-O",
+      "entity-activity-agent"
+    ],
+    "checker_questions": [
+      "Does the passage specify entities, activities, and agents, or only assert that something 'came from' somewhere?",
+      "Is the ancestry relation directed and acyclic, with timestamps or ordering?",
+      "Are derived items distinguished from original sources?",
+      "Is provenance being used to establish truth rather than traceability?",
+      "Is there any independent attestation of the recorded edges?"
+    ],
+    "pass_example": "Dataset D2 was generated by activity A1 (cleaning script v3) run by agent Alice on 2024-03-01, using D1; D1 was generated by activity A0 (survey) run by agent Bob on 2024-01-15. The graph records all three nodes and four typed edges, is acyclic, and timestamps are ordered.",
+    "fail_example": "The report says the figure 'comes from the literature' with no entity identifiers, no activity, no agent, and no derivation edges; the claim cannot be traced or audited.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "08.04 Knowledge Graphs"
+      ],
+      "generalizes": [],
+      "requires": [
+        "08.09 RDF / OWL"
+      ],
+      "tested_by": [
+        "11.11 Data Provenance"
+      ]
+    },
+    "framework_use": "For a Lean 4 framework deriving consequences from the single axiom 'God is', a provenance graph can record which axioms, definitions, and lemmas each theorem depends on and which agent or script introduced them, making the proof's ancestry auditable. It does not validate the axiom itself; that remains a separate epistemic question.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "W3C PROV-DM: The PROV Data Model (2013)",
+      "W3C PROV-O: The PROV Ontology (2013)",
+      "Buneman, Khanna, Tan, 'Why and Where: A Characterization of Data Provenance' (ICDT 2001)",
+      "Cheney, Chiticariu, Tan, 'Provenance in Databases: Why, How, and Where' (2009)",
+      "Moreau et al., 'The Open Provenance Model' (2007–2011)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "08.12",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Truth Maintenance Systems",
+    "input_description": "Tracking dependencies and revising conclusions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "supported_closure"
+    ],
+    "guard": "positive rule support and withdrawal; narrower than full JTMS/ATMS",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "A truth maintenance system (TMS) records the justifications on which each belief or derived conclusion depends, so that when a premise or rule is withdrawn, all conclusions that depended on it are automatically retracted or marked out of date. The scoped version here tracks only positive rule support and withdrawal, not full justification-based or assumption-based TMS machinery.",
+    "formal_form": "Let B be a set of beliefs and J a set of justifications j = (antecedents A_j, consequent c_j). Support(c) = {j ∈ J : c_j = c and A_j ⊆ B}. A belief c is IN iff Support(c) ≠ ∅ (positive support); when a premise p is withdrawn, compute the least fixed point of B' = (B \\ {p}) \\ {c : Support(c) = ∅} and propagate until closure. This is a monotone positive-support closure, not a full JTMS/ATMS with nogoods and assumption contexts.",
+    "family": "Deductive / Nonmonotonic (dependency-directed belief maintenance)",
+    "lineage": [
+      "Jon Doyle, 'Truth Maintenance Systems for Problem Solving', MIT AI Lab Technical Report AI-TR-419, 1979 — introduced the TMS and the justification-based (JTMS) architecture.",
+      "Johan de Kleer, 'An Assumption-Based Truth Maintenance System', Artificial Intelligence 28(2), 1986 — introduced ATMS with multiple contexts.",
+      "Charles Forgy, 'Rete: A Fast Algorithm for the Many Pattern/Many Object Pattern Match Problem', Artificial Intelligence 19(1), 1982 — the pattern-matching substrate used in rule-based TMS implementations.",
+      "Kenneth D. Forbus and Johan de Kleer, 'Building Problem Solvers', MIT Press, 1993 — standard textbook treatment of JTMS/ATMS."
+    ],
+    "conclusion_strength": "conditional — a conclusion is only as strong as the currently IN justifications supporting it, and it is retracted when that support is withdrawn.",
+    "use_when": "A paper derives conclusions from explicit rules or premises and must show which conclusions survive when a premise, rule, or evidence item is retracted, added, or revised; or when auditing dependency chains in a rule-based or proof-based system.",
+    "do_not_use_when": "The task is global belief revision under consistency constraints (use 02.11 Belief Revision Theory (AGM)), defeasible argument evaluation with defeaters (use 07.11 Defeater Theory or 07.05 ASPIC+), or provenance-only tracking without retraction semantics (use 08.11 Provenance Graphs).",
+    "inputs_required": [
+      "An explicit set of premises or facts marked IN/OUT",
+      "A set of rules or justifications of the form antecedents → consequent",
+      "A record of which justifications support each derived conclusion",
+      "A withdrawal, retraction, or revision event to propagate",
+      "A closure or propagation procedure (least fixed point over positive support)"
+    ],
+    "outputs": [
+      "Which conclusions remain IN after a withdrawal?",
+      "Which conclusions are retracted because their support set became empty?",
+      "Which justifications are currently active for each belief?",
+      "Is the dependency graph acyclic or does it contain a support cycle?",
+      "Does the final IN set equal the positive-support closure of the surviving premises?"
+    ],
+    "failure_modes": [
+      "Support cycles (self- or mutually-supporting beliefs) that keep a conclusion IN without grounded premises",
+      "Stale justifications not removed when a rule is retracted, leaving orphaned support",
+      "Conflating positive support with consistency checking — nogoods and assumption contexts are not modeled",
+      "Non-monotone interactions (negation, defeaters) handled incorrectly because the scoped closure assumes positive support only",
+      "Order-dependent propagation that fails to reach the least fixed point",
+      "Treating a retracted conclusion as false rather than merely unsupported"
+    ],
+    "related_fallacies": [
+      "Circular reasoning (ungrounded support cycles)",
+      "Appeal to authority without tracking the authority premise's retractability",
+      "Affirming the consequent when a rule's antecedent is only partially supported",
+      "Non sequitur from stale or orphaned justifications"
+    ],
+    "detection_cues": [
+      "justification",
+      "dependency graph",
+      "retract",
+      "withdraw",
+      "support set",
+      "IN/OUT label",
+      "belief revision",
+      "propagate retraction",
+      "rule support",
+      "least fixed point",
+      "dependency-directed backtracking",
+      "assumption context",
+      "nogood",
+      "TMS",
+      "JTMS",
+      "ATMS"
+    ],
+    "checker_questions": [
+      "Does the passage specify which premises or rules support each derived conclusion?",
+      "When a premise or rule is withdrawn, does the passage show which conclusions are retracted and by what propagation rule?",
+      "Is the support relation positive-only (scoped TMS) or does it also model nogoods and assumption contexts (full JTMS/ATMS)?",
+      "Are support cycles detected or excluded so that conclusions are grounded in surviving premises?",
+      "Does the final IN set match the positive-support closure of the surviving premises?"
+    ],
+    "pass_example": "Premises: p (IN), q (IN). Rules: p ∧ q → r; r → s. Support(r) = {p,q}, Support(s) = {r}. Withdraw q: Support(r) becomes empty, so r is retracted; then Support(s) becomes empty, so s is retracted. Final IN set = {p}. This matches the least fixed point of positive-support closure.",
+    "fail_example": "Premises: p (IN). Rules: p → q; q → p. The system reports q as IN after p is withdrawn because the cycle p↔q keeps Support(q) non-empty. No grounded premise supports q, so the closure is wrong — a support cycle was not detected.",
+    "relations": {
+      "rival_of": [
+        "02.11 Belief Revision Theory (AGM)"
+      ],
+      "specializes": [
+        "01.14 Nonmonotonic Logic",
+        "08.11 Provenance Graphs"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic",
+        "05.05 Proof Theory"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.09 Model Checking"
+      ]
+    },
+    "framework_use": "In a Lean 4 framework arguing from a single axiom 'God is', a scoped TMS would track which theorems depend on that axiom and on any auxiliary premises; if an auxiliary premise or a contested interpretation of 'God is' is withdrawn, all downstream theorems whose support set becomes empty are flagged for re-proof. It does not by itself validate the axiom or resolve theological disputes — it only makes dependency and retractability explicit, complementing Lean's kernel-checked proofs with a retraction-aware audit layer.",
+    "formalizable_in": [
+      "Python",
+      "Lean",
+      "Z3"
+    ],
+    "sources": [
+      "Doyle, J. (1979). Truth Maintenance Systems for Problem Solving. MIT AI Lab Technical Report AI-TR-419.",
+      "de Kleer, J. (1986). An Assumption-Based Truth Maintenance System. Artificial Intelligence 28(2), 127–162.",
+      "Forbus, K. D., & de Kleer, J. (1993). Building Problem Solvers. MIT Press.",
+      "SEP entry: 'Nonmonotonic Logic' (for the broader nonmonotonic context)."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "08.13",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Information Retrieval Theory",
+    "input_description": "Finding and ranking relevant information",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "08.14"
+    ],
+    "guard": "BM25 is one retrieval model, never evidence by itself",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "Information retrieval theory studies how to represent, index, query, and rank documents or information items so that the most relevant ones are returned for a user's information need. It provides models (Boolean, vector space, probabilistic, language modeling) and evaluation measures (precision, recall, MAP, nDCG) for judging retrieval quality.",
+    "formal_form": "Given query q and document collection D, a retrieval model defines a scoring function s(q,d) and ranking R = sort_{d∈D} s(q,d); evaluation compares R against relevance judgments Rel(q,d) using measures such as P@k, R, MAP, nDCG.",
+    "family": "Probabilistic / Statistical (with formal and algorithmic components)",
+    "lineage": [
+      "Calvin Mooers coined 'information retrieval' (1948–1951)",
+      "Gerard Salton developed the vector space model and SMART system (1960s–1970s)",
+      "Stephen Robertson and Karen Spärck Jones developed probabilistic retrieval and the binary independence model (1976)",
+      "Robertson and Zaragoza formalized BM25 (1994; 2009)",
+      "Jay Ponte and W. Bruce Croft introduced language modeling for IR (1998)",
+      "TREC (Text REtrieval Conference, from 1992) standardized evaluation"
+    ],
+    "conclusion_strength": "probable - retrieval rankings are probabilistic/statistical estimates of relevance, not certainties; evaluation is empirical.",
+    "use_when": "A paper needs to find, rank, or evaluate relevant documents or passages for a query, or justify a retrieval model and its evaluation metrics.",
+    "do_not_use_when": "The task is semantic similarity beyond lexical matching (use 08.15 Semantic Retrieval), or the claim is that a retrieved document is true/evidence by itself (BM25 is one model, never evidence by itself).",
+    "inputs_required": [
+      "A defined query or information need",
+      "A document collection or corpus",
+      "A retrieval model or scoring function",
+      "Relevance judgments or an evaluation metric (for evaluation claims)"
+    ],
+    "outputs": [
+      "Does the passage specify a retrieval model and scoring function?",
+      "Does it define relevance or an evaluation metric?",
+      "Does it avoid treating retrieval scores as evidence of truth?"
+    ],
+    "failure_modes": [
+      "Treating a high BM25 score as evidence that a claim is true",
+      "Vocabulary mismatch (synonymy, polysemy) ignored",
+      "Overfitting to a test collection or cherry-picked queries",
+      "Conflating retrieval relevance with truth or evidential support",
+      "Ignoring evaluation baselines and statistical significance"
+    ],
+    "related_fallacies": [
+      "Appeal to authority via retrieved sources",
+      "Confusing relevance with truth",
+      "Cherry-picking retrieved results",
+      "Base-rate neglect in ranking interpretation"
+    ],
+    "detection_cues": [
+      "BM25",
+      "TF-IDF",
+      "inverted index",
+      "precision@k",
+      "recall",
+      "nDCG",
+      "MAP",
+      "relevance judgments",
+      "ranking function",
+      "query-document score",
+      "language model retrieval",
+      "vector space model",
+      "TREC"
+    ],
+    "checker_questions": [
+      "Does the passage name a retrieval model and its scoring function?",
+      "Does it define relevance and an evaluation metric?",
+      "Does it treat retrieval scores as evidence of truth rather than relevance?",
+      "Are vocabulary mismatch and evaluation baselines addressed?",
+      "Is the retrieval claim distinguished from semantic retrieval (08.15)?"
+    ],
+    "pass_example": "We rank passages with BM25 and evaluate with nDCG@10 against pooled relevance judgments; BM25 scores indicate relevance to the query, not the truth of the passages.",
+    "fail_example": "The top BM25 result says X, therefore X is true.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "05.07 Information Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "08.01 Taxonomy"
+      ],
+      "tested_by": [
+        "04.08 Systematic Reviews",
+        "04.09 Meta-Analysis"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, IR theory is relevant only for locating and ranking source literature and prior proofs; retrieval scores cannot serve as evidence for the axiom or its consequences. Use it to organize and evaluate literature search, not to establish theological or physical claims.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Manning, Raghavan, Schütze, Introduction to Information Retrieval (2008)",
+      "Robertson and Zaragoza, The Probabilistic Relevance Framework: BM25 and Beyond (2009)",
+      "Salton and McGill, Introduction to Modern Information Retrieval (1983)",
+      "TREC evaluation methodology (Text REtrieval Conference)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "08.14",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "BM25",
+    "input_description": "Statistical document relevance",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "bm25"
+    ],
+    "guard": "explicit tokenization, positive IDF variant",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "BM25 is a probabilistic bag-of-words ranking function that scores a document for a query by summing, over query terms, a term-frequency saturation factor weighted by inverse document frequency and normalized by document length. It is the standard lexical relevance baseline in information retrieval.",
+    "formal_form": "score(D,Q) = Σ_{t∈Q} IDF(t) · [ f(t,D)·(k1+1) / ( f(t,D) + k1·(1 − b + b·|D|/avgdl) ) ], with IDF(t) = ln( (N − n(t) + 0.5) / (n(t) + 0.5) + 1 ) for the positive-IDF variant; typical k1 ∈ [1.2, 2.0], b ∈ [0, 1].",
+    "family": "Probabilistic (statistical information retrieval)",
+    "lineage": [
+      "Stephen E. Robertson and Karen Spärck Jones, 'Relevance Weighting of Search Terms', JASIS, 1976 — probabilistic relevance weighting foundations.",
+      "Stephen E. Robertson, Steve Walker, Susan Jones, Micheline Hancock-Beaulieu, Mike Gatford, 'Okapi at TREC-3', TREC-3, 1994 — the Okapi BM25 ranking formula.",
+      "Stephen Robertson and Hugo Zaragoza, 'The Probabilistic Relevance Framework: BM25 and Beyond', Foundations and Trends in Information Retrieval, 2009 — unified treatment and BM25 variants."
+    ],
+    "conclusion_strength": "probable — BM25 outputs a graded relevance score, not a truth claim; ranking quality is empirical and corpus-dependent.",
+    "use_when": "A paper ranks or retrieves documents by lexical overlap with a query, needs a transparent, tunable baseline for search or RAG retrieval, or compares a new retriever against a standard sparse baseline.",
+    "do_not_use_when": "The task requires semantic or paraphrase matching beyond shared tokens (use 08.15 Semantic Retrieval), or the passage is making a general theoretical claim about relevance without any scoring function (use 08.13 Information Retrieval Theory).",
+    "inputs_required": [
+      "A corpus of documents and a query",
+      "An explicit tokenization / normalization procedure (case folding, stemming, stopwords)",
+      "Document frequency counts n(t) and corpus size N",
+      "Document lengths |D| and average document length avgdl",
+      "Parameter settings k1 and b, and the IDF variant (positive IDF guard)"
+    ],
+    "outputs": [
+      "Does the passage specify a tokenization and normalization step?",
+      "Does the passage use a positive IDF variant (e.g., ln(1 + (N − n + 0.5)/(n + 0.5)))?",
+      "Are k1 and b stated or given defaults?",
+      "Is the score a sum of per-term saturated, length-normalized contributions?",
+      "Is BM25 being used as a baseline rather than claimed as a semantic model?"
+    ],
+    "failure_modes": [
+      "Silent tokenization choices (no stemming, no case folding) that make scores irreproducible.",
+      "Negative IDF for terms appearing in more than half the corpus, which can invert rankings — guarded by the positive IDF variant.",
+      "Treating BM25 as a semantic model and expecting synonym or paraphrase retrieval.",
+      "Ignoring length normalization (b = 0) on corpora with heterogeneous document lengths.",
+      "Tuning k1 and b on the test set, inflating reported performance.",
+      "Conflating BM25 scores across queries or corpora as if they were comparable probabilities."
+    ],
+    "related_fallacies": [
+      "Appeal to popularity (high term frequency treated as high relevance without IDF weighting)",
+      "Cherry-picking (reporting only favorable k1/b settings)",
+      "False precision (presenting BM25 scores as calibrated probabilities)"
+    ],
+    "detection_cues": [
+      "BM25",
+      "Okapi BM25",
+      "k1 and b parameters",
+      "inverse document frequency",
+      "term frequency saturation",
+      "document length normalization",
+      "avgdl",
+      "bag-of-words retrieval",
+      "sparse lexical baseline",
+      "IDF weighting",
+      "tokenization and stemming",
+      "relevance score per document"
+    ],
+    "checker_questions": [
+      "Does the passage state the tokenization and normalization used before scoring?",
+      "Is the IDF variant positive (no negative weights for high-frequency terms)?",
+      "Are k1 and b specified, or are standard defaults declared?",
+      "Is the score computed as a sum over query terms of saturated, length-normalized term frequencies?",
+      "Is BM25 positioned as a lexical baseline rather than a semantic or probabilistic-truth claim?"
+    ],
+    "pass_example": "We tokenize by lowercasing and Porter stemming, drop English stopwords, and rank with Okapi BM25 using k1 = 1.5, b = 0.75, and the positive IDF variant ln(1 + (N − n(t) + 0.5)/(n(t) + 0.5)). BM25 serves as the sparse lexical baseline against which the dense retriever is compared on nDCG@10.",
+    "fail_example": "We used BM25 to retrieve semantically similar passages; because it captures meaning, no tokenization details or k1/b values are reported, and we treat the BM25 score as the probability the document answers the query.",
+    "relations": {
+      "rival_of": [
+        "08.15 Semantic Retrieval"
+      ],
+      "specializes": [
+        "08.13 Information Retrieval Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "08.13 Information Retrieval Theory"
+      ],
+      "tested_by": [
+        "08.15 Semantic Retrieval"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, BM25 is only relevant to the literature-retrieval layer: it can rank source documents by lexical overlap with queries about the axiom, its consequences, or proof obligations, but it cannot evaluate the axiom's truth or the validity of Lean proofs. It should be paired with 08.15 Semantic Retrieval for conceptual queries and with 05.08 Formal Verification for the proof layer; BM25 scores must not be treated as evidence for or against the axiom.",
+    "formalizable_in": [
+      "Python"
+    ],
+    "sources": [
+      "Robertson, S. E., & Spärck Jones, K. (1976). Relevance Weighting of Search Terms. JASIS.",
+      "Robertson, S. E., Walker, S., Jones, S., Hancock-Beaulieu, M., & Gatford, M. (1994). Okapi at TREC-3. TREC-3.",
+      "Robertson, S., & Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in Information Retrieval.",
+      "Manning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to Information Retrieval, Ch. 11."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "08.15",
+    "folder": "08_Knowledge_Organization_and_Information_Retrieval",
+    "entry": "Semantic Retrieval",
+    "input_description": "Meaning-based information discovery",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "measure retrieval against judgments; embedding rank is not entailment",
+    "github_map": "08_Knowledge_Organization_and_Information_Retrieval/GITHUB.md",
+    "plain_definition": "Semantic retrieval is meaning-based information discovery: it ranks or selects documents, passages, or records by semantic relatedness to a query rather than by exact lexical overlap alone. It typically uses vector embeddings, dense or sparse neural representations, or semantic indexes, and must be evaluated against human relevance judgments.",
+    "formal_form": "Given query q and corpus D = {d_1,...,d_n}, learn encoder f and score s(q,d) = sim(f(q), f(d)) (e.g., cosine similarity); return top-k by s; evaluate with relevance judgments R via nDCG@k, MAP, MRR, or Recall@k.",
+    "family": "Probabilistic / Information Retrieval",
+    "lineage": [
+      "Gerard Salton, 'A Vector Space Model for Automatic Indexing', Communications of the ACM, 1975 — vector-space retrieval foundation",
+      "Deerwester et al., 'Indexing by Latent Semantic Analysis', JASIS, 1990 — latent semantic indexing",
+      "Blei, Ng, Jordan, 'Latent Dirichlet Allocation', JMLR, 2003 — probabilistic topic models for semantic matching",
+      "Mikolov et al., 'Efficient Estimation of Word Representations in Vector Space', 2013 — word embeddings",
+      "Karpukhin et al., 'Dense Passage Retrieval for Open-Domain Question Answering', EMNLP, 2020 — dense neural retrieval",
+      "Reimers & Gurevych, 'Sentence-BERT', EMNLP, 2019 — sentence embeddings for semantic similarity",
+      "Khattab & Zaharia, 'ColBERT', SIGIR, 2020 — late-interaction neural retrieval"
+    ],
+    "conclusion_strength": "probable — retrieval scores are graded relevance estimates, not entailments; conclusions depend on judgment quality and evaluation.",
+    "use_when": "A paper retrieves or ranks passages, documents, or records by meaning (embeddings, dense retrieval, semantic similarity, LSA/LDA, neural rerankers) and should report a retrieval metric against relevance judgments.",
+    "do_not_use_when": "The task is exact keyword/term matching with known lexical queries (use 08.14 BM25), or the claim is that a retrieved passage logically entails a conclusion (use 01.06 Predicate Logic or 05.08 Formal Verification); or when the goal is structured concept hierarchy rather than ranked discovery (use 08.01 Taxonomy or 08.02 Ontology).",
+    "inputs_required": [
+      "A query or information need stated in the text",
+      "A corpus or index being searched",
+      "A semantic representation or encoder (embeddings, dense vectors, topic model, semantic index)",
+      "A ranking or selection procedure (similarity function, top-k, reranker)",
+      "Relevance judgments or an evaluation metric (nDCG, MAP, MRR, Recall@k) or an explicit statement that evaluation is pending"
+    ],
+    "outputs": [
+      "Does the passage describe meaning-based rather than purely lexical retrieval?",
+      "Is a semantic representation (embedding/vector/topic model) specified?",
+      "Is a ranking or top-k selection procedure described?",
+      "Is retrieval quality measured against relevance judgments?",
+      "Does the passage avoid claiming that embedding rank implies entailment?"
+    ],
+    "failure_modes": [
+      "Treating cosine similarity or embedding rank as logical entailment or truth",
+      "Evaluating only on lexical overlap or unlabeled proxies instead of relevance judgments",
+      "Domain shift or vocabulary mismatch degrading embedding quality",
+      "Hubness and anisotropy causing popular items to dominate rankings",
+      "Chunking and context-window artifacts splitting relevant evidence",
+      "Overfitting rerankers to a small judgment set; no held-out evaluation",
+      "Ignoring recall failures: relevant documents never retrieved at all"
+    ],
+    "related_fallacies": [
+      "Appeal to similarity / false analogy (similarity mistaken for entailment)",
+      "Cherry-picking retrieved evidence",
+      "Confusing correlation of embeddings with causal or logical support",
+      "Survivorship bias in top-k evaluation"
+    ],
+    "detection_cues": [
+      "embedding",
+      "dense retrieval",
+      "vector similarity",
+      "cosine similarity",
+      "semantic search",
+      "nearest neighbor",
+      "bi-encoder",
+      "cross-encoder",
+      "sentence embeddings",
+      "latent semantic",
+      "topic model",
+      "nDCG",
+      "MRR",
+      "recall@k"
+    ],
+    "checker_questions": [
+      "Does the passage specify how meaning is represented (embeddings, vectors, topic model) rather than only keyword matching?",
+      "Is there a ranking or selection step (similarity score, top-k, reranker)?",
+      "Are retrieval results evaluated against relevance judgments or a stated metric?",
+      "Does the passage avoid inferring entailment or truth from retrieval rank?",
+      "Is the corpus and query distribution described well enough to assess generalization?"
+    ],
+    "pass_example": "We encode queries and passages with a bi-encoder, retrieve top-100 by cosine similarity, rerank with a cross-encoder, and report nDCG@10 and Recall@100 against pooled human relevance judgments on a held-out set.",
+    "fail_example": "We embed the documents and take the top match as proof that the document entails the answer, without any relevance judgments or evaluation metric.",
+    "relations": {
+      "rival_of": [
+        "08.14 BM25"
+      ],
+      "specializes": [
+        "08.13 Information Retrieval Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "08.13 Information Retrieval Theory"
+      ],
+      "tested_by": [
+        "11.09 Calibration Theory",
+        "11.08 Signal Detection Theory"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, semantic retrieval can locate relevant prior statements, definitions, and literature by meaning, but it cannot establish entailment or proof validity; retrieved passages must be checked by Lean 4 proofs or formal logic (05.08 Formal Verification, 01.06 Predicate Logic), and retrieval quality should be measured against relevance judgments rather than treated as support for the axiom.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Salton, 'A Vector Space Model for Automatic Indexing', CACM, 1975",
+      "Deerwester et al., 'Indexing by Latent Semantic Analysis', JASIS, 1990",
+      "Karpukhin et al., 'Dense Passage Retrieval for Open-Domain Question Answering', EMNLP, 2020",
+      "Reimers & Gurevych, 'Sentence-BERT', EMNLP, 2019",
+      "Manning, Raghavan & Schütze, 'Introduction to Information Retrieval', Cambridge, 2008"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  }
+]

@@ -1,0 +1,1629 @@
+[
+  {
+    "id": "04.01",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Scientific Method",
+    "input_description": "Hypothesis, observation and testing",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "register hypothesis, design, measure, result, and provenance separately",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "The scientific method is a disciplined cycle of forming a testable hypothesis, making observations or designing experiments, measuring outcomes, and revising the hypothesis in light of the evidence. It treats hypotheses, designs, measurements, results, and provenance as distinct records so that claims can be checked and reproduced.",
+    "formal_form": "H = (P, D, M, R, Prov); test: P ⊢ O_pred; compare O_pred with O_obs under D and M; update credence in P by likelihood ratio P(O_obs | P, D, M) / P(O_obs | ¬P, D, M)",
+    "family": "Epistemic / Inductive (hypothetico-deductive testing cycle)",
+    "lineage": [
+      "Aristotle, Posterior Analytics (c. 350 BCE) — early account of demonstration and empirical inquiry",
+      "Francis Bacon, Novum Organum (1620) — inductive method and experimental tables",
+      "Isaac Newton, Principia (1687) and Opticks (1704) — hypothetico-deductive experimental philosophy",
+      "Claude Bernard, Introduction à l'étude de la médecine expérimentale (1865) — experimental method and controlled comparison",
+      "Karl Popper, The Logic of Scientific Discovery (1934/1959) — falsifiability as demarcation",
+      "Ronald Fisher, The Design of Experiments (1935) — randomization, replication, and statistical design",
+      "Carl Hempel, Aspects of Scientific Explanation (1965) — hypothetico-deductive model of explanation"
+    ],
+    "conclusion_strength": "conditional — a hypothesis survives only relative to the design, measurements, and background assumptions; survival is provisional and never deductively certain.",
+    "use_when": "A paper proposes a testable hypothesis, specifies an observation or experiment, reports measurements, and updates or rejects the hypothesis based on results with provenance recorded.",
+    "do_not_use_when": "The claim is purely deductive from axioms (use 03.01 Deduction or 05.01 Axiomatic Method), purely conceptual or interpretive, or when no testable prediction is offered (use 03.03 Abduction or 03.10 Thought Experiments as appropriate). For explicit falsificationist framing use 04.02 Popperian Falsification; for the H-D schema specifically use 04.03 Hypothetico-Deductive Method.",
+    "inputs_required": [
+      "A stated hypothesis or candidate explanation",
+      "An observation, experiment, or measurement design",
+      "Reported measurements or results",
+      "A comparison of prediction to observation",
+      "Provenance: who, when, how, and with what instruments/data"
+    ],
+    "outputs": [
+      "Is a testable hypothesis explicitly stated?",
+      "Is the design or observation procedure specified?",
+      "Are measurements and results reported separately from interpretation?",
+      "Is provenance (source, instrument, date, protocol) recorded?",
+      "Does the conclusion follow only conditionally on the evidence?"
+    ],
+    "failure_modes": [
+      "Hypothesis stated after seeing the data (HARKing) and presented as pre-registered",
+      "Confusing correlation with causal test; no control or randomization",
+      "Measurement and interpretation conflated in a single narrative",
+      "Provenance omitted, making replication impossible",
+      "Auxiliary assumptions (instrument calibration, background theory) left unstated so failures are misattributed",
+      "Overclaiming confirmation from a single non-replicated result"
+    ],
+    "related_fallacies": [
+      "Affirming the consequent (treating a successful prediction as proof of the hypothesis)",
+      "Post hoc ergo propter hoc (inferring causation from temporal order)",
+      "HARKing / Texas sharpshooter (post-hoc hypothesis)",
+      "Confirmation bias (selecting only supporting observations)",
+      "Appeal to a single study / anecdotal evidence"
+    ],
+    "detection_cues": [
+      "we hypothesize that",
+      "we predicted that",
+      "to test this",
+      "experimental design",
+      "control group",
+      "measured",
+      "results showed",
+      "consistent with the hypothesis",
+      "we reject the null",
+      "pre-registered",
+      "replication",
+      "provenance",
+      "protocol",
+      "sample size"
+    ],
+    "checker_questions": [
+      "Is the hypothesis stated before the test and in falsifiable form?",
+      "Are design, measurement, and result recorded as separate items?",
+      "Is provenance (source, instrument, date, protocol) present?",
+      "Does the conclusion match the strength of the evidence (conditional, not certain)?",
+      "Are auxiliary assumptions and alternative explanations addressed?"
+    ],
+    "pass_example": "Hypothesis: increasing CO2 concentration raises leaf temperature. Design: 40 plants, 20 at 400 ppm and 20 at 800 ppm, randomized, same light and water. Measurement: infrared thermography at 24 h. Result: mean +1.8 °C (95% CI 1.2–2.4). Provenance: lab log, instrument calibration, date. Conclusion: data are consistent with the hypothesis under these conditions; replication pending.",
+    "fail_example": "We observed that plants in the warm room grew faster, so CO2 causes growth. No hypothesis stated in advance, no control for light or water, no measurement protocol, no provenance, and the conclusion is asserted as proven.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "03.02 Induction",
+        "03.03 Abduction"
+      ],
+      "generalizes": [
+        "04.03 Hypothetico-Deductive Method",
+        "04.02 Popperian Falsification",
+        "04.07 Randomized Controlled Trials",
+        "04.12 Replication"
+      ],
+      "requires": [
+        "01.04 Principle of Sufficient Reason",
+        "02.07 Fallibilism",
+        "11.11 Data Provenance"
+      ],
+      "tested_by": [
+        "04.12 Replication",
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis",
+        "04.13 Triangulation"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, the scientific method applies only to the empirical sub-claims (e.g., physical predictions or measurements), not to the axiom itself. Lean 4 can formalize the deductive consequences and proof obligations, but the axiom's truth is not testable by observation; the framework should register hypothesis, design, measurement, result, and provenance separately for any empirical component, and treat the axiom as a posit whose consequences are checked deductively (05.01, 05.08) rather than empirically confirmed.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Scientific Method'",
+      "Stanford Encyclopedia of Philosophy, 'Karl Popper'",
+      "Popper, The Logic of Scientific Discovery (1959)",
+      "Fisher, The Design of Experiments (1935)",
+      "Hempel, Aspects of Scientific Explanation (1965)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "04.02",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Popperian Falsification",
+    "input_description": "Exposure of claims to possible refutation",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "test_prediction"
+    ],
+    "guard": "protocol result, not refutation of hypothesis in isolation",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "Popperian falsification is the methodological demand that scientific claims be exposed to possible refutation by risky, testable predictions. A theory is scientific only if it forbids some observable outcomes, and a failed prediction counts against the theory only within a specified test protocol.",
+    "formal_form": "Let H be a hypothesis and P a prediction derived from H plus auxiliary assumptions A and background conditions C: (H ∧ A ∧ C) ⊢ P. A test yields ¬P, so by modus tollens ¬(H ∧ A ∧ C), which does not entail ¬H alone. Falsifiability condition: ∃P such that H ∧ A ∧ C ⊢ P and P is observable in principle.",
+    "family": "Epistemic / Methodological (deductive test logic with fallibilist epistemology)",
+    "lineage": [
+      "Karl Popper, Logik der Forschung (1934; English The Logic of Scientific Discovery, 1959), introduced falsifiability as the demarcation criterion and the asymmetry of verification and refutation.",
+      "Karl Popper, Conjectures and Refutations (1963), developed the growth-of-knowledge account of conjecture and refutation.",
+      "Imre Lakatos, 'Falsification and the Methodology of Scientific Research Programmes' (1970), criticized naive falsification and proposed research programmes.",
+      "W. V. O. Quine, 'Two Dogmas of Empiricism' (1951), and Pierre Duhem, La théorie physique (1906), supplied the holism that makes isolated refutation of a hypothesis problematic."
+    ],
+    "conclusion_strength": "conditional - a failed prediction refutes the conjunction of hypothesis, auxiliaries, and background assumptions, not the hypothesis in isolation; acceptance of a refutation is provisional and protocol-dependent.",
+    "use_when": "A paper states a bold, risky prediction that could have come out otherwise, specifies the observation or experiment that would count against the claim, and reports the result under a stated protocol.",
+    "do_not_use_when": "The claim is unfalsifiable by construction, purely statistical with no specified disconfirming outcome, or when the goal is confirmation, model selection, or paradigm-level change; use Bayesian Epistemology (02.05), Hypothetico-Deductive Method (04.03), Lakatos Research Programmes (04.04), or Kuhnian Paradigm Theory (04.05) as appropriate.",
+    "inputs_required": [
+      "A stated hypothesis or theory",
+      "At least one risky prediction derived from it",
+      "The auxiliary assumptions and background conditions needed for the derivation",
+      "A specified test protocol, observation, or measurement",
+      "The observed result and whether it matches the prediction"
+    ],
+    "outputs": [
+      "Does the passage state a prediction that could have been false?",
+      "Is the derivation from hypothesis plus auxiliaries to prediction made explicit?",
+      "Does the passage identify what observation would count as a refutation?",
+      "Is the test protocol specified before or independently of the result?",
+      "Does the passage avoid claiming that a single failed test refutes the hypothesis in isolation?"
+    ],
+    "failure_modes": [
+      "Naive falsification: treating one failed prediction as decisive refutation of the core hypothesis while ignoring auxiliaries and measurement error",
+      "Ad hoc rescue: adding auxiliary hypotheses solely to save the theory from a failed prediction",
+      "Unfalsifiable hedging: predictions so vague or post hoc that no outcome could count against them",
+      "Confirmation bias in protocol design: choosing tests after seeing the data or ignoring disconfirming results",
+      "Duhem-Quine holism: attributing failure to the wrong component of the hypothesis-auxiliary conjunction",
+      "Overgeneralizing from a single protocol result to a universal claim"
+    ],
+    "related_fallacies": [
+      "Affirming the consequent (treating a successful prediction as proof of the hypothesis)",
+      "Ad hoc rescue / special pleading",
+      "Hasty generalization from a single test",
+      "Confirmation bias",
+      "Unfalsifiability / immunizing strategy"
+    ],
+    "detection_cues": [
+      "risky prediction",
+      "would have been refuted if",
+      "falsifiable",
+      "testable prediction",
+      "modus tollens",
+      "disconfirming evidence",
+      "failed prediction",
+      "severe test",
+      "conjecture and refutation",
+      "auxiliary assumptions",
+      "protocol specified in advance",
+      "prediction confirmed or refuted"
+    ],
+    "checker_questions": [
+      "What specific observation would have counted against the hypothesis, and was it stated before the test?",
+      "Does the passage distinguish refutation of the hypothesis-auxiliary conjunction from refutation of the hypothesis alone?",
+      "Are the auxiliary assumptions and background conditions made explicit?",
+      "Is the test protocol specified independently of the observed result?",
+      "Does the passage avoid treating a confirming prediction as proof?"
+    ],
+    "pass_example": "Hypothesis: the new catalyst lowers activation energy. Auxiliary assumptions: the reactor is calibrated and the temperature is held at 350 K. Prediction: the reaction rate will exceed 2.0 mmol/s; if it does not, the hypothesis-plus-auxiliaries conjunction is refuted. Protocol was fixed before the run; observed rate was 1.1 mmol/s, so the conjunction is rejected and the calibration is checked before revising the hypothesis.",
+    "fail_example": "The theory is true because it explains the data; when a prediction failed, the authors added an unmeasured correction factor and declared the theory confirmed. No observation was specified that could have counted against the theory, and the protocol was chosen after seeing the results.",
+    "relations": {
+      "rival_of": [
+        "03.02 Induction",
+        "02.05 Bayesian Epistemology"
+      ],
+      "specializes": [
+        "04.01 Scientific Method"
+      ],
+      "generalizes": [],
+      "requires": [
+        "03.01 Deduction",
+        "01.06 Predicate Logic"
+      ],
+      "tested_by": [
+        "04.12 Replication",
+        "04.10 Sensitivity Analysis",
+        "11.10 Adversarial Testing"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, Popperian falsification applies only to empirical predictions derived from the framework, not to the axiom itself or to formal proof correctness. Lean 4 can verify that a prediction follows from the axiom plus stated premises, but falsifiability requires an independently specified observable outcome that could fail; if no such outcome is specified, the framework is not falsifiable in Popper's sense and should be assessed by formal consistency and argumentative criteria instead.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Karl Popper'",
+      "Stanford Encyclopedia of Philosophy, 'Science and Pseudo-Science'",
+      "Popper, K. (1934/1959). The Logic of Scientific Discovery.",
+      "Popper, K. (1963). Conjectures and Refutations.",
+      "Lakatos, I. (1970). 'Falsification and the Methodology of Scientific Research Programmes.'",
+      "Duhem, P. (1906). La théorie physique."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "04.03",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Hypothetico-Deductive Method",
+    "input_description": "Deriving testable predictions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "04.02",
+      "01.05"
+    ],
+    "guard": "derive using stipulated hypothesis + auxiliaries and compare observation; distinct steps",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "A method of testing a hypothesis by deriving observable predictions from it together with auxiliary assumptions and then checking those predictions against evidence. A mismatch counts against the hypothesis only relative to the auxiliaries and background assumptions used in the derivation.",
+    "formal_form": "Given hypothesis H and auxiliary assumptions A, derive prediction P: (H ∧ A) ⊢ P. Observe O. If O = ¬P, then infer ¬(H ∧ A), i.e. ¬H ∨ ¬A; if O = P, the hypothesis survives this test but is not thereby proven.",
+    "family": "Deductive (hypothesis testing); often paired with inductive or Bayesian confirmation",
+    "lineage": [
+      "William Whewell, Philosophy of the Inductive Sciences (1840), described the 'consilience of inductions' and the hypothetico-deductive testing of theories.",
+      "Pierre Duhem, La théorie physique: son objet, sa structure (1906), argued that physical hypotheses are tested only in conjunction with auxiliary assumptions (the Duhem problem).",
+      "W. V. O. Quine, 'Two Dogmas of Empiricism' (1951), generalized the holism of testing to the web of belief.",
+      "Karl Popper, The Logic of Scientific Discovery (1934/1959), made falsifiability via deductive prediction central to scientific method.",
+      "Carl Hempel, Aspects of Scientific Explanation (1965), formalized the hypothetico-deductive model of explanation and confirmation."
+    ],
+    "conclusion_strength": "conditional - a failed prediction refutes only the conjunction of hypothesis and auxiliaries, and a successful prediction yields at most survival or confirmation, not proof.",
+    "use_when": "A paper proposes a hypothesis, states auxiliary assumptions, derives a testable prediction, and compares it with observation or experiment.",
+    "do_not_use_when": "When the goal is to generate hypotheses from data (use 03.03 Abduction), to establish universal generalizations from instances (use 03.02 Induction), or to assess a research programme's progressive or degenerating character (use 04.04 Lakatos Research Programmes).",
+    "inputs_required": [
+      "An explicit hypothesis H",
+      "Stated auxiliary assumptions A or background theory",
+      "A derived observable prediction P",
+      "An observation or experimental result O",
+      "A stated comparison of O with P"
+    ],
+    "outputs": [
+      "Does the passage state a hypothesis and derive a testable prediction from it?",
+      "Are auxiliary assumptions made explicit?",
+      "Is the prediction compared with an observation?",
+      "Does the passage treat a failed prediction as refuting only H ∧ A rather than H alone?"
+    ],
+    "failure_modes": [
+      "Treating a failed prediction as refuting the hypothesis alone while ignoring auxiliaries (Duhem–Quine problem)",
+      "Ad hoc rescue of a hypothesis by unprincipled adjustment of auxiliaries",
+      "Confirming a hypothesis merely because a prediction succeeded, without considering alternative hypotheses that make the same prediction",
+      "Deriving predictions that are not genuinely risky or falsifiable",
+      "Confusing the context of discovery with the context of justification"
+    ],
+    "related_fallacies": [
+      "Affirming the consequent (treating a successful prediction as proof of the hypothesis)",
+      "Denying the antecedent (treating a failed prediction as refuting the hypothesis alone)",
+      "Ad hoc hypothesis",
+      "Confirmation bias"
+    ],
+    "detection_cues": [
+      "if the hypothesis is true, then",
+      "we derive the prediction that",
+      "the prediction was tested against",
+      "the observation contradicts the prediction",
+      "assuming the auxiliary hypotheses",
+      "the hypothesis predicts",
+      "this prediction is falsifiable",
+      "the result is consistent with the hypothesis",
+      "under the assumption that",
+      "the experiment was designed to test"
+    ],
+    "checker_questions": [
+      "Is a specific hypothesis stated, and is a testable prediction derived from it?",
+      "Are the auxiliary assumptions needed for the derivation identified?",
+      "Is the prediction explicitly compared with an observation or experimental result?",
+      "Does the passage avoid treating a successful prediction as proof of the hypothesis?",
+      "Does the passage acknowledge that a failed prediction may implicate auxiliaries rather than the hypothesis alone?"
+    ],
+    "pass_example": "Hypothesis: the substance is a weak acid. Auxiliary: in aqueous solution it dissociates to release H⁺. Prediction: adding it to water lowers pH below 7. Observation: pH measured at 4.2. The prediction is confirmed; the hypothesis survives this test but is not proven.",
+    "fail_example": "Hypothesis: the drug works. Prediction: patients improve. Observation: patients improve. Conclusion: the drug is proven to work. This fails because it ignores placebo and regression to the mean as alternative explanations and treats a successful prediction as proof.",
+    "relations": {
+      "rival_of": [
+        "03.02 Induction",
+        "03.03 Abduction"
+      ],
+      "specializes": [
+        "04.01 Scientific Method"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic",
+        "03.01 Deduction"
+      ],
+      "tested_by": [
+        "04.02 Popperian Falsification",
+        "04.12 Replication"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, the hypothetico-deductive method applies only if the framework derives concrete, observationally checkable predictions from the axiom plus explicit auxiliary assumptions (e.g., about how 'God is' maps to physical quantities). Lean 4 can verify the deductive step (H ∧ A ⊢ P), but it cannot by itself supply the empirical comparison or resolve the Duhem–Quine problem; the framework must state auxiliaries and a test procedure, or the method is inapplicable.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Karl Popper'",
+      "Stanford Encyclopedia of Philosophy, 'Scientific Method'",
+      "Stanford Encyclopedia of Philosophy, 'Underdetermination of Scientific Theory'",
+      "Hempel, C. G. (1965), Aspects of Scientific Explanation",
+      "Popper, K. (1959), The Logic of Scientific Discovery",
+      "Duhem, P. (1906), La théorie physique: son objet, sa structure"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "04.04",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Lakatos Research Programmes",
+    "input_description": "Evaluating evolving theoretical frameworks",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify time-indexed research programmes and novel predictions before judging progress",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "A methodology for appraising scientific theories as evolving research programmes with a hard core of protected assumptions, a protective belt of auxiliary hypotheses, and heuristic rules that guide modification. Progress is judged retrospectively by whether the programme's time-indexed sequence of modifications yields novel predictions and whether it degenerates into ad hoc rescues.",
+    "formal_form": "For a research programme R = ⟨C, B(t), H, P(t)⟩ with hard core C, protective belt B(t) at time t, heuristic H, and problem-shift sequence P(t): R is progressive at t iff P(t) contains at least one novel prediction N(t) that is corroborated and not merely accommodated post hoc; R is degenerating at t iff modifications to B(t) only accommodate known anomalies without novel corroborated predictions. Progress is comparative and time-indexed: R1 is progressive relative to R2 over interval [t0, t1] iff R1's problem-shift sequence is theoretically and empirically progressive while R2's is degenerating.",
+    "family": "Epistemic / Historical-Philosophical (methodology of science)",
+    "lineage": [
+      "Imre Lakatos, 'Falsification and the Methodology of Scientific Research Programmes' (1970, in Lakatos & Musgrave, Criticism and the Growth of Knowledge)",
+      "Imre Lakatos, Proofs and Refutations (1976)",
+      "Karl Popper, Conjectures and Refutations (1963) — falsificationist background",
+      "Thomas Kuhn, The Structure of Scientific Revolutions (1962) — rival account of paradigm change",
+      "Larry Laudan, Progress and Its Problems (1977) — problem-solving alternative",
+      "Alan Chalmers, What Is This Thing Called Science? (1976; later editions) — exposition"
+    ],
+    "conclusion_strength": "conditional — verdicts of 'progressive' or 'degenerating' are retrospective, comparative, and time-indexed, not deductive proofs of truth or falsity.",
+    "use_when": "A paper evaluates an evolving theoretical framework over time, distinguishes a protected core from adjustable auxiliary hypotheses, and asks whether successive modifications produced novel corroborated predictions rather than ad hoc accommodation.",
+    "do_not_use_when": "The task is a single decisive empirical test of a hypothesis (use 04.02 Popperian Falsification or 04.03 Hypothetico-Deductive Method), or the focus is wholesale paradigm change and incommensurability (use 04.05 Kuhnian Paradigm Theory), or the question is purely probabilistic confirmation (use 02.05 Bayesian Epistemology).",
+    "inputs_required": [
+      "Identification of the research programme and its hard core assumptions",
+      "Time-indexed sequence of protective-belt modifications (dates or versions)",
+      "Explicit statement of novel predictions made before evidence arrived",
+      "Evidence of corroboration or failure of those predictions",
+      "Comparison with at least one rival programme or a baseline"
+    ],
+    "outputs": [
+      "Is the programme progressive or degenerating over the specified interval?",
+      "Were novel predictions stated in advance and corroborated?",
+      "Are modifications to the protective belt ad hoc or heuristic-guided?",
+      "Is the hard core protected by a positive heuristic rather than arbitrary rescue?",
+      "Is the comparative verdict against a rival programme supported?"
+    ],
+    "failure_modes": [
+      "Judging progress without time-indexing, so post hoc accommodation is mistaken for novel prediction",
+      "Treating the hard core as unfalsifiable by definition, making the programme immune to criticism",
+      "Confusing Lakatosian appraisal with Popperian falsification of single hypotheses",
+      "Retrospective rationalization: declaring a programme progressive only after success is known",
+      "Ignoring rival programmes, so 'progressive' is asserted without comparison",
+      "Misidentifying the hard core or protective belt, leading to misclassified modifications"
+    ],
+    "related_fallacies": [
+      "Ad hoc rescue / auxiliary hypothesis ad hocness",
+      "Immunizing strategy (protecting a claim from refutation)",
+      "Hindsight bias in retrospective appraisal",
+      "Affirming the consequent when novel predictions are claimed after the fact"
+    ],
+    "detection_cues": [
+      "hard core",
+      "protective belt",
+      "positive heuristic",
+      "negative heuristic",
+      "novel prediction",
+      "progressive problem shift",
+      "degenerating problem shift",
+      "ad hoc modification",
+      "research programme",
+      "time-indexed",
+      "corroborated prediction",
+      "auxiliary hypothesis",
+      "Lakatosian appraisal",
+      "research programme progressive"
+    ],
+    "checker_questions": [
+      "Does the passage specify the hard core and the protective belt of the programme?",
+      "Are modifications time-indexed and tied to predictions made before the evidence?",
+      "Does the passage distinguish novel corroborated predictions from post hoc accommodation?",
+      "Is the verdict comparative against a rival programme or baseline?",
+      "Does the passage avoid treating the hard core as immune to all criticism?"
+    ],
+    "pass_example": "In 1915 the programme's hard core (spacetime geometry as dynamical) was protected while auxiliary hypotheses were revised; the 1919 eclipse prediction of light deflection was stated in advance and corroborated, and the 1915 perihelion prediction was novel relative to Newtonian rivals — a progressive problem shift over 1905–1919 compared with the degenerating Newtonian programme.",
+    "fail_example": "After a failed prediction, the authors add an untested auxiliary hypothesis with no advance novel prediction and declare the programme 'progressive' without time-indexing or comparison to rivals — this is ad hoc rescue, not Lakatosian progress.",
+    "relations": {
+      "rival_of": [
+        "04.05 Kuhnian Paradigm Theory",
+        "04.02 Popperian Falsification"
+      ],
+      "specializes": [
+        "04.01 Scientific Method"
+      ],
+      "generalizes": [],
+      "requires": [
+        "04.03 Hypothetico-Deductive Method"
+      ],
+      "tested_by": [
+        "04.12 Replication",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, Lakatosian appraisal would require treating the axiom as a candidate hard core, specifying a time-indexed protective belt of auxiliary theological/physical hypotheses, and asking whether successive versions generated novel, independently corroborated predictions rather than ad hoc rescues. Lean 4 proofs can certify internal derivation from the axiom but cannot by themselves establish empirical progress; the framework should be judged comparatively and retrospectively against rival programmes, and the axiom's immunity to empirical refutation must be acknowledged rather than hidden.",
+    "formalizable_in": [
+      "Python",
+      "none"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Historicist Theories of Scientific Rationality'",
+      "Stanford Encyclopedia of Philosophy, 'Karl Popper'",
+      "Lakatos, I. (1970) 'Falsification and the Methodology of Scientific Research Programmes', in Lakatos & Musgrave (eds.), Criticism and the Growth of Knowledge",
+      "Lakatos, I. (1976) Proofs and Refutations",
+      "Chalmers, A. (1976) What Is This Thing Called Science?"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "04.05",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Kuhnian Paradigm Theory",
+    "input_description": "Understanding scientific framework changes",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "historical interpretation; specify evidence for proposed normal science and paradigm shifts",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "Kuhnian paradigm theory describes science as alternating between periods of 'normal science' conducted within a shared paradigm and revolutionary episodes in which anomalies accumulate and a new paradigm displaces the old, with change not fully reducible to rule-following or simple falsification.",
+    "formal_form": null,
+    "family": "Historical / Epistemic (philosophy of science)",
+    "lineage": [
+      "Thomas S. Kuhn, The Structure of Scientific Revolutions (1962; 2nd ed. 1970)",
+      "Thomas S. Kuhn, The Essential Tension (1977)",
+      "Imre Lakatos, 'Falsification and the Methodology of Scientific Research Programmes' (1970) — critical response",
+      "Paul Feyerabend, Against Method (1975) — radical extension/critique",
+      "Margaret Masterman, 'The Nature of a Paradigm' (1970) — analysis of Kuhn's uses of 'paradigm'"
+    ],
+    "conclusion_strength": "conditional - a historical-interpretive claim about a scientific episode, warranted only by documented evidence of shared exemplars, normal-science puzzle solving, anomalies, and paradigm replacement.",
+    "use_when": "A paper is interpreting a historical or disciplinary change in scientific frameworks, identifying a dominant paradigm, normal-science practice, anomalies, crisis, or revolutionary transition.",
+    "do_not_use_when": "The paper is making a normative claim about how individual hypotheses should be tested (use 04.02 Popperian Falsification or 04.03 Hypothetico-Deductive Method), or comparing progressive vs. degenerating research programmes (use 04.04 Lakatos Research Programmes).",
+    "inputs_required": [
+      "Identification of the paradigm (shared exemplars, models, standards)",
+      "Evidence of normal-science puzzle solving or textbook consensus",
+      "Documented anomalies or crisis",
+      "Evidence of paradigm replacement or incommensurability claim",
+      "Historical sources or case material supporting the interpretation"
+    ],
+    "outputs": [
+      "Does the passage identify a specific paradigm and its shared exemplars?",
+      "Is there evidence of normal science rather than mere disagreement?",
+      "Are anomalies and crisis documented rather than asserted?",
+      "Is a paradigm shift claimed with historical support?",
+      "Is incommensurability invoked with justification?"
+    ],
+    "failure_modes": [
+      "Using 'paradigm shift' loosely for any change of opinion",
+      "Treating 'paradigm' as a vague catch-all (Masterman's critique)",
+      "Asserting incommensurability without evidence",
+      "Ignoring continuity and cumulative progress",
+      "Whig history: reading later paradigms back into earlier debates",
+      "Conflating sociological consensus with epistemic warrant"
+    ],
+    "related_fallacies": [
+      "Appeal to novelty",
+      "Appeal to authority (consensus as truth)",
+      "False dilemma (old vs. new paradigm)",
+      "Hasty generalization from a single case"
+    ],
+    "detection_cues": [
+      "paradigm shift",
+      "normal science",
+      "anomaly",
+      "crisis",
+      "revolutionary science",
+      "incommensurability",
+      "shared exemplars",
+      "textbook consensus",
+      "puzzle solving",
+      "scientific revolution",
+      "disciplinary matrix",
+      "gestalt switch"
+    ],
+    "checker_questions": [
+      "What specific paradigm is named, and what are its shared exemplars or standards?",
+      "What evidence shows normal-science puzzle solving rather than mere disagreement?",
+      "Which anomalies are documented, and how did they produce a crisis?",
+      "Is the claimed paradigm shift supported by historical evidence, or merely asserted?",
+      "Is incommensurability claimed, and if so on what grounds?"
+    ],
+    "pass_example": "The passage identifies Newtonian mechanics as the paradigm (shared exemplars: Keplerian orbits, pendulum, projectile), documents normal-science puzzle solving in celestial mechanics, cites the Mercury perihelion anomaly and Michelson–Morley results as accumulating anomalies, and shows the transition to relativity with textbook and community evidence.",
+    "fail_example": "The passage says 'there was a paradigm shift in economics' without naming the paradigm, its exemplars, the anomalies, or any historical evidence, and treats any change of fashion as a Kuhnian revolution.",
+    "relations": {
+      "rival_of": [
+        "04.02 Popperian Falsification",
+        "04.04 Lakatos Research Programmes"
+      ],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "02.09 Social Epistemology"
+      ],
+      "tested_by": [
+        "06.10 Process Tracing"
+      ]
+    },
+    "framework_use": "A physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs is not a Kuhnian case: it lacks a community of normal-science puzzle solving, documented anomalies, and paradigm replacement. Kuhn's theory would caution that formal proof within one framework does not by itself establish cross-paradigm warrant, and that claims of 'paradigm shift' in theology require historical evidence rather than assertion.",
+    "formalizable_in": [
+      "none"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Thomas Kuhn'",
+      "Thomas S. Kuhn, The Structure of Scientific Revolutions (1962/1970)",
+      "Imre Lakatos, 'Falsification and the Methodology of Scientific Research Programmes' (1970)",
+      "Margaret Masterman, 'The Nature of a Paradigm' (1970)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "04.06",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Mill's Methods",
+    "input_description": "Investigating causal relationships",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "common factors need comparison cases and confounder checks",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "A family of eliminative inductive procedures (agreement, difference, agreement-in-difference, residues, concomitant variation) for inferring causal connections from observed patterns of presence and absence of candidate causes and effects.",
+    "formal_form": "Method of Agreement: if A occurs in cases 1..n and E occurs in all, while all other candidate factors vary, infer A → E. Method of Difference: if A,E co-occur in case 1 and neither occurs in case 2, with all else matched, infer A → E. Agreement-in-Difference: combine both. Residues: subtract known causal components from a complex effect; the remainder is attributed to the remaining antecedent. Concomitant Variation: if A varies in degree with E across cases, infer a causal relation.",
+    "family": "Inductive / Causal",
+    "lineage": [
+      "John Stuart Mill, A System of Logic (1843), Book III, chs. VIII–IX, systematizing Bacon's tables of presence/absence/degrees",
+      "Francis Bacon, Novum Organum (1620), tables of presence, absence, and degrees as precursor",
+      "Later formal treatments in causal inference (e.g., Mill's methods as precursors to modern difference-in-differences and matching designs)"
+    ],
+    "conclusion_strength": "probable - eliminative induction yields defeasible causal hypotheses, not certainty, since unobserved confounders and non-causal correlations are not excluded by the schema alone.",
+    "use_when": "A paper compares cases to isolate a candidate cause, reports matched presence/absence comparisons, or uses residue/concomitant-variation reasoning to attribute an effect to a factor.",
+    "do_not_use_when": "When randomization or explicit confounder control is available (use 04.07 Randomized Controlled Trials), when a formal causal graph or do-calculus is needed (use 06.01 Pearl's Causal Calculus or 06.02 Structural Causal Models), or when only correlational data with no comparison cases exist (use 03.02 Induction with explicit caveats).",
+    "inputs_required": [
+      "At least two comparison cases (or a variation series) with the candidate cause present/absent or varying",
+      "Specification of the effect and of other candidate factors",
+      "Evidence that other candidate factors are matched or vary independently",
+      "Explicit acknowledgment of possible confounders"
+    ],
+    "outputs": [
+      "Does the passage identify comparison cases?",
+      "Are alternative candidate causes controlled or varied?",
+      "Is a causal (not merely correlational) conclusion drawn?",
+      "Are confounders acknowledged or checked?"
+    ],
+    "failure_modes": [
+      "Ignoring unobserved confounders that co-vary with the candidate cause",
+      "Treating a single agreement case as sufficient",
+      "Confusing correlation with causation when no difference case exists",
+      "Selection of cases that are not comparable (matching failure)",
+      "Overgeneralizing from a small or biased sample of cases"
+    ],
+    "related_fallacies": [
+      "Post hoc ergo propter hoc",
+      "Cum hoc ergo propter hoc",
+      "Confusing correlation with causation",
+      "Hasty generalization",
+      "Single-cause fallacy"
+    ],
+    "detection_cues": [
+      "method of agreement",
+      "method of difference",
+      "joint method",
+      "method of residues",
+      "concomitant variation",
+      "present in all cases",
+      "absent when the cause is absent",
+      "matched cases",
+      "all other factors held constant",
+      "eliminative induction",
+      "compare cases where"
+    ],
+    "checker_questions": [
+      "Does the passage specify at least two comparison cases differing in the candidate cause?",
+      "Are other candidate factors explicitly matched, varied, or ruled out?",
+      "Is the conclusion stated as causal rather than merely correlational?",
+      "Are unobserved confounders acknowledged or addressed?",
+      "Is the inference from agreement alone, or is a difference case also used?"
+    ],
+    "pass_example": "Two matched factories differ only in whether a new ventilation system is installed; respiratory complaints drop only in the factory with the system, and the authors note that worker age, shift, and dust levels were matched, while flagging unmeasured factors as a limitation.",
+    "fail_example": "A town with a new cell tower reports more headaches than a neighboring town; the author concludes the tower causes headaches without matching population age, reporting rates, or other environmental differences.",
+    "relations": {
+      "rival_of": [
+        "04.07 Randomized Controlled Trials",
+        "06.01 Pearl's Causal Calculus"
+      ],
+      "specializes": [
+        "03.02 Induction"
+      ],
+      "generalizes": [],
+      "requires": [
+        "03.02 Induction"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis",
+        "04.12 Replication"
+      ]
+    },
+    "framework_use": "Limited: a single-axiom framework ('God is') with Lean 4 proofs is deductive/formal, so Mill's methods do not apply to the axiom itself; they could only bear on empirical comparison cases invoked as evidence, where confounder checks and comparison cases would be required.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Mill's Methods' / 'John Stuart Mill'",
+      "Mill, A System of Logic (1843), Book III, chs. VIII–IX",
+      "Bacon, Novum Organum (1620)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "04.07",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Randomized Controlled Trials",
+    "input_description": "Experimental causal evidence",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "difference_in_group_means"
+    ],
+    "guard": "point estimate only; randomization/attrition not checked",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "A randomized controlled trial (RCT) assigns participants to treatment and control conditions by chance, then compares outcomes to estimate the causal effect of the treatment. Randomization makes groups comparable on average, so a difference in outcomes can be attributed to the intervention rather than to pre-existing differences.",
+    "formal_form": "For units i = 1..N with treatment indicator Z_i ∈ {0,1} assigned by randomization, potential outcomes Y_i(1), Y_i(0), and observed outcome Y_i = Z_i Y_i(1) + (1−Z_i) Y_i(0): ATE = E[Y(1) − Y(0)]; under complete randomization the difference-in-means estimator τ̂ = Ȳ_1 − Ȳ_0 is unbiased for the ATE, with Var(τ̂) estimated from within-group variances.",
+    "family": "Causal",
+    "lineage": [
+      "R. A. Fisher, The Design of Experiments (1935) — randomization as the basis for valid inference about treatment effects",
+      "Austin Bradford Hill, 'The Clinical Trial' (1951) and the 1948 MRC streptomycin trial — first modern randomized clinical trial",
+      "D. B. Rubin, 'Estimating causal effects of treatments in randomized and nonrandomized studies' (1974) — potential-outcomes formulation of randomization",
+      "J. Neyman, 'On the application of probability theory to agricultural experiments' (1923/1990) — randomization-based inference for treatment effects"
+    ],
+    "conclusion_strength": "probable — randomization supports a causal claim about the average effect in the trial population, but only conditional on successful randomization, adequate power, and low attrition; it does not establish certainty or generalize automatically beyond the sampled population.",
+    "use_when": "A paper reports or should report an experiment in which units were randomly assigned to intervention and control arms and outcomes are compared to estimate a causal effect (e.g., clinical, behavioral, or policy trials).",
+    "do_not_use_when": "Assignment was not randomized or is confounded by self-selection, or the question is observational association rather than causal effect — use 06.04 Potential Outcomes Framework with adjustment, 06.01 Pearl's Causal Calculus, or 04.06 Mill's Methods for observational causal inference; use 04.08 Systematic Reviews or 04.09 Meta-Analysis when synthesizing multiple trials rather than reporting one.",
+    "inputs_required": [
+      "Explicit statement that assignment to treatment/control was randomized (mechanism or procedure)",
+      "Description of the treatment and control conditions",
+      "Outcome measure and comparison statistic (e.g., difference in group means)",
+      "Sample size per arm and evidence of baseline comparability or randomization check",
+      "Attrition/exclusion reporting and whether analysis is intention-to-treat"
+    ],
+    "outputs": [
+      "Was assignment to conditions randomized?",
+      "Is a treatment-versus-control outcome comparison reported?",
+      "Is the reported effect a difference in group means (or equivalent)?",
+      "Is attrition or missingness reported and bounded?",
+      "Does the passage claim a causal effect from the randomized comparison?"
+    ],
+    "failure_modes": [
+      "Claiming randomization without describing the mechanism (e.g., 'subjects were assigned' with no random procedure)",
+      "Differential attrition or post-randomization exclusion that breaks comparability",
+      "Underpowered trial reporting a non-significant difference as evidence of no effect",
+      "Multiple comparisons or subgroup analyses without correction",
+      "Generalizing the trial's average effect to populations or settings not represented",
+      "Reporting a point estimate without confidence interval or variance"
+    ],
+    "related_fallacies": [
+      "Post hoc ergo propter hoc (when randomization is absent)",
+      "Selection bias / self-selection",
+      "Survivorship bias (via differential attrition)",
+      "Hasty generalization from a single trial",
+      "Appeal to ignorance (treating non-significance as proof of no effect)"
+    ],
+    "detection_cues": [
+      "randomly assigned",
+      "randomization",
+      "treatment group vs. control group",
+      "placebo-controlled",
+      "double-blind",
+      "intention-to-treat",
+      "difference in means",
+      "allocated by chance",
+      "randomized controlled trial",
+      "arm"
+    ],
+    "checker_questions": [
+      "Does the text state that assignment to conditions was random, and describe how?",
+      "Is there a clearly defined control or comparison condition?",
+      "Is the reported effect a comparison of group outcomes (e.g., difference in means) with an uncertainty estimate?",
+      "Is attrition or missing data reported, and is it similar across arms?",
+      "Does the conclusion stay within the trial population and avoid overclaiming certainty?"
+    ],
+    "pass_example": "Two hundred participants were randomly assigned (computer-generated sequence) to a 12-week exercise program or a waitlist control. The primary outcome, systolic blood pressure, differed by −4.2 mmHg (95% CI −6.1 to −2.3) between arms; 6% of each arm was lost to follow-up and analysis was intention-to-treat.",
+    "fail_example": "Participants who volunteered for the new supplement were compared with those who declined; the supplement group had lower symptom scores, so the supplement is effective. (No randomization; self-selection confounds the comparison.)",
+    "relations": {
+      "rival_of": [
+        "04.06 Mill's Methods"
+      ],
+      "specializes": [
+        "04.01 Scientific Method"
+      ],
+      "generalizes": [],
+      "requires": [
+        "06.04 Potential Outcomes Framework"
+      ],
+      "tested_by": [
+        "04.12 Replication",
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "An RCT is an empirical causal-design method and does not bear directly on a deductive framework that argues from the single axiom 'God is' with Lean 4 proofs; at most it could supply empirical evidence for a separately stated causal hypothesis, but it cannot validate or refute the axiom itself, and Lean proofs of the axiom's consequences are deductive rather than experimental.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Causal Models' (entry on causal inference and randomization)",
+      "Fisher, R. A. (1935). The Design of Experiments. Oliver & Boyd.",
+      "Rubin, D. B. (1974). Estimating causal effects of treatments in randomized and nonrandomized studies. Journal of Educational Psychology, 66(5), 688–701.",
+      "Hill, A. B. (1951). The clinical trial. British Medical Bulletin, 7(4), 278–282."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "04.08",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Systematic Reviews",
+    "input_description": "Structured synthesis of existing research",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "protocol, screening, exclusions and risk of bias require explicit records",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "A systematic review is a protocol-driven synthesis of all relevant primary studies on a focused question, using explicit search, screening, exclusion, and risk-of-bias procedures to minimize bias and make the evidence base auditable.",
+    "formal_form": "SR(Q) = ⟨P, S, I, E, RoB, Syn⟩ where P = protocol, S = search strategy, I = inclusion criteria, E = exclusion records, RoB = risk-of-bias assessment, Syn = structured synthesis; each element must be documented and reproducible.",
+    "family": "Inductive / Epistemic (evidence synthesis)",
+    "lineage": [
+      "Archie Cochrane, Effectiveness and Efficiency: Random Reflections on Health Services (1972) — argued for systematic collection of evidence",
+      "Cochrane Collaboration founded 1993 — standardized review protocols and methods",
+      "PRISMA Statement (Moher et al., 2009; updated PRISMA 2020) — reporting standards for systematic reviews",
+      "Cochrane Handbook for Systematic Reviews of Interventions (Higgins et al., current editions) — methodological guidance",
+      "Campbell Collaboration (2000) — extension to social sciences"
+    ],
+    "conclusion_strength": "conditional — conclusions are only as strong as the protocol adherence, search completeness, and quality of included studies; a review can support 'probable' or 'plausible' claims but not certainty.",
+    "use_when": "A paper asks a focused empirical question, claims to summarize the evidence base, or needs to justify a claim about what the literature shows; also when assessing whether a review's protocol, screening, exclusions, and risk-of-bias records are explicit.",
+    "do_not_use_when": "The question is about a single study's internal validity (use 04.07 Randomized Controlled Trials), about pooling effect sizes statistically (use 04.09 Meta-Analysis), about grading certainty of evidence (use 04.15 GRADE Framework), or about a conceptual/philosophical claim with no empirical literature (use argumentation or formal methods).",
+    "inputs_required": [
+      "A focused, answerable review question (e.g., PICO or equivalent)",
+      "A pre-specified protocol or protocol reference",
+      "Search strategy with databases, dates, and terms",
+      "Inclusion and exclusion criteria",
+      "Screening records (e.g., PRISMA flow counts)",
+      "Risk-of-bias assessment method and results",
+      "Synthesis method (narrative, meta-analytic, or other)"
+    ],
+    "outputs": [
+      "Does the passage state a focused review question?",
+      "Is a protocol or pre-specified plan documented?",
+      "Are search sources and strategies explicit and reproducible?",
+      "Are inclusion/exclusion criteria and screening counts reported?",
+      "Is risk of bias assessed for included studies?",
+      "Is the synthesis method stated and consistent with the question?"
+    ],
+    "failure_modes": [
+      "Protocol not pre-registered or deviated from without explanation",
+      "Incomplete or non-reproducible search strategy",
+      "Undisclosed exclusions or selective inclusion",
+      "No risk-of-bias assessment, or assessed with an inappropriate tool",
+      "Publication bias unaddressed",
+      "Conflating systematic review with meta-analysis or with a narrative review",
+      "Overclaiming certainty from heterogeneous or low-quality studies"
+    ],
+    "related_fallacies": [
+      "Cherry-picking / selective evidence",
+      "Appeal to authority (treating 'a review exists' as decisive)",
+      "Hasty generalization from a biased sample of studies",
+      "Publication bias (file-drawer problem)"
+    ],
+    "detection_cues": [
+      "systematic review",
+      "PRISMA",
+      "protocol registered",
+      "inclusion criteria",
+      "exclusion criteria",
+      "screening",
+      "risk of bias",
+      "search strategy",
+      "databases searched",
+      "PROSPERO",
+      "Cochrane",
+      "evidence synthesis",
+      "study selection",
+      "quality assessment"
+    ],
+    "checker_questions": [
+      "Is the review question focused and answerable?",
+      "Is a protocol or pre-specified plan documented before screening?",
+      "Are search sources, terms, and dates explicit enough to reproduce?",
+      "Are inclusion/exclusion criteria and screening counts reported?",
+      "Is risk of bias assessed and used in the synthesis?"
+    ],
+    "pass_example": "We registered a protocol on PROSPERO, searched PubMed, Embase, and Web of Science from 2000–2023 with a stated Boolean strategy, screened 1,240 records to 38 included studies using pre-specified PICO criteria (PRISMA flow reported), and assessed each study with the Cochrane RoB 2 tool before narrative synthesis.",
+    "fail_example": "We reviewed the literature and concluded the intervention works, citing several favorable papers; no protocol, search strategy, inclusion criteria, screening counts, or risk-of-bias assessment were reported.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "04.01 Scientific Method"
+      ],
+      "generalizes": [],
+      "requires": [
+        "04.01 Scientific Method"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis",
+        "04.12 Replication"
+      ]
+    },
+    "framework_use": "A systematic review cannot validate a single-axiom theological framework ('God is') because the framework's claims are not an empirical literature base; at most, a review could audit empirical sub-claims (e.g., effects attributed to belief) but the Lean 4 proofs concern formal derivability, not evidence synthesis. Use formal verification (05.08) and proof theory (05.05) for the axiom-and-proof component instead.",
+    "formalizable_in": [
+      "Python"
+    ],
+    "sources": [
+      "Cochrane Handbook for Systematic Reviews of Interventions",
+      "PRISMA 2020 Statement (Page et al., BMJ 2021)",
+      "Cochrane, Effectiveness and Efficiency (1972)",
+      "Campbell Collaboration guidance"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "04.09",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Meta-Analysis",
+    "input_description": "Quantitative combination of studies",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "fixed_effect_meta"
+    ],
+    "guard": "common-effect inverse-variance estimate; independence and supplied standard errors matter",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "Meta-analysis is the quantitative synthesis of results from multiple independent studies, typically by computing a weighted average of effect sizes with weights based on precision. In its common-effect (fixed-effect) form, it estimates a single shared effect by inverse-variance weighting.",
+    "formal_form": "Given studies i = 1..k with effect estimates y_i and standard errors s_i: w_i = 1/s_i^2; pooled estimate θ̂ = Σ w_i y_i / Σ w_i; Var(θ̂) = 1/Σ w_i; SE(θ̂) = sqrt(1/Σ w_i); heterogeneity Q = Σ w_i (y_i − θ̂)^2, df = k − 1; I² = max(0, (Q − df)/Q).",
+    "family": "Probabilistic / Inductive (statistical evidence synthesis)",
+    "lineage": [
+      "Karl Pearson (1904), 'Report on Certain Enteric Fever Inoculation Statistics' — early combination of correlation coefficients across samples",
+      "William G. Cochran (1937, 1954) — inverse-variance weighting and heterogeneity testing",
+      "Gene V. Glass (1976) — coined the term 'meta-analysis'",
+      "Larry V. Hedges (1981) — unbiased effect-size estimators and statistical theory of meta-analysis",
+      "R. J. Light and D. B. Pillemer (1984) — systematic quantitative review methodology",
+      "Michael Borenstein, Larry V. Hedges, Julian P. T. Higgins, Hannah R. Rothstein (2009), Introduction to Meta-Analysis — standard modern treatment"
+    ],
+    "conclusion_strength": "probable — the pooled estimate is only as strong as the independence, precision, and comparability of the supplied study estimates; it is conditional on those assumptions.",
+    "use_when": "A paper reports or should report a quantitative synthesis of multiple independent studies measuring the same effect, with reported effect sizes and standard errors (or data from which they can be derived), and the goal is a pooled estimate with uncertainty and heterogeneity assessment.",
+    "do_not_use_when": "Studies are not independent (overlapping samples), measure incommensurable constructs, or lack usable effect sizes/standard errors; or when the goal is qualitative appraisal of evidence quality rather than pooling — use 04.08 Systematic Reviews or 04.15 GRADE Framework instead. If the goal is testing robustness of the pooled result to assumptions, use 04.10 Sensitivity Analysis.",
+    "inputs_required": [
+      "A set of studies each reporting an effect estimate (e.g., mean difference, log odds ratio, correlation) on a common scale",
+      "A standard error or variance for each estimate (or sufficient data to compute it)",
+      "Evidence that the studies are independent (no overlapping samples)",
+      "A stated model: common-effect (fixed-effect) inverse-variance, or random-effects",
+      "A heterogeneity statistic (Q, I², τ²) or justification for assuming homogeneity"
+    ],
+    "outputs": [
+      "Is there a pooled effect estimate with an explicit weighting scheme?",
+      "Are standard errors or variances supplied for each study?",
+      "Is independence of studies addressed?",
+      "Is heterogeneity quantified (Q, I², τ²) and interpreted?",
+      "Is the common-effect vs random-effects choice justified?"
+    ],
+    "failure_modes": [
+      "Treating dependent or overlapping studies as independent, inflating precision",
+      "Pooling incommensurable effect measures without conversion to a common scale",
+      "Ignoring heterogeneity and reporting a common-effect estimate when effects clearly differ",
+      "Publication bias / selective inclusion of studies",
+      "Using reported standard errors that are themselves biased or miscomputed",
+      "Double-counting studies or arms in multi-arm trials",
+      "Overinterpreting a precise pooled estimate from few, small studies"
+    ],
+    "related_fallacies": [
+      "Appeal to popularity (treating many studies as automatically decisive)",
+      "Cherry-picking / selective inclusion",
+      "False precision (reporting pooled SE without heterogeneity)",
+      "Ecological fallacy (pooling across heterogeneous populations)",
+      "Garbage in, garbage out (uncritical pooling of low-quality studies)"
+    ],
+    "detection_cues": [
+      "pooled effect",
+      "inverse-variance weighting",
+      "fixed-effect",
+      "common-effect",
+      "random-effects",
+      "heterogeneity",
+      "I²",
+      "Q statistic",
+      "tau-squared",
+      "forest plot",
+      "effect size",
+      "standard error",
+      "weighted mean",
+      "meta-analysis"
+    ],
+    "checker_questions": [
+      "Does the passage report a pooled estimate computed by weighting study estimates by precision (inverse variance)?",
+      "Are standard errors or variances supplied for each included study, and is independence of studies addressed?",
+      "Is heterogeneity quantified (e.g., Q, I², τ²) and is the choice between common-effect and random-effects justified?",
+      "Are the effect measures on a common scale, and are overlapping samples excluded?",
+      "Does the conclusion strength match the precision and heterogeneity of the pooled estimate?"
+    ],
+    "pass_example": "Five independent RCTs report log odds ratios for the same binary outcome with standard errors. The authors compute inverse-variance weights w_i = 1/s_i², report θ̂ = Σw_i y_i / Σw_i with SE = sqrt(1/Σw_i), and report Q = 4.1 on 4 df (I² = 2%), concluding a common-effect estimate with modest heterogeneity.",
+    "fail_example": "The authors average five study effect sizes with equal weights, report no standard errors, include two studies from the same cohort, and claim a precise pooled effect without any heterogeneity statistic.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "04.08 Systematic Reviews"
+      ],
+      "generalizes": [],
+      "requires": [
+        "04.08 Systematic Reviews",
+        "11.05 Error Propagation"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis",
+        "04.12 Replication"
+      ]
+    },
+    "framework_use": "A physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs does not itself supply empirical effect sizes, so meta-analysis is not directly applicable to the axiom or its proofs. It could bear on the framework only if the framework makes empirical claims (e.g., about the effects of religious belief or prayer) that are supported by multiple independent quantitative studies; in that case a common-effect inverse-variance synthesis with heterogeneity reporting would be the appropriate evidence-synthesis step, and Lean 4 proofs would remain a separate deductive layer.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Borenstein, Hedges, Higgins & Rothstein (2009), Introduction to Meta-Analysis",
+      "Hedges & Olkin (1985), Statistical Methods for Meta-Analysis",
+      "Cochran (1954), 'The Combination of Estimates from Different Experiments'",
+      "Glass (1976), 'Primary, Secondary, and Meta-Analysis of Research'",
+      "Higgins & Thompson (2002), 'Quantifying heterogeneity in a meta-analysis'"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "04.10",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Sensitivity Analysis",
+    "input_description": "Testing dependence on assumptions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "robustness_envelope"
+    ],
+    "guard": "comparison across specified assumptions, not global sensitivity indices",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "Sensitivity analysis tests how a model's outputs or conclusions change when specified assumptions, parameters, or modeling choices are varied. It is a local comparison across explicitly stated alternatives, not a global variance-decomposition or sensitivity-index procedure unless those methods are separately invoked.",
+    "formal_form": "Let M be a model with output y = f(x; θ, A), where θ are parameters and A are assumptions or structural choices. Sensitivity analysis reports Δy = f(x; θ', A') − f(x; θ, A) for a specified set of perturbations {θ', A'} and a specified output metric, often summarized as a robustness envelope over that set.",
+    "family": "Scientific methodology / model-based inference",
+    "lineage": [
+      "Early numerical sensitivity and perturbation analysis in applied mathematics and engineering, with systematic treatment in operations research and systems analysis from the mid-20th century (e.g., work on sensitivity of linear programs and engineering models).",
+      "Saltelli, Tarantola, Campolongo, and Ratto, Global Sensitivity Analysis: The Primer (2008), codified variance-based and global sensitivity methods.",
+      "Iooss and Lemaître, A Review on Global Sensitivity Analysis Methods (2015), surveyed local and global approaches.",
+      "Robustness and sensitivity checks became standard in statistical modeling and evidence synthesis, including specification-curve and multiverse analyses (Simonsohn, Simmons, and Nelson, 2020)."
+    ],
+    "conclusion_strength": "conditional — the conclusion is only as strong as the specified perturbation set and output metric; it supports robustness or fragility claims relative to those choices, not unconditional validity.",
+    "use_when": "A paper varies assumptions, priors, parameter values, model specifications, inclusion criteria, or analytic choices and reports whether the substantive conclusion survives those variations.",
+    "do_not_use_when": "The paper needs a global variance-decomposition or Sobol-style sensitivity index without specifying a perturbation distribution; use Uncertainty Quantification (11.06) or Monte Carlo Methods (10.08). If the goal is decision robustness under deep uncertainty rather than assumption testing, use Robust Decision Making (10.07) or Robustness Analysis (04.11).",
+    "inputs_required": [
+      "An explicit baseline model, estimate, or conclusion",
+      "A named set of assumptions, parameters, or analytic choices to vary",
+      "The range or alternative values used for each variation",
+      "The output metric or decision criterion being tracked",
+      "A report of whether and how the conclusion changes"
+    ],
+    "outputs": [
+      "Does the conclusion survive the specified assumption variations?",
+      "Which assumptions are most influential for the output?",
+      "Is the reported robustness envelope bounded and explicitly defined?",
+      "Are the perturbations local comparisons rather than global sensitivity indices?"
+    ],
+    "failure_modes": [
+      "Varying only convenient or trivial assumptions while leaving load-bearing assumptions fixed",
+      "Reporting a single 'robust' verdict without specifying the perturbation set or output metric",
+      "Conflating local one-at-a-time checks with global variance-based sensitivity indices",
+      "Cherry-picking the range of perturbations to manufacture robustness",
+      "Ignoring interactions among assumptions that only appear under joint variation",
+      "Treating sensitivity results as probabilistic confidence without a sampling model"
+    ],
+    "related_fallacies": [
+      "Cherry-picking",
+      "False precision",
+      "Appeal to robustness without specification",
+      "Unfalsifiable hedging"
+    ],
+    "detection_cues": [
+      "we varied the assumption",
+      "sensitivity to prior specification",
+      "robust across specifications",
+      "under alternative parameter values",
+      "specification curve",
+      "multiverse analysis",
+      "perturbation analysis",
+      "results held when we changed",
+      "one-at-a-time variation",
+      "robustness envelope"
+    ],
+    "checker_questions": [
+      "Does the passage name the specific assumptions or parameters that were varied?",
+      "Does it state the range or alternative values used for each variation?",
+      "Does it report the output metric and whether the conclusion changed?",
+      "Does it distinguish local assumption comparisons from global sensitivity indices?",
+      "Are the perturbations broad enough to test the load-bearing assumptions rather than trivial ones?"
+    ],
+    "pass_example": "We re-estimated the effect under three priors (weakly informative, skeptical, and flat) and two exclusion rules for outliers. The estimated effect remained positive in all six specifications, ranging from 0.18 to 0.31, so the qualitative conclusion was robust across the specified assumption set.",
+    "fail_example": "The result is robust to sensitivity analysis. (No assumptions, ranges, output metric, or comparison set are specified, so the claim cannot be checked.)",
+    "relations": {
+      "rival_of": [
+        "11.06 Uncertainty Quantification"
+      ],
+      "specializes": [
+        "04.01 Scientific Method"
+      ],
+      "generalizes": [],
+      "requires": [
+        "04.11 Robustness Analysis"
+      ],
+      "tested_by": [
+        "04.12 Replication",
+        "04.13 Triangulation"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, sensitivity analysis applies to the non-formal bridge assumptions: which interpretive, metaphysical, or empirical premises are varied, and whether the theological or physical conclusions survive those variations. It does not test the axiom's truth or the correctness of the Lean proofs themselves; those require separate formal verification and evidential argument.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "Saltelli, Tarantola, Campolongo, and Ratto, Global Sensitivity Analysis: The Primer (2008)",
+      "Iooss and Lemaître, A Review on Global Sensitivity Analysis Methods (2015)",
+      "Simonsohn, Simmons, and Nelson, Specification Curve Analysis (2020)",
+      "SEP entry: Models in Science"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "04.11",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Robustness Analysis",
+    "input_description": "Testing stability under changing conditions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "04.10"
+    ],
+    "guard": "same numeric primitive; different scenario design and decision criteria",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "Robustness analysis tests whether a conclusion, model, or decision remains stable when conditions, assumptions, parameters, or scenarios are varied. It asks whether the result survives plausible perturbations rather than depending on one fragile setting.",
+    "formal_form": "Let M be a model or inference procedure, D a set of plausible perturbations or scenarios, and C a conclusion or decision criterion. Robustness holds if C(M(d)) = C(M) for all d in D, or if the performance measure remains within an acceptable bound across D.",
+    "family": "Inductive / Methodological",
+    "lineage": [
+      "Herbert Simon, 'Theories of Decision-Making in Economics and Behavioral Science' (1959), discussed robustness of decisions under uncertainty.",
+      "Andrew Gelman, Jennifer Hill, and Michael Yajima, 'Why We (Usually) Don't Have to Worry About Multiple Comparisons' (2012), developed multiverse and robustness-style analysis of model dependence.",
+      "Uri Simonsohn, Joseph Simmons, and Leif Nelson, 'Specification Curve Analysis' (2020), formalized robustness across analytic choices.",
+      "Stefan Wagenmakers et al., 'Multiverse Analysis' (2022), systematized robustness checks across data-processing and model specifications."
+    ],
+    "conclusion_strength": "conditional - robustness supports stability only relative to the specified perturbation set and decision criterion.",
+    "use_when": "A paper claims a result is stable, general, or decision-relevant under changing assumptions, parameters, data-processing choices, or scenarios, and should show that the conclusion survives those changes.",
+    "do_not_use_when": "The paper only varies one parameter locally or reports a one-at-a-time influence check; use Sensitivity Analysis (04.10) instead. If the goal is to reproduce a result under the same conditions, use Replication (04.12).",
+    "inputs_required": [
+      "A stated conclusion, model, or decision criterion",
+      "A defined set of perturbations, scenarios, or alternative specifications",
+      "A stability criterion or acceptable performance bound",
+      "Evidence that the conclusion or criterion was evaluated across the perturbation set"
+    ],
+    "outputs": [
+      "Does the conclusion remain stable across the specified perturbations?",
+      "Is the perturbation set plausible and relevant to the claim?",
+      "Is the stability criterion stated before or independently of the result?",
+      "Does the analysis distinguish robustness from mere sensitivity?"
+    ],
+    "failure_modes": [
+      "Choosing a narrow or favorable perturbation set that excludes plausible threats",
+      "Post hoc selection of the stability criterion after seeing results",
+      "Treating robustness across scenarios as proof of truth or external validity",
+      "Confusing robustness with sensitivity analysis by varying only one parameter at a time",
+      "Ignoring interactions among perturbations or correlated scenario changes"
+    ],
+    "related_fallacies": [
+      "Cherry-picking favorable scenarios",
+      "Hasty generalization from a narrow robustness set",
+      "Appeal to robustness as proof of correctness",
+      "False precision from unstated perturbation assumptions"
+    ],
+    "detection_cues": [
+      "robust across scenarios",
+      "stable under perturbations",
+      "survives alternative specifications",
+      "multiverse analysis",
+      "specification curve",
+      "stress test",
+      "decision remains unchanged",
+      "plausible perturbations",
+      "stability criterion",
+      "scenario variation"
+    ],
+    "checker_questions": [
+      "What exact conclusion or decision is claimed to be robust?",
+      "What perturbations, scenarios, or alternative specifications were tested?",
+      "What stability criterion or acceptable bound was used, and was it stated in advance?",
+      "Does the analysis vary multiple assumptions or only one parameter at a time?",
+      "Does the paper distinguish robustness from sensitivity and from replication?"
+    ],
+    "pass_example": "A policy model predicts that intervention X reduces cost. The authors test 500 plausible parameter combinations and alternative model specifications, predefine a 10% cost-reduction threshold, and report that 92% of scenarios meet it. They conclude the decision is robust within the stated scenario set.",
+    "fail_example": "A paper varies one discount rate from 3% to 4%, finds the same sign, and claims the result is robust to all plausible conditions without defining a perturbation set or stability criterion.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "04.10 Sensitivity Analysis"
+      ],
+      "generalizes": [],
+      "requires": [
+        "04.10 Sensitivity Analysis"
+      ],
+      "tested_by": [
+        "04.12 Replication",
+        "04.13 Triangulation"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, robustness analysis would test whether derived theological or physical conclusions remain stable under alternative formalizations, axiom interpretations, or modeling assumptions. It cannot establish the truth of the axiom; it can only show that downstream conclusions are not artifacts of one formalization choice.",
+    "formalizable_in": [
+      "Python",
+      "Lean",
+      "Bayesian"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Robustness'",
+      "Simonsohn, Simmons, and Nelson, 'Specification Curve Analysis' (2020)",
+      "Wagenmakers et al., 'Multiverse Analysis' (2022)",
+      "Gelman, Hill, and Yajima, 'Why We (Usually) Don't Have to Worry About Multiple Comparisons' (2012)"
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "04.12",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Replication",
+    "input_description": "Independent confirmation of findings",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "require comparable estimand, tolerance and independence/source-family labels",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "Replication is the independent repetition of a study or analysis, using the same or a comparable estimand and procedure, to test whether the original finding holds. It is confirmation only when the replication is independent of the original data, code, and source family and when tolerance for agreement is specified in advance.",
+    "formal_form": "Let θ be the target estimand, θ̂₁ the original estimate with uncertainty U₁, and θ̂₂ an independent estimate with uncertainty U₂. Replication holds if |θ̂₁ − θ̂₂| ≤ τ (a prespecified tolerance) or if θ̂₂ lies within a prespecified equivalence or confidence region around θ₁, with independence of data, analysts, and source family established.",
+    "family": "Inductive / Empirical methodology",
+    "lineage": [
+      "Robert Boyle, experimental replication norms in 17th-century natural philosophy (1660s)",
+      "Ronald A. Fisher, statistical design and replication in The Design of Experiments (1935)",
+      "Open Science Collaboration, Estimating the Reproducibility of Psychological Science (2015)",
+      "National Academies of Sciences, Engineering, and Medicine, Reproducibility and Replicability in Science (2019)"
+    ],
+    "conclusion_strength": "conditional - replication supports a finding only relative to a specified estimand, tolerance, and independence conditions; it never yields certainty.",
+    "use_when": "Use when a paper claims an independent confirmation of a prior finding, reports a replication study, or should test whether a result survives independent data and analysis.",
+    "do_not_use_when": "Do not use when the second analysis reuses the original data, code, or source family (that is reanalysis, not replication), or when the goal is to combine many studies rather than repeat one; use Meta-Analysis (04.09) or Systematic Reviews (04.08) instead. For checking robustness to analytic choices within one dataset, use Robustness Analysis (04.11) or Sensitivity Analysis (04.10).",
+    "inputs_required": [
+      "Target estimand or hypothesis being replicated",
+      "Original study estimate and uncertainty",
+      "Replication estimate and uncertainty",
+      "Prespecified tolerance or equivalence criterion",
+      "Evidence of independence: new data, separate analysts, distinct source family",
+      "Source-family labels for both studies"
+    ],
+    "outputs": [
+      "Does the passage specify a comparable estimand for original and replication?",
+      "Is a tolerance or equivalence criterion stated?",
+      "Is independence of data, analysts, and source family established?",
+      "Does the replication meet the stated criterion?"
+    ],
+    "failure_modes": [
+      "Reusing original data or code while calling it replication",
+      "Undefined or post hoc tolerance, allowing arbitrary claims of success or failure",
+      "Estimand drift: replication measures a different quantity than the original",
+      "Hidden dependence through shared source family, lab, or instrument",
+      "Publication bias against null replications",
+      "Small samples yielding inconclusive rather than negative results"
+    ],
+    "related_fallacies": [
+      "Hasty generalization",
+      "Appeal to novelty",
+      "Confirmation bias",
+      "Cherry-picking",
+      "False consensus via non-independent samples"
+    ],
+    "detection_cues": [
+      "independent replication",
+      "replication study",
+      "reproduced the finding",
+      "same estimand",
+      "prespecified tolerance",
+      "independent sample",
+      "separate laboratory",
+      "failed to replicate",
+      "direct replication",
+      "conceptual replication",
+      "source family",
+      "equivalence criterion"
+    ],
+    "checker_questions": [
+      "What exactly is being replicated, and is the estimand the same as the original?",
+      "Is the replication independent in data, analysts, and source family?",
+      "Was a tolerance or equivalence criterion specified before analysis?",
+      "Does the reported comparison meet that criterion?",
+      "Are inconclusive results distinguished from failed replication?"
+    ],
+    "pass_example": "A preregistered direct replication recruits a new sample from a different laboratory, targets the same effect size estimand, and tests whether the replication estimate falls within a prespecified equivalence margin of the original; it reports the comparison and independence of data and analysts.",
+    "fail_example": "A paper reanalyzes the original dataset with a different model, calls the result a replication, and declares success because the new estimate is 'close' without any prespecified tolerance or independent data.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "04.01 Scientific Method"
+      ],
+      "generalizes": [],
+      "requires": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis"
+      ],
+      "tested_by": [
+        "04.09 Meta-Analysis",
+        "04.08 Systematic Reviews"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, replication is largely inapplicable: formal proofs are checked by proof verification rather than empirical replication, and a single axiom cannot be independently replicated. Replication could apply only to any empirical or computational predictions the framework derives, and then only with independent data and specified tolerances.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "National Academies of Sciences, Engineering, and Medicine, Reproducibility and Replicability in Science (2019)",
+      "Open Science Collaboration, Estimating the Reproducibility of Psychological Science, Science (2015)",
+      "Ronald A. Fisher, The Design of Experiments (1935)",
+      "SEP entry: Reproducibility and Replicability in Science"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "04.13",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Triangulation",
+    "input_description": "Comparing multiple methods and evidence sources",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "record method/source dependence; agreement is not proof",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "Triangulation is the use of multiple independent methods, data sources, or lines of evidence to converge on a claim, so that agreement across them is treated as stronger support than any single line alone. It is a robustness strategy, not a proof: convergence is only as good as the independence and validity of the lines combined.",
+    "formal_form": "Let C be a target claim and E = {E1, ..., En} evidence lines with methods M = {M1, ..., Mn}. Triangulation supports C to the degree that (i) each Ei supports C, (ii) the Ei are conditionally independent given C (or their dependence is modeled), and (iii) no shared systematic bias explains the convergence. Schema: Support(C) = f(∩i Support(Ei | Mi), Dependence(M), Bias(M)).",
+    "family": "Epistemic / Methodological (mixed-methods validation)",
+    "lineage": [
+      "Norman K. Denzin, The Research Act (1978) — codified triangulation of data, investigator, theory, and method in qualitative research",
+      "Donald T. Campbell and Donald W. Fiske, 'Convergent and discriminant validation by the multitrait-multimethod matrix', Psychological Bulletin (1959) — convergent validity across methods",
+      "Eugene Webb, Donald Campbell, Richard Schwartz, Lee Sechrest, Unobtrusive Measures (1966) — multiple operationalism",
+      "Todd D. Jick, 'Mixing qualitative and quantitative methods: Triangulation in action', Administrative Science Quarterly (1979)"
+    ],
+    "conclusion_strength": "probable — convergence across genuinely independent lines raises confidence but never yields certainty, since shared bias or correlated error can mimic agreement.",
+    "use_when": "A paper combines two or more distinct methods, datasets, or evidence streams (e.g., survey + interview + archival; experiment + observational + simulation) and argues that their convergence supports a claim, or should do so and currently relies on a single line.",
+    "do_not_use_when": "The lines are not independent (same data, same instrument, same assumptions) — then it is merely replication or restatement, not triangulation; use 04.12 Replication for repeated measurement of the same design. Also wrong when a single decisive test is available and cheaper (04.02 Popperian Falsification) or when the goal is quantitative pooling of effect sizes (04.09 Meta-Analysis).",
+    "inputs_required": [
+      "At least two distinct evidence lines or methods explicitly identified",
+      "A statement of what each line independently supports",
+      "Some argument or evidence for independence (different data, instruments, assumptions, or investigators)",
+      "An explicit acknowledgment of shared assumptions or residual dependence"
+    ],
+    "outputs": [
+      "Does the passage use more than one method or evidence source?",
+      "Are the lines independent, or do they share data/instrument/assumptions?",
+      "Does convergence actually support the target claim, or only a weaker surrogate?",
+      "Is dependence or shared bias recorded rather than ignored?"
+    ],
+    "failure_modes": [
+      "Pseudo-triangulation: multiple methods applied to the same dataset or sharing the same instrument, producing correlated rather than independent evidence",
+      "Common-mode bias: all lines inherit the same theoretical or measurement assumption, so agreement is guaranteed",
+      "Confirmation-driven selection: only convergent lines are reported while discordant lines are dropped",
+      "Treating convergence as proof and ignoring base rates or alternative explanations",
+      "Vague 'multiple sources' claims with no specification of what each source independently establishes"
+    ],
+    "related_fallacies": [
+      "Appeal to popularity / consensus (mistaking many sources for independent confirmation)",
+      "Confirmation bias (selecting convergent evidence)",
+      "Circular reasoning (lines that presuppose the conclusion)",
+      "False consensus / shared-method artifact"
+    ],
+    "detection_cues": [
+      "multiple lines of evidence",
+      "converging evidence",
+      "triangulate",
+      "independent sources",
+      "cross-validation across methods",
+      "mixed-methods",
+      "convergent validity",
+      "corroborated by",
+      "three independent datasets",
+      "different instruments agree"
+    ],
+    "checker_questions": [
+      "How many genuinely distinct methods or evidence sources are named, and what does each independently support?",
+      "What argument is given that the lines are independent rather than sharing data, instrument, or assumptions?",
+      "Is any dependence or common bias recorded, or is agreement treated as proof?",
+      "Are discordant lines acknowledged, or only convergent ones reported?",
+      "Does the convergence support the stated claim, or only a weaker proxy?"
+    ],
+    "pass_example": "A study of a policy's effect reports a randomized trial, an observational difference-in-differences analysis on separate administrative data, and a process-tracing case study; it notes the trial and observational data are independent but both rely on the same outcome coding, and concludes the effect is probable rather than proven.",
+    "fail_example": "A paper claims 'triangulation' because it ran three statistical models on the same survey dataset and all gave p < .05, treating this as independent confirmation without noting the shared sample, instrument, and coding.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "04.01 Scientific Method"
+      ],
+      "generalizes": [
+        "04.12 Replication"
+      ],
+      "requires": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis"
+      ],
+      "tested_by": [
+        "04.14 Adversarial Collaboration"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, triangulation applies only to the empirical and interpretive premises, not to the axiom or the proof steps. Lean 4 checks deductive validity of the formal derivation; it cannot supply independent evidence for the axiom or for bridging premises. Triangulation would be relevant if the framework cited multiple independent lines (e.g., cosmological, fine-tuning, moral, phenomenological) as converging support for interpretive claims — but the checker must record that these lines share theological and metaphysical assumptions, so convergence is not independent confirmation of 'God is'. The axiom itself is stipulated, not triangulated.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Denzin, N. K. (1978). The Research Act: A Theoretical Introduction to Sociological Methods.",
+      "Campbell, D. T., & Fiske, D. W. (1959). Convergent and discriminant validation by the multitrait-multimethod matrix. Psychological Bulletin, 56(2), 81–105.",
+      "Webb, E. J., Campbell, D. T., Schwartz, R. D., & Sechrest, L. (1966). Unobtrusive Measures: Nonreactive Research in the Social Sciences.",
+      "Jick, T. D. (1979). Mixing qualitative and quantitative methods: Triangulation in action. Administrative Science Quarterly, 24(4), 602–611."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "04.14",
+    "folder": "04_Scientific_Methodology",
+    "entry": "Adversarial Collaboration",
+    "input_description": "Opposing researchers jointly designing tests",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "record opponents’ joint protocol, sealed predictions and agreed scoring",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "Adversarial collaboration is a research method in which researchers who hold opposing hypotheses jointly design, pre-register, and run a study, often with sealed predictions and pre-agreed scoring rules, so that the outcome can discriminate between their positions.",
+    "formal_form": "Let H_A and H_B be rival hypotheses held by collaborators A and B. Joint protocol P is fixed ex ante with prediction sets Y_A, Y_B and scoring rule S; outcome y is evaluated by S(y, Y_A) and S(y, Y_B), with pre-registration and sealed predictions preventing post hoc adjustment.",
+    "family": "Dialectical / Empirical",
+    "lineage": [
+      "Daniel Kahneman proposed adversarial collaboration as a way to resolve disagreements between researchers (early 2000s; described in Kahneman, 'A Perspective on Judgment and Choice', American Psychologist, 2003).",
+      "Kahneman and Gary Klein, 'Conditions for Intuitive Expertise: A Failure to Disagree', American Psychologist, 2009, is a prominent worked example.",
+      "Philip Tetlock and colleagues developed the related 'adversarial collaboration' practices in forecasting research (e.g., Tetlock, Expert Political Judgment, 2005; Good Judgment Project reports, 2010s).",
+      "Rafaela Mellor and colleagues formalized adversarial collaboration as a registered-report-style methodology in 'Adversarial Collaboration: A Method for Resolving Scientific Disputes', 2021 (preprint/journal article)."
+    ],
+    "conclusion_strength": "conditional — the strength of the conclusion depends on whether the protocol, predictions, and scoring were genuinely fixed in advance and jointly agreed.",
+    "use_when": "A paper reports a dispute between two or more research groups with rival predictions, and the study was jointly designed with pre-registered, sealed predictions and agreed scoring rules.",
+    "do_not_use_when": "When only one side designs the test, when predictions are not fixed in advance, or when the dispute is purely conceptual; use 04.02 Popperian Falsification, 04.12 Replication, or 07.12 Steelmanning instead.",
+    "inputs_required": [
+      "Identification of at least two opposing researchers or camps and their rival hypotheses",
+      "Evidence of joint protocol design (co-authorship, joint pre-registration, or explicit agreement)",
+      "Sealed or pre-registered predictions from each side",
+      "Pre-agreed scoring rule or decision criterion",
+      "Reported outcome evaluated against both prediction sets"
+    ],
+    "outputs": [
+      "Did opposing researchers jointly design the test?",
+      "Were predictions sealed or pre-registered before data collection?",
+      "Was a scoring rule agreed in advance?",
+      "Does the reported outcome discriminate between the rival hypotheses?"
+    ],
+    "failure_modes": [
+      "One side dominates protocol design, making the test asymmetric",
+      "Predictions are revised after seeing data (HARKing)",
+      "Scoring rule is vague or chosen post hoc",
+      "Outcome is inconclusive but reported as vindicating one side",
+      "Collaboration is nominal; parties do not actually disagree on testable predictions"
+    ],
+    "related_fallacies": [
+      "Confirmation bias",
+      "HARKing (hypothesizing after results are known)",
+      "Moving the goalposts",
+      "Myside bias",
+      "False balance / false equivalence"
+    ],
+    "detection_cues": [
+      "adversarial collaboration",
+      "jointly designed",
+      "rival hypotheses",
+      "sealed predictions",
+      "pre-registered",
+      "agreed scoring rule",
+      "opposing researchers",
+      "both camps agreed",
+      "pre-specified decision criterion",
+      "collaborators disagreed"
+    ],
+    "checker_questions": [
+      "Are at least two opposing positions explicitly identified?",
+      "Is there evidence the protocol was jointly designed rather than imposed by one side?",
+      "Were predictions fixed (sealed or pre-registered) before data collection?",
+      "Was a scoring or decision rule agreed in advance?",
+      "Does the reported result actually discriminate between the rival predictions?"
+    ],
+    "pass_example": "Two labs with opposing theories of ego depletion co-authored a pre-registered protocol, each sealed its predicted effect size with a third party, and both agreed in advance that a Bayes factor below 1/3 would count against the depletion hypothesis. The joint study reported BF = 0.21, and both labs accepted the result as evidence against the original effect.",
+    "fail_example": "A paper claims to resolve a dispute by 'adversarial collaboration', but only one lab designed the experiment, the other lab's predictions were solicited after data collection, and no scoring rule was specified; the authors nonetheless declare their own hypothesis confirmed.",
+    "relations": {
+      "rival_of": [
+        "04.12 Replication",
+        "07.13 Red Teaming"
+      ],
+      "specializes": [
+        "04.01 Scientific Method",
+        "04.02 Popperian Falsification"
+      ],
+      "generalizes": [],
+      "requires": [
+        "04.07 Randomized Controlled Trials",
+        "02.09 Social Epistemology"
+      ],
+      "tested_by": [
+        "04.12 Replication",
+        "04.10 Sensitivity Analysis"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, adversarial collaboration would require a genuinely opposing camp (e.g., a naturalist or a different theological tradition) to co-design testable predictions about what the axiom entails and to seal predictions before formalization; it is only applicable where the axiom yields empirically or formally discriminable consequences, not for purely definitional moves.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Kahneman, D. (2003). A perspective on judgment and choice. American Psychologist.",
+      "Kahneman, D. & Klein, G. (2009). Conditions for intuitive expertise: A failure to disagree. American Psychologist.",
+      "Mellor, R. et al. (2021). Adversarial Collaboration: A Method for Resolving Scientific Disputes.",
+      "Tetlock, P. E. (2005). Expert Political Judgment."
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "04.15",
+    "folder": "04_Scientific_Methodology",
+    "entry": "GRADE Framework",
+    "input_description": "Evaluating certainty of evidence",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "review explicit body of evidence and GRADE domains; no point-score substitution",
+    "github_map": "04_Scientific_Methodology/GITHUB.md",
+    "plain_definition": "GRADE (Grading of Recommendations Assessment, Development and Evaluation) is a structured framework for rating the certainty of a body of evidence for a health or policy question, starting from a baseline by study design and then downgrading or upgrading across explicit domains. It produces a transparent certainty judgment (high, moderate, low, very low) rather than a numeric score.",
+    "formal_form": "Certainty = f(study_design_baseline, downgrade_risk_of_bias, downgrade_inconsistency, downgrade_indirectness, downgrade_imprecision, downgrade_publication_bias, upgrade_large_effect, upgrade_dose_response, upgrade_confounding_opposing) → {High, Moderate, Low, Very Low}",
+    "family": "Epistemic / Methodological (evidence appraisal)",
+    "lineage": [
+      "GRADE Working Group formed 2000; initial conceptual papers by Guyatt et al. (2008, BMJ) and Atkins et al. (2004, BMJ) on systems for grading quality of evidence and strength of recommendations",
+      "Guyatt GH, Oxman AD, Vist GE, et al., 'GRADE: an emerging consensus on rating quality of evidence and strength of recommendations', BMJ 2008",
+      "Balshem H, Helfand M, Schünemann HJ, et al., 'GRADE guidelines: 3. Rating the quality of evidence', J Clin Epidemiol 2011",
+      "Schünemann HJ et al., GRADE Handbook (updated periodically); GRADEpro software"
+    ],
+    "conclusion_strength": "conditional — GRADE yields a graded certainty judgment (high/moderate/low/very low) that is explicitly conditional on the body of evidence and the judgments made in each domain.",
+    "use_when": "A paper synthesizes or appraises a body of evidence (e.g., systematic review, guideline, meta-analysis) and needs a transparent, domain-by-domain certainty rating rather than a single pooled statistic.",
+    "do_not_use_when": "When the task is a single-study critical appraisal, a statistical pooling exercise, or a purely formal proof; use 04.08 Systematic Reviews, 04.09 Meta-Analysis, or 04.10 Sensitivity Analysis as appropriate. GRADE is not a substitute for the underlying synthesis method.",
+    "inputs_required": [
+      "Explicit body of evidence (list of studies or a systematic review)",
+      "Study designs of included studies (RCT vs observational)",
+      "Judgments for each GRADE domain: risk of bias, inconsistency, indirectness, imprecision, publication bias",
+      "Any upgrade considerations: large magnitude of effect, dose-response gradient, plausible residual confounding",
+      "Target question (PICO-style population, intervention, comparator, outcome)"
+    ],
+    "outputs": [
+      "Is a defined body of evidence explicitly identified?",
+      "Is a baseline certainty assigned from study design?",
+      "Are each of the five downgrade domains explicitly assessed?",
+      "Are upgrade domains considered where applicable?",
+      "Is a final certainty level (high/moderate/low/very low) stated with justification?",
+      "Is the rating kept separate from any numeric point score?"
+    ],
+    "failure_modes": [
+      "Substituting a numeric point score or checklist total for domain judgments",
+      "Rating certainty without an explicit body of evidence or target question",
+      "Conflating strength of recommendation with certainty of evidence",
+      "Ignoring imprecision or indirectness because a pooled effect is statistically significant",
+      "Applying GRADE to a single study or to non-comparative evidence without adaptation",
+      "Opaque or post hoc domain judgments that cannot be audited"
+    ],
+    "related_fallacies": [
+      "Appeal to authority (treating guideline label as proof)",
+      "False precision / spurious quantification of certainty",
+      "Hasty generalization from a narrow body of evidence",
+      "Confusing statistical significance with certainty of evidence"
+    ],
+    "detection_cues": [
+      "GRADE",
+      "certainty of evidence",
+      "quality of evidence rating",
+      "risk of bias domain",
+      "inconsistency domain",
+      "indirectness",
+      "imprecision",
+      "publication bias",
+      "downgrade",
+      "upgrade",
+      "high/moderate/low/very low certainty",
+      "evidence profile table",
+      "summary of findings table"
+    ],
+    "checker_questions": [
+      "Does the passage identify an explicit body of evidence and a target question?",
+      "Does it state a baseline certainty from study design before adjustments?",
+      "Does it assess each downgrade domain (risk of bias, inconsistency, indirectness, imprecision, publication bias) rather than a single score?",
+      "Are upgrade considerations (large effect, dose-response, opposing confounding) addressed where relevant?",
+      "Is the final certainty level stated and kept distinct from recommendation strength and from any numeric score?"
+    ],
+    "pass_example": "We rated certainty for the mortality outcome as moderate: baseline high for the three RCTs, downgraded one level for serious imprecision (wide CI crossing the decision threshold), no serious risk of bias, inconsistency, indirectness, or publication bias; no upgrade criteria met.",
+    "fail_example": "We scored the evidence 7/10 points and therefore call it strong evidence, without listing the studies or assessing risk of bias, inconsistency, indirectness, imprecision, or publication bias.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "04.08 Systematic Reviews",
+        "04.09 Meta-Analysis"
+      ],
+      "generalizes": [],
+      "requires": [
+        "04.08 Systematic Reviews"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "GRADE is a tool for appraising empirical bodies of evidence, not for deductive proofs from an axiom. In a physics-theology framework arguing from 'God is' with Lean 4 proofs, GRADE does not apply to the formal derivation itself; it could only bear on any empirical premises (e.g., cosmological or fine-tuning data) imported into the argument, and even then only if an explicit body of studies is assembled. The framework's deductive certainty from Lean-checked proofs should not be labeled with GRADE levels, and GRADE ratings should not be used to bolster or undermine the axiom's logical status.",
+    "formalizable_in": [
+      "Python"
+    ],
+    "sources": [
+      "Guyatt GH, Oxman AD, Vist GE, et al. GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. BMJ 2008;336:924-926",
+      "Balshem H, Helfand M, Schünemann HJ, et al. GRADE guidelines: 3. Rating the quality of evidence. J Clin Epidemiol 2011;64:401-406",
+      "Schünemann HJ, Brożek J, Guyatt G, Oxman A (eds). GRADE Handbook",
+      "GRADE Working Group website (gradeworkinggroup.org)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  }
+]

@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "07.01",
+    "folder": "07_Argumentation",
+    "entry": "Aristotelian Syllogisms",
+    "input_description": "Structured logical arguments",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "01.06"
+    ],
+    "guard": "first-order representation is possible; no natural-language parser",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "plain_definition": "A form of deductive reasoning in which two premises sharing a middle term entail a conclusion relating the other two terms, classically in categorical propositions (All/No/Some S are P). Validity depends on the figure and mood of the syllogism, not on the truth of the premises.",
+    "formal_form": "All M are P; All S are M; therefore All S are P (Barbara, figure 1). General schema: P1(M,P), P2(S,M) ⊢ C(S,P), with validity determined by mood and figure (24 valid forms, 15 unconditionally valid).",
+    "family": "Deductive",
+    "lineage": [
+      "Aristotle, Prior Analytics (c. 350 BCE) — first systematic theory of the categorical syllogism",
+      "Theophrastus and Eudemus (c. 300 BCE) — added indirect moods and modal syllogisms",
+      "Medieval logicians (Peter of Spain, Summulae Logicales, c. 1230s; William of Ockham) — mnemonic names (Barbara, Celarent, etc.) and reduction rules",
+      "George Boole, The Mathematical Analysis of Logic (1847) and Laws of Thought (1854) — algebraic treatment of categorical propositions",
+      "John Venn, Symbolic Logic (1881) — Venn diagrams for syllogistic validity",
+      "Jan Łukasiewicz, Aristotle's Syllogistic from the Standpoint of Modern Formal Logic (1951) — axiomatic reconstruction"
+    ],
+    "conclusion_strength": "certain — if the premises are true and the form is valid, the conclusion follows with deductive necessity.",
+    "use_when": "A passage presents a categorical argument with two premises and a conclusion linked by a shared middle term, and you need to check validity by mood and figure or by translation into predicate logic.",
+    "do_not_use_when": "The argument involves conditionals, disjunctions, quantifier alternation beyond monadic categorical form, or defeasible/inductive support; use 01.05 Propositional Logic, 01.06 Predicate Logic, 03.02 Induction, or 03.12 Defeasible Reasoning instead. Also unsuitable when natural-language parsing is required (guard: no NL parser).",
+    "inputs_required": [
+      "Two explicit premises and a conclusion",
+      "Identification of the middle term appearing in both premises",
+      "Categorical form of each proposition (A/E/I/O) or a first-order translation",
+      "Figure (position of the middle term) and mood (sequence of proposition types)"
+    ],
+    "outputs": [
+      "Is the syllogism formally valid (mood and figure in the valid list)?",
+      "Does the conclusion follow from the premises under first-order semantics?",
+      "Is the middle term distributed in at least one premise?",
+      "Are there exactly three terms (no quaternio terminorum)?",
+      "Does the argument commit a syllogistic fallacy (undistributed middle, illicit major/minor, two negative premises)?"
+    ],
+    "failure_modes": [
+      "Undistributed middle term (e.g., affirming the consequent in categorical dress)",
+      "Illicit process of the major or minor term",
+      "Two negative premises or a negative premise with affirmative conclusion",
+      "Four terms due to equivocation on the middle term",
+      "Existential import confusion (Aristotelian vs. Boolean interpretation of universal propositions)",
+      "Treating a valid form as sound without checking premise truth"
+    ],
+    "related_fallacies": [
+      "Undistributed middle",
+      "Illicit major",
+      "Illicit minor",
+      "Fallacy of four terms (quaternio terminorum)",
+      "Affirming the consequent (when mis-translated)",
+      "Denying the antecedent (when mis-translated)"
+    ],
+    "detection_cues": [
+      "all ... are ...",
+      "no ... are ...",
+      "some ... are ...",
+      "therefore all",
+      "therefore no",
+      "therefore some",
+      "middle term",
+      "major premise",
+      "minor premise",
+      "Barbara / Celarent / Darii / Ferio",
+      "figure and mood",
+      "categorical proposition",
+      "distributed term"
+    ],
+    "checker_questions": [
+      "Are there exactly three terms, with the middle term appearing in both premises and not the conclusion?",
+      "What is the mood (A/E/I/O sequence) and figure, and is that combination valid?",
+      "Is the middle term distributed in at least one premise?",
+      "Does any term appear distributed in the conclusion but not in its premise?",
+      "Does the first-order translation of the premises entail the conclusion?"
+    ],
+    "pass_example": "All mammals are animals; all dogs are mammals; therefore all dogs are animals. Mood AAA, figure 1 (Barbara) — valid; middle term 'mammals' distributed in the major premise.",
+    "fail_example": "All cats are mammals; all dogs are mammals; therefore all dogs are cats. Mood AAA, figure 2 (invalid) — undistributed middle 'mammals'; the conclusion does not follow.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        {
+          "id": "01.06",
+          "name": "Predicate Logic"
+        },
+        {
+          "id": "03.01",
+          "name": "Deduction"
+        }
+      ],
+      "generalizes": [],
+      "requires": [
+        {
+          "id": "01.01",
+          "name": "Law of Identity"
+        },
+        {
+          "id": "01.02",
+          "name": "Law of Noncontradiction"
+        }
+      ],
+      "tested_by": [
+        {
+          "id": "05.11",
+          "name": "Automated Theorem Proving"
+        },
+        {
+          "id": "05.12",
+          "name": "SAT/SMT Solving"
+        }
+      ]
+    },
+    "framework_use": "Limited: a single-axiom framework ('God is') in Lean 4 does not by itself supply the two categorical premises a syllogism needs, so Aristotelian syllogisms are not the primary inference engine. They can serve as a pedagogical or expository layer for deriving categorical consequences (e.g., 'God is being; all being is ...; therefore God is ...') once additional premises are added, but the actual proofs should be carried out in 01.06 Predicate Logic / Lean 4 rather than by mood-and-figure checking.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Aristotle's Logic'",
+      "Aristotle, Prior Analytics",
+      "Łukasiewicz, Aristotle's Syllogistic from the Standpoint of Modern Formal Logic (1951)",
+      "Peter of Spain, Summulae Logicales"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "07.02",
+    "folder": "07_Argumentation",
+    "entry": "Toulmin Argument Model",
+    "input_description": "Claims, grounds, warrants and rebuttals",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "toulmin_slots"
+    ],
+    "guard": "record-slot presence only; warrants must be assessed separately",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "plain_definition": "A six-part scheme for analyzing practical arguments: a claim is supported by grounds (data), licensed by a warrant, qualified by a modal qualifier, and defended against rebuttals, with backing for the warrant. It evaluates the structure of an argument rather than its deductive validity alone.",
+    "formal_form": "Claim C; Grounds G; Warrant W (G → C, defeasible); Backing B for W; Qualifier Q (e.g., presumably, probably); Rebuttal R (conditions under which C fails). Schema: G, W, B ⊢_Q C unless R.",
+    "family": "Dialectical / Informal argumentation (defeasible, non-deductive)",
+    "lineage": [
+      "Stephen Toulmin, The Uses of Argument (1958), introduced the model",
+      "Toulmin, Rieke & Janik, An Introduction to Reasoning (1979), extended it for practical reasoning",
+      "Douglas Walton and colleagues adapted it within argumentation schemes and computational argumentation (1990s–2000s)"
+    ],
+    "conclusion_strength": "conditional — the claim holds presumptively given grounds, warrant, and backing, unless a rebuttal defeats it; the qualifier states the strength.",
+    "use_when": "A paper analyzes or reconstructs a practical, legal, ethical, or scientific argument where the inference from evidence to claim depends on an explicit or implicit warrant and where exceptions/rebuttals matter.",
+    "do_not_use_when": "The argument is purely formal deductive proof (use 03.01 Deduction or 05.05 Proof Theory), or when the task is to compute attack/defeat relations among arguments (use 07.03 Dung's Argumentation Framework or 07.05 ASPIC+).",
+    "inputs_required": [
+      "An explicit claim (conclusion) being argued for",
+      "Grounds/data offered in support",
+      "A warrant linking grounds to claim (may be implicit and must be reconstructed)",
+      "Backing for the warrant (if present)",
+      "A qualifier indicating strength (if present)",
+      "Rebuttal/exception conditions (if present)"
+    ],
+    "outputs": [
+      "Are all six Toulmin slots present or reconstructible?",
+      "Is the warrant stated or only assumed?",
+      "Is the qualifier consistent with the strength of grounds and backing?",
+      "Are rebuttal conditions acknowledged?",
+      "Does the argument commit a missing-warrant or hasty-generalization fallacy?"
+    ],
+    "failure_modes": [
+      "Treating an implicit warrant as established without backing",
+      "Conflating grounds with warrant (data restated as the inference rule)",
+      "Omitting rebuttals so a defeasible argument is presented as unconditional",
+      "Qualifier inflated beyond what grounds and backing support",
+      "Slot-presence check mistaken for validity check (the guard warns warrants must be assessed separately)"
+    ],
+    "related_fallacies": [
+      "Hasty generalization",
+      "Appeal to authority (unbacked warrant)",
+      "Begging the question (warrant assumes the claim)",
+      "False dilemma (unacknowledged rebuttals)",
+      "Missing the point / irrelevant grounds"
+    ],
+    "detection_cues": [
+      "claim",
+      "grounds",
+      "data",
+      "warrant",
+      "backing",
+      "qualifier",
+      "rebuttal",
+      "presumably",
+      "on the grounds that",
+      "unless",
+      "insofar as",
+      "because",
+      "the inference from evidence to conclusion",
+      "exception",
+      "defeater"
+    ],
+    "checker_questions": [
+      "What is the claim, and what grounds are offered for it?",
+      "What warrant licenses the move from grounds to claim, and is it backed?",
+      "What qualifier (if any) marks the strength of the conclusion?",
+      "What rebuttal or exception conditions are acknowledged?",
+      "Is the warrant assessed for acceptability, or only checked for presence?"
+    ],
+    "pass_example": "Claim: This patient likely has strep. Grounds: fever, sore throat, positive rapid antigen test. Warrant: Positive rapid antigen tests with these symptoms reliably indicate strep. Backing: Clinical validation studies. Qualifier: Presumably. Rebuttal: Unless the test is a false positive or the patient is a carrier. All slots present and warrant backed.",
+    "fail_example": "Claim: The policy will reduce crime. Grounds: Crime fell after the policy. (No warrant stated, no backing, no qualifier, no rebuttal.) The slot-presence check fails because the warrant linking 'crime fell after' to 'policy caused reduction' is missing and unassessed.",
+    "relations": {
+      "rival_of": [
+        "07.01 Aristotelian Syllogisms",
+        "07.03 Dung's Argumentation Framework"
+      ],
+      "specializes": [
+        "07.09 Informal Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "03.12 Defeasible Reasoning"
+      ],
+      "tested_by": [
+        "07.10 Argument Mapping",
+        "07.07 Argumentation Schemes"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, the Toulmin model is only partially applicable: Lean 4 formalizes deductive derivations, not defeasible warrants, qualifiers, or rebuttals. It can be used to make explicit the warrant connecting the axiom to theological claims and to flag that the axiom's acceptance is a ground/backing question outside the proof, but the formal proof itself should be assessed with 03.01 Deduction and 05.05 Proof Theory.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "Toulmin, S. E. (1958). The Uses of Argument. Cambridge University Press.",
+      "Toulmin, S., Rieke, R., & Janik, A. (1979). An Introduction to Reasoning. Macmillan.",
+      "Stanford Encyclopedia of Philosophy: 'Argument and Argumentation'",
+      "Walton, D. (2008). Informal Logic: A Pragmatic Approach. Cambridge University Press."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "07.03",
+    "folder": "07_Argumentation",
+    "entry": "Dung's Argumentation Framework",
+    "input_description": "Mathematical relationships between attacking arguments",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:grounded",
+      "extensions"
+    ],
+    "guard": "grounded, preferred, and stable semantics on finite explicit attack graph",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "plain_definition": "Dung's argumentation framework represents arguments as nodes in a directed attack graph and defines acceptability through conflict-free sets, defenses, and extensions. It determines which arguments can be accepted under semantics such as grounded, preferred, and stable.",
+    "formal_form": "AF = (A, R), R ⊆ A × A; for S ⊆ A: conflict-free iff ¬∃a,b∈S with (a,b)∈R; S defends a iff ∀b∈A, (b,a)∈R ⇒ ∃c∈S with (c,b)∈R; admissible iff conflict-free and defends every member; grounded = least complete extension; preferred = maximal admissible sets; stable = conflict-free S with S⁺ = A\\S.",
+    "family": "Dialectical",
+    "lineage": [
+      "Phan Minh Dung, 'On the Acceptability of Arguments and its Fundamental Role in Nonmonotonic Reasoning, Logic Programming and n-Person Games', Artificial Intelligence 77(2), 1995",
+      "Dung's framework builds on earlier work on argumentation and nonmonotonic reasoning, including Pollock's defeasible reasoning and logic-programming semantics",
+      "Key later developments include Baroni, Caminada, and Giacomin's survey of semantics (2011) and Caminada's work on labelling-based semantics"
+    ],
+    "conclusion_strength": "conditional - acceptance of an argument depends on the chosen semantics and the structure of the attack graph, not on the content of arguments.",
+    "use_when": "A paper models disputes as an explicit finite attack graph and asks which arguments survive under grounded, preferred, or stable semantics, or uses argumentation to characterize nonmonotonic inference.",
+    "do_not_use_when": "The paper needs internal argument structure, premises, or rule-based support rather than abstract attack relations; use Structured Argumentation (ASPIC+) or Toulmin Argument Model. If it needs support as well as attack, use Bipolar Argumentation. If it needs probabilistic or graded strength, use Bayesian Epistemology or Fuzzy Logic.",
+    "inputs_required": [
+      "A finite set of arguments A",
+      "An explicit attack relation R ⊆ A × A",
+      "A named semantics (grounded, preferred, or stable)",
+      "For stable semantics, a check that the extension attacks every argument outside it"
+    ],
+    "outputs": [
+      "Is the set conflict-free?",
+      "Does the set defend each of its members against all attackers?",
+      "Is the set admissible?",
+      "Is the set the grounded extension (least complete extension)?",
+      "Is the set a preferred extension (maximal admissible)?",
+      "Is the set a stable extension (conflict-free and attacks all outside arguments)?"
+    ],
+    "failure_modes": [
+      "Treating the attack graph as if it captured argument content or premise support",
+      "Confusing grounded, preferred, and stable semantics and reporting one as another",
+      "Assuming a stable extension always exists; it may not on odd cycles",
+      "Ignoring that grounded semantics can leave arguments undecided",
+      "Using an infinite or unspecified graph where finiteness was assumed",
+      "Encoding attacks inconsistently, e.g. self-attacks or missing edges"
+    ],
+    "related_fallacies": [
+      "Ad hominem (attacking the arguer rather than the argument)",
+      "Straw man (attacking a distorted version of an argument)",
+      "Appeal to force or threat as a substitute for rebuttal",
+      "Begging the question when circular attacks are treated as decisive"
+    ],
+    "detection_cues": [
+      "attack relation",
+      "conflict-free set",
+      "admissible set",
+      "grounded extension",
+      "preferred extension",
+      "stable extension",
+      "defends an argument",
+      "argumentation framework (A, R)",
+      "attacks every argument outside",
+      "least complete extension",
+      "maximal admissible set",
+      "Dung semantics",
+      "abstract argument graph",
+      "self-attacking argument"
+    ],
+    "checker_questions": [
+      "Does the passage specify a finite set of arguments and an explicit attack relation?",
+      "Does it name which semantics (grounded, preferred, stable) is being applied?",
+      "Does it check conflict-freeness and defense before claiming acceptability?",
+      "For stable semantics, does it verify that the extension attacks every argument outside it?",
+      "Does it avoid conflating abstract attack with premise-level support?"
+    ],
+    "pass_example": "Let A = {a, b, c} with attacks a→b and b→c. The set {a, c} is conflict-free and admissible; under grounded semantics the least complete extension is {a, c}, and under preferred semantics {a, c} is the unique preferred extension. No stable extension exists because {a, c} does not attack b.",
+    "fail_example": "A passage claims argument a is 'accepted' because no one attacked it, without specifying the attack relation, checking conflict-freeness, or naming a semantics. It also treats a self-attacking argument as acceptable, which violates conflict-freeness.",
+    "relations": {
+      "rival_of": [
+        "07.05 Structured Argumentation (ASPIC+)",
+        "07.02 Toulmin Argument Model"
+      ],
+      "specializes": [],
+      "generalizes": [
+        "07.04 Abstract Argumentation"
+      ],
+      "requires": [
+        "09.06 Graph Theory"
+      ],
+      "tested_by": [
+        "05.09 Model Checking",
+        "05.12 SAT/SMT Solving"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, Dung's framework is useful only as a meta-level model of objections and rebuttals among candidate arguments; it does not validate the axiom or the Lean proofs themselves. It can represent which objections are defeated under grounded or preferred semantics, but the axiom's truth and the proof checker's correctness must be established separately.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Dung, P. M. (1995). On the Acceptability of Arguments and its Fundamental Role in Nonmonotonic Reasoning, Logic Programming and n-Person Games. Artificial Intelligence, 77(2), 321–357.",
+      "Baroni, P., Caminada, M., & Giacomin, M. (2011). An Introduction to Argumentation Semantics. The Knowledge Engineering Review, 26(4), 365–410.",
+      "Stanford Encyclopedia of Philosophy, entry 'Argument and Argumentation' (section on formal argumentation)."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "07.04",
+    "folder": "07_Argumentation",
+    "entry": "Abstract Argumentation",
+    "input_description": "Evaluation of competing arguments",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "07.03"
+    ],
+    "guard": "Dung is one implementation of the umbrella",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "plain_definition": "A general theory of evaluating competing arguments by representing them as an abstract set of arguments with an attack relation, then identifying which arguments can be accepted under a chosen semantics. It is the umbrella framework of which Dung's argumentation framework is one concrete instance.",
+    "formal_form": "AF = (A, R), where A is a set of arguments and R ⊆ A × A is an attack relation; a semantics S (e.g., grounded, preferred, stable, complete) maps AF to sets of accepted arguments.",
+    "family": "Dialectical",
+    "lineage": [
+      "Dung, 'On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games', Artificial Intelligence, 1995",
+      "Bench-Capon & Dunne, 'Argumentation in artificial intelligence', Artificial Intelligence, 2007",
+      "Baroni, Caminada & Giacomin, 'An introduction to argumentation semantics', Knowledge Engineering Review, 2011"
+    ],
+    "conclusion_strength": "conditional - acceptance of an argument depends on the chosen semantics and the specified attack relation, not on the content of the arguments.",
+    "use_when": "A paper models competing claims as arguments with explicit attack/defeat relations and asks which arguments survive under a stated semantics (grounded, preferred, stable, complete).",
+    "do_not_use_when": "The paper needs internal structure of arguments (premises, rules, undercutting) rather than abstract attack relations; use 07.05 Structured Argumentation (ASPIC+) or 07.06 Bipolar Argumentation. If it only needs a single framework instance, use 07.03 Dung's Argumentation Framework.",
+    "inputs_required": [
+      "A set of arguments (nodes)",
+      "An attack/defeat relation between arguments",
+      "A stated semantics or acceptance criterion",
+      "The question being answered (e.g., which arguments are accepted)"
+    ],
+    "outputs": [
+      "Which arguments are accepted under the chosen semantics?",
+      "Is the argumentation framework well-defined (finite, no self-attacks where required)?",
+      "Does the accepted set satisfy the semantics' conditions (conflict-freeness, admissibility, etc.)?",
+      "Is the conclusion robust across semantics?"
+    ],
+    "failure_modes": [
+      "Treating the abstract attack relation as if it captured argument content",
+      "Choosing a semantics post hoc to get the desired conclusion",
+      "Ignoring that different semantics (grounded vs preferred vs stable) can disagree",
+      "Omitting the attack relation or leaving it implicit",
+      "Conflating abstract argumentation with Dung's specific framework as if they were identical"
+    ],
+    "related_fallacies": [
+      "Begging the question (assuming the conclusion via a self-supporting attack structure)",
+      "False dilemma (treating only two semantics as available)",
+      "Appeal to authority (accepting an argument because of its source rather than its attacks)"
+    ],
+    "detection_cues": [
+      "argumentation framework",
+      "attack relation",
+      "accepted arguments",
+      "grounded semantics",
+      "preferred semantics",
+      "stable semantics",
+      "conflict-free set",
+      "admissible set",
+      "defeat relation",
+      "argument graph"
+    ],
+    "checker_questions": [
+      "Are the arguments and the attack relation explicitly specified?",
+      "Is a semantics (grounded, preferred, stable, complete) stated?",
+      "Does the accepted set satisfy the semantics' defining conditions?",
+      "Is the distinction between abstract argumentation and Dung's framework respected?",
+      "Are disagreements across semantics acknowledged?"
+    ],
+    "pass_example": "Given arguments A, B, C with attacks A→B and B→C, under grounded semantics the accepted set is {A, C}; the paper states the framework, the attack relation, and the semantics, and derives the accepted set.",
+    "fail_example": "The paper says 'argument X defeats argument Y' without specifying the attack relation or semantics, and concludes X is accepted; the framework is underspecified and the acceptance claim is unsupported.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [],
+      "generalizes": [
+        "07.03 Dung's Argumentation Framework"
+      ],
+      "requires": [
+        "01.14 Nonmonotonic Logic"
+      ],
+      "tested_by": [
+        "07.05 Structured Argumentation (ASPIC+)",
+        "07.06 Bipolar Argumentation"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, abstract argumentation can model competing objections as arguments attacking the axiom or its consequences, but it cannot by itself validate the axiom's content; it would need to be paired with structured argumentation (07.05) and the Lean proofs as the object-level justification.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Z3"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy: 'Argument and Argumentation'",
+      "Dung, 'On the acceptability of arguments...', Artificial Intelligence 77 (1995)",
+      "Baroni, Caminada & Giacomin, 'An introduction to argumentation semantics', KER 26 (2011)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "07.05",
+    "folder": "07_Argumentation",
+    "entry": "Structured Argumentation (ASPIC+)",
+    "input_description": "Arguments with explicit inferential rules",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "give strict/defeasible rules, preferences, attack and defeat policy",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "plain_definition": "ASPIC+ is a structured argumentation framework in which arguments are built from strict and defeasible inference rules applied to premises, then attacked and compared using preferences to determine which arguments are justified, defensible, or defeated.",
+    "formal_form": "Arg = (Premises, Rules, Conclusion); strict rules S: φ1,...,φn → φ; defeasible rules D: φ1,...,φn ⇒ φ; attacks: rebut (conclusion attack), undercut (rule attack), undermine (premise attack); defeat: A defeats B iff A attacks B and A is preferred to B (or B is not preferred to A) under a given preference ordering; semantics: grounded, preferred, stable, complete extensions over the resulting abstract argumentation framework.",
+    "family": "Dialectical",
+    "lineage": [
+      "Henry Prakken and Gerard Vreeswijk, 'Logics for Defeasible Argumentation', Handbook of Philosophical Logic (2002) — precursor survey of rule-based argumentation",
+      "Henry Prakken, 'An Abstract Framework for Argumentation with Structured Arguments', Argument & Computation (2010) — core ASPIC+ formulation",
+      "Sanjay Modgil and Henry Prakken, 'A General Account of Argumentation with Preferences', Artificial Intelligence (2013) — ASPIC+ with preferences and rationality postulates",
+      "Sanjay Modgil and Henry Prakken, 'The ASPIC+ Framework for Structured Argumentation: A Tutorial', Argument & Computation (2014)"
+    ],
+    "conclusion_strength": "conditional — a conclusion is justified only relative to the stated strict/defeasible rules, premises, and preference ordering; it is defeasible and can be defeated by stronger attacks.",
+    "use_when": "A paper models defeasible reasoning with explicit inference rules, distinguishes strict from defeasible rules, and needs to compute which conclusions survive attacks under a preference policy (e.g., legal, ethical, or scientific argument evaluation).",
+    "do_not_use_when": "The argument is purely deductive with no defeat or preference (use 03.01 Deduction or 01.05 Propositional Logic); or the analysis is at the level of abstract attack relations without internal rule structure (use 07.03 Dung's Argumentation Framework or 07.04 Abstract Argumentation); or the goal is bipolar support/attack structure (use 07.06 Bipolar Argumentation).",
+    "inputs_required": [
+      "Explicit set of strict inference rules",
+      "Explicit set of defeasible inference rules",
+      "Premises (axioms/facts) with any premise preferences",
+      "Attack relations (rebut, undercut, undermine) or the rule/premise structure from which they derive",
+      "Preference ordering over rules or arguments and the defeat policy (e.g., last-link, weakest-link, or arbitrary ordering)"
+    ],
+    "outputs": [
+      "Which arguments are justified under the chosen semantics (grounded/preferred/stable/complete)?",
+      "Which arguments are defeated and by what attack?",
+      "Is the rule set closed under strict rules and consistent (rationality postulates)?",
+      "Does the conclusion survive all preferred extensions?"
+    ],
+    "failure_modes": [
+      "Conflating strict and defeasible rules, making defeasible conclusions look certain",
+      "Omitting the preference ordering so defeat cannot be computed",
+      "Ignoring undercutting attacks on defeasible rules",
+      "Treating ASPIC+ output as monotonic when it is defeasible",
+      "Failing to check rationality postulates (closure, consistency, indirect consistency)"
+    ],
+    "related_fallacies": [
+      "Appeal to authority without preference justification",
+      "Begging the question via circular defeasible rules",
+      "Hasty generalization from defeasible rules treated as strict",
+      "Ignoring rebutting/undercutting evidence"
+    ],
+    "detection_cues": [
+      "strict rule",
+      "defeasible rule",
+      "undercut",
+      "rebut",
+      "undermine",
+      "preference ordering",
+      "defeat relation",
+      "grounded extension",
+      "preferred extension",
+      "ASPIC+",
+      "rationality postulates",
+      "argument from rules"
+    ],
+    "checker_questions": [
+      "Does the passage distinguish strict from defeasible inference rules?",
+      "Is a preference ordering or defeat policy specified for resolving attacks?",
+      "Are attack types (rebut, undercut, undermine) identified?",
+      "Is the semantics (grounded/preferred/stable/complete) stated for justified conclusions?",
+      "Are rationality postulates (closure, consistency) checked?"
+    ],
+    "pass_example": "Let S = {p → q} and D = {r ⇒ p, s ⇒ ¬q}. Premises: r, s. Preferences: s ⇒ ¬q preferred over r ⇒ p. Argument A: r ⇒ p → q; Argument B: s ⇒ ¬q. B rebuts A and is preferred, so A is defeated; q is not justified under grounded semantics.",
+    "fail_example": "The passage says 'arguments can attack each other' and lists conclusions but gives no strict/defeasible rule distinction, no attack types, and no preference ordering, so defeat and justified conclusions cannot be computed.",
+    "relations": {
+      "rival_of": [
+        "07.03 Dung's Argumentation Framework",
+        "07.04 Abstract Argumentation"
+      ],
+      "specializes": [
+        "07.04 Abstract Argumentation",
+        "03.12 Defeasible Reasoning"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic",
+        "01.06 Predicate Logic",
+        "03.12 Defeasible Reasoning"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.11 Automated Theorem Proving"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, ASPIC+ is only relevant if the framework adds defeasible theological or empirical inference rules beyond the axiom; the axiom itself and Lean proofs are strict/deductive, so ASPIC+ would model the defeasible bridge arguments (e.g., from 'God is' to physical or theological conclusions) and their attacks, not the core axiom.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Modgil, S. and Prakken, H., 'The ASPIC+ Framework for Structured Argumentation: A Tutorial', Argument & Computation (2014)",
+      "Prakken, H., 'An Abstract Framework for Argumentation with Structured Arguments', Argument & Computation (2010)",
+      "Modgil, S. and Prakken, H., 'A General Account of Argumentation with Preferences', Artificial Intelligence (2013)",
+      "Prakken, H. and Vreeswijk, G., 'Logics for Defeasible Argumentation', Handbook of Philosophical Logic (2002)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "07.06",
+    "folder": "07_Argumentation",
+    "entry": "Bipolar Argumentation",
+    "input_description": "Supporting and attacking relationships",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "choose how support modifies defeat before computing extensions",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "plain_definition": "Bipolar argumentation represents arguments as nodes linked by two kinds of relations: support (one argument strengthens another) and attack (one argument defeats another). Extensions or acceptability are then computed after choosing how support modifies defeat.",
+    "formal_form": "BAF = (A, R_att, R_sup) with R_att, R_sup ⊆ A × A; acceptability defined via a chosen semantics (e.g., supported/conflict-free sets, or support-mediated defeat) after specifying how R_sup interacts with R_att.",
+    "family": "Dialectical",
+    "lineage": [
+      "Cayrol and Lagasquie-Schiex, 'On the Acceptability of Arguments in Bipolar Argumentation Frameworks' (ECSQARU 2005)",
+      "Amgoud, Cayrol, Lagasquie-Schiex, 'On the bipolarity in argumentation frameworks' (2004)",
+      "Dung, 'On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games' (1995) — the attack-only baseline"
+    ],
+    "conclusion_strength": "conditional — acceptability depends on the chosen support-defeat interaction rule and semantics.",
+    "use_when": "A paper models arguments with both positive evidential support and attacks, and needs to state how support changes defeat before computing extensions.",
+    "do_not_use_when": "Only attack relations matter (use 07.03 Dung's Argumentation Framework or 07.04 Abstract Argumentation), or the argument has internal premise-conclusion structure needing rules (use 07.05 Structured Argumentation (ASPIC+)).",
+    "inputs_required": [
+      "Explicit set of arguments (nodes)",
+      "Explicit attack relation between arguments",
+      "Explicit support relation between arguments",
+      "Stated rule for how support modifies defeat (e.g., supported attack, indirect attack, or support-as-defeat)",
+      "Stated semantics used to compute extensions/acceptability"
+    ],
+    "outputs": [
+      "Is the support relation explicitly distinguished from attack?",
+      "Is the support-defeat interaction rule stated before extensions are computed?",
+      "Are extensions/acceptable arguments derived consistently with that rule?",
+      "Does the framework avoid conflating support with mere absence of attack?"
+    ],
+    "failure_modes": [
+      "Treating support as automatically defeating attackers without stating the interaction rule",
+      "Collapsing support and attack into a single relation, losing bipolarity",
+      "Computing extensions before fixing how support modifies defeat (order-of-operations error)",
+      "Ignoring indirect attacks mediated by support chains",
+      "Assuming a single semantics when results are semantics-dependent"
+    ],
+    "related_fallacies": [
+      "Appeal to irrelevant authority (support treated as defeat without rule)",
+      "Circular reasoning (support cycles left unconstrained)",
+      "False dilemma (ignoring support-mediated defeat options)"
+    ],
+    "detection_cues": [
+      "support relation",
+      "attack relation",
+      "bipolar argumentation framework",
+      "supported attack",
+      "indirect defeat",
+      "support modifies defeat",
+      "positive and negative relations",
+      "extension under bipolar semantics"
+    ],
+    "checker_questions": [
+      "Does the passage explicitly distinguish support edges from attack edges?",
+      "Is the rule by which support modifies defeat stated before extensions are computed?",
+      "Are extensions or acceptable arguments derived consistently with that stated rule?",
+      "Does the passage avoid treating support as equivalent to absence of attack?",
+      "Are semantics-dependent results flagged as such?"
+    ],
+    "pass_example": "We define a BAF with arguments {a, b, c}, attacks {(b, a)}, supports {(c, b)}, and adopt the supported-attack rule: c supports b which attacks a, so a is defeated; we then compute the grounded extension under this rule and report {c, b} as acceptable.",
+    "fail_example": "We list arguments and say c supports b and b attacks a, then immediately declare a defeated without stating how support modifies defeat or which semantics is used.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "07.03 Dung's Argumentation Framework",
+        "07.04 Abstract Argumentation"
+      ],
+      "generalizes": [],
+      "requires": [
+        "07.03 Dung's Argumentation Framework"
+      ],
+      "tested_by": []
+    },
+    "framework_use": "For a framework arguing from the single axiom 'God is' with Lean 4 proofs, bipolar argumentation would require explicit support and attack edges among derived claims and a stated rule for how support modifies defeat; a single axiom alone supplies no attack relation, so the framework must add defeaters or the method does not apply.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Cayrol, C. and Lagasquie-Schiex, M.-C., 'On the Acceptability of Arguments in Bipolar Argumentation Frameworks', ECSQARU 2005",
+      "Amgoud, L., Cayrol, C., Lagasquie-Schiex, M.-C., 'On the bipolarity in argumentation frameworks', 2004",
+      "Dung, P. M., 'On the acceptability of arguments...', Artificial Intelligence 77 (1995)"
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "07.07",
+    "folder": "07_Argumentation",
+    "entry": "Argumentation Schemes",
+    "input_description": "Recognized patterns of argument",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "identify scheme and critical questions; template match is not warranted conclusion",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "plain_definition": "Argumentation schemes are recognized, recurring patterns of defeasible argument (e.g., argument from expert opinion, from sign, from cause to effect) paired with a set of critical questions that specify what must be checked before the conclusion is warranted.",
+    "formal_form": "Scheme S(Premises → Conclusion) with critical questions CQ1…CQn; conclusion warranted only if premises hold and all CQs are satisfactorily answered (defeasible, non-monotonic inference).",
+    "family": "Dialectical / Defeasible",
+    "lineage": [
+      "Aristotle, Topics and Rhetoric (c. 4th c. BCE) — early catalogue of topoi and argument patterns",
+      "Chaim Perelman & Lucie Olbrechts-Tyteca, The New Rhetoric (1958) — argumentation loci",
+      "Stephen Toulmin, The Uses of Argument (1958) — warrant/backing structure for defeasible argument",
+      "Douglas Walton, Argumentation Schemes for Presumptive Reasoning (1996) and Walton, Reed & Macagno, Argumentation Schemes (2008) — systematic scheme + critical-question catalogue",
+      "Frans van Eemeren & Rob Grootendorst, Pragma-Dialectics (1984/2004) — scheme-linked critical questions in dialectical procedure"
+    ],
+    "conclusion_strength": "plausible — schemes yield defeasible, presumptive support that can be defeated by unanswered critical questions, not certainty.",
+    "use_when": "A paper reconstructs an everyday or expert argument (appeal to authority, sign, analogy, cause-to-effect, popular opinion, consequences) and needs to evaluate whether the inference is warranted and which challenges apply.",
+    "do_not_use_when": "The argument is deductively valid or formally encoded in a structured argumentation system with explicit attack relations; use 07.05 Structured Argumentation (ASPIC+) or 07.03 Dung's Argumentation Framework instead. For purely inductive statistical inference use 03.02 Induction.",
+    "inputs_required": [
+      "Identification of the scheme invoked (name or recognizable pattern)",
+      "Explicit premises and conclusion of the argument",
+      "Statement or implicit set of critical questions relevant to that scheme",
+      "Evidence bearing on each critical question (or acknowledgment that it is unanswered)"
+    ],
+    "outputs": [
+      "Does the passage instantiate a recognized argumentation scheme?",
+      "Are the scheme's critical questions identified and addressed?",
+      "Is the conclusion presented as defeasible/plausible rather than certain?",
+      "Is there a mismatch between scheme template and the actual premises?"
+    ],
+    "failure_modes": [
+      "Template matching: treating a surface pattern as sufficient for the conclusion without answering critical questions",
+      "Scheme misidentification (e.g., treating appeal to popularity as expert opinion)",
+      "Ignoring defeaters that answer a critical question negatively",
+      "Overstating conclusion strength (presenting a presumptive scheme as deductive proof)",
+      "Missing premises that the scheme requires (e.g., no evidence of expertise for argument from authority)"
+    ],
+    "related_fallacies": [
+      "Appeal to authority (ad verecundiam) when expertise/reliability CQs fail",
+      "Appeal to popularity (ad populum) when the popular-opinion scheme's CQs fail",
+      "Appeal to ignorance (ad ignorantiam)",
+      "False cause / post hoc when cause-to-effect CQs fail",
+      "Hasty generalization when instance-to-generalization CQs fail",
+      "Begging the question when a premise presupposes the conclusion"
+    ],
+    "detection_cues": [
+      "appeal to expert opinion",
+      "argument from sign",
+      "argument from analogy",
+      "argument from cause to effect",
+      "argument from popular opinion",
+      "argument from consequences",
+      "critical questions",
+      "presumptive reasoning",
+      "defeasible inference",
+      "scheme and critical questions"
+    ],
+    "checker_questions": [
+      "Which named scheme (if any) does the passage instantiate, and are its premises present?",
+      "Are the scheme's critical questions stated or clearly implied?",
+      "Does the passage answer the critical questions, or merely assert the conclusion?",
+      "Is the conclusion strength marked as plausible/defeasible rather than certain?",
+      "Does the passage confuse a scheme template with a deductive warrant?"
+    ],
+    "pass_example": "Dr. X, a cardiologist with 20 years' clinical experience, states that drug D reduces mortality; therefore, plausibly D reduces mortality. The passage notes the critical questions: Is X a genuine expert on D? Is there consensus among experts? Is X unbiased? It answers each and concludes only presumptively.",
+    "fail_example": "Many people believe D works, so D works. The passage treats popular opinion as conclusive, names no scheme, and asks none of the critical questions about the reliability of popular belief or the evidence base.",
+    "relations": {
+      "rival_of": [
+        "07.05 Structured Argumentation (ASPIC+)",
+        "07.03 Dung's Argumentation Framework"
+      ],
+      "specializes": [
+        "07.09 Informal Logic"
+      ],
+      "generalizes": [
+        "03.12 Defeasible Reasoning"
+      ],
+      "requires": [
+        "07.02 Toulmin Argument Model"
+      ],
+      "tested_by": [
+        "07.08 Pragma-Dialectics",
+        "11.01 Logical Fallacy Taxonomy"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, argumentation schemes are largely orthogonal: Lean 4 encodes deductive derivations, whereas schemes govern defeasible, presumptive inference. They would apply only to the informal bridge arguments (e.g., from 'God is' to empirical or theological claims) that sit outside the formal proof, where critical questions about authority, analogy, and consequences should be made explicit rather than treated as proved.",
+    "formalizable_in": [
+      "Python",
+      "none"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Argument and Argumentation'",
+      "Walton, Reed & Macagno, Argumentation Schemes (Cambridge University Press, 2008)",
+      "Walton, Argumentation Schemes for Presumptive Reasoning (Erlbaum, 1996)",
+      "Toulmin, The Uses of Argument (Cambridge University Press, 1958)",
+      "van Eemeren & Grootendorst, A Systematic Theory of Argumentation: The Pragma-Dialectical Approach (2004)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "07.08",
+    "folder": "07_Argumentation",
+    "entry": "Pragma-Dialectics",
+    "input_description": "Rules for resolving disagreements",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "model dialogue roles and agreed procedural rules",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "plain_definition": "A normative model of argumentative discussion in which parties with a difference of opinion try to resolve it by following agreed procedural rules for the four stages of a critical discussion (confrontation, opening, argumentation, concluding). It evaluates moves as reasonable or unreasonable relative to those rules rather than by formal validity alone.",
+    "formal_form": "Critical discussion = ⟨O, P, S, R⟩ where O = standpoint/difference of opinion, P = protagonists and antagonists, S = stages (confrontation, opening, argumentation, concluding), R = set of procedural rules (freedom, obligation-to-defend, standpoint, relevance, unexpressed-premise, starting-point, argument-scheme, validity, closure, usage rules); a move m is reasonable iff m does not violate R at its stage.",
+    "family": "Dialectical",
+    "lineage": [
+      "Frans H. van Eemeren and Rob Grootendorst, Speech Acts in Argumentative Discussions (1984) — founding statement of the pragma-dialectical approach",
+      "van Eemeren and Grootendorst, Argumentation, Communication, and Fallacies (1992) — ten rules for critical discussion and fallacy-as-rule-violation",
+      "van Eemeren and Houtlosser, 'Managing Disagreement' (2000s) — strategic manoeuvring, balancing dialectical reasonableness and rhetorical effectiveness",
+      "van Eemeren, Grootendorst and Snoeck Henkemans, Fundamentals of Argumentation Theory (1996) and Argumentation: Analysis, Evaluation, Presentation (2002) — textbook systematization"
+    ],
+    "conclusion_strength": "conditional — a standpoint is accepted only conditionally, relative to the parties' agreed starting points and the successful completion of the critical discussion; the model licenses resolution, not proof.",
+    "use_when": "A paper analyzes a real or modelled dispute between two or more parties and asks whether the exchange was procedurally reasonable — e.g. whether a standpoint was defended, whether the other party was allowed to challenge, or whether a move counts as a fallacy because it blocks resolution.",
+    "do_not_use_when": "When the task is to compute which arguments survive attack in a formal graph (use 07.03 Dung's Argumentation Framework or 07.04 Abstract Argumentation), to check inferential validity of a single argument (use 01.05 Propositional Logic or 07.05 Structured Argumentation (ASPIC+)), or to catalogue a fallacy in isolation without a dialogue (use 11.01 Logical Fallacy Taxonomy).",
+    "inputs_required": [
+      "Explicit difference of opinion: a standpoint and at least one party who doubts or denies it",
+      "Identified roles: protagonist(s) and antagonist(s)",
+      "Evidence of procedural rules or agreed starting points governing the exchange",
+      "Stage structure or sequence of moves (who said what, in what order)",
+      "At least one challenged move or alleged rule violation to evaluate"
+    ],
+    "outputs": [
+      "Was a clear difference of opinion stated and maintained?",
+      "Did each party stay within its role (defend vs. challenge)?",
+      "Was every challenged standpoint actually defended with an argument?",
+      "Did any move violate a critical-discussion rule (e.g. shifting burden, appealing to force)?",
+      "Was the disagreement resolved, or did the discussion terminate improperly?"
+    ],
+    "failure_modes": [
+      "Treating the ten rules as a checklist of etiquette rather than as conditions for resolution",
+      "Ignoring strategic manoeuvring, so rhetoric is scored as pure rule violation",
+      "Assuming a single ideal discussion when the actual exchange is multi-party and asynchronous",
+      "Confusing pragma-dialectical reasonableness with truth or soundness of the conclusion",
+      "Applying the model to a monologue with no antagonist, where no difference of opinion exists"
+    ],
+    "related_fallacies": [
+      "Straw man (violating the standpoint rule)",
+      "Ad hominem (violating the freedom rule)",
+      "Appeal to force / threat (violating the freedom rule)",
+      "Shifting the burden of proof (violating the obligation-to-defend rule)",
+      "Begging the question / circularity (violating the starting-point rule)",
+      "False dilemma or false analogy (violating the argument-scheme rule)",
+      "Ignoratio elenchi / irrelevant argument (violating the relevance rule)"
+    ],
+    "detection_cues": [
+      "difference of opinion",
+      "protagonist and antagonist",
+      "critical discussion",
+      "ten rules",
+      "freedom rule",
+      "burden of proof",
+      "standpoint defended",
+      "strategic manoeuvring",
+      "resolution of disagreement",
+      "opening stage",
+      "confrontation stage",
+      "rule violation",
+      "reasonable discussion",
+      "dialectical profile"
+    ],
+    "checker_questions": [
+      "Is there an explicit standpoint and an opposing party, i.e. a genuine difference of opinion?",
+      "Are the parties' roles (protagonist/antagonist) and the stage of the exchange identifiable?",
+      "Does the passage invoke procedural rules or agreed starting points rather than only truth or validity?",
+      "Is the alleged fallacy framed as a violation of a discussion rule that blocks resolution?",
+      "Does the evaluation conclude with resolution, non-resolution, or an unresolved difference?"
+    ],
+    "pass_example": "Alice claims the bridge design is safe; Bob challenges it. They agree to use the 2019 load standards as a shared starting point. Alice presents test data; Bob attacks the data's provenance rather than Alice. When Bob demands Alice prove the standards themselves, the analyst notes this shifts the burden of proof and violates the obligation-to-defend rule, so the discussion stalls without resolution.",
+    "fail_example": "A passage says 'Alice's argument is invalid because it has the form affirming the consequent, therefore Bob wins.' No standpoint, no opposing party, no procedural rules, and no discussion stages are identified; this is a formal-validity check, not a pragma-dialectical evaluation.",
+    "relations": {
+      "rival_of": [
+        "07.03 Dung's Argumentation Framework",
+        "07.04 Abstract Argumentation"
+      ],
+      "specializes": [
+        "03.07 Dialectical Method"
+      ],
+      "generalizes": [],
+      "requires": [
+        "03.07 Dialectical Method"
+      ],
+      "tested_by": [
+        "07.09 Informal Logic",
+        "07.12 Steelmanning"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, pragma-dialectics is relevant only at the meta-level: it models how the framework's proponents and critics should conduct the dispute (who bears the burden of defending the axiom, what counts as an agreed starting point, whether a critic may demand proof of the axiom itself). It does not validate the Lean proofs, which are checked by 05.05 Proof Theory / 05.08 Formal Verification; it governs the dialogue around them.",
+    "formalizable_in": [
+      "none"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Argumentation' (pragma-dialectical section)",
+      "van Eemeren & Grootendorst, Speech Acts in Argumentative Discussions (1984)",
+      "van Eemeren & Grootendorst, Argumentation, Communication, and Fallacies (1992)",
+      "van Eemeren, Grootendorst & Snoeck Henkemans, Fundamentals of Argumentation Theory (1996)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "07.09",
+    "folder": "07_Argumentation",
+    "entry": "Informal Logic",
+    "input_description": "Evaluation of ordinary-language arguments",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "record pragmatic context and presuppositions; keep semantic evaluation separate",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "plain_definition": "The normative and descriptive study of argument evaluation in ordinary language, attending to premise acceptability, inferential support, argument structure, and the pragmatic context in which arguments are advanced. It treats real arguments as situated speech acts rather than as fully explicit formal derivations.",
+    "formal_form": null,
+    "family": "Dialectical",
+    "lineage": [
+      "Aristotle, Topics and Sophistical Refutations (c. 4th century BCE) — early treatment of ordinary argument and fallacies",
+      "Richard Whately, Elements of Logic (1826) — revival of logic as the art of argument in natural language",
+      "Stephen Toulmin, The Uses of Argument (1958) — challenged formal-logic models of real argument",
+      "Chaim Perelman and Lucie Olbrechts-Tyteca, The New Rhetoric (1958) — audience-relative argument evaluation",
+      "Ralph H. Johnson and J. Anthony Blair, Logical Self-Defense (1977) and the Informal Logic newsletter (1978) — founding of the field as such",
+      "Douglas Walton, Argumentation Schemes for Presumptive Reasoning (1996) — schemes and critical questions for everyday arguments"
+    ],
+    "conclusion_strength": "conditional — informal-logic evaluation licenses only defeasible, context-sensitive judgments of acceptability and support, not certainty",
+    "use_when": "A paper evaluates an argument as actually stated in ordinary prose: identifying premises and conclusion, judging premise acceptability, assessing whether the inference supports the conclusion, and noting context, audience, and presuppositions.",
+    "do_not_use_when": "The argument is fully formalized and validity is the question — use 01.05 Propositional Logic or 01.06 Predicate Logic. If the task is diagramming structure, use 07.10 Argument Mapping; if the task is a formal dialogue protocol, use 07.08 Pragma-Dialectics; if the task is a named scheme with critical questions, use 07.07 Argumentation Schemes.",
+    "inputs_required": [
+      "The argument as stated in ordinary language, with premises and conclusion identifiable",
+      "The pragmatic context: speaker, audience, purpose, and background presuppositions",
+      "Any explicit or implicit standards of acceptability invoked",
+      "Indicators of argument structure (premise/conclusion markers, discourse cues)"
+    ],
+    "outputs": [
+      "Are the premises acceptable to the relevant audience given available evidence?",
+      "Does the inference provide adequate support for the conclusion?",
+      "Are hidden premises or presuppositions doing essential work?",
+      "Is the argument relevant to the issue at hand?",
+      "Does the argument survive the strongest available objection?"
+    ],
+    "failure_modes": [
+      "Treating informal evaluation as if it delivered deductive certainty",
+      "Ignoring pragmatic context and presuppositions, leading to misreading of the argument",
+      "Conflating semantic evaluation of content with rhetorical effectiveness",
+      "Selective reconstruction of the argument (strawmanning the original)",
+      "Applying formal validity standards to arguments that are not deductive",
+      "Failing to make implicit premises explicit before evaluating"
+    ],
+    "related_fallacies": [
+      "Straw man",
+      "Begging the question",
+      "Equivocation",
+      "Appeal to authority",
+      "Ad hominem",
+      "False dilemma",
+      "Hasty generalization",
+      "Appeal to ignorance"
+    ],
+    "detection_cues": [
+      "the argument as stated",
+      "ordinary language",
+      "premises are acceptable",
+      "does the conclusion follow",
+      "implicit premise",
+      "in this context",
+      "the arguer claims",
+      "reconstruct the argument",
+      "burden of proof",
+      "relevant to the issue",
+      "presupposes that",
+      "on the face of it",
+      "charitable reading",
+      "the passage argues that"
+    ],
+    "checker_questions": [
+      "Are the premises and conclusion explicitly identified from the ordinary-language text?",
+      "Is the pragmatic context (audience, purpose, presuppositions) recorded separately from semantic evaluation?",
+      "Are implicit premises or presuppositions made explicit before judging support?",
+      "Is the standard of support appropriate to the argument type (deductive, inductive, presumptive)?",
+      "Does the evaluation address relevance and sufficiency, not just truth of premises?"
+    ],
+    "pass_example": "Text: 'The clinic reduced wait times after hiring two nurses, so hiring more nurses will reduce wait times further.' Evaluation: premises identified (wait times fell after hiring); implicit premise made explicit (the causal link generalizes); context noted (policy proposal to a board); support judged inductive and defeasible, with a request for evidence that the effect scales. Passes: structure, presuppositions, and context are recorded and semantic support is assessed separately.",
+    "fail_example": "Text: 'Everyone knows the policy failed, so we should repeal it.' Evaluation: 'The conclusion is invalid because the premise is not a tautology.' Fails: applies a deductive validity standard to a presumptive argument, ignores the implicit appeal to popular belief, and does not record context or presuppositions.",
+    "relations": {
+      "rival_of": [
+        "07.03 Dung's Argumentation Framework",
+        "07.05 Structured Argumentation (ASPIC+)"
+      ],
+      "specializes": [],
+      "generalizes": [
+        "07.02 Toulmin Argument Model",
+        "07.07 Argumentation Schemes"
+      ],
+      "requires": [
+        "07.10 Argument Mapping"
+      ],
+      "tested_by": [
+        "11.01 Logical Fallacy Taxonomy"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, informal logic is relevant only at the boundary: it can record the pragmatic context and presuppositions under which the axiom is asserted and assess whether ordinary-language glosses of the Lean theorems are faithful. It cannot certify the formal derivations themselves — those are checked in Lean (01.16 Type Theory, 05.08 Formal Verification) — and it should not be used to smuggle in unstated theological premises as if they were proved.",
+    "formalizable_in": [
+      "none"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Informal Logic'",
+      "Stanford Encyclopedia of Philosophy, 'Argument and Argumentation'",
+      "Johnson & Blair, Logical Self-Defense (1977)",
+      "Walton, Informal Logic: A Pragmatic Approach (2nd ed., 2008)",
+      "Toulmin, The Uses of Argument (1958)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "07.10",
+    "folder": "07_Argumentation",
+    "entry": "Argument Mapping",
+    "input_description": "Visual decomposition of reasoning",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "07.02",
+      "07.03"
+    ],
+    "guard": "structured and graph primitives only; no semantic extraction",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "plain_definition": "Argument mapping is the visual or graph-based decomposition of an argument into its claims, premises, sub-conclusions, and inferential links, so that the structure of reasoning can be inspected and evaluated. It represents the argument's form rather than extracting its semantics automatically.",
+    "formal_form": "G = (V, E, τ) where V is a set of claim nodes, E ⊆ V × V is a set of directed support/attack edges, and τ: V → {claim, premise, conclusion, objection, rebuttal} labels node roles; optionally edge labels ∈ {supports, attacks, undercuts, rebuts}.",
+    "family": "Dialectical / Argumentation",
+    "lineage": [
+      "Stephen Toulmin, The Uses of Argument (1958) — introduced the claim–grounds–warrant–backing–qualifier–rebuttal layout that underlies many argument maps.",
+      "Douglas Walton, Argumentation Schemes (2008) — catalogued scheme-based structures later rendered as maps.",
+      "Tim van Gelder, 'The rationale for Rationale' (2007) — developed the Rationale argument-mapping software and pedagogy.",
+      "Chris Reed and Glenn Rowe, 'Araucaria: Software for argument analysis, diagramming and representation' (2004) — computational argument diagramming.",
+      "Phan Minh Dung, 'On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games' (1995) — formal attack-graph semantics that maps can be translated into."
+    ],
+    "conclusion_strength": "conditional — a map displays inferential support or attack relations; the strength of the conclusion depends on the premises and the semantics assigned to the links, not on the diagram itself.",
+    "use_when": "A paper decomposes an argument into explicit claims, premises, sub-conclusions, objections, and rebuttals, or presents a graph/diagram of inferential structure for inspection, teaching, or formal evaluation.",
+    "do_not_use_when": "The task requires automatic semantic extraction of claims from free text, or formal acceptability semantics over attack relations — use 07.03 Dung's Argumentation Framework or 07.04 Abstract Argumentation instead; for scheme-level structure use 07.07 Argumentation Schemes.",
+    "inputs_required": [
+      "An explicit list or graph of claim nodes (premises, sub-conclusions, main conclusion).",
+      "Directed links between nodes labeled as support, attack, undercut, or rebuttal.",
+      "Node-role labels (claim, premise, conclusion, objection, rebuttal) or equivalent.",
+      "A stated mapping convention (what an arrow means) so the diagram is interpretable."
+    ],
+    "outputs": [
+      "Is the argument's structure explicitly decomposed into nodes and links?",
+      "Are inferential links labeled by type (support vs. attack)?",
+      "Is the main conclusion identifiable as a terminal node?",
+      "Are objections and rebuttals represented as distinct nodes?",
+      "Is the mapping convention stated so the diagram is unambiguous?"
+    ],
+    "failure_modes": [
+      "Conflating the map with the semantics: drawing arrows without specifying whether they mean deductive support, defeasible support, or attack.",
+      "Hidden premises omitted, producing a map that looks complete but is not.",
+      "Over-nesting or spaghetti graphs that obscure rather than clarify structure.",
+      "Treating a visual layout as evidence of validity.",
+      "Mixing object-level claims with meta-level commentary in the same node set."
+    ],
+    "related_fallacies": [
+      "Missing-premise fallacy (enthymeme treated as complete)",
+      "Begging the question (circular support loops left unmarked)",
+      "Straw man (misrepresented opponent node)",
+      "False dilemma (collapsed alternative branches)"
+    ],
+    "detection_cues": [
+      "argument map",
+      "argument diagram",
+      "claim node",
+      "premise-conclusion graph",
+      "support and attack arrows",
+      "Toulmin layout",
+      "objection and rebuttal nodes",
+      "inference structure",
+      "reasoning graph",
+      "decompose the argument"
+    ],
+    "checker_questions": [
+      "Does the passage present an explicit node-and-link decomposition of an argument?",
+      "Are the links typed (support, attack, undercut, rebut) rather than unlabeled?",
+      "Is the main conclusion identifiable as a terminal node distinct from premises?",
+      "Are objections/rebuttals represented separately from the supporting premises?",
+      "Is the diagram's convention stated so a reader can interpret the arrows?"
+    ],
+    "pass_example": "The paper presents a map with nodes C1 'Taxes should rise' (conclusion), P1 'Revenue is short' and P2 'Cuts harm services' (premises), a support arrow P1→C1, a support arrow P2→C1, and an objection node O1 'Raising taxes slows growth' with an attack arrow O1→C1 and a rebuttal R1→O1.",
+    "fail_example": "The paper says 'the argument is strong because the premises support the conclusion' and shows a screenshot of a mind map with unlabeled branches and no distinction between support and objection.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "07.02 Toulmin Argument Model"
+      ],
+      "generalizes": [],
+      "requires": [
+        "07.02 Toulmin Argument Model"
+      ],
+      "tested_by": [
+        "07.03 Dung's Argumentation Framework",
+        "07.04 Abstract Argumentation"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, argument mapping can display the proof-dependency graph (axiom → lemmas → theorem) and mark objections as attack nodes, but it cannot supply the semantics of 'God is' or validate the Lean proofs; it is a presentation and inspection layer over 05.05 Proof Theory and 05.08 Formal Verification.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Argument and Argumentation'",
+      "Toulmin, The Uses of Argument (1958)",
+      "van Gelder, 'The rationale for Rationale' (2007)",
+      "Reed & Rowe, 'Araucaria: Software for argument analysis, diagramming and representation' (2004)",
+      "Walton, Reed & Macagno, Argumentation Schemes (2008)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "07.11",
+    "folder": "07_Argumentation",
+    "entry": "Defeater Theory",
+    "input_description": "Conditions that undermine justification",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "distinguish rebutting conclusion from undercutting inference",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "plain_definition": "Defeater theory explains how a justified conclusion or inference can be weakened or blocked by further information: rebutting defeaters attack the conclusion directly, while undercutting defeaters attack the link between premises and conclusion.",
+    "formal_form": "For a defeasible inference P ⇒ Q, a rebutting defeater R gives evidence for ¬Q; an undercutting defeater U gives evidence that P does not support Q (e.g., ¬(P ⇒ Q) or that the inference rule is inapplicable).",
+    "family": "Epistemic / Defeasible / Dialectical",
+    "lineage": [
+      "John L. Pollock, 'Knowledge and Justification' (1974) and 'Defeasible Reasoning' (1987), developed rebutting and undercutting defeaters.",
+      "Robert Koons, 'Defeasible Reasoning' (2005), and Henry Prakken & Giovanni Sartor, 'Argument-based extended logic programming with defeasible priorities' (1997), formalized defeater-based argumentation.",
+      "Phan Minh Dung, 'On the acceptability of arguments and its fundamental role in nonmonotonic reasoning' (1995), provided abstract argumentation semantics for defeat relations."
+    ],
+    "conclusion_strength": "conditional — a conclusion survives only if no undefeated rebutting or undercutting defeater applies.",
+    "use_when": "A paper evaluates whether evidence or an objection blocks a conclusion versus blocks the inference, or models nonmonotonic justification and argument attack.",
+    "do_not_use_when": "The task is purely deductive validity with no defeasible premises; use 03.01 Deduction or 01.05 Propositional Logic. For abstract attack graphs without defeater typing, use 07.03 Dung's Argumentation Framework.",
+    "inputs_required": [
+      "A stated conclusion or inference",
+      "At least one candidate defeater",
+      "Classification of the defeater as rebutting or undercutting",
+      "The support relation or premise set being attacked"
+    ],
+    "outputs": [
+      "Does the passage distinguish rebutting from undercutting defeat?",
+      "Is the attacked target (conclusion vs. inference) identified?",
+      "Is the defeater's status (undefeated, defeated, reinstated) specified?"
+    ],
+    "failure_modes": [
+      "Conflating rebutting and undercutting defeaters",
+      "Treating a defeater as conclusive rather than defeasible",
+      "Ignoring reinstatement or defeat of the defeater itself",
+      "Attacking a premise without identifying the inference link"
+    ],
+    "related_fallacies": [
+      "Begging the question (ignoring an undercutting defeater)",
+      "Straw man (misclassifying the target of attack)",
+      "Appeal to authority (unexamined undercutting of testimony)"
+    ],
+    "detection_cues": [
+      "rebutting defeater",
+      "undercutting defeater",
+      "defeats the inference",
+      "blocks the conclusion",
+      "unless defeated",
+      "all else equal",
+      "prima facie justification",
+      "defeasible support",
+      "attack on the link",
+      "reinstatement"
+    ],
+    "checker_questions": [
+      "Does the passage identify what is attacked: the conclusion or the inference?",
+      "Is the defeater labeled rebutting or undercutting?",
+      "Does the passage say whether the defeater is itself defeated or reinstated?",
+      "Is the defeasible support relation made explicit?"
+    ],
+    "pass_example": "The witness's testimony supports the alibi, but evidence that the witness was coerced undercuts the inference from testimony to alibi without directly disproving the alibi.",
+    "fail_example": "The alibi is false because the witness is unreliable — this conflates attacking the testimony's reliability with rebutting the alibi itself and never states which link is defeated.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "03.12 Defeasible Reasoning",
+        "07.03 Dung's Argumentation Framework"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic"
+      ],
+      "tested_by": [
+        "07.05 Structured Argumentation (ASPIC+)",
+        "02.11 Belief Revision Theory (AGM)"
+      ]
+    },
+    "framework_use": "In a Lean 4 framework arguing from the single axiom 'God is', defeater theory would require explicit defeasible inference rules and typed defeaters; a bare axiom plus deductive proofs cannot represent rebutting or undercutting defeat without adding a nonmonotonic layer.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Defeasible Reasoning'",
+      "Pollock, J. L., 'Defeasible Reasoning', Cognitive Science (1987)",
+      "Dung, P. M., 'On the acceptability of arguments...', Artificial Intelligence (1995)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "07.12",
+    "folder": "07_Argumentation",
+    "entry": "Steelmanning",
+    "input_description": "Evaluating the strongest opposing argument",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "confirm the reconstructed argument with its strongest actual proponent or source",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "plain_definition": "Steelmanning is the practice of reconstructing an opposing position in its strongest, most defensible form before evaluating or responding to it. It contrasts with strawmanning, which attacks a weakened version of the view.",
+    "formal_form": "Let A be an argument for conclusion C. Steelman(A) = A* such that A* is a valid or cogent reconstruction of the strongest version of C, A* is at least as strong as any actual proponent's formulation, and A* is confirmed with a proponent or source before critique.",
+    "family": "Dialectical",
+    "lineage": [
+      "The term 'steelman' is often attributed to informal online debate culture in the 2000s–2010s, with no single canonical origin.",
+      "The underlying practice is older: John Stuart Mill's On Liberty (1859) argues that a position must be understood in its strongest form to be fairly tested.",
+      "Rapoport's rules (attributed to Anatol Rapoport, popularized by Daniel Dennett in Intuition Pumps and Other Tools for Thinking, 2013) require restating an opponent's position so well that they would accept it.",
+      "Contemporary argumentation and critical thinking literature treats steelmanning as a counterpart to strawmanning and as a norm of adversarial collaboration."
+    ],
+    "conclusion_strength": "conditional - the evaluation is only as strong as the fidelity of the reconstruction to the strongest actual proponent's position.",
+    "use_when": "A paper is evaluating, rebutting, or comparing an opposing position and claims to have addressed its strongest form; or when designing adversarial collaboration or red-team exercises.",
+    "do_not_use_when": "The goal is to generate novel attacks or stress-test a system rather than fairly represent an opponent (use 07.13 Red Teaming), or when the task is formal attack/defeat semantics (use 07.03 Dung's Argumentation Framework or 07.11 Defeater Theory).",
+    "inputs_required": [
+      "A clearly identified opposing position or argument",
+      "A reconstruction of that position in its strongest form",
+      "Evidence that the reconstruction matches an actual proponent or source",
+      "An explicit evaluation or response to the reconstructed argument"
+    ],
+    "outputs": [
+      "Does the passage reconstruct the opposing view in a strengthened form?",
+      "Is the reconstruction confirmed with an actual proponent or source?",
+      "Does the evaluation respond to the strongest version rather than a weakened one?",
+      "Is the steelman distinguished from the author's own position?"
+    ],
+    "failure_modes": [
+      "Inventing a stronger argument that no actual proponent holds (a 'straw steelman')",
+      "Over-charitably reconstructing a position beyond what its proponents would accept",
+      "Failing to confirm the reconstruction with the source or proponent",
+      "Using steelmanning to avoid engaging with a genuinely weak or incoherent position",
+      "Conflating steelmanning with endorsement"
+    ],
+    "related_fallacies": [
+      "Straw man fallacy",
+      "Weak man fallacy",
+      "Iron man fallacy (over-strengthening)",
+      "Ad hominem (attacking the proponent rather than the argument)"
+    ],
+    "detection_cues": [
+      "strongest version of the opposing view",
+      "charitable reconstruction",
+      "proponents would accept this formulation",
+      "steelman",
+      "best case for the other side",
+      "Rapoport's rules",
+      "before responding, let us state",
+      "the most defensible form of"
+    ],
+    "checker_questions": [
+      "Does the passage explicitly reconstruct the opposing position in a strengthened form?",
+      "Is the reconstruction attributed to or confirmed with an actual proponent or source?",
+      "Does the subsequent critique address the strengthened version rather than a weakened one?",
+      "Is the steelman clearly separated from the author's own conclusion?",
+      "Would a proponent of the position recognize the reconstruction as their view?"
+    ],
+    "pass_example": "Before critiquing the fine-tuning argument, the author states its strongest form: given the measured values of the cosmological constants, the likelihood of a life-permitting universe under naturalism is far lower than under theism, and this likelihood ratio is evidence for theism. The author cites Swinburne and Barnes as proponents confirming this formulation, then evaluates its premises.",
+    "fail_example": "The author writes: 'Theists say God just wants it that way, so fine-tuning is no argument at all,' and then refutes this caricature without citing any proponent or presenting the strongest version of the fine-tuning argument.",
+    "relations": {
+      "rival_of": [
+        "07.13 Red Teaming"
+      ],
+      "specializes": [
+        "07.09 Informal Logic",
+        "07.08 Pragma-Dialectics"
+      ],
+      "generalizes": [],
+      "requires": [
+        "07.10 Argument Mapping"
+      ],
+      "tested_by": [
+        "04.14 Adversarial Collaboration"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, steelmanning applies to the dialectical layer: before rebutting naturalist or alternative-theological objections, the framework should reconstruct the strongest actual objection (e.g., the best naturalistic explanation of fine-tuning or the strongest paraconsistent or epistemic objection to the axiom) and confirm it with its proponents. It does not affect the formal Lean 4 derivation itself, which is deductive and governed by 01.05 Propositional Logic and 05.08 Formal Verification.",
+    "formalizable_in": [
+      "none"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy: 'Fallacies'",
+      "Daniel Dennett, Intuition Pumps and Other Tools for Thinking (2013), 'Rapoport's Rules'",
+      "John Stuart Mill, On Liberty (1859)",
+      "Douglas Walton, Informal Logic: A Pragmatic Approach (2008)"
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "07.13",
+    "folder": "07_Argumentation",
+    "entry": "Red Teaming",
+    "input_description": "Deliberate adversarial examination",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "use authorized adversarial review of a claim, register failure conditions and report negatives",
+    "github_map": "07_Argumentation/GITHUB.md",
+    "plain_definition": "Red teaming is the deliberate, authorized adoption of an adversarial role to attack a claim, model, plan, or argument in order to expose hidden assumptions, failure conditions, and counterexamples before they are discovered by opponents or reality. It is a structured search for disconfirming evidence and defeaters, not mere disagreement.",
+    "formal_form": "Given claim C with support set S and background B: RedTeam(C,S,B) = {d : d is a defeater of C relative to S∪B}, where defeaters include rebutting (¬C), undercutting (S does not support C), and undermining (a premise in S is false or unsupported). Output is a registered set of failure conditions F = {f_i} with severity and test status.",
+    "family": "Dialectical / Adversarial argumentation",
+    "lineage": [
+      "Military red-team practice, US Army and RAND Cold War wargaming (1960s–1970s), as institutionalized adversarial review",
+      "Devil's advocate tradition in the Catholic Church's canonization process (advocatus diaboli), formalized from 1587",
+      "Popperian falsificationism (Karl Popper, The Logic of Scientific Discovery, 1934/1959) as the epistemic rationale for seeking disconfirming evidence",
+      "Structured adversarial collaboration in psychology and medicine (e.g., Mellers, Hertwig & Kahneman, 'Do frequency representations eliminate conjunction effects?', 2001; Kahneman's adversarial collaboration program)",
+      "Red teaming in AI safety and security evaluation (e.g., Ganguli et al., 'Red Teaming Language Models to Reduce Harms', 2022; Perez et al., 'Red Teaming Language Models with Language Models', 2022)"
+    ],
+    "conclusion_strength": "conditional — red teaming yields defeater sets and failure conditions, not positive proof; the claim survives only conditionally on the registered defeaters being answered or bounded.",
+    "use_when": "A paper proposes a claim, model, plan, or proof and needs a systematic adversarial audit: enumerating counterexamples, hidden assumptions, edge cases, adversarial inputs, and failure conditions, and reporting negative results honestly.",
+    "do_not_use_when": "When the goal is to strengthen or fairly represent a position rather than attack it (use 07.12 Steelmanning), when the aim is cooperative resolution of a disagreement (use 07.08 Pragma-Dialectics or 07.14 Adversarial Collaboration), or when the task is empirical falsification testing rather than argumentative attack (use 04.02 Popperian Falsification).",
+    "inputs_required": [
+      "An explicit target claim, model, plan, or argument to be attacked",
+      "Authorization or scope statement identifying who may attack and what is in bounds",
+      "The support set: premises, evidence, assumptions, and background conditions",
+      "A register of failure conditions with severity and test status",
+      "Reporting of negative results (defeaters found, tests failed)"
+    ],
+    "outputs": [
+      "Does the passage identify a specific target claim or artifact being attacked?",
+      "Are failure conditions or defeaters explicitly registered rather than merely asserted?",
+      "Are negative results (failed attacks or unresolved defeaters) reported?",
+      "Is the adversarial role authorized and bounded rather than covert?",
+      "Does the passage distinguish rebutting, undercutting, and undermining defeaters?"
+    ],
+    "failure_modes": [
+      "Performative red teaming: attacks are staged and no genuine defeater search occurs",
+      "Confirmation-biased red teaming that only attacks weak strawman versions of the target",
+      "Unregistered defeaters: objections raised in prose but never tracked to resolution",
+      "Scope creep: adversarial review used to harass or to attack persons rather than claims",
+      "Failure to report negative results, so surviving claims look stronger than the audit warrants",
+      "Conflating red teaming with steelmanning, producing a strengthened target instead of an attacked one",
+      "Treating a single failed attack as proof of the claim"
+    ],
+    "related_fallacies": [
+      "Straw man (committed when the red team attacks a weakened version of the target)",
+      "Ad hominem (committed when the attack targets the arguer rather than the claim)",
+      "Appeal to ignorance (committed when absence of a found defeater is treated as proof)",
+      "Confirmation bias (guarded against)",
+      "Survivorship bias (guarded against by reporting negatives)",
+      "Cherry-picking (guarded against by requiring a registered defeater set)"
+    ],
+    "detection_cues": [
+      "red team",
+      "adversarial review",
+      "attack the claim",
+      "failure conditions",
+      "defeaters",
+      "counterexample search",
+      "negative results reported",
+      "devil's advocate",
+      "stress test the argument",
+      "hidden assumptions exposed",
+      "authorized adversarial examination",
+      "what would make this fail",
+      "edge cases and adversarial inputs",
+      "undercutting defeater",
+      "register of failures"
+    ],
+    "checker_questions": [
+      "What specific claim, model, or plan is the red team attacking, and is it stated explicitly?",
+      "Are failure conditions or defeaters registered with severity and test status, or only mentioned in passing?",
+      "Are negative results (attacks that failed, defeaters left unresolved) reported?",
+      "Is the adversarial role authorized and bounded, or is it covert and unbounded?",
+      "Does the passage distinguish rebutting, undercutting, and undermining defeaters rather than lumping all objections together?"
+    ],
+    "pass_example": "Before deploying the scheduling heuristic, an authorized red team attacked the claim 'greedy assignment is within 5% of optimal on all instances.' They registered three failure conditions: (F1) adversarial instances with clustered deadlines, severity high, test failed — gap reached 23%; (F2) tie-breaking under equal weights, severity medium, unresolved; (F3) integer overflow at n>10^6, severity low, test passed. Negative results were reported: two attempted counterexamples were refuted by exhaustive search. The claim was downgraded to conditional on F1 being bounded.",
+    "fail_example": "The authors write: 'We considered possible objections to our model and found none convincing.' No target claim is specified, no failure conditions are registered, no negative results are reported, and the objections are not distinguished by type. This is assertion of robustness, not red teaming.",
+    "relations": {
+      "rival_of": [
+        "07.12 Steelmanning"
+      ],
+      "specializes": [
+        "07.11 Defeater Theory",
+        "03.08 Reductio ad Absurdum"
+      ],
+      "generalizes": [],
+      "requires": [
+        "07.11 Defeater Theory",
+        "02.07 Fallibilism"
+      ],
+      "tested_by": [
+        "11.10 Adversarial Testing",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, red teaming would attack the axiom-to-conclusion bridge rather than the axiom itself: it would register failure conditions such as (i) whether 'God is' is formalized as an existence predicate, a bare assertion, or a defined term, (ii) whether any Lean 4 theorem depends on axioms beyond the stated one (e.g., classical choice, excluded middle, or imported definitions), (iii) whether the argument equivocates between logical existence and theological existence, and (iv) whether the framework's conclusions survive undercutting defeaters from paraconsistent or intuitionistic readings. Negative results — e.g., proofs that do not actually use the axiom — should be reported. Red teaming cannot establish the truth of 'God is'; it can only bound what the Lean 4 proofs do and do not show.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Karl Popper'",
+      "Stanford Encyclopedia of Philosophy, 'Argument and Argumentation'",
+      "Ganguli et al., 'Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned' (2022)",
+      "Perez et al., 'Red Teaming Language Models with Language Models' (2022)",
+      "Mellers, Hertwig & Kahneman, 'Do frequency representations eliminate conjunction effects? An exercise in adversarial collaboration' (2001)"
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  }
+]

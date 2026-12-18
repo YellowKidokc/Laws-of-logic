@@ -1,0 +1,1691 @@
+[
+  {
+    "id": "01.01",
+    "folder": "01_Foundational_Logic",
+    "entry": "Law of Identity",
+    "input_description": "A thing is itself",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:finite_fol"
+    ],
+    "guard": "reflexivity in supplied equality structure",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "The Law of Identity states that every thing is identical with itself: for any object x, x = x. In logic it is the principle that a proposition implies itself (P → P) and that a term denotes the same thing throughout a given context.",
+    "formal_form": "∀x (x = x); P → P; a = a",
+    "family": "Deductive",
+    "lineage": [
+      "Aristotle, Metaphysics Book Γ (c. 350 BCE): formulated the principle that 'it is impossible for the same thing to belong and not to belong to the same thing at the same time and in the same respect' and treated identity as a first principle of demonstration.",
+      "Leibniz (c. 1686–1714): articulated the principle of identity of indiscernibles and the substitutivity of identicals within his calculus of concepts.",
+      "Frege, Begriffsschrift (1879) and Grundgesetze (1893): formalized identity as a relation in first-order logic with substitutivity.",
+      "Peano (1889) and Russell & Whitehead, Principia Mathematica (1910–1913): included reflexivity of identity among the axioms of logic.",
+      "Tarski (1933) and standard model theory: identity interpreted as the diagonal relation in a structure, making reflexivity a semantic validity."
+    ],
+    "conclusion_strength": "certain - within any structure that supplies an equality relation, reflexivity holds by definition of that relation; outside such a structure the principle is a stipulation rather than a derived result.",
+    "use_when": "A paper relies on self-identity of an object, term, or proposition, or uses equality reasoning, substitution of identicals, or reflexivity in a formal proof or definition.",
+    "do_not_use_when": "The issue is whether two distinct descriptions pick out the same object (use 01.06 Predicate Logic with an explicit identity predicate and domain), or whether a proposition and its negation can both hold (use 01.02 Law of Noncontradiction), or whether a middle option is excluded (use 01.03 Law of Excluded Middle).",
+    "inputs_required": [
+      "An explicit object, term, or proposition being asserted to be identical with itself",
+      "A supplied equality structure or identity predicate with a domain",
+      "A context fixing the sense in which the term is used (to avoid equivocation)"
+    ],
+    "outputs": [
+      "Does the passage assert or rely on x = x for some x?",
+      "Is the equality relation reflexive in the supplied structure?",
+      "Does the passage use substitutivity of identicals (if a = b, then F(a) iff F(b))?",
+      "Is the term used with a single consistent sense throughout the passage?"
+    ],
+    "failure_modes": [
+      "Equivocation: treating two different senses of a term as the same object, thereby smuggling in a false identity claim.",
+      "Confusing the Law of Identity with the identity of indiscernibles (Leibniz's law), which is a stronger and contested principle.",
+      "Applying reflexivity outside a supplied equality structure, where '=' has no defined semantics.",
+      "Using self-identity to infer substantive properties of an object (e.g., 'God is God' therefore 'God exists'), which is a non sequitur.",
+      "Treating a definitional stipulation as an empirical discovery."
+    ],
+    "related_fallacies": [
+      "Equivocation",
+      "Begging the question (when self-identity is used to establish existence)",
+      "False equivalence (confusing identity with mere similarity)"
+    ],
+    "detection_cues": [
+      "x = x",
+      "a thing is itself",
+      "P implies P",
+      "reflexivity",
+      "identity relation",
+      "substitution of identicals",
+      "same thing in the same respect",
+      "self-identity",
+      "tautology of identity",
+      "Leibniz's law",
+      "indiscernibility of identicals"
+    ],
+    "checker_questions": [
+      "Does the passage assert that some object, term, or proposition is identical with itself?",
+      "Is an equality structure or identity predicate explicitly supplied, and is reflexivity assumed or derived?",
+      "Does the passage use substitutivity of identicals, and if so are the substituted terms genuinely co-referential?",
+      "Is the term used in a single consistent sense, or is there an equivocation?",
+      "Is self-identity being used to infer existence or other substantive properties, and if so is that inference valid?"
+    ],
+    "pass_example": "In a first-order language with equality, the proof of ∀x (x = x) is immediate by the reflexivity axiom of equality; the checker confirms that an equality structure is supplied and that reflexivity is either axiomatic or derived from the diagonal relation.",
+    "fail_example": "'God is God, therefore God exists.' The passage moves from a tautological self-identity claim to an existence claim without any existential premise; the Law of Identity licenses only x = x, not ∃x (x = God).",
+    "relations": {
+      "rival_of": [],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "01.06 Predicate Logic"
+      ],
+      "tested_by": [
+        "05.05 Proof Theory",
+        "05.04 Model Theory"
+      ]
+    },
+    "framework_use": "In a Lean 4 framework built on a single axiom 'God is', the Law of Identity is the weakest and safest primitive: Lean's eq_refl proves x = x for any x, and rfl closes goals of the form a = a. It does not by itself establish existence (∃x, God x) or any attribute of God; those require additional axioms or definitions. The principle is therefore a guard against invalid moves from self-identity to existence, and it is automatically satisfied in any Lean type with decidable equality or in the built-in equality of the kernel.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Identity' (entry on identity and identity statements)",
+      "Stanford Encyclopedia of Philosophy, 'Aristotle's Metaphysics' (Book Γ discussion of the principle of noncontradiction and identity)",
+      "Aristotle, Metaphysics Book Γ",
+      "Frege, Begriffsschrift (1879)",
+      "Russell & Whitehead, Principia Mathematica (1910–1913)",
+      "Lean 4 reference manual, equality and eq_refl"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.02",
+    "folder": "01_Foundational_Logic",
+    "entry": "Law of Noncontradiction",
+    "input_description": "A proposition and its negation cannot both be true in classical logic",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:classical"
+    ],
+    "guard": "not (P and not P), classical validity",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "The law of noncontradiction states that no proposition can be both true and false at the same time and in the same respect. In classical logic, a statement and its negation cannot both hold.",
+    "formal_form": "¬(P ∧ ¬P), equivalently P → ¬¬P in classical logic; semantically, no valuation makes both P and ¬P true.",
+    "family": "Deductive",
+    "lineage": [
+      "Aristotle, Metaphysics Book Γ (c. 350 BCE), formulated the principle that the same attribute cannot at the same time belong and not belong to the same subject in the same respect.",
+      "Leibniz and later classical logicians treated it as a fundamental law of thought alongside identity and excluded middle.",
+      "Frege and Russell embedded it in classical propositional and predicate logic as a theorem schema.",
+      "Jan Łukasiewicz (1910) analyzed the principle of contradiction historically and logically."
+    ],
+    "conclusion_strength": "certain - in classical logic ¬(P ∧ ¬P) is a tautology, so any derivation using it is valid by classical semantics.",
+    "use_when": "A paper relies on classical bivalence and needs to rule out a proposition and its negation both being asserted, or uses reductio ad absurdum, proof by contradiction, or consistency checks.",
+    "do_not_use_when": "The domain is explicitly paraconsistent, dialetheic, or intuitionistic where ¬(P ∧ ¬P) is not a theorem or contradictions are tolerated; use 01.12 Paraconsistent Logic or 01.11 Intuitionistic Logic instead. Also avoid when the 'contradiction' is merely apparent due to equivocation or different respects.",
+    "inputs_required": [
+      "An explicit proposition P and its negation ¬P (or a claim that both are asserted)",
+      "A statement that the two are evaluated at the same time, in the same respect, and under the same interpretation",
+      "An indication that classical semantics (bivalence) is assumed"
+    ],
+    "outputs": [
+      "Does the passage assert or derive both P and ¬P?",
+      "Is the contradiction genuine (same proposition, same respect) rather than equivocal?",
+      "Does the argument depend on classical bivalence to reject the conjunction?"
+    ],
+    "failure_modes": [
+      "Equivocation: treating two different senses of a term as the same proposition.",
+      "Ignoring context or respect: P at time t1 and ¬P at t2 is not a contradiction.",
+      "Applying classical noncontradiction inside a paraconsistent or intuitionistic framework where it is not licensed.",
+      "Using the law to dismiss a genuine dialetheia without argument.",
+      "Confusing noncontradiction with excluded middle (01.03)."
+    ],
+    "related_fallacies": [
+      "False dilemma (when confused with excluded middle)",
+      "Equivocation (when the 'contradiction' is merely verbal)",
+      "Argument from contradiction without establishing the contradiction"
+    ],
+    "detection_cues": [
+      "cannot both be true",
+      "P and not P",
+      "contradiction",
+      "inconsistent",
+      "reductio ad absurdum",
+      "same time and same respect",
+      "bivalence",
+      "classical validity",
+      "not (P and not P)",
+      "mutually exclusive",
+      "self-contradictory"
+    ],
+    "checker_questions": [
+      "Does the passage identify a specific proposition P and its negation ¬P?",
+      "Are P and ¬P asserted at the same time, in the same respect, and under the same interpretation?",
+      "Does the passage assume classical bivalence, or is it operating in a nonclassical logic?",
+      "Is the contradiction used to reject a premise (reductio) or merely noted?",
+      "Could the apparent contradiction be resolved by disambiguating terms or contexts?"
+    ],
+    "pass_example": "Assume P: 'The ball is red at t1' and ¬P: 'The ball is not red at t1' under the same lighting and color convention. Since both cannot hold in classical logic, at least one premise must be rejected.",
+    "fail_example": "The ball is red (in daylight) and not red (under sodium light), therefore a contradiction—this fails because the respects differ, so ¬(P ∧ ¬P) is not violated.",
+    "relations": {
+      "rival_of": [
+        "01.12 Paraconsistent Logic"
+      ],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic"
+      ],
+      "tested_by": [
+        "05.05 Proof Theory",
+        "05.12 SAT/SMT Solving"
+      ]
+    },
+    "framework_use": "In a Lean 4 framework arguing from the single axiom 'God is', the law of noncontradiction is a theorem of Lean's classical logic (Classical.em / not_and_not) and is what makes inconsistency fatal: if the axiom plus definitions derive P and ¬P, the framework collapses by explosion. Lean's kernel enforces consistency of the logic, so any proof of False from 'God is' would invalidate the axiom set; the law thus functions as a consistency guard on the formalization rather than as a substantive theological premise.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Aristotle on Non-contradiction'",
+      "Stanford Encyclopedia of Philosophy, 'Contradiction'",
+      "Aristotle, Metaphysics Book Γ",
+      "Łukasiewicz, 'On the Principle of Contradiction in Aristotle' (1910)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.03",
+    "folder": "01_Foundational_Logic",
+    "entry": "Law of Excluded Middle",
+    "input_description": "A proposition or its negation holds in classical logic",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:classical",
+      "ref:intuitionistic"
+    ],
+    "guard": "classical validity versus constructive countermodel",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "In classical logic, for every proposition P, either P is true or its negation ¬P is true. This is a semantic and proof-theoretic principle that fails in intuitionistic and other constructive logics, where it is not generally provable.",
+    "formal_form": "P ∨ ¬P (classical); ¬¬(P ∨ ¬P) is intuitionistically provable, but P ∨ ¬P is not.",
+    "family": "Deductive",
+    "lineage": [
+      "Aristotle, Metaphysics Γ and De Interpretatione (c. 4th century BCE): stated the principle that of a contradictory pair one must be true and the other false, though his formulation is debated.",
+      "Leibniz (c. 1680s–1700s): included the principle of excluded middle among the principles of reasoning.",
+      "Brouwer (1908): rejected the general validity of excluded middle in constructive mathematics.",
+      "Heyting (1930): formalized intuitionistic logic in which P ∨ ¬P is not a theorem.",
+      "Kripke (1965): semantic models for intuitionistic logic showing countermodels to excluded middle."
+    ],
+    "conclusion_strength": "certain — in classical logic P ∨ ¬P is a theorem, but only conditional on adopting classical semantics; it is not valid in intuitionistic logic.",
+    "use_when": "A paper is reasoning classically, performing proof by cases or reductio ad absurdum, or explicitly invoking bivalence to split on P versus ¬P.",
+    "do_not_use_when": "The context is constructive, intuitionistic, or requires extracting a witness from a proof; use 01.11 Intuitionistic Logic instead. Also avoid when the proposition is vague or truth-value gaps are at issue (see 01.13 Fuzzy Logic).",
+    "inputs_required": [
+      "A well-formed proposition P in the object language",
+      "An explicit or implicit commitment to classical semantics (bivalence)",
+      "A proof context where splitting on P and ¬P is legitimate"
+    ],
+    "outputs": [
+      "Does the passage rely on P ∨ ¬P as a valid principle?",
+      "Is the logic classical or constructive?",
+      "Is a case split on P versus ¬P justified in context?"
+    ],
+    "failure_modes": [
+      "Applying excluded middle to undecidable or open propositions in a constructive setting",
+      "Confusing ¬¬(P ∨ ¬P) with P ∨ ¬P",
+      "Using excluded middle on vague predicates where neither P nor ¬P clearly holds",
+      "Smuggling classical assumptions into an intuitionistic proof without flagging them"
+    ],
+    "related_fallacies": [
+      "False dilemma (when excluded middle is misapplied to a non-exhaustive disjunction)",
+      "Argument from ignorance (misusing ¬¬P to infer P)"
+    ],
+    "detection_cues": [
+      "either P or not P",
+      "law of excluded middle",
+      "tertium non datur",
+      "by cases on whether",
+      "bivalence",
+      "P ∨ ¬P",
+      "classical logic assumes",
+      "suppose not P, then"
+    ],
+    "checker_questions": [
+      "Does the passage assert or rely on P ∨ ¬P for some proposition P?",
+      "Is the surrounding logic classical, or is a constructive countermodel relevant?",
+      "Is the proposition P decidable or well-defined in the context?",
+      "Does the argument use excluded middle to derive a positive conclusion from a double negation?"
+    ],
+    "pass_example": "In classical propositional logic, to prove P → Q and ¬P → Q implies Q, we split on P ∨ ¬P: if P, apply the first; if ¬P, apply the second; hence Q.",
+    "fail_example": "In a constructive proof that every real number is either rational or irrational, invoking P ∨ ¬P for 'x is rational' is invalid without a decision procedure; the intuitionistic setting blocks the inference.",
+    "relations": {
+      "rival_of": [
+        "01.11 Intuitionistic Logic"
+      ],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "01.01 Law of Identity",
+        "01.02 Law of Noncontradiction"
+      ],
+      "tested_by": [
+        "05.04 Model Theory",
+        "05.05 Proof Theory"
+      ]
+    },
+    "framework_use": "In a Lean 4 framework built on the single axiom 'God is', excluded middle is available via Lean's classical axioms (Classical.em) but is not derivable in pure constructive Lean; the framework must declare classicality explicitly if it uses case splits on God's properties, and should flag any reliance on Classical.em as an added assumption beyond the axiom.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'The Law of Excluded Middle'",
+      "Stanford Encyclopedia of Philosophy, 'Intuitionistic Logic'",
+      "Aristotle, Metaphysics Book Γ",
+      "Heyting, 'Die formalen Regeln der intuitionistischen Logik' (1930)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.04",
+    "folder": "01_Foundational_Logic",
+    "entry": "Principle of Sufficient Reason",
+    "input_description": "A philosophical demand for adequate explanation",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:finite_fol"
+    ],
+    "guard": "optional explicit explanation relation; not a theorem of identity",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "The Principle of Sufficient Reason (PSR) holds that every fact, event, or truth has an adequate explanation or reason why it is so rather than otherwise. It is a philosophical demand for intelligibility, not a logical theorem: it must be stated as an explicit relation or assumption before it can be used in an argument.",
+    "formal_form": "For every fact p, if p holds then there exists an explanation r such that r explains p: ∀p (p → ∃r Explains(r, p)). Optionally restricted to contingent facts: ∀p (Contingent(p) → ∃r Explains(r, p)).",
+    "family": "Metaphysical / Explanatory (philosophical principle, not a deductive rule)",
+    "lineage": [
+      "Leibniz, 'Principle of Sufficient Reason' as a fundamental principle of reasoning and metaphysics (c. 1686–1714; Monadology §31–32, Theodicy)",
+      "Spinoza, reliance on explanation/necessity in the Ethics (1677)",
+      "Schopenhauer, 'On the Fourfold Root of the Principle of Sufficient Reason' (1813)",
+      "Alexander Pruss, 'The Principle of Sufficient Reason: A Reassessment' (2006)",
+      "Michael Della Rocca, 'PSR' (2010) and related work on the principle"
+    ],
+    "conclusion_strength": "conditional - the principle licenses an explanatory demand only when explicitly assumed; it yields no conclusion by itself and is not a theorem of identity or logic.",
+    "use_when": "A paper invokes or assumes that every (contingent) fact, event, or truth must have an explanation, or uses that demand to argue for a necessary being, a first cause, or against brute facts.",
+    "do_not_use_when": "The paper needs a purely deductive inference from logical form alone, or treats 'has an explanation' as following from identity or noncontradiction; use 01.01 Law of Identity, 01.02 Law of Noncontradiction, or 03.01 Deduction instead. Also avoid when the argument only needs defeasible inference (03.12 Defeasible Reasoning) or abduction (03.03 Abduction).",
+    "inputs_required": [
+      "An explicit statement or assumption of the principle (e.g., 'every fact has an explanation')",
+      "Identification of the domain: all facts vs. contingent facts only",
+      "The specific fact or event claimed to require an explanation",
+      "The proposed explanation relation and what counts as 'adequate'"
+    ],
+    "outputs": [
+      "Does the passage explicitly assume or invoke a principle of sufficient reason?",
+      "Is the principle restricted to contingent facts or applied to all facts?",
+      "Is the explanation relation specified, or left implicit?",
+      "Does the argument treat PSR as a logical theorem rather than an assumption?"
+    ],
+    "failure_modes": [
+      "Treating PSR as a theorem of logic or identity rather than an optional assumption",
+      "Applying PSR to necessary truths or to the principle itself without addressing self-application",
+      "Leaving 'explanation' and 'adequate' undefined, making the demand vacuous or unfalsifiable",
+      "Using PSR to rule out brute facts by stipulation rather than argument",
+      "Confusing explanation with causation, so that non-causal explanations are excluded without argument"
+    ],
+    "related_fallacies": [
+      "Begging the question (assuming PSR to prove a first cause)",
+      "Argument from ignorance (inferring 'must have an explanation' from 'no explanation known')",
+      "False dilemma (explanation vs. brute fact, ignoring intermediate options)",
+      "Infinite regress fallacy (assuming regress must terminate)"
+    ],
+    "detection_cues": [
+      "every fact has an explanation",
+      "nothing happens without a reason",
+      "no brute facts",
+      "why is there something rather than nothing",
+      "adequate reason",
+      "principle of sufficient reason",
+      "must be explainable",
+      "ex nihilo nihil fit",
+      "everything has a cause or reason",
+      "intelligibility of the world"
+    ],
+    "checker_questions": [
+      "Does the passage explicitly state or assume that every fact (or every contingent fact) has an explanation?",
+      "Is the principle used as an assumption or presented as a logical theorem?",
+      "Is the explanation relation defined, and is 'adequate' given content?",
+      "Does the argument apply PSR to itself or to necessary truths, and is that addressed?",
+      "Is the conclusion (e.g., a necessary being) claimed to follow deductively from PSR alone?"
+    ],
+    "pass_example": "'We assume the Principle of Sufficient Reason in its contingent form: every contingent fact has an explanation. The existence of the universe is contingent, so it has an explanation; we then argue that this explanation must lie in a necessary being.' The assumption is explicit, restricted to contingent facts, and the inference is flagged as conditional on PSR.",
+    "fail_example": "'Everything must have a reason, and since the universe exists it must have a cause, therefore God exists.' PSR is asserted without argument, applied to all facts including necessary ones, 'reason' is conflated with 'cause', and the conclusion is presented as a logical theorem rather than conditional on the assumption.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [],
+      "tested_by": []
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, PSR cannot be derived from the axiom and must be added as an explicit premise or definition if used. Lean can formalize it as an axiom schema over a chosen explanation relation (e.g., ∀p, Contingent p → ∃r, Explains r p), but the adequacy of 'Explains' and the restriction to contingent facts must be stipulated; any argument from 'God is' to a cosmological conclusion via PSR is conditional on that added premise, not a theorem of the axiom alone.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Principle of Sufficient Reason'",
+      "Leibniz, Monadology (1714), §§31–32",
+      "Schopenhauer, On the Fourfold Root of the Principle of Sufficient Reason (1813)",
+      "Pruss, The Principle of Sufficient Reason: A Reassessment (2006)",
+      "Della Rocca, 'PSR', Philosophers' Imprint (2010)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.05",
+    "folder": "01_Foundational_Logic",
+    "entry": "Propositional Logic",
+    "input_description": "Relationships between propositions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:classical",
+      "classical_equivalent"
+    ],
+    "guard": "bounded truth-table entailment and countermodels",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "Propositional logic studies truth-functional relationships among whole propositions, using connectives such as not, and, or, and if-then. It determines whether a conclusion follows from premises by checking all truth-value assignments, yielding entailment or a countermodel.",
+    "formal_form": "For formulas φ₁,…,φₙ, ψ over atoms P: φ₁,…,φₙ ⊨ ψ iff every valuation v: P → {0,1} with v(φᵢ)=1 for all i also has v(ψ)=1; otherwise v is a countermodel.",
+    "family": "Deductive",
+    "lineage": [
+      "Stoic logicians, especially Chrysippus (c. 3rd century BCE), developed early propositional connectives and inference schemata.",
+      "George Boole, The Mathematical Analysis of Logic (1847) and An Investigation of the Laws of Thought (1854), algebraized propositional reasoning.",
+      "Gottlob Frege, Begriffsschrift (1879), introduced a modern axiomatic propositional calculus.",
+      "Alfred North Whitehead and Bertrand Russell, Principia Mathematica (1910–1913), systematized propositional calculus within logicism.",
+      "Emil Post (1921) and Ludwig Wittgenstein (Tractatus, 1921) established truth-table methods and functional completeness."
+    ],
+    "conclusion_strength": "certain — within classical propositional semantics, a valid entailment holds for every truth-value assignment; a countermodel refutes it.",
+    "use_when": "A paper makes or checks truth-functional inferences among whole propositions, such as modus ponens, contraposition, De Morgan equivalences, or consistency of a set of propositional claims.",
+    "do_not_use_when": "The argument depends on quantifiers, predicates, identity, modality, time, norms, knowledge, or defeasible inference; use 01.06 Predicate Logic, 01.07 Modal Logic, 01.08 Temporal Logic, 01.09 Deontic Logic, 01.10 Epistemic Logic, or 01.14 Nonmonotonic Logic as appropriate.",
+    "inputs_required": [
+      "A finite set of propositional formulas serving as premises",
+      "A candidate conclusion formula",
+      "An explicit specification of the connectives and classical truth conditions",
+      "For countermodel claims, a truth-value assignment to the atomic propositions"
+    ],
+    "outputs": [
+      "Is the conclusion entailed by the premises? (yes/no)",
+      "Is the premise set satisfiable? (yes/no)",
+      "Is the argument valid? (yes/no)",
+      "If invalid, what truth-value assignment is a countermodel? (assignment or none)"
+    ],
+    "failure_modes": [
+      "Treating natural-language 'and', 'or', and 'if' as unambiguous truth-functional connectives when they are not",
+      "Ignoring quantifier or predicate structure and thereby overgeneralizing from propositional form",
+      "Confusing material implication with causal, counterfactual, or epistemic conditionals",
+      "Assuming classical semantics where intuitionistic or paraconsistent semantics is intended",
+      "Failing to enumerate all relevant atomic propositions, producing an incomplete truth table"
+    ],
+    "related_fallacies": [
+      "Affirming the consequent",
+      "Denying the antecedent",
+      "False dilemma (when exclusive-or is assumed without justification)",
+      "Equivocation on connectives",
+      "Begging the question (when a premise is a restatement of the conclusion)"
+    ],
+    "detection_cues": [
+      "truth table",
+      "tautology",
+      "contradiction",
+      "logical equivalence",
+      "modus ponens",
+      "modus tollens",
+      "De Morgan",
+      "countermodel",
+      "valid argument form",
+      "propositional variables",
+      "if-then truth-functional",
+      "satisfiable set of formulas"
+    ],
+    "checker_questions": [
+      "Are all premises and the conclusion expressible as truth-functional formulas over a finite set of atoms?",
+      "Does every valuation satisfying the premises also satisfy the conclusion?",
+      "If not, is an explicit countermodel valuation provided or constructible?",
+      "Are the connectives used with their classical truth conditions, or is another logic intended?",
+      "Has the argument's quantificational or modal structure been improperly collapsed into propositional form?"
+    ],
+    "pass_example": "Premises: P → Q and P. Conclusion: Q. The truth table shows that whenever P → Q and P are true, Q is true; the argument is valid by modus ponens.",
+    "fail_example": "Premises: P → Q and Q. Conclusion: P. The valuation P = 0, Q = 1 satisfies both premises but falsifies the conclusion, so the argument is invalid (affirming the consequent).",
+    "relations": {
+      "rival_of": [
+        "01.11 Intuitionistic Logic",
+        "01.12 Paraconsistent Logic",
+        "01.13 Fuzzy Logic",
+        "01.15 Relevance Logic"
+      ],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "01.01 Law of Identity",
+        "01.02 Law of Noncontradiction",
+        "01.03 Law of Excluded Middle"
+      ],
+      "tested_by": [
+        "05.12 SAT/SMT Solving",
+        "05.09 Model Checking",
+        "05.11 Automated Theorem Proving"
+      ]
+    },
+    "framework_use": "For a framework deriving consequences from the single axiom 'God is' in Lean 4, propositional logic supplies the truth-functional inference layer: it can check whether derived propositional claims follow from stated premises and expose countermodels. It cannot by itself represent the internal structure of 'God is' or validate the axiom's content; predicate, modal, or deontic extensions may be needed, and Lean's constructive type theory corresponds more closely to intuitionistic than classical propositional logic unless classical axioms are added.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Propositional Logic'",
+      "Stanford Encyclopedia of Philosophy, 'Classical Logic'",
+      "Forster, 'Propositional Logic', in The Stanford Encyclopedia of Philosophy",
+      "Enderton, A Mathematical Introduction to Logic (1972)",
+      "Mendelson, Introduction to Mathematical Logic (1964)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.06",
+    "folder": "01_Foundational_Logic",
+    "entry": "Predicate Logic",
+    "input_description": "Objects, properties and quantification",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:finite_fol"
+    ],
+    "guard": "closed sentence in a supplied finite model, not general FOL validity",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "Predicate logic extends propositional logic by analysing the internal structure of statements into objects, properties (predicates), relations, and quantifiers such as 'all' and 'some'. It provides a formal language for expressing and reasoning about claims like 'every electron has negative charge' or 'some theorem is unprovable'.",
+    "formal_form": "∀x (P(x) → Q(x)), ∃x (P(x) ∧ Q(x)); satisfaction M ⊨ φ for a closed sentence φ in a structure M = (D, I)",
+    "family": "Deductive",
+    "lineage": [
+      "Gottlob Frege, Begriffsschrift (1879) — first full predicate calculus with quantifiers and relations",
+      "Charles Sanders Peirce, 'On the Algebra of Logic' (1885) — independently introduced quantifiers and relations",
+      "Giuseppe Peano, Arithmetices principia (1889) — notation and axiomatisation using predicate logic",
+      "Bertrand Russell and Alfred North Whitehead, Principia Mathematica (1910–1913) — predicate logic as foundation of mathematics",
+      "Kurt Gödel, 'Die Vollständigkeit der Axiome des logischen Funktionenkalküls' (1929) — completeness of first-order logic",
+      "Alfred Tarski, 'Der Wahrheitsbegriff in den formalisierten Sprachen' (1935) — model-theoretic semantics and satisfaction"
+    ],
+    "conclusion_strength": "certain — a closed sentence's truth in a specified finite model is decidable and deductively guaranteed by the semantics; general first-order validity is only semi-decidable.",
+    "use_when": "A paper formalises statements about objects, properties, or relations with quantifiers ('all', 'some', 'no', 'every ... is ...') and draws deductive conclusions from them, or checks a closed sentence against a supplied finite model.",
+    "do_not_use_when": "The reasoning is about propositions without internal structure (use 01.05 Propositional Logic), about necessity/possibility across worlds (use 01.07 Modal Logic), about time-indexed claims (use 01.08 Temporal Logic), or when the task is general FOL validity/unsatisfiability rather than finite-model checking (use 05.11 Automated Theorem Proving or 05.12 SAT/SMT Solving).",
+    "inputs_required": [
+      "A specified domain of objects (finite, for the guarded route)",
+      "Predicates and relations with their extensions or definitions",
+      "A closed sentence (no free variables) to be evaluated",
+      "Quantifier scope made explicit"
+    ],
+    "outputs": [
+      "Is the closed sentence true in the supplied model? (yes/no)",
+      "Does the formalisation match the natural-language claim? (yes/no)",
+      "Are quantifier scopes and variable bindings unambiguous? (yes/no)"
+    ],
+    "failure_modes": [
+      "Quantifier scope ambiguity (e.g. 'everyone loves someone' vs 'someone is loved by everyone')",
+      "Confusing ∀x∃y with ∃y∀x",
+      "Treating an open formula with free variables as a sentence",
+      "Extending finite-model checking to claims of general validity, which it cannot establish",
+      "Domain restriction errors: forgetting that quantifiers range over the whole domain",
+      "Vacuous truth from empty predicate extensions being mistaken for substantive claims"
+    ],
+    "related_fallacies": [
+      "Illicit conversion of quantifiers (∀x∃y → ∃y∀x)",
+      "Hasty generalisation from a finite sample to a universal claim",
+      "Equivocation on 'all'/'some' between colloquial and formal readings",
+      "Affirming the consequent when instantiating a conditional"
+    ],
+    "detection_cues": [
+      "for all x",
+      "there exists an x",
+      "every object",
+      "some element",
+      "∀",
+      "∃",
+      "predicate",
+      "relation R(x,y)",
+      "domain of discourse",
+      "quantifier",
+      "free variable",
+      "closed sentence",
+      "model satisfies"
+    ],
+    "checker_questions": [
+      "Is the domain of quantification explicitly specified?",
+      "Is the sentence closed (no free variables) and are quantifier scopes unambiguous?",
+      "Does the formalisation preserve the natural-language reading of 'all'/'some'?",
+      "Is the claim being checked one of finite-model satisfaction rather than general validity?",
+      "Are predicate and relation extensions supplied or derivable from the text?"
+    ],
+    "pass_example": "Domain D = {a, b}; P = {a}; Q = {a, b}. The closed sentence ∀x (P(x) → Q(x)) is evaluated: for x = a, P(a) and Q(a) hold; for x = b, P(b) is false so the conditional is vacuously true. The sentence is true in this model.",
+    "fail_example": "The passage asserts '∀x∃y Loves(x,y) therefore ∃y∀x Loves(x,y)' as a valid inference. This swaps quantifier order and is invalid: in a model where each person loves a different person but no one is loved by all, the premise is true and the conclusion false.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "01.05"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.01",
+        "01.02"
+      ],
+      "tested_by": [
+        "05.04",
+        "05.09",
+        "05.12"
+      ]
+    },
+    "framework_use": "For a framework arguing from the single axiom 'God is' with Lean 4 proofs, predicate logic is the base language in which the axiom and its consequences are expressed: 'God' is a constant, 'is' supplies a predicate (e.g. Existence(God) or Is(God)), and derived claims are closed sentences proved by natural deduction or checked against models. Lean 4's dependent type theory (01.16) implements a higher-order cousin of predicate logic, so the finite-model guard here applies only to the informal/checker layer, not to the Lean proofs themselves.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Classical Logic'",
+      "Stanford Encyclopedia of Philosophy, 'First-Order Model Theory'",
+      "Enderton, A Mathematical Introduction to Logic (1972/2001)",
+      "Mendelson, Introduction to Mathematical Logic (1964)",
+      "Frege, Begriffsschrift (1879)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.07",
+    "folder": "01_Foundational_Logic",
+    "entry": "Modal Logic",
+    "input_description": "Necessity and possibility",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:modal"
+    ],
+    "guard": "truth at a world on a supplied finite frame",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "Modal logic extends propositional and predicate logic with operators for necessity (□) and possibility (◇), evaluated relative to possible worlds in a Kripke frame. A formula is true at a world when it holds in all (for □) or some (for ◇) accessible worlds.",
+    "formal_form": "M = ⟨W, R, V⟩; M, w ⊨ □φ iff ∀v (wRv → M, v ⊨ φ); M, w ⊨ ◇φ iff ∃v (wRv ∧ M, v ⊨ φ).",
+    "family": "Deductive",
+    "lineage": [
+      "Aristotle, Prior Analytics and De Interpretatione (c. 350 BCE): modal syllogistic and the sea-battle contingency problem",
+      "C. I. Lewis and C. H. Langford, Symbolic Logic (1932): systems S1–S5 of strict implication",
+      "Saul Kripke, 'Semantical Considerations on Modal Logic' (1963): possible-worlds frame semantics",
+      "Dana Scott and J. W. Lemmon (1960s–70s): correspondence between frame conditions and modal axioms",
+      "Krister Segerberg, An Essay in Modal Logic (1971): modal correspondence theory"
+    ],
+    "conclusion_strength": "certain - within a specified frame and valuation, truth at a world is deductively determined; conclusions about the actual world are conditional on the frame modeling it correctly.",
+    "use_when": "A paper reasons about necessity, possibility, counterfactuals, or knowledge/belief/obligation/time using possible-worlds semantics, or checks validity on a finite Kripke frame.",
+    "do_not_use_when": "The passage concerns time-indexed claims without modal operators (use 01.08 Temporal Logic), norms (01.09 Deontic Logic), knowledge (01.10 Epistemic Logic), or counterfactual causal claims (06.05 Counterfactual Analysis).",
+    "inputs_required": [
+      "A finite set of worlds W",
+      "An accessibility relation R on W",
+      "A valuation V assigning truth values to atomic propositions at each world",
+      "A modal formula φ and a designated world w"
+    ],
+    "outputs": [
+      "Does φ hold at world w in the supplied frame?",
+      "Is φ valid on the frame (true at every world)?",
+      "Which modal axioms (T, 4, 5, B) does the frame satisfy?"
+    ],
+    "failure_modes": [
+      "Confusing □φ with φ being true at the actual world (necessity vs. truth)",
+      "Using an accessibility relation that does not match the intended notion (e.g., S5 equivalence for contingent knowledge)",
+      "Treating ◇φ as merely 'possibly true' without specifying the frame",
+      "Ignoring the distinction between validity on a frame and validity on a class of frames",
+      "Applying modal operators to predicates without a rigid-designator semantics"
+    ],
+    "related_fallacies": [
+      "Modal fallacy (inferring φ from □φ or vice versa)",
+      "Confusion of necessity with certainty",
+      "Equivocation on 'possible' (epistemic vs. metaphysical vs. logical)"
+    ],
+    "detection_cues": [
+      "necessarily",
+      "possibly",
+      "it must be that",
+      "it could be that",
+      "possible worlds",
+      "accessible worlds",
+      "Kripke frame",
+      "□",
+      "◇",
+      "in every possible world",
+      "in some possible world",
+      "modal operator",
+      "strict implication",
+      "contingent",
+      "necessary truth"
+    ],
+    "checker_questions": [
+      "Does the passage specify a frame (worlds and accessibility) or assume a standard one (e.g., S5)?",
+      "Is the modal operator applied to a proposition, and is the world of evaluation identified?",
+      "Does the conclusion distinguish truth at the actual world from validity across worlds?",
+      "Are necessity and possibility treated as duals (□φ ≡ ¬◇¬φ)?",
+      "Does the argument avoid inferring φ from □φ without an actuality premise?"
+    ],
+    "pass_example": "On frame W={w1,w2}, R={(w1,w2)}, V(p,w2)=true, V(p,w1)=false: at w1, ◇p is true (w2 accessible and p holds there) and □p is false (w2 accessible but p fails at w1). Checker confirms M,w1 ⊨ ◇p ∧ ¬□p.",
+    "fail_example": "Passage asserts 'God is necessary, therefore God exists' without specifying a frame or an actuality premise; the checker cannot evaluate □(God is) at any world and the inference from necessity to actuality is the modal fallacy.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "01.05 Propositional Logic",
+        "01.06 Predicate Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic"
+      ],
+      "tested_by": [
+        "05.09 Model Checking",
+        "05.04 Model Theory"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, modal logic is relevant only if the axiom is read as □(God is) rather than a bare assertion; Lean 4 has no native modal operator, so the framework would need an explicit Kripke-frame encoding (worlds, accessibility, valuation) or a modal type theory. Without such an encoding, 'God is' is a non-modal proposition and modal logic adds nothing; the framework should state whether necessity is claimed and, if so, supply the frame.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Modal Logic'",
+      "Blackburn, de Rijke & Venema, Modal Logic (2001)",
+      "Kripke, 'Semantical Considerations on Modal Logic' (1963)",
+      "Chellas, Modal Logic: An Introduction (1980)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.08",
+    "folder": "01_Foundational_Logic",
+    "entry": "Temporal Logic",
+    "input_description": "Truth across time",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:temporal"
+    ],
+    "guard": "finite trace semantics, not infinite-run LTL or branching CTL",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "Temporal logic reasons about propositions whose truth can change over time, using operators such as 'always', 'eventually', 'next', and 'until' over a sequence of states or time points. In this entry the scope is finite-trace semantics: truth is evaluated over a finite sequence of time-indexed states, not over infinite runs or branching time.",
+    "formal_form": "Finite-trace semantics: for a finite trace π = s₀, s₁, …, sₙ and formula φ, π, i ⊨ φ is defined recursively, e.g. π, i ⊨ Xφ iff i < n and π, i+1 ⊨ φ; π, i ⊨ Gφ iff ∀j with i ≤ j ≤ n, π, j ⊨ φ; π, i ⊨ Fφ iff ∃j with i ≤ j ≤ n, π, j ⊨ φ; π, i ⊨ φ U ψ iff ∃j ≥ i with π, j ⊨ ψ and ∀k with i ≤ k < j, π, k ⊨ φ. A trace satisfies φ iff π, 0 ⊨ φ.",
+    "family": "Deductive",
+    "lineage": [
+      "Arthur Prior, 'Time and Modality' (1957) and 'Past, Present and Future' (1967), founded tense logic with past/future operators.",
+      "Amir Pnueli, 'The Temporal Logic of Programs' (1977), introduced linear temporal logic (LTL) for reasoning about program execution.",
+      "Edmund M. Clarke and E. Allen Emerson, and independently Jean-Pierre Queille and Joseph Sifakis (early 1980s), developed computation tree logic (CTL) and model checking for branching-time properties.",
+      "Orna Lichtenstein, Amir Pnueli, and Lenore Zuck (1985), 'The Glory of Past', developed past-time temporal logic and finite-trace monitoring.",
+      "Hana Chockler and Orna Kupferman (2002), 'ω-regular languages are church-regular', and later work on finite-trace semantics, clarified monitoring of temporal specifications over finite executions."
+    ],
+    "conclusion_strength": "conditional - a temporal claim holds only relative to a specified trace, time index, and semantics (finite vs. infinite, linear vs. branching).",
+    "use_when": "A paper specifies or checks properties of a finite execution, protocol run, workflow, or event sequence using time-indexed operators such as 'always', 'eventually', 'next', or 'until'.",
+    "do_not_use_when": "The claim concerns infinite runs, liveness over unbounded executions, or branching possibilities across alternative futures; use infinite-run LTL or CTL model checking (05.09 Model Checking) instead. If the issue is possibility/necessity without time indexing, use 01.07 Modal Logic.",
+    "inputs_required": [
+      "An explicit finite trace or sequence of states/events with a defined time index",
+      "A temporal formula using operators such as G, F, X, U (or their natural-language equivalents)",
+      "A stated semantics: finite-trace vs. infinite-run, linear vs. branching",
+      "The initial time point at which satisfaction is evaluated"
+    ],
+    "outputs": [
+      "Does the finite trace satisfy the temporal formula at time 0?",
+      "At which indices does a subformula hold or fail?",
+      "Is the property a safety property (violated by a finite prefix) or a liveness property (not decidable on finite traces alone)?",
+      "Does the specification match the intended finite-trace semantics rather than infinite-run semantics?"
+    ],
+    "failure_modes": [
+      "Applying infinite-run LTL/CTL semantics to a finite trace, or vice versa, producing wrong verdicts",
+      "Confusing 'always' over a finite trace with 'always' over all future runs",
+      "Omitting the time index or initial state, making satisfaction ambiguous",
+      "Treating a liveness claim ('eventually') as verified when the trace simply ends before the event",
+      "Conflating linear-time and branching-time readings of 'possibly' and 'necessarily'"
+    ],
+    "related_fallacies": [
+      "Equivocation between finite-trace and infinite-run readings of 'always'/'eventually'",
+      "Hasty generalization from a finite prefix to all future behavior",
+      "Modal scope confusion (temporal vs. alethic modality)"
+    ],
+    "detection_cues": [
+      "always",
+      "eventually",
+      "next state",
+      "until",
+      "henceforth",
+      "from now on",
+      "at time t",
+      "trace",
+      "execution sequence",
+      "state sequence",
+      "temporal operator",
+      "G φ",
+      "F φ",
+      "X φ",
+      "φ U ψ",
+      "safety property",
+      "liveness property"
+    ],
+    "checker_questions": [
+      "Is the trace finite and explicitly indexed, and is satisfaction evaluated at a stated initial index?",
+      "Are the temporal operators given finite-trace semantics (e.g., G over indices ≤ n) rather than infinite-run semantics?",
+      "Is the property linear-time or branching-time, and does the paper's semantics match?",
+      "If the claim is 'eventually', does the trace actually contain a witnessing index, or does it merely end?",
+      "Is the temporal claim distinguished from a non-temporal modal claim about possibility or necessity?"
+    ],
+    "pass_example": "Trace π = s₀, s₁, s₂ with request true at s₀ and grant true at s₂. Formula G(request → F grant) is evaluated at index 0 under finite-trace semantics: at s₀, request holds and there exists j = 2 ≤ n with grant, so π, 0 ⊨ G(request → F grant).",
+    "fail_example": "Trace π = s₀, s₁ with request true at s₀ and no grant anywhere. The paper claims 'eventually grant' holds because the trace ends; under finite-trace semantics F grant is false at s₀, so the claim fails.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "01.07 Modal Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic"
+      ],
+      "tested_by": [
+        "05.09 Model Checking"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, temporal logic is relevant only if the framework makes time-indexed claims (e.g., 'God is always', 'the world eventually ...'). Such claims must be formalized over an explicit finite trace or explicitly flagged as infinite-run/branching claims outside this entry's scope; the axiom 'God is' by itself is atemporal and does not require temporal operators.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Temporal Logic'",
+      "Prior, A. N., Time and Modality (1957)",
+      "Pnueli, A., 'The Temporal Logic of Programs' (1977)",
+      "Clarke, E. M., Emerson, E. A., and Sistla, A. P., 'Automatic Verification of Finite-State Concurrent Systems Using Temporal Logic Specifications' (1986)",
+      "Baier, C. and Katoen, J.-P., Principles of Model Checking (2008)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.09",
+    "folder": "01_Foundational_Logic",
+    "entry": "Deontic Logic",
+    "input_description": "Obligation, permission and prohibition",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "check_frame",
+      "ref:modal"
+    ],
+    "guard": "SDL-style serial frame component only; not a policy interpreter",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "Deontic logic formalizes normative concepts such as obligation, permission, and prohibition, typically by adding modal operators O, P, and F to a propositional or predicate language. In its standard serial-frame form, it models consistency constraints on norms rather than interpreting or enforcing actual policies.",
+    "formal_form": "Standard Deontic Logic (SDL): language L = {¬, →, O, P, F}; Pφ ↔ ¬O¬φ; Fφ ↔ O¬φ; axiom K: O(φ→ψ) → (Oφ→Oψ); axiom D: Oφ → Pφ (equivalently ¬(Oφ ∧ O¬φ)); necessitation: ⊢φ ⇒ ⊢Oφ; frames are serial: ∀w ∃v R(w,v).",
+    "family": "Deductive (modal / normative)",
+    "lineage": [
+      "Ernst Mally, 'Grundgesetze des Sollens' (1926) — first formal system of deontic logic",
+      "Georg Henrik von Wright, 'Deontic Logic' (Mind, 1951) — modern modal treatment of obligation, permission, prohibition",
+      "Jaakko Hintikka, 'Quantifiers in Deontic Logic' (1957) — possible-worlds semantics for deontic operators",
+      "Saul Kripke, 'Semantical Considerations on Modal Logic' (1963) — possible-worlds frame semantics later applied to deontic modalities",
+      "Bengt Hansson, 'An Analysis of Some Deontic Logics' (1969) — dyadic deontic logic and conditional obligation",
+      "David Lewis, 'Semantic Analyses of Deontic Logic' (1974) — counterfactual-based semantics for deontic conditionals",
+      "Lou Goble (ed.), 'The Blackwell Guide to Philosophical Logic' (2001) and Segerberg's survey chapters — standard reference for SDL and its extensions"
+    ],
+    "conclusion_strength": "conditional — conclusions follow deductively from the axioms and a serial frame, but only relative to the chosen normative premises and the adequacy of SDL for the target norms.",
+    "use_when": "A paper formalizes obligations, permissions, or prohibitions as modal operators over propositions and checks consistency or entailment among norms (e.g., whether a set of rules permits what it forbids, or whether an obligation entails a permission).",
+    "do_not_use_when": "The task is to interpret, enact, or enforce real policies, resolve normative conflicts with defeasible priorities, or reason about what agents know or believe. Use 01.14 Nonmonotonic Logic for defeasible norms, 01.10 Epistemic Logic for knowledge/belief, 01.07 Modal Logic for non-normative modality, or 05.08 Formal Verification / 05.09 Model Checking for policy enforcement.",
+    "inputs_required": [
+      "Explicit deontic operators (O, P, F) or their natural-language equivalents (obligatory, permitted, forbidden)",
+      "A set of normative premises or rules stated as formulas",
+      "A declared semantics or frame condition (at minimum seriality for SDL)",
+      "A target formula or consistency question to be checked"
+    ],
+    "outputs": [
+      "Is the set of norms consistent under the serial-frame semantics?",
+      "Does the obligation set entail the claimed permission or prohibition?",
+      "Is the prohibition equivalent to the negation of the corresponding permission?",
+      "Does the formula violate axiom D (Oφ ∧ O¬φ)?"
+    ],
+    "failure_modes": [
+      "Treating SDL as a policy interpreter or enforcement engine rather than a consistency checker",
+      "Ignoring the seriality condition, which collapses Oφ → Pφ and admits normative dilemmas",
+      "Assuming SDL handles conditional or defeasible obligations (it does not; needs dyadic or defeasible extensions)",
+      "Confusing deontic necessity with epistemic or alethic necessity",
+      "Applying SDL to conflicting real-world regulations without a priority or preference relation"
+    ],
+    "related_fallacies": [
+      "Is–ought fallacy (deriving Oφ from purely descriptive premises)",
+      "Normative dilemma / inconsistency (Oφ ∧ O¬φ) treated as acceptable",
+      "Modal scope fallacy (confusing □ with O)"
+    ],
+    "detection_cues": [
+      "obligation",
+      "permission",
+      "prohibition",
+      "forbidden",
+      "permitted",
+      "must",
+      "ought",
+      "deontic operator",
+      "Oφ",
+      "Pφ",
+      "Fφ",
+      "normative consistency",
+      "serial frame",
+      "standard deontic logic",
+      "SDL"
+    ],
+    "checker_questions": [
+      "Are deontic operators explicitly distinguished from alethic or epistemic modality?",
+      "Is a frame condition (e.g., seriality) stated or assumed?",
+      "Is the question one of consistency/entailment among norms rather than policy enforcement?",
+      "Are conditional or defeasible obligations present, and if so is a dyadic/defeasible extension invoked?",
+      "Does the argument avoid deriving obligations from purely descriptive premises?"
+    ],
+    "pass_example": "Premises: O(help), and 'helping implies informing' as O(help → inform). Under SDL with serial frames, O(inform) follows by axiom K, and P(inform) follows by axiom D. The set is consistent and the entailment is checked.",
+    "fail_example": "A passage asserts 'the policy engine must block the transaction because O(block)' without any formal normative premises, frame semantics, or consistency check — this is policy enforcement, not SDL, and the guard explicitly excludes it.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "01.07 Modal Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic"
+      ],
+      "tested_by": [
+        "05.09 Model Checking"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, SDL is not directly applicable: 'God is' is an existence claim, not a normative one, and SDL cannot derive obligations from it without an explicit is–ought bridge premise. SDL could only enter if the framework separately formalizes divine commands or normative consequences as deontic formulas, and even then it would function as a consistency check on those norms, not as a derivation from the axiom.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Deontic Logic'",
+      "von Wright, G. H. (1951), 'Deontic Logic', Mind 60: 1–15",
+      "Mally, E. (1926), Grundgesetze des Sollens",
+      "Hansson, B. (1969), 'An Analysis of Some Deontic Logics', Noûs 3: 373–398",
+      "Goble, L. (ed.) (2001), The Blackwell Guide to Philosophical Logic"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.10",
+    "folder": "01_Foundational_Logic",
+    "entry": "Epistemic Logic",
+    "input_description": "Knowledge and belief",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "check_frame",
+      "ref:modal"
+    ],
+    "guard": "individual-agent accessibility component; not dynamic or factual knowledge assessment",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "Epistemic logic formalizes knowledge and belief using modal operators over possible worlds, where an agent's accessibility relation determines what that agent knows or believes. Knowledge is typically modeled as truth-entailing (S5-like) while belief is modeled as consistent but not necessarily true (KD45-like).",
+    "formal_form": "K_i φ := □_i φ, where w ⊨ K_i φ iff for all v with w R_i v, v ⊨ φ; B_i φ := □_i φ with a weaker (KD45) frame condition. Common axioms: T (K_i φ → φ), 4 (K_i φ → K_i K_i φ), 5 (¬K_i φ → K_i ¬K_i φ), D (B_i φ → ¬B_i ¬φ).",
+    "family": "Epistemic",
+    "lineage": [
+      "Jaakko Hintikka, Knowledge and Belief (1962) — first systematic modal treatment of knowledge and belief",
+      "Saul Kripke, Semantical Analysis of Modal Logic (1963) — possible-worlds semantics underlying epistemic models",
+      "David Lewis, Convention (1969) — common knowledge and coordination",
+      "Ronald Fagin, Joseph Halpern, Yoram Moses, Moshe Vardi, Reasoning About Knowledge (1995) — multi-agent epistemic logic and distributed knowledge",
+      "Johan van Benthem, Modal Logic for Open Minds (2010) — dynamic epistemic logic developments"
+    ],
+    "conclusion_strength": "conditional — conclusions hold only relative to the specified accessibility relation and frame axioms; they are deductively valid within the model but not claims about actual knowledge.",
+    "use_when": "A paper models what an agent or group can know or believe given an information structure, reasons about nested knowledge ('A knows that B knows'), or analyzes common knowledge in multi-agent settings.",
+    "do_not_use_when": "The paper is making factual claims about whether someone actually knows something (use 02.08 Formal Epistemology or 02.03 Reliabilism), reasoning about obligation (use 01.09 Deontic Logic), or reasoning about time (use 01.08 Temporal Logic).",
+    "inputs_required": [
+      "Explicit identification of the agent(s) whose knowledge/belief is modeled",
+      "Specification of the accessibility relation or frame conditions (e.g., S5 for knowledge, KD45 for belief)",
+      "The propositional or predicate content being known/believed",
+      "Whether the operator is knowledge (truth-entailing) or belief (not truth-entailing)"
+    ],
+    "outputs": [
+      "Is the accessibility relation specified and are its frame conditions appropriate for knowledge vs. belief?",
+      "Does the passage distinguish knowledge (K) from belief (B) operators?",
+      "Are nested epistemic claims (K_i K_j φ) handled with correct semantics?",
+      "Is common knowledge (C φ) distinguished from mutual knowledge?",
+      "Does the argument avoid treating belief as factive?"
+    ],
+    "failure_modes": [
+      "Conflating knowledge and belief operators, treating belief as truth-entailing",
+      "Using S5 frame conditions for belief, which wrongly makes beliefs factive",
+      "Ignoring logical omniscience: agents are modeled as knowing all logical consequences",
+      "Failing to specify the accessibility relation, making the model vacuous",
+      "Treating common knowledge as mere mutual knowledge of finite depth"
+    ],
+    "related_fallacies": [
+      "Argument from ignorance (treating 'not known to be false' as 'known to be true')",
+      "Epistemic fallacy (deriving ontological claims from epistemic premises)",
+      "Appeal to authority (conflating an agent's belief with knowledge)"
+    ],
+    "detection_cues": [
+      "knows that",
+      "believes that",
+      "K_i",
+      "B_i",
+      "accessibility relation",
+      "possible worlds",
+      "common knowledge",
+      "mutual knowledge",
+      "S5",
+      "KD45",
+      "epistemic model",
+      "information set",
+      "nested knowledge",
+      "agent i knows"
+    ],
+    "checker_questions": [
+      "Is the agent whose knowledge or belief is modeled explicitly identified?",
+      "Is the accessibility relation or frame condition specified, and is it appropriate (S5 for knowledge, KD45 for belief)?",
+      "Does the passage distinguish knowledge from belief, and avoid treating belief as factive?",
+      "Are nested or common knowledge claims given correct semantics rather than informal glosses?",
+      "Does the argument avoid deriving factual conclusions from purely epistemic premises?"
+    ],
+    "pass_example": "In an S5 epistemic model with agents A and B, A knows φ (K_A φ) iff φ holds in all worlds A considers possible. Since S5 includes the T axiom, K_A φ → φ, knowledge is factive; B's belief B_B φ uses KD45 and is not factive. The claim 'A knows that B believes φ' is formalized as K_A B_B φ and evaluated over the accessibility relations R_A and R_B.",
+    "fail_example": "The passage asserts 'Agent A believes φ, therefore φ is true' without specifying any accessibility relation or distinguishing belief from knowledge. It treats B_A φ as factive, which is invalid under standard KD45 semantics for belief.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "01.07 Modal Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic",
+        "01.07 Modal Logic"
+      ],
+      "tested_by": [
+        "05.09 Model Checking",
+        "05.12 SAT/SMT Solving"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, epistemic logic is relevant only if the framework makes claims about what agents can know or believe about God, or about common knowledge in a community. It does not validate the axiom itself; it would formalize epistemic operators (K_i, B_i) over the axiom's content, and Lean 4 can encode the modal semantics via Kripke frames. The guard applies: this is an individual-agent accessibility component, not a factual knowledge assessment.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Epistemic Logic'",
+      "Hintikka, Knowledge and Belief (1962)",
+      "Fagin, Halpern, Moses, Vardi, Reasoning About Knowledge (1995)",
+      "van Ditmarsch, van der Hoek, Kooi, Dynamic Epistemic Logic (2007)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.11",
+    "folder": "01_Foundational_Logic",
+    "entry": "Intuitionistic Logic",
+    "input_description": "Constructive reasoning",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:intuitionistic"
+    ],
+    "guard": "finite propositional Kripke forcing",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "Intuitionistic logic is a constructive system of logic in which a proposition is true only when a proof or construction of it is available; it rejects the unrestricted law of excluded middle and the equivalence of double negation with affirmation.",
+    "formal_form": "Kripke semantics: M = (W, ≤, V) with W a set of nodes, ≤ a preorder, V(p) monotone; M,w ⊩ A→B iff for all v≥w, M,v ⊩ A implies M,v ⊩ B; M,w ⊩ ¬A iff for all v≥w, M,v ⊭ A; validity is truth at all nodes of all models. Natural deduction: from A→⊥ infer ¬A; from ¬¬A one may not infer A.",
+    "family": "Deductive",
+    "lineage": [
+      "L. E. J. Brouwer, constructive critique of classical mathematics and the excluded middle, 1908–1920s",
+      "Arend Heyting, formalization of intuitionistic propositional and predicate logic, 1930",
+      "Saul Kripke, possible-worlds (Kripke) semantics for intuitionistic logic, 1965",
+      "Michael Dummett, philosophical defense via proof-theoretic semantics and anti-realism, 1970s–1991"
+    ],
+    "conclusion_strength": "conditional - a formula is valid only relative to a constructive proof or a Kripke model; classical tautologies such as p∨¬p are not derivable.",
+    "use_when": "A paper formalizes constructive reasoning, proof-relevant mathematics, computable witnesses, or a Kripke/forcing semantics, and needs to distinguish provability from classical truth.",
+    "do_not_use_when": "The argument relies on classical excluded middle, double-negation elimination, or non-constructive existence claims; use 01.05 Propositional Logic or 01.06 Predicate Logic instead. For modal operators over possible worlds use 01.07 Modal Logic.",
+    "inputs_required": [
+      "A finite set of Kripke nodes with a preorder and a monotone valuation, or a natural-deduction derivation",
+      "The formula or sequent to be checked",
+      "Explicit statement of which connectives are intuitionistic (→, ¬, ∧, ∨, ∀, ∃)"
+    ],
+    "outputs": [
+      "Is the formula forced at the root node of the given Kripke model?",
+      "Is there a natural-deduction proof of the formula from the stated assumptions?",
+      "Does the argument depend on excluded middle or double-negation elimination?"
+    ],
+    "failure_modes": [
+      "Treating classical tautologies as intuitionistically valid without proof",
+      "Using a non-monotone valuation, which violates the Kripke forcing condition",
+      "Confusing ¬¬A with A, or ∃x A with a classical witness claim",
+      "Applying Kripke semantics to a formula with free variables without a domain assignment"
+    ],
+    "related_fallacies": [
+      "Argument from ignorance (treating unproved ¬A as proved A)",
+      "False dilemma when excluded middle is assumed without justification",
+      "Non-constructive existence claim presented as constructive"
+    ],
+    "detection_cues": [
+      "constructive proof",
+      "Kripke model",
+      "forcing relation",
+      "excluded middle not assumed",
+      "double negation",
+      "witness",
+      "Heyting algebra",
+      "monotone valuation",
+      "proof-relevant",
+      "Brouwer–Heyting–Kolmogorov"
+    ],
+    "checker_questions": [
+      "Does the passage explicitly avoid or reject the law of excluded middle?",
+      "Is a Kripke model or natural-deduction derivation supplied for the claimed validity?",
+      "Is the valuation monotone along the accessibility preorder?",
+      "Does the argument infer A from ¬¬A or from a classical existence claim?",
+      "Are quantifier witnesses constructive rather than merely non-refutable?"
+    ],
+    "pass_example": "In a two-node Kripke model with w0 ≤ w1, V(p)={w1}, the formula ¬¬p→p fails at w0 because w0 forces ¬¬p but not p; hence the formula is not intuitionistically valid.",
+    "fail_example": "The passage asserts 'p or not p is a theorem' and uses it to split cases, without a constructive proof or Kripke model; this is classical, not intuitionistic, reasoning.",
+    "relations": {
+      "rival_of": [
+        "01.05 Propositional Logic",
+        "01.06 Predicate Logic"
+      ],
+      "specializes": [
+        "01.05 Propositional Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic"
+      ],
+      "tested_by": [
+        "05.04 Model Theory",
+        "05.05 Proof Theory",
+        "05.09 Model Checking"
+      ]
+    },
+    "framework_use": "For a framework deriving consequences from the single axiom 'God is' in Lean 4, intuitionistic logic is the natural default because Lean's core logic is constructive; any step using excluded middle or double-negation elimination must be flagged as a classical assumption, and Kripke forcing can model the axiom's consequences across possible states of the framework.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Z3"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Intuitionistic Logic'",
+      "Arend Heyting, 'Die formalen Regeln der intuitionistischen Logik', 1930",
+      "Saul Kripke, 'Semantical Analysis of Intuitionistic Logic I', 1965",
+      "Michael Dummett, 'The Logical Basis of Metaphysics', 1991"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.12",
+    "folder": "01_Foundational_Logic",
+    "entry": "Paraconsistent Logic",
+    "input_description": "Reasoning without collapse in the presence of contradictions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "ref:fde"
+    ],
+    "guard": "finite FDE entailment; neither silence nor contradiction defaults to classical false",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "Paraconsistent logic is a family of logical systems in which a contradiction does not automatically entail every proposition (i.e., the principle of explosion is rejected). It allows reasoning to remain informative when premises or data are inconsistent, by distinguishing truth, falsity, both, or neither.",
+    "formal_form": "In finite FDE (First-Degree Entailment), valuations assign each atomic p a value in {0,1}×{0,1} (neither, true only, false only, both); Γ ⊨_FDE A iff every valuation satisfying all B∈Γ also satisfies A, where satisfaction means the truth component is 1. Explosion fails: {p, ¬p} ⊭_FDE q.",
+    "family": "Deductive",
+    "lineage": [
+      "Stanisław Jaśkowski, 'Propositional Calculus for Contradictory Deductive Systems' (1948), proposed discursive logic tolerating contradictions.",
+      "Newton da Costa, 'Sistemas Formais Inconsistentes' (1963) and later work, developed the C-systems of paraconsistent logic.",
+      "Nuel Belnap, 'A Useful Four-Valued Logic' (1977), and Michael Dunn, 'Intuitive Semantics for First-Degree Entailments and Coupled Trees' (1976), formulated the four-valued FDE semantics.",
+      "Graham Priest, 'In Contradiction' (1987), developed dialetheism and the Logic of Paradox (LP)."
+    ],
+    "conclusion_strength": "conditional - entailment holds only relative to the chosen paraconsistent semantics and valuation constraints; it does not yield classical certainty from inconsistent premises.",
+    "use_when": "A paper must reason from inconsistent, conflicting, or incomplete premises without trivializing the conclusion set, e.g., inconsistent databases, conflicting testimony, or paraconsistent treatments of paradoxes.",
+    "do_not_use_when": "The premises are consistent and classical entailment is intended, or when the goal is to resolve which premise is false; use 01.05 Propositional Logic, 01.06 Predicate Logic, or 02.11 Belief Revision Theory (AGM) instead.",
+    "inputs_required": [
+      "An explicit set of premises, including any contradictory pair",
+      "A specified paraconsistent semantics or logic (e.g., FDE, LP, da Costa C-systems)",
+      "A candidate conclusion to be tested for entailment",
+      "A finite valuation space or proof system for checking"
+    ],
+    "outputs": [
+      "Does the premise set entail the conclusion under the specified paraconsistent semantics?",
+      "Does the logic avoid explosion for this premise set?",
+      "Is the conclusion supported in all admissible valuations?"
+    ],
+    "failure_modes": [
+      "Treating 'both true and false' as a default for unresolved claims rather than an explicit valuation",
+      "Silently importing classical explosion or excluded middle into a paraconsistent check",
+      "Using paraconsistent logic to avoid deciding which of two conflicting premises is defective",
+      "Conflating paraconsistency with dialetheism (accepting true contradictions)"
+    ],
+    "related_fallacies": [
+      "Explosion / ex contradictione quodlibet (guarded against)",
+      "Argument from inconsistency (committed if contradiction is used to derive anything)",
+      "False dilemma (guarded against by allowing neither/both valuations)"
+    ],
+    "detection_cues": [
+      "contradiction does not entail everything",
+      "rejects explosion",
+      "four-valued",
+      "both true and false",
+      "neither true nor false",
+      "FDE",
+      "LP",
+      "da Costa",
+      "inconsistent but non-trivial",
+      "paraconsistent entailment"
+    ],
+    "checker_questions": [
+      "Does the passage specify which paraconsistent logic or semantics is being used?",
+      "Are contradictory premises explicitly represented rather than silently resolved?",
+      "Does the entailment check avoid classical explosion?",
+      "Is 'both' or 'neither' distinguished from classical false?",
+      "Is the conclusion claimed to follow in all admissible valuations?"
+    ],
+    "pass_example": "Given premises p and ¬p in FDE, the checker assigns p the value 'both' (true and false) and confirms that q is not entailed, since a valuation satisfying p and ¬p can assign q 'false only'. The conclusion 'q follows' is rejected.",
+    "fail_example": "A passage asserts 'The data contain p and ¬p, therefore any hypothesis H is confirmed.' This uses explosion and fails the paraconsistent guard; the checker should reject the inference.",
+    "relations": {
+      "rival_of": [
+        "01.05 Propositional Logic",
+        "01.06 Predicate Logic"
+      ],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic"
+      ],
+      "tested_by": [
+        "05.12 SAT/SMT Solving",
+        "05.09 Model Checking"
+      ]
+    },
+    "framework_use": "For a physics-theology framework deriving consequences from the single axiom 'God is' in Lean 4, paraconsistent logic is relevant only if the axiom set or derived claims become inconsistent; Lean's classical/constructive kernel does not natively implement FDE, so a paraconsistent layer would require an external checker or encoding. It does not by itself validate or invalidate the axiom.",
+    "formalizable_in": [
+      "Python",
+      "Lean",
+      "Z3"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Paraconsistent Logic'",
+      "Priest, G., 'In Contradiction' (1987)",
+      "Belnap, N., 'A Useful Four-Valued Logic' (1977)",
+      "da Costa, N., 'Sistemas Formais Inconsistentes' (1963)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.13",
+    "folder": "01_Foundational_Logic",
+    "entry": "Fuzzy Logic",
+    "input_description": "Degrees of truth",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "fuzzy_zadeh"
+    ],
+    "guard": "fixed min/max/complement; not probability",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "Fuzzy logic is a many-valued logic in which propositions take truth values in the interval [0,1] rather than only true or false, with connectives typically defined by min/max/complement (Zadeh operators). It models graded membership and vagueness, not subjective probability.",
+    "formal_form": "Truth assignment v: Prop → [0,1]; ¬p = 1 − v(p); v(p ∧ q) = min(v(p), v(q)); v(p ∨ q) = max(v(p), v(q)); v(p → q) = max(1 − v(p), v(q)) (Kleene–Dienes implication); generalized t-norms/t-conorms for other systems.",
+    "family": "Deductive (many-valued / non-classical logic)",
+    "lineage": [
+      "Jan Łukasiewicz, three-valued logic, 1920 (early many-valued precursor)",
+      "Max Black, 'Vagueness: An Exercise in Logical Analysis', Philosophy of Science, 1937 (graded truth for vague predicates)",
+      "Lotfi A. Zadeh, 'Fuzzy Sets', Information and Control, 1965 (fuzzy sets and membership degrees)",
+      "Lotfi A. Zadeh, 'Fuzzy Logic and Approximate Reasoning', Synthese, 1975 (fuzzy logic as a logic of approximate reasoning)",
+      "Petr Hájek, Metamathematics of Fuzzy Logic, 1998 (formal fuzzy logic, BL-algebras)"
+    ],
+    "conclusion_strength": "conditional — conclusions are only as strong as the chosen t-norm semantics and the assigned membership degrees, which are stipulated rather than derived.",
+    "use_when": "A paper models vague or graded predicates (e.g., 'high temperature', 'strong evidence') with continuous membership degrees and combines them via min/max/complement or t-norms, or evaluates fuzzy rule bases.",
+    "do_not_use_when": "The uncertainty is epistemic (degree of belief about a crisp proposition) — use Bayesian Epistemology (02.05) or Dempster–Shafer Theory (02.12); or when classical bivalence is required for proof — use Propositional Logic (01.05) or Predicate Logic (01.06).",
+    "inputs_required": [
+      "Explicit domain and membership function μ: X → [0,1] for each fuzzy predicate",
+      "Specified t-norm/t-conorm and complement (e.g., min/max/1−x) or named fuzzy system",
+      "Truth values or membership degrees assigned to the premises",
+      "The inference rule or compositional rule of inference being applied"
+    ],
+    "outputs": [
+      "Does the passage assign graded truth values in [0,1] rather than {0,1}?",
+      "Are connectives defined by a stated t-norm/t-conorm/complement?",
+      "Is the degree distinguished from a probability?",
+      "Is the resulting conclusion degree computed consistently with the stated semantics?"
+    ],
+    "failure_modes": [
+      "Conflating membership degree with probability of a crisp event",
+      "Choosing min/max vs product/sum without justification, changing results",
+      "Arbitrary membership functions with no calibration or sensitivity analysis",
+      "Treating fuzzy truth as a substitute for classical proof where bivalence is needed",
+      "Ignoring that fuzzy logic is not truth-functional for all natural-language 'and'/'or'"
+    ],
+    "related_fallacies": [
+      "False dilemma / false dichotomy (guarded against by allowing intermediate degrees)",
+      "Equivocation between 'degree of truth' and 'degree of belief'",
+      "Appeal to vagueness / sorites-style slippage when membership functions are uncalibrated"
+    ],
+    "detection_cues": [
+      "membership function",
+      "degree of truth",
+      "truth value in [0,1]",
+      "min/max operators",
+      "t-norm",
+      "t-conorm",
+      "fuzzy set",
+      "linguistic variable",
+      "Zadeh",
+      "graded membership",
+      "fuzzy rule base",
+      "defuzzification",
+      "α-cut"
+    ],
+    "checker_questions": [
+      "Does the passage explicitly assign truth or membership values in [0,1]?",
+      "Are the connectives (negation, conjunction, disjunction, implication) defined by a stated t-norm/t-conorm/complement?",
+      "Does the passage distinguish fuzzy truth from probability?",
+      "Are membership functions specified or justified, and is sensitivity to their choice addressed?",
+      "Is the inference valid under the stated fuzzy semantics (e.g., generalized modus ponens)?"
+    ],
+    "pass_example": "Let μ_high(T) = 0 for T ≤ 20°C, 1 for T ≥ 30°C, linear in between. With T = 25°C, μ_high = 0.5. Using min for conjunction and 1−x for negation, 'high and not very high' has degree min(0.5, 1−0.5²) = 0.5.",
+    "fail_example": "A passage says 'the probability that it is high is 0.5, therefore the truth of \"it is high\" is 0.5 and we apply min/max to combine with other claims' — this conflates probability with fuzzy truth and misapplies the operators.",
+    "relations": {
+      "rival_of": [
+        "01.05 Propositional Logic",
+        "01.06 Predicate Logic",
+        "01.11 Intuitionistic Logic"
+      ],
+      "specializes": [
+        "01.05 Propositional Logic"
+      ],
+      "generalizes": [
+        "01.05 Propositional Logic"
+      ],
+      "requires": [],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.12 SAT/SMT Solving"
+      ]
+    },
+    "framework_use": "For a physics-theology framework built on the single axiom 'God is' with Lean 4 proofs, fuzzy logic is not a natural fit: Lean 4's type theory is bivalent and proof-based, so graded truth would require encoding membership degrees as an explicit algebraic structure (e.g., a [0,1]-valued model) rather than replacing the axiom's truth. It could serve only as a separate semantic layer for vague predicates like 'God is good', and must not be conflated with the Lean proof of the axiom itself.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Z3"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Fuzzy Logic'",
+      "Zadeh, L. A. (1965). Fuzzy Sets. Information and Control, 8(3), 338–353.",
+      "Zadeh, L. A. (1975). Fuzzy Logic and Approximate Reasoning. Synthese, 30, 407–428.",
+      "Hájek, P. (1998). Metamathematics of Fuzzy Logic. Kluwer.",
+      "Klir, G. J., & Yuan, B. (1995). Fuzzy Sets and Fuzzy Logic: Theory and Applications."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.14",
+    "folder": "01_Foundational_Logic",
+    "entry": "Nonmonotonic Logic",
+    "input_description": "Conclusions that can change with new information",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "stable_models"
+    ],
+    "guard": "small normal ground programs, not all nonmonotonic logics",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "Nonmonotonic logic studies inference systems in which adding new premises can invalidate previously drawn conclusions, so the set of conclusions is not monotone in the premises. It is used to model defeasible reasoning, default assumptions, and knowledge that must be revised when exceptions appear.",
+    "formal_form": "A consequence relation ⊢ is nonmonotonic iff there exist Γ ⊆ Δ and φ such that Γ ⊢ φ but Δ ⊬ φ. In default logic, a default is written (α : β₁, …, βₙ / γ), meaning: if α is provable and each βᵢ is consistent with the current theory, then γ may be concluded. In answer-set programming, stable models of a normal program are the accepted answer sets.",
+    "family": "Deductive (defeasible/nonmonotonic)",
+    "lineage": [
+      "John McCarthy, 'Circumscription — A Form of Non-Monotonic Reasoning', Artificial Intelligence, 1980",
+      "Raymond Reiter, 'A Logic for Default Reasoning', Artificial Intelligence, 1980",
+      "Drew McDermott and Jon Doyle, 'Non-Monotonic Logic I', Artificial Intelligence, 1980",
+      "Robert Moore, 'Semantical Considerations on Nonmonotonic Logic', Artificial Intelligence, 1985",
+      "Michael Gelfond and Vladimir Lifschitz, 'The Stable Model Semantics for Logic Programming', ICLP/SLP, 1988",
+      "Gerhard Brewka, Jürgen Dix, and Kurt Konolige, 'Nonmonotonic Reasoning: An Overview', CSLI, 1997"
+    ],
+    "conclusion_strength": "conditional — conclusions hold only relative to the current set of premises and default assumptions, and may be withdrawn when new information is added.",
+    "use_when": "A paper models defeasible inference, default assumptions, exceptions, or knowledge revision where conclusions must be retracted as new facts arrive, and the reasoning can be captured by a small normal ground logic program or a default/circumscription theory.",
+    "do_not_use_when": "The argument is monotone deductive inference where conclusions must be preserved under added premises (use 01.05 Propositional Logic or 01.06 Predicate Logic); or the task is belief revision over ranked plausibility orderings (use 02.11 Belief Revision Theory (AGM)); or the task is explicitly defeasible argumentation with attack relations (use 03.12 Defeasible Reasoning or 07.03 Dung's Argumentation Framework).",
+    "inputs_required": [
+      "An explicit set of premises or a logic program with rules",
+      "At least one default, exception, or rule whose applicability depends on absence of contrary information",
+      "A statement of what counts as an admissible model (e.g., stable model, extension, circumscription)",
+      "Evidence that adding a premise can change the conclusion set"
+    ],
+    "outputs": [
+      "Does the passage describe conclusions that can be withdrawn when new information is added?",
+      "Is a default, exception, or 'unless' clause explicitly represented?",
+      "Is the accepted model set (stable models, extensions, minimal models) specified?",
+      "Does the passage distinguish nonmonotonic from monotonic consequence?"
+    ],
+    "failure_modes": [
+      "Treating a nonmonotonic conclusion as if it were monotone and immune to retraction",
+      "Failing to specify the semantics (stable models vs. well-founded vs. circumscription), leading to ambiguous conclusions",
+      "Using non-ground or non-normal programs where the stable-model checker does not apply",
+      "Confusing nonmonotonic logic with probabilistic or Bayesian updating",
+      "Ignoring the ordering or priority among competing defaults, causing multiple incompatible extensions"
+    ],
+    "related_fallacies": [
+      "Hasty generalization (drawing a default conclusion without noting exceptions)",
+      "Affirming the consequent when a default rule is misread as a biconditional",
+      "False dilemma when multiple stable models are collapsed into one",
+      "Appeal to ignorance when absence of contrary evidence is treated as proof"
+    ],
+    "detection_cues": [
+      "unless",
+      "by default",
+      "normally",
+      "presumably",
+      "absent contrary information",
+      "defeasible",
+      "retract",
+      "withdraw conclusion",
+      "exception",
+      "stable model",
+      "answer set",
+      "circumscription",
+      "default rule",
+      "nonmonotonic",
+      "non-monotonic"
+    ],
+    "checker_questions": [
+      "Does adding a new premise ever remove a previously derivable conclusion in this passage?",
+      "Is there an explicit default, exception, or 'unless' clause that governs the inference?",
+      "Is the semantics for accepted conclusions (stable models, extensions, minimal models) stated or implied?",
+      "Are competing defaults or extensions acknowledged, or is a single conclusion asserted without justification?",
+      "Is the reasoning distinguished from monotonic deduction and from probabilistic updating?"
+    ],
+    "pass_example": "In a normal logic program, the rule 'flies(X) :- bird(X), not abnormal(X)' together with 'bird(tweety)' yields flies(tweety) in the stable model; adding 'abnormal(tweety)' removes that conclusion, illustrating nonmonotonicity.",
+    "fail_example": "The passage asserts 'All birds fly, Tweety is a bird, therefore Tweety flies' and treats the conclusion as unrevisable even after 'Tweety is a penguin' is added — this is monotonic deduction mislabeled as nonmonotonic.",
+    "relations": {
+      "rival_of": [
+        "01.05 Propositional Logic",
+        "01.06 Predicate Logic"
+      ],
+      "specializes": [
+        "01.06 Predicate Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic"
+      ],
+      "tested_by": [
+        "05.12 SAT/SMT Solving",
+        "05.09 Model Checking"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, nonmonotonic logic is relevant only if the framework adds defeasible default assumptions (e.g., 'unless contradicted, attribute X to God') on top of the axiom; Lean 4's kernel is monotonic, so any nonmonotonic layer must be modeled externally (e.g., via stable-model semantics) and its conclusions cannot be treated as Lean theorems.",
+    "formalizable_in": [
+      "Python",
+      "Z3"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Non-monotonic Logic'",
+      "Reiter, R. (1980). A Logic for Default Reasoning. Artificial Intelligence 13(1–2), 81–132.",
+      "McCarthy, J. (1980). Circumscription — A Form of Non-Monotonic Reasoning. Artificial Intelligence 13(1–2), 27–39.",
+      "Gelfond, M. & Lifschitz, V. (1988). The Stable Model Semantics for Logic Programming. ICLP/SLP.",
+      "Brewka, G., Dix, J., & Konolige, K. (1997). Nonmonotonic Reasoning: An Overview. CSLI Publications."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.15",
+    "folder": "01_Foundational_Logic",
+    "entry": "Relevance Logic",
+    "input_description": "Meaningful relationships between premises and conclusions",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "choose a relevance calculus and check a canonical oracle first; not keyword overlap",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "Relevance logic is a family of non-classical logics that require a genuine connection between premises and conclusions, so that valid implications cannot be true merely because the antecedent is irrelevant to the consequent. It rejects the classical 'paradoxes of implication' such as p → (q → p) and (p ∧ ¬p) → q.",
+    "formal_form": "A → B is valid only if A is relevant to B; in the Anderson–Belnap system R, validity requires a proof in which every assumption is used, formalized via the variable-sharing property: if A → B is a theorem, A and B share at least one propositional variable. Semantics include the Routley–Meyer ternary relational frames: w ⊩ A → B iff for all x, y with R(w,x,y), x ⊩ A implies y ⊩ B.",
+    "family": "Deductive",
+    "lineage": [
+      "Wilhelm Ackermann, 'Begründung einer strengen Implikation' (1956), first formal system of strict implication avoiding the paradoxes",
+      "Alan Ross Anderson and Nuel D. Belnap Jr., Entailment: The Logic of Relevance and Necessity, Vol. I (1975) and Vol. II (1992), developed the system R and the variable-sharing criterion",
+      "Richard Routley and Robert K. Meyer, 'The Semantics of Entailment' (1972–1973), ternary relational semantics for relevance logics",
+      "Michael Dunn and Greg Restall, 'Relevance Logic', Stanford Encyclopedia of Philosophy (updated 2019), standard survey"
+    ],
+    "conclusion_strength": "conditional - a relevance-valid inference is deductively certain relative to the chosen relevance calculus, but the calculus must be specified and the relevance condition is a design choice rather than a universal logical fact.",
+    "use_when": "A paper claims an implication or entailment and the question is whether the premises are genuinely used in deriving the conclusion, e.g. detecting vacuous implication, explosion-based arguments, or 'if P then Q' where P never contributes to Q.",
+    "do_not_use_when": "When the task is ordinary classical validity, model-theoretic satisfiability, or proof search under standard semantics; use 01.05 Propositional Logic or 01.06 Predicate Logic. When inconsistency must be tolerated without explosion, use 01.12 Paraconsistent Logic. When the issue is defeasible inference, use 01.14 Nonmonotonic Logic.",
+    "inputs_required": [
+      "A stated implication or entailment claim (premises and conclusion)",
+      "Identification of the relevance calculus being used (e.g. R, E, RM, LP-related systems) or an explicit relevance criterion",
+      "The propositional variables or atomic propositions appearing in premises and conclusion",
+      "A derivation or proof sketch showing how premises are used"
+    ],
+    "outputs": [
+      "Does the conclusion share at least one propositional variable with the premises (variable-sharing)?",
+      "Is every premise actually used in the derivation of the conclusion?",
+      "Does the argument rely on a classical paradox of implication (e.g. ex falso quodlibet or weakening)?",
+      "Is the stated relevance calculus identified and applied consistently?"
+    ],
+    "failure_modes": [
+      "Treating keyword overlap as relevance rather than formal variable-sharing or proof-theoretic use",
+      "Applying classical validity checks and declaring relevance-valid arguments invalid (or vice versa)",
+      "Conflating relevance logic with paraconsistent logic; relevance does not by itself license inconsistency",
+      "Failing to specify which relevance calculus is in force, so the verdict is indeterminate",
+      "Using relevance logic to reject legitimate classical theorems without noting the change of logic"
+    ],
+    "related_fallacies": [
+      "Irrelevant conclusion (ignoratio elenchi)",
+      "Non sequitur",
+      "Affirming the consequent when the implication is vacuous",
+      "Explosion-based arguments (ex falso quodlibet) treated as valid"
+    ],
+    "detection_cues": [
+      "relevance logic",
+      "relevant implication",
+      "variable sharing",
+      "paradoxes of implication",
+      "ex falso quodlibet",
+      "Anderson and Belnap",
+      "system R",
+      "ternary relational semantics",
+      "Routley-Meyer",
+      "no weakening",
+      "premise is actually used",
+      "vacuous implication",
+      "strict implication",
+      "entailment"
+    ],
+    "checker_questions": [
+      "Which relevance calculus (e.g. R, E, RM) is being used, and is it stated?",
+      "Do the premises and conclusion share at least one propositional variable?",
+      "Is every premise used in the derivation, or is some premise idle?",
+      "Does the argument depend on a classical paradox of implication such as p → (q → p) or (p ∧ ¬p) → q?",
+      "Is the conclusion claimed to be classically valid, relevance-valid, or both?"
+    ],
+    "pass_example": "In system R, the argument 'A ∧ B therefore A' passes: the conclusion A shares the variable A with the premise, and the derivation uses the premise. By contrast, 'A therefore B → A' fails the variable-sharing test because B is irrelevant to A, so the classical theorem A → (B → A) is not an R-theorem.",
+    "fail_example": "A passage claims 'Since 2+2=4, if it is raining then 2+2=4' is a valid inference. Under relevance logic this fails: the antecedent 'it is raining' shares no propositional variable with the consequent, so the implication is a classical paradox of implication, not a relevance-valid entailment.",
+    "relations": {
+      "rival_of": [
+        "01.05 Propositional Logic",
+        "01.06 Predicate Logic"
+      ],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic"
+      ],
+      "tested_by": [
+        "05.05 Proof Theory",
+        "05.04 Model Theory"
+      ]
+    },
+    "framework_use": "For a physics-theology framework deriving consequences from the single axiom 'God is' with Lean 4 proofs, relevance logic is a diagnostic rather than a replacement: it flags steps where a conclusion is claimed to follow from 'God is' but the axiom plays no genuine role in the derivation (vacuous or idle-premise steps). Because Lean 4's core logic is classical/constructive rather than relevance, the framework cannot be formalized directly in a relevance calculus without a custom embedding; relevance logic instead serves as a meta-level check on whether each theorem genuinely depends on the axiom.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Relevance Logic' (Michael Dunn and Greg Restall)",
+      "Anderson, A. R. and Belnap, N. D., Entailment: The Logic of Relevance and Necessity, Vol. I (1975)",
+      "Ackermann, W., 'Begründung einer strengen Implikation', Journal of Symbolic Logic (1956)",
+      "Routley, R. and Meyer, R. K., 'The Semantics of Entailment' (1972–1973)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "01.16",
+    "folder": "01_Foundational_Logic",
+    "entry": "Type Theory",
+    "input_description": "Formal classification and construction of mathematical objects",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "kernel-level adapter candidate in Lean; do not equate Python typing with a proof",
+    "github_map": "01_Foundational_Logic/GITHUB.md",
+    "plain_definition": "Type theory is a family of formal systems in which every mathematical object is assigned a type and terms are constructed only according to typing rules, so that classification and construction are governed by the same formal discipline. It provides a foundation for mathematics and for proof assistants, where propositions are types and proofs are terms of those types.",
+    "formal_form": "Γ ⊢ t : A  (judgment that term t has type A in context Γ); formation, introduction, elimination, and computation rules for each type former; in dependent type theory, Π(x:A).B(x) and Σ(x:A).B(x).",
+    "family": "Deductive",
+    "lineage": [
+      "Bertrand Russell, 'Mathematical Logic as Based on the Theory of Types' (1908) — simple/ramified type theory to avoid paradoxes",
+      "Alonzo Church, 'A Formulation of the Simple Theory of Types' (1940) — simply typed lambda calculus",
+      "Per Martin-Löf, 'Intuitionistic Type Theory' (1984) — dependent type theory as a constructive foundation",
+      "Thierry Coquand and Gérard Huet, 'The Calculus of Constructions' (1988) — dependent types with polymorphism",
+      "The Lean theorem prover (Leonardo de Moura et al., 2013–) — dependent type theory with a kernel-checked proof term"
+    ],
+    "conclusion_strength": "certain - a judgment t : A holds only if it is derivable from the typing rules, and in a proof assistant it is checked by the kernel.",
+    "use_when": "A paper formalizes definitions, classifies mathematical objects by type, or claims machine-checked proofs in a dependently typed system such as Lean, Coq, or Agda.",
+    "do_not_use_when": "The paper is doing informal classification or ontology engineering rather than formal construction; use 08.02 Ontology or 08.06 Faceted Classification. If the claim is about runtime safety of a program rather than a mathematical proof, Python type hints are not a substitute for a kernel-checked proof.",
+    "inputs_required": [
+      "An explicit type signature or typing judgment for each defined object",
+      "The typing rules or type formers being used (e.g., Π, Σ, inductive types)",
+      "A context Γ declaring the types of free variables",
+      "For proof claims, a proof term or tactic script accepted by a kernel"
+    ],
+    "outputs": [
+      "Does every object have a declared type?",
+      "Is the claimed proof a well-typed term of the stated proposition-as-type?",
+      "Are the type formers and rules stated explicitly?",
+      "Is the distinction between definitional and propositional equality respected?"
+    ],
+    "failure_modes": [
+      "Conflating Python/TypeScript type annotations with a formal proof",
+      "Using an inconsistent type theory (e.g., Type : Type) that admits paradoxes",
+      "Omitting the context or implicit arguments so the judgment is not well-formed",
+      "Treating a type check as a semantic truth claim without a soundness argument",
+      "Mixing definitional equality with propositional equality in a way that hides a proof obligation"
+    ],
+    "related_fallacies": [
+      "Equivocation between 'type' in programming and 'type' in type theory",
+      "Appeal to a checker without stating what was checked"
+    ],
+    "detection_cues": [
+      "typing judgment",
+      "term of type",
+      "dependent type",
+      "Π-type",
+      "Sigma type",
+      "propositions as types",
+      "Curry–Howard",
+      "kernel-checked",
+      "Lean 4",
+      "inductive type",
+      "definitional equality",
+      "universe level"
+    ],
+    "checker_questions": [
+      "Is each object assigned an explicit type, and is the context Γ stated?",
+      "Are the type formers and their introduction/elimination rules given?",
+      "If a proof is claimed, is it a well-typed term of the proposition-as-type?",
+      "Is definitional equality distinguished from propositional equality?",
+      "Is the system's consistency or soundness assumed without argument?"
+    ],
+    "pass_example": "In Lean 4, 'theorem add_comm (m n : Nat) : m + n = n + m := Nat.add_comm m n' is a term of the proposition-as-type m + n = n + m, checked by the kernel under the context m n : Nat.",
+    "fail_example": "A paper writes 'x: int' in Python and concludes that the theorem 'x + 0 = x' is proved; the annotation is a runtime hint, not a kernel-checked proof term.",
+    "relations": {
+      "rival_of": [
+        "05.02 Set Theory"
+      ],
+      "specializes": [
+        "01.11 Intuitionistic Logic",
+        "01.06 Predicate Logic"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.01 Law of Identity"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.11 Automated Theorem Proving"
+      ]
+    },
+    "framework_use": "For a framework arguing from the single axiom 'God is' with Lean 4 proofs, type theory is the operative foundation: the axiom must be declared as a term or axiom of a stated type, and every subsequent claim must be a well-typed term of its proposition-as-type. The framework must also address that adding an axiom to a consistent type theory preserves consistency only if the axiom is not itself contradictory, and must not conflate the formal type 'God' with a semantic or theological claim.",
+    "formalizable_in": [
+      "Lean",
+      "Z3"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Type Theory'",
+      "Stanford Encyclopedia of Philosophy, 'The Curry-Howard Correspondence'",
+      "Bertrand Russell, 'Mathematical Logic as Based on the Theory of Types' (1908)",
+      "Alonzo Church, 'A Formulation of the Simple Theory of Types' (1940)",
+      "Per Martin-Löf, 'Intuitionistic Type Theory' (1984)",
+      "Thierry Coquand and Gérard Huet, 'The Calculus of Constructions' (1988)",
+      "Lean 4 documentation, Theorem Proving in Lean 4"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  }
+]

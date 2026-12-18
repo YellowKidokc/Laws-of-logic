@@ -1,0 +1,1299 @@
+[
+  {
+    "id": "10.01",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Bayesian Decision Theory",
+    "input_description": "Decisions under uncertainty",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "expected_utilities"
+    ],
+    "guard": "evaluate specified Bayes utilities; do not infer a utility model",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+    "plain_definition": "Bayesian decision theory prescribes choosing the action that maximizes expected utility, where each action's utility is averaged over the posterior probability distribution of states given the available evidence.",
+    "formal_form": "a* = argmax_{a∈A} Σ_{s∈S} P(s|e) · U(a,s), with P(s|e) ∝ P(e|s)P(s); equivalently a* = argmax_a E_{P(s|e)}[U(a,s)]",
+    "family": "Probabilistic / Decision-theoretic",
+    "lineage": [
+      "Thomas Bayes, 'An Essay towards solving a Problem in the Doctrine of Chances' (1763), for the posterior probability update",
+      "Daniel Bernoulli, 'Specimen theoriae novae de mensura sortis' (1738), for expected utility as a decision criterion",
+      "Frank Ramsey, 'Truth and Probability' (1926), and Bruno de Finetti, 'La prévision: ses lois logiques, ses sources subjectives' (1937), for subjective probability and coherent preference foundations",
+      "John von Neumann and Oskar Morgenstern, 'Theory of Games and Economic Behavior' (1944), for axiomatic expected utility",
+      "Leonard Savage, 'The Foundations of Statistics' (1954), for the unified subjective-probability/utility decision framework"
+    ],
+    "conclusion_strength": "conditional - the recommended action is optimal only relative to the specified prior, likelihood, utility function, and action set.",
+    "use_when": "A paper states or evaluates a decision under uncertainty with explicit probabilities over states and utilities over outcomes, and asks which action maximizes expected utility or whether a stated choice is Bayes-optimal.",
+    "do_not_use_when": "No utility model or probability distribution is specified, or the problem is a multi-objective trade-off without a single utility scale (use 10.03 Multi-Criteria Decision Analysis), a worst-case guarantee problem (use 10.06 Minimax), or a descriptive account of actual risky choice (use 10.12 Prospect Theory).",
+    "inputs_required": [
+      "A finite or well-defined set of actions A",
+      "A set of states S (or hypotheses) with a prior P(s) or posterior P(s|e)",
+      "A likelihood model P(e|s) if evidence is used to update",
+      "A utility function U(a,s) over action-state pairs",
+      "The decision rule (expected utility maximization) and any stated constraints"
+    ],
+    "outputs": [
+      "Does the passage specify a probability distribution over states?",
+      "Does the passage specify a utility function over outcomes?",
+      "Is the recommended action the argmax of expected utility under those specifications?",
+      "Is the posterior computed from a stated prior and likelihood?",
+      "Are ties, constraints, or sensitivity to the inputs acknowledged?"
+    ],
+    "failure_modes": [
+      "Utility function is asserted without justification or is inconsistent with the stated preferences",
+      "Prior is smuggled in or treated as objective when it is subjective",
+      "Likelihood model ignores dependence or selection effects",
+      "Expected utility is computed over an incomplete action or state space",
+      "Maximizing expected utility is confused with maximizing expected value or with minimax",
+      "Sensitivity of the argmax to small changes in probabilities or utilities is not checked"
+    ],
+    "related_fallacies": [
+      "Appeal to probability (treating a probable outcome as certain)",
+      "Base-rate neglect (ignoring the prior in the posterior)",
+      "Gambler's fallacy (misreading independent probabilities)",
+      "Sunk-cost fallacy (including irrecoverable costs in the utility of future actions)",
+      "Wishful thinking (assigning utilities or probabilities to match desired conclusions)"
+    ],
+    "detection_cues": [
+      "expected utility",
+      "maximize expected utility",
+      "posterior probability",
+      "prior and likelihood",
+      "Bayes' rule",
+      "argmax over actions",
+      "utility function",
+      "decision under uncertainty",
+      "loss function",
+      "Bayes-optimal action",
+      "expected loss minimization"
+    ],
+    "checker_questions": [
+      "Does the passage state the action set, state space, prior/posterior, and utility function explicitly?",
+      "Is the recommended action actually the argmax of Σ P(s|e)U(a,s) under the stated inputs?",
+      "If evidence is used, is the posterior derived from a stated prior and likelihood rather than asserted?",
+      "Does the passage distinguish expected utility from expected value, minimax, or multi-criteria aggregation?",
+      "Is the conclusion qualified as conditional on the specified model rather than presented as an unconditional recommendation?"
+    ],
+    "pass_example": "Given prior P(disease)=0.01, sensitivity 0.95, specificity 0.90, and utilities U(treat|disease)=10, U(treat|healthy)=-2, U(no treat|disease)=-8, U(no treat|healthy)=0, the posterior P(disease|positive)=0.0876, so expected utility of treating is 0.0876·10 + 0.9124·(-2) = -0.949, versus -0.701 for not treating; the Bayes-optimal action is not to treat.",
+    "fail_example": "The passage asserts 'we should adopt policy X because it is most likely to work' without stating the probability of success, the alternative actions, or the utilities of outcomes, and never computes an expected utility.",
+    "relations": {
+      "rival_of": [
+        "10.06 Minimax",
+        "10.07 Robust Decision Making",
+        "10.12 Prospect Theory"
+      ],
+      "specializes": [
+        "10.02 Expected Utility Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "02.05 Bayesian Epistemology",
+        "10.02 Expected Utility Theory"
+      ],
+      "tested_by": [
+        "10.10 Value of Information",
+        "10.08 Monte Carlo Methods",
+        "04.10 Sensitivity Analysis"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, Bayesian decision theory is relevant only at the meta-level: it can model an agent's choice among interpretive or evidential strategies under uncertainty, but it cannot validate the axiom itself, since the axiom supplies no prior over theological hypotheses and no utility function. Any use must state those inputs explicitly; otherwise the framework should treat the axiom as a stipulated premise, not a Bayes-optimal conclusion.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Decision Theory'",
+      "Stanford Encyclopedia of Philosophy, 'Bayesian Epistemology'",
+      "Savage, The Foundations of Statistics (1954)",
+      "von Neumann and Morgenstern, Theory of Games and Economic Behavior (1944)",
+      "Berger, Statistical Decision Theory and Bayesian Analysis (1985)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "10.02",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Expected Utility Theory",
+    "input_description": "Comparing probable outcomes",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "10.01"
+    ],
+    "guard": "shared expected utility operation; normative commitments differ",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+    "plain_definition": "Expected Utility Theory evaluates options by weighting the utility of each possible outcome by its probability and choosing the option with the highest expected utility. It is a normative model of rational choice under risk, not a descriptive claim that people always choose that way.",
+    "formal_form": "EU(a) = Σ_s P(s | a) · U(s, a); choose a* = argmax_a EU(a). Variants: EU(a) = ∫ u(x) dP_a(x) for continuous outcomes; subjective expected utility replaces P with a credence function and U with a utility function unique up to positive affine transformation.",
+    "family": "Probabilistic / Decision-theoretic (normative)",
+    "lineage": [
+      "Daniel Bernoulli, 'Specimen theoriae novae de mensura sortis' (1738) — expected utility as a remedy for the St. Petersburg paradox",
+      "John von Neumann and Oskar Morgenstern, 'Theory of Games and Economic Behavior' (1944) — axiomatic expected utility over lotteries",
+      "Leonard J. Savage, 'The Foundations of Statistics' (1954) — subjective expected utility with personal probabilities",
+      "Maurice Allais (1953) and Daniel Kahneman & Amos Tversky (1979) — empirical violations motivating Prospect Theory"
+    ],
+    "conclusion_strength": "conditional — the ranking is only as good as the stated probabilities, utilities, and the axioms (completeness, transitivity, independence, continuity) being accepted for the decision at hand.",
+    "use_when": "A paper compares options whose outcomes are uncertain and can state (or defend) probabilities and utilities, and wants a normative benchmark for rational choice, a decision rule for an agent, or a baseline against which behavioral deviations are measured.",
+    "do_not_use_when": "When probabilities are unknown or unmeasurable (use 10.06 Minimax or 10.07 Robust Decision Making), when outcomes are incommensurable or multi-dimensional (use 10.03 Multi-Criteria Decision Analysis), when describing how people actually choose under risk (use 10.12 Prospect Theory), or when the problem is sequential belief updating rather than choice (use 10.01 Bayesian Decision Theory).",
+    "inputs_required": [
+      "A set of candidate actions or options",
+      "A set of states or outcomes for each action",
+      "Probabilities (objective or subjective) assigned to states/outcomes",
+      "A utility function or value ranking over outcomes",
+      "An explicit aggregation rule (expected value, expected utility, or a stated variant)"
+    ],
+    "outputs": [
+      "Does the passage compute or compare expected utilities for at least two options?",
+      "Is a single option selected as maximizing expected utility?",
+      "Are probabilities and utilities both explicitly supplied rather than conflated?",
+      "Is the normative (prescriptive) status of the rule distinguished from descriptive behavior?"
+    ],
+    "failure_modes": [
+      "Conflating expected monetary value with expected utility (ignoring risk aversion or diminishing marginal utility)",
+      "Treating subjective probabilities as objective frequencies without justification",
+      "Ignoring dependence between states or violating the independence axiom without noting it",
+      "Using EU as a descriptive claim about human choice despite Allais and Ellsberg violations",
+      "Unbounded or undefined utilities (e.g., infinite payoffs) making the expectation ill-defined",
+      "Small-probability extreme outcomes dominating the expectation (Pascal's wager-style reasoning)"
+    ],
+    "related_fallacies": [
+      "Gambler's fallacy (misusing probabilities in the expectation)",
+      "Appeal to probability (treating a probable outcome as certain)",
+      "Argument from ignorance (assigning probabilities without evidence)",
+      "Sunk cost fallacy (including past costs in the utility of future options)"
+    ],
+    "detection_cues": [
+      "expected utility",
+      "maximize expected value",
+      "probability-weighted",
+      "utility function",
+      "von Neumann–Morgenstern",
+      "subjective expected utility",
+      "risk aversion",
+      "lottery over outcomes",
+      "EU(a) =",
+      "choose the option with highest expected",
+      "independence axiom",
+      "expected payoff"
+    ],
+    "checker_questions": [
+      "Are both probabilities and utilities stated, or is one silently assumed?",
+      "Is the utility function distinguished from raw monetary or outcome values?",
+      "Does the passage claim EU is descriptive of actual behavior, or normative?",
+      "Are the axioms (completeness, transitivity, independence) acknowledged or assumed?",
+      "Is the chosen option actually the argmax of the stated expectation?"
+    ],
+    "pass_example": "A firm compares two projects: Project A yields $100 with probability 0.6 and $0 with probability 0.4; Project B yields $50 with certainty. With utility linear in dollars, EU(A) = 0.6·100 + 0.4·0 = 60 > EU(B) = 50, so A is chosen; the passage notes that with a concave utility function the ranking could reverse.",
+    "fail_example": "A passage asserts 'the risky option is better because it could pay more' without assigning probabilities or utilities, and treats the highest possible payoff as the decision criterion — this is not expected utility reasoning but maximax.",
+    "relations": {
+      "rival_of": [
+        "10.06 Minimax",
+        "10.12 Prospect Theory"
+      ],
+      "specializes": [
+        "10.01 Bayesian Decision Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "02.05 Bayesian Epistemology"
+      ],
+      "tested_by": [
+        "10.08 Monte Carlo Methods",
+        "10.10 Value of Information"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, EU is relevant only at the decision layer: it can formalize choices among interpretive or modeling strategies under uncertainty (e.g., which axiom-extension to pursue), but it cannot adjudicate the truth of the axiom itself, and Lean proofs of EU comparisons would require explicit probability and utility primitives not supplied by 'God is' alone. Treat EU as an optional decision-theoretic add-on, not a proof obligation of the framework.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Decision Theory'",
+      "Stanford Encyclopedia of Philosophy, 'Normative Theories of Rational Choice: Expected Utility'",
+      "von Neumann, J. & Morgenstern, O., Theory of Games and Economic Behavior (1944)",
+      "Savage, L. J., The Foundations of Statistics (1954)",
+      "Kahneman, D. & Tversky, A., 'Prospect Theory' (1979)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "10.03",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Multi-Criteria Decision Analysis",
+    "input_description": "Evaluating multiple competing factors",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify scaling, orientation, criteria weights and trade-offs",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+    "plain_definition": "Multi-Criteria Decision Analysis (MCDA) is a family of methods for ranking or choosing among alternatives when several conflicting criteria must be weighed together. It makes explicit the criteria, their scales and directions, the weights, and the trade-off rule used to combine them.",
+    "formal_form": "Given alternatives A = {a1,...,am}, criteria C = {c1,...,cn}, a performance matrix X = [x_ij] (x_ij = performance of a_i on c_j), a normalization N_j: R -> [0,1] with orientation s_j in {benefit, cost}, weights w_j >= 0 with sum w_j = 1, and an aggregation function F (e.g. weighted sum V(a_i) = sum_j w_j N_j(x_ij), or TOPSIS/PROMETHEE/ELECTRE), the decision is a_i* = argmax_i V(a_i) (or a Pareto/outranking relation).",
+    "family": "Decision-theoretic / Multi-criteria normative",
+    "lineage": [
+      "Pareto (1906) introduced multi-objective optimality and the Pareto frontier",
+      "Koopmans (1951) formalized activity analysis with multiple objectives",
+      "Roy (1968) developed ELECTRE outranking methods",
+      "Saaty (1977/1980) introduced the Analytic Hierarchy Process (AHP) for pairwise weighting",
+      "Hwang & Yoon (1981) introduced TOPSIS",
+      "Brans & Vincke (1985) developed PROMETHEE",
+      "Keeney & Raiffa (1976) gave the multi-attribute utility theory foundation",
+      "Belton & Stewart (2002) and Figueira, Greco & Ehrgott (2005) provide standard MCDA surveys"
+    ],
+    "conclusion_strength": "conditional - the ranking is only as defensible as the stated criteria, scales, weights, and aggregation rule; it is a structured preference recommendation, not a truth claim.",
+    "use_when": "A paper must compare options (designs, policies, interventions, materials) across several incommensurable criteria and needs a transparent, auditable ranking or shortlist.",
+    "do_not_use_when": "There is a single scalar objective with known probabilities and utilities (use 10.02 Expected Utility Theory or 10.01 Bayesian Decision Theory); or the problem is purely about dominance without weighting (use 10.05 Pareto Analysis); or criteria are not independent and weights cannot be elicited (consider 10.07 Robust Decision Making).",
+    "inputs_required": [
+      "Explicit list of alternatives being compared",
+      "Explicit list of criteria with units and benefit/cost orientation",
+      "Performance scores or measurements for each alternative on each criterion",
+      "Normalization/scaling rule",
+      "Criteria weights (or a stated elicitation procedure)",
+      "Aggregation or outranking rule and any trade-off parameters"
+    ],
+    "outputs": [
+      "Does the passage state the alternatives and criteria explicitly?",
+      "Are criterion scales and orientations (benefit vs cost) specified?",
+      "Are weights stated or elicited by a named procedure?",
+      "Is the aggregation/trade-off rule named (weighted sum, TOPSIS, ELECTRE, PROMETHEE, MAUT)?",
+      "Is a sensitivity or robustness check on weights reported?"
+    ],
+    "failure_modes": [
+      "Arbitrary or unstated weights that drive the ranking",
+      "Double counting correlated criteria",
+      "Mixing benefit and cost criteria without orientation correction",
+      "Compensatory aggregation hiding a fatal weakness on one criterion",
+      "Rank reversal under irrelevant alternatives (notably in AHP)",
+      "No sensitivity analysis, so the ranking is fragile to weight changes",
+      "Treating ordinal scores as interval-scale numbers"
+    ],
+    "related_fallacies": [
+      "Arbitrary weighting / false precision",
+      "Appeal to numbers without stated scale",
+      "Ignoring trade-offs (single-criterion tunnel vision)",
+      "Cherry-picked criteria (omitted-variable bias in criterion set)"
+    ],
+    "detection_cues": [
+      "criteria weights",
+      "weighted sum",
+      "normalization of scores",
+      "benefit and cost criteria",
+      "TOPSIS",
+      "ELECTRE",
+      "PROMETHEE",
+      "pairwise comparison matrix",
+      "consistency ratio",
+      "sensitivity analysis on weights",
+      "Pareto frontier",
+      "multi-attribute utility",
+      "scorecard ranking"
+    ],
+    "checker_questions": [
+      "Are the criteria, their units, and their benefit/cost orientation explicitly listed?",
+      "Are the weights stated, and is the elicitation method named?",
+      "Is the aggregation rule (weighted sum, TOPSIS, ELECTRE, PROMETHEE, MAUT) specified?",
+      "Is there a sensitivity or robustness check showing the ranking survives plausible weight changes?",
+      "Are correlated or double-counted criteria acknowledged?"
+    ],
+    "pass_example": "We compare three bridge designs on cost (EUR, cost criterion), expected lifespan (years, benefit), and seismic risk (probability, cost). Scores are min-max normalized to [0,1] with cost criteria inverted; weights 0.4/0.35/0.25 are elicited by AHP with consistency ratio 0.03; a weighted sum ranks Design B first; a +/-20% weight sensitivity analysis preserves the top rank.",
+    "fail_example": "Design B is best because it scores highest overall, where 'overall' is an unstated combination of cost, safety, and aesthetics; no weights, scales, or aggregation rule are given, and no sensitivity check is reported.",
+    "relations": {
+      "rival_of": [
+        "10.01 Bayesian Decision Theory",
+        "10.02 Expected Utility Theory"
+      ],
+      "specializes": [
+        "10.04 Analytic Hierarchy Process",
+        "10.05 Pareto Analysis"
+      ],
+      "generalizes": [],
+      "requires": [
+        "10.05 Pareto Analysis"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, MCDA is not a proof method and cannot discharge the axiom; it is at most a meta-level tool for comparing interpretive or modeling options (e.g., rival formalizations of the axiom, or competing theological-physical models) once criteria such as consistency, explanatory scope, and empirical fit are explicitly weighted. It should be flagged as heuristic, not deductive, and kept separate from the Lean proof kernel.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "SEP: Decision Theory",
+      "Keeney & Raiffa, Decisions with Multiple Objectives (1976)",
+      "Belton & Stewart, Multiple Criteria Decision Analysis (2002)",
+      "Figueira, Greco & Ehrgott (eds.), Multiple Criteria Decision Analysis: State of the Art Surveys (2005)",
+      "Hwang & Yoon, Multiple Attribute Decision Making (1981)",
+      "Saaty, The Analytic Hierarchy Process (1980)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "10.04",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Analytic Hierarchy Process",
+    "input_description": "Structured weighting of criteria",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "require reciprocal pairwise comparisons and report consistency",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+    "plain_definition": "The Analytic Hierarchy Process (AHP) is a structured multi-criteria decision method that decomposes a goal into a hierarchy of criteria and alternatives, elicits pairwise comparisons on a 1–9 ratio scale, derives priority weights from the principal eigenvector of the reciprocal comparison matrix, and checks the consistency ratio (CR) of judgments.",
+    "formal_form": "Given reciprocal matrix A = [a_ij] with a_ij = 1/a_ji, a_ii = 1, a_ij > 0: solve A w = λ_max w, normalize w to sum to 1; consistency index CI = (λ_max − n)/(n − 1); consistency ratio CR = CI/RI(n), accept if CR ≤ 0.10. Global priority = Σ_k w_k · (local priority of alternative under criterion k).",
+    "family": "Multi-criteria decision analysis (structured weighting / judgment aggregation)",
+    "lineage": [
+      "Thomas L. Saaty, 'A Scaling Method for Priorities in Hierarchical Structures', Journal of Mathematical Psychology, 1977",
+      "Thomas L. Saaty, 'The Analytic Hierarchy Process', McGraw-Hill, 1980",
+      "Thomas L. Saaty, 'How to Make a Decision: The Analytic Hierarchy Process', European Journal of Operational Research, 1990",
+      "Thomas L. Saaty, 'Decision Making with the Analytic Hierarchy Process', International Journal of Services Sciences, 2008"
+    ],
+    "conclusion_strength": "conditional — priority weights are only as defensible as the elicited judgments and the consistency check; AHP yields a ranked recommendation, not a truth claim.",
+    "use_when": "A paper must weight multiple qualitative or quantitative criteria under a stated goal, elicit expert pairwise judgments, and report derived weights plus a consistency ratio.",
+    "do_not_use_when": "Criteria are already commensurable in a single unit or probabilities/utilities are available (use 10.01 Bayesian Decision Theory or 10.02 Expected Utility Theory); when only ranking without weighting is needed (use 10.05 Pareto Analysis); when criteria interact non-hierarchically (consider 10.03 Multi-Criteria Decision Analysis variants such as ANP).",
+    "inputs_required": [
+      "A stated decision goal and a hierarchy of criteria (and sub-criteria) and alternatives",
+      "Pairwise comparison matrices on the Saaty 1–9 scale",
+      "Reciprocity check: a_ij = 1/a_ji and a_ii = 1",
+      "Consistency ratio (CR) reported, with RI(n) reference and threshold (typically ≤ 0.10)",
+      "Derived priority weights (eigenvector or equivalent) and aggregation rule"
+    ],
+    "outputs": [
+      "Are pairwise comparisons reciprocal and diagonal-consistent?",
+      "Is the consistency ratio within the accepted threshold?",
+      "Are local and global priority weights reported and normalized?",
+      "Is the final ranking of alternatives traceable to the weights?"
+    ],
+    "failure_modes": [
+      "Inconsistent judgments (CR > 0.10) left unreported or unrepaired",
+      "Rank reversal when alternatives are added or removed",
+      "Scale misuse: treating the 1–9 scale as interval rather than ratio",
+      "Group aggregation by arithmetic mean of judgments without checking consensus",
+      "Criteria hierarchy omits relevant criteria or double-counts overlapping ones",
+      "Weights presented as objective facts rather than elicited judgments"
+    ],
+    "related_fallacies": [
+      "False precision / spurious quantification",
+      "Appeal to authority (expert judgments treated as decisive)",
+      "Anchoring on the first comparison",
+      "Omission of relevant criteria (incomplete decomposition)"
+    ],
+    "detection_cues": [
+      "pairwise comparison matrix",
+      "Saaty 1–9 scale",
+      "consistency ratio",
+      "principal eigenvector",
+      "criteria hierarchy",
+      "priority weights",
+      "reciprocal judgments",
+      "consistency index",
+      "goal-criteria-alternatives decomposition",
+      "normalized weight vector"
+    ],
+    "checker_questions": [
+      "Does the passage present a reciprocal pairwise comparison matrix with a_ij = 1/a_ji?",
+      "Is a consistency ratio reported and is it ≤ 0.10 (or justified otherwise)?",
+      "Are local and global weights derived and normalized, with the aggregation rule stated?",
+      "Is the final ranking traceable to the reported weights?",
+      "Are the criteria and alternatives explicitly decomposed under a stated goal?"
+    ],
+    "pass_example": "Goal: select a sensor. Criteria: cost, accuracy, reliability. Pairwise matrix for criteria is reciprocal; λ_max = 3.02, CI = 0.01, RI(3) = 0.58, CR = 0.017 ≤ 0.10. Weights (0.54, 0.30, 0.16) are normalized; alternatives are scored under each criterion and aggregated; final ranking reported.",
+    "fail_example": "The paper says 'we weighted accuracy highest' without a pairwise matrix, without reciprocity, and without any consistency ratio; weights are asserted from intuition and the ranking is presented as objective.",
+    "relations": {
+      "rival_of": [
+        "10.01 Bayesian Decision Theory",
+        "10.02 Expected Utility Theory"
+      ],
+      "specializes": [
+        "10.03 Multi-Criteria Decision Analysis"
+      ],
+      "generalizes": [],
+      "requires": [
+        "10.03 Multi-Criteria Decision Analysis"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "Limited. A physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs does not need AHP: the axiom is a formal premise, not a weighted criterion, and AHP's elicited 1–9 judgments would introduce subjective weights that Lean proofs cannot certify. AHP could at most be used off-line to weight competing interpretive criteria (e.g., scriptural, philosophical, empirical) when comparing framework variants, and any such weights should be reported with CR and treated as defeasible, not as part of the proof.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "Saaty, T. L. (1980). The Analytic Hierarchy Process. McGraw-Hill.",
+      "Saaty, T. L. (1990). How to Make a Decision: The Analytic Hierarchy Process. European Journal of Operational Research, 48(1), 9–26.",
+      "Saaty, T. L. (2008). Decision Making with the Analytic Hierarchy Process. International Journal of Services Sciences, 1(1), 83–98.",
+      "Wikipedia: Analytic hierarchy process (for orientation only; not a scholarly citation)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "10.05",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Pareto Analysis",
+    "input_description": "Identifying dominant contributors",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "pareto_front"
+    ],
+    "guard": "non-dominated alternatives for maximize-oriented criteria",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+    "plain_definition": "Pareto analysis identifies the non-dominated alternatives in a multi-criteria decision problem: an alternative is Pareto-optimal if no other alternative is at least as good on every criterion and strictly better on at least one. In its 'dominant contributors' form, it ranks contributors by cumulative share of an effect to isolate the few that account for most of it.",
+    "formal_form": "For alternatives A and criteria c_i (maximize-oriented): a ≻ b iff ∀i: c_i(a) ≥ c_i(b) and ∃j: c_j(a) > c_j(b). Pareto front P = {a ∈ A : ¬∃b ∈ A (b ≻ a)}. Contributor form: sort contributors by value v_k descending, compute cumulative share S_m = Σ_{k≤m} v_k / Σ_k v_k, and select the smallest m with S_m ≥ τ (e.g., τ = 0.8).",
+    "family": "Decision-theoretic / multi-criteria (normative, ordinal)",
+    "lineage": [
+      "Vilfredo Pareto, Manuale di economia politica (1906) and later work on optimality in welfare economics — origin of Pareto efficiency/optimality.",
+      "Pareto principle (80/20 rule) popularized by Joseph M. Juran in quality management (1950s), attributing the observation to Pareto.",
+      "Multi-objective optimization literature (e.g., Kuhn–Tucker 1951; later Pareto-front computation) formalized non-dominated sets for engineering and economics."
+    ],
+    "conclusion_strength": "conditional — the Pareto front is certain given the stated criteria and dominance relation, but it is only a partial order and does not by itself select a unique best alternative.",
+    "use_when": "A paper compares alternatives on multiple criteria and needs to eliminate dominated options, or ranks contributors/defects/causes by cumulative share to focus attention on the vital few.",
+    "do_not_use_when": "A single scalar ranking or trade-off weighting is required (use 10.03 Multi-Criteria Decision Analysis or 10.04 Analytic Hierarchy Process); when criteria are uncertain or probabilistic (use 10.01 Bayesian Decision Theory or 10.07 Robust Decision Making); when the goal is causal attribution rather than contribution share (use 06.06 Root Cause Analysis).",
+    "inputs_required": [
+      "A set of alternatives or contributors",
+      "A set of criteria with a stated direction (maximize/minimize)",
+      "Criterion values for each alternative (or contributor values for the 80/20 form)",
+      "A threshold τ if the cumulative-share form is used"
+    ],
+    "outputs": [
+      "Is the set of non-dominated alternatives identified?",
+      "Is the dominance relation defined with explicit criteria and directions?",
+      "For contributor form, is the cumulative share and cutoff threshold reported?",
+      "Are dominated alternatives explicitly excluded with justification?"
+    ],
+    "failure_modes": [
+      "Treating the Pareto front as a unique answer when it contains many incomparable alternatives.",
+      "Omitting or mis-specifying criterion directions (maximize vs minimize), inverting dominance.",
+      "Using the 80/20 cumulative-share heuristic as if it were a dominance proof.",
+      "Ignoring correlated or double-counted criteria, inflating apparent dominance.",
+      "Applying Pareto analysis to a single criterion, where it degenerates to simple ranking."
+    ],
+    "related_fallacies": [
+      "False dilemma / false precision when a Pareto front is presented as a single best choice",
+      "Cherry-picking criteria to manufacture dominance",
+      "Base-rate neglect when cumulative-share cutoffs are treated as causal explanations"
+    ],
+    "detection_cues": [
+      "non-dominated",
+      "Pareto front",
+      "Pareto optimal",
+      "dominance relation",
+      "80/20 rule",
+      "vital few",
+      "cumulative share",
+      "trade-off frontier",
+      "no alternative is better on all criteria",
+      "incomparable alternatives",
+      "Pareto efficiency",
+      "multi-objective optimization"
+    ],
+    "checker_questions": [
+      "Are the criteria and their optimization directions explicitly stated?",
+      "Is dominance defined as weak improvement on all criteria and strict improvement on at least one?",
+      "If the cumulative-share form is used, is the threshold and cumulative share reported?",
+      "Does the passage avoid claiming a unique best alternative from a Pareto front alone?",
+      "Are dominated alternatives identified and excluded with reasons?"
+    ],
+    "pass_example": "Three supplier options are scored on cost (minimize) and lead time (minimize): A=(10,5), B=(8,7), C=(12,4). B dominates A (8<10 and 7>5? no — lead time worse), so check: A vs C: C has lower lead time but higher cost; A vs B: B lower cost but higher lead time. None dominates; the Pareto front is {A, B, C} and the paper reports all three as non-dominated rather than picking one.",
+    "fail_example": "A report ranks five causes by frequency, declares the top two 'the Pareto causes,' and concludes they are the root causes of the failure — without stating criteria, without checking dominance, and without distinguishing contribution share from causal attribution.",
+    "relations": {
+      "rival_of": [
+        "10.03 Multi-Criteria Decision Analysis",
+        "10.04 Analytic Hierarchy Process"
+      ],
+      "specializes": [
+        "10.03 Multi-Criteria Decision Analysis"
+      ],
+      "generalizes": [],
+      "requires": [],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, Pareto analysis is not a proof method and cannot establish or refute the axiom. It could only serve as a meta-level decision aid for comparing candidate formalizations or interpretive criteria (e.g., simplicity vs. explanatory scope) — and even then only to prune dominated candidates, not to select among non-dominated ones. It should not be presented as part of the deductive Lean 4 argument.",
+    "formalizable_in": [
+      "Python",
+      "Lean",
+      "Z3"
+    ],
+    "sources": [
+      "Pareto, V. (1906). Manuale di economia politica.",
+      "Juran, J. M. (1951/1954). Quality Control Handbook (Pareto principle).",
+      "Stanford Encyclopedia of Philosophy: 'Distributive Justice' (Pareto optimality discussion)",
+      "Ehrgott, M. (2005). Multicriteria Optimization."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "10.06",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Minimax",
+    "input_description": "Minimizing worst-case losses",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "minimax_losses"
+    ],
+    "guard": "loss-table decision rule; not an adversarial game search",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+    "plain_definition": "Minimax is a decision rule that selects the action whose worst-case loss (or regret) across possible states of the world is smallest. It is a conservative, distribution-free criterion: it does not average over probabilities but protects against the most damaging outcome.",
+    "formal_form": "Given actions A = {a1,...,am} and states S = {s1,...,sn} with loss L(ai, sj), choose a* ∈ argmin_{ai∈A} max_{sj∈S} L(ai, sj). Minimax regret variant: choose a* ∈ argmin_{ai} max_{sj} [L(ai, sj) − min_{ak} L(ak, sj)].",
+    "family": "Decision-theoretic (non-probabilistic / worst-case)",
+    "lineage": [
+      "Émile Borel, 'La théorie du jeu et les équations intégrales à noyau symétrique' (1921) — early minimax ideas in game theory",
+      "John von Neumann, 'Zur Theorie der Gesellschaftsspiele' (1928) — minimax theorem for zero-sum games",
+      "Abraham Wald, 'Statistical Decision Functions' (1950) — minimax as a statistical decision criterion",
+      "Leonard J. Savage, 'The Theory of Statistical Decision' (1951) — minimax regret and loss functions",
+      "John Rawls, 'A Theory of Justice' (1971) — maximin as a justice-as-fairness heuristic (related, not identical)"
+    ],
+    "conclusion_strength": "conditional — the chosen action is optimal only relative to the stipulated loss table and the assumption that the worst-case state is the relevant threat; it is not a claim about actual expected outcomes.",
+    "use_when": "A paper faces deep uncertainty about probabilities or states, must justify a conservative choice, or compares actions by their worst-case loss/regret (e.g., safety-critical design, robust policy, adversarial robustness).",
+    "do_not_use_when": "Probabilities over states are credible and expected loss matters more than worst case — use 10.01 Bayesian Decision Theory or 10.02 Expected Utility Theory. If the problem is a strategic interaction with an adversary who responds, use 09.08 Game Theory. If the goal is robustness to model misspecification rather than worst-case loss, consider 10.07 Robust Decision Making.",
+    "inputs_required": [
+      "An explicit set of candidate actions or decisions",
+      "An explicit set of possible states, scenarios, or adversaries",
+      "A loss (or cost/regret) value for each action–state pair, or a rule for computing it",
+      "A statement that the criterion is worst-case (max over states) rather than expected"
+    ],
+    "outputs": [
+      "Does the passage specify a loss table (actions × states) or equivalent?",
+      "Does it select the action minimizing the maximum loss (or regret)?",
+      "Is the worst-case state identified or bounded?",
+      "Is the choice justified as conservative rather than probabilistic?"
+    ],
+    "failure_modes": [
+      "Using minimax when probabilities are known and expected loss is the appropriate criterion (over-conservatism)",
+      "Omitting the loss table, making the 'worst case' unverifiable or rhetorical",
+      "Treating an implausible extreme state as the worst case, distorting the decision",
+      "Confusing minimax loss with minimax regret without stating which is used",
+      "Applying minimax to a strategic game where equilibrium analysis (09.08) is required",
+      "Ignoring that minimax can be non-unique and sensitive to how states are enumerated"
+    ],
+    "related_fallacies": [
+      "Appeal to worst-case (argument from extreme possibility)",
+      "False dilemma when only two actions are considered",
+      "Slippery slope when the worst-case state is an unargued extreme"
+    ],
+    "detection_cues": [
+      "minimize the maximum loss",
+      "worst-case scenario",
+      "minimax regret",
+      "maximin",
+      "loss table",
+      "adversarial worst case",
+      "robust to the worst outcome",
+      "conservative decision rule",
+      "guarantee against the worst case"
+    ],
+    "checker_questions": [
+      "Is there an explicit loss (or regret) table mapping actions to states?",
+      "Does the rule take a maximum over states and then a minimum over actions?",
+      "Is the worst-case state specified or bounded, and is it plausible?",
+      "Is the passage clear whether it uses minimax loss or minimax regret?",
+      "Is the choice justified as worst-case rather than expected-value?"
+    ],
+    "pass_example": "A bridge engineer compares three designs. Losses (millions) under flood levels {low, medium, high} are: Design A (2, 5, 40), B (3, 6, 25), C (4, 8, 30). Worst-case losses are 40, 25, 30; minimax selects Design B with worst-case loss 25.",
+    "fail_example": "The report says 'we chose the safest option' without listing actions, states, or losses, and without stating that the criterion is worst-case; no loss table or max-min computation is given.",
+    "relations": {
+      "rival_of": [
+        "10.01 Bayesian Decision Theory",
+        "10.02 Expected Utility Theory"
+      ],
+      "specializes": [],
+      "generalizes": [],
+      "requires": [],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, minimax is not a proof rule and cannot establish the axiom or its consequences. It could only serve as a decision heuristic for choosing among fallible interpretive or modeling options under deep uncertainty (e.g., which formalization to adopt when consequences are contested), and any such use should be flagged as heuristic rather than deductive.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Decision Theory'",
+      "Stanford Encyclopedia of Philosophy, 'Game Theory'",
+      "Wald, A. (1950). Statistical Decision Functions.",
+      "Savage, L. J. (1951). The Theory of Statistical Decision. JASA."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "10.07",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Robust Decision Making",
+    "input_description": "Decisions across uncertain futures",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "10.06"
+    ],
+    "guard": "worst observed scenario is one criterion, not general robust decision making",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+    "plain_definition": "A decision-analysis approach for choosing among strategies when the future is deeply uncertain and no reliable probability distribution is available. It seeks strategies that perform acceptably across a wide range of plausible futures, often by stress-testing candidate plans against many scenarios and identifying vulnerabilities and adaptive options.",
+    "formal_form": "Given actions A, uncertain states S, and outcome function f(a,s), seek a* ∈ A such that for a specified set of plausible scenarios S' ⊆ S and acceptability thresholds τ, f(a*,s) satisfies τ for all or most s ∈ S'; often formulated as satisficing over scenario ensembles rather than maximizing expected utility.",
+    "family": "Decision-theoretic / Robust optimization",
+    "lineage": [
+      "Herman Kahn (1960s) — scenario planning and 'thinking the unthinkable' as precursors",
+      "Yakov Ben-Haim (2001, 2006) — Info-Gap Decision Theory, a formal robust-satisficing approach",
+      "Lempert, Popper & Bankes (2003) — 'Shaping the Next One Hundred Years' and the RAND Robust Decision Making (RDM) framework",
+      "Lempert et al. (2006) — 'A General, Analytic Method for Generating Robust Strategies and Narrative Scenarios'",
+      "Walker, Lempert & Kwakkel (2013) — 'Deep Uncertainty' and RDM synthesis",
+      "Kwakkel, Walker & Haasnoot (2016) — Dynamic Adaptive Policy Pathways extending RDM"
+    ],
+    "conclusion_strength": "conditional — robustness claims hold only relative to the specified scenario set, acceptability thresholds, and model ensemble; they are not unconditional guarantees.",
+    "use_when": "A paper must choose or compare strategies under deep uncertainty (unknown probabilities, contested models, or contested values), and can enumerate or sample plausible futures and evaluate candidate strategies against them.",
+    "do_not_use_when": "Probabilities over futures are well-established and expected-utility maximization is appropriate (use 10.02 Expected Utility Theory or 10.01 Bayesian Decision Theory); or the problem is a single worst-case adversarial bound (use 10.06 Minimax); or the task is merely sensitivity analysis of one model (use 04.10 Sensitivity Analysis).",
+    "inputs_required": [
+      "A defined set of candidate actions or strategies",
+      "A specified set or sampling procedure for plausible futures/scenarios",
+      "An outcome model or simulation mapping (action, scenario) to performance",
+      "Acceptability thresholds or satisficing criteria",
+      "A robustness metric (e.g., fraction of scenarios meeting thresholds, regret, or info-gap)"
+    ],
+    "outputs": [
+      "Does the passage identify a set of plausible futures rather than a single forecast?",
+      "Does it evaluate candidate strategies across that set?",
+      "Does it state acceptability thresholds or satisficing criteria?",
+      "Does it report a robustness measure or vulnerability analysis?",
+      "Does it distinguish robustness from worst-case minimax?"
+    ],
+    "failure_modes": [
+      "Scenario set is too narrow or biased, producing false confidence",
+      "Thresholds are arbitrary or post hoc",
+      "Conflating robustness with minimax worst-case analysis",
+      "Ignoring probability information that is actually available",
+      "Model ensemble shares systematic errors, so robustness is illusory",
+      "No adaptive or hedging options considered when futures are dynamic"
+    ],
+    "related_fallacies": [
+      "Appeal to ignorance (treating unknown probabilities as irrelevant)",
+      "False dilemma (assuming only worst-case or expected-value framings)",
+      "Cherry-picking scenarios",
+      "Overconfidence from a single model"
+    ],
+    "detection_cues": [
+      "deep uncertainty",
+      "scenario ensemble",
+      "stress-test",
+      "robust strategy",
+      "satisficing",
+      "acceptable across futures",
+      "vulnerability analysis",
+      "adaptive pathways",
+      "no probability distribution",
+      "plausible futures",
+      "regret across scenarios",
+      "info-gap",
+      "hedging strategy",
+      "robustness metric"
+    ],
+    "checker_questions": [
+      "Does the passage specify a set or distribution-free ensemble of plausible futures?",
+      "Are candidate strategies evaluated against multiple scenarios rather than one forecast?",
+      "Are acceptability thresholds or satisficing criteria stated?",
+      "Is a robustness measure reported (e.g., fraction of scenarios passing, regret, info-gap)?",
+      "Is robustness distinguished from worst-case minimax or expected utility?"
+    ],
+    "pass_example": "We evaluate three water-management strategies against 1,000 sampled climate futures; a strategy is robust if it meets minimum supply and cost thresholds in at least 90% of futures. Strategy B passes in 94%, Strategy A in 71%, and Strategy C in 88%.",
+    "fail_example": "We pick the strategy with the lowest cost under the central climate forecast, noting it is 'robust' because it also does not do too badly in the worst case.",
+    "relations": {
+      "rival_of": [
+        "10.01 Bayesian Decision Theory",
+        "10.02 Expected Utility Theory",
+        "10.06 Minimax"
+      ],
+      "specializes": [
+        "10.03 Multi-Criteria Decision Analysis"
+      ],
+      "generalizes": [],
+      "requires": [
+        "10.08 Monte Carlo Methods",
+        "04.10 Sensitivity Analysis"
+      ],
+      "tested_by": [
+        "04.11 Robustness Analysis",
+        "11.06 Uncertainty Quantification"
+      ]
+    },
+    "framework_use": "For a physics-theology framework deriving consequences from a single axiom 'God is' with Lean 4 proofs, RDM is largely orthogonal: the axiom is a deductive premise, not a decision under uncertainty. RDM could apply only to meta-level choices (e.g., which formalization or modeling assumptions to adopt under contested interpretation), and even then only if a scenario ensemble and acceptability thresholds are specified; otherwise it should not be invoked.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Lempert, R. J., Popper, S. W., & Bankes, S. C. (2003). Shaping the Next One Hundred Years: New Methods for Quantitative, Long-Term Policy Analysis. RAND.",
+      "Lempert, R. J., Groves, D. G., Popper, S. W., & Bankes, S. C. (2006). A General, Analytic Method for Generating Robust Strategies and Narrative Scenarios. Management Science, 52(4), 514–528.",
+      "Walker, W. E., Lempert, R. J., & Kwakkel, J. H. (2013). Deep Uncertainty. In Encyclopedia of Operations Research and Management Science.",
+      "Ben-Haim, Y. (2006). Info-Gap Decision Theory: Decisions Under Severe Uncertainty. Academic Press.",
+      "Kwakkel, J. H., Walker, W. E., & Haasnoot, M. (2016). Coping with the Wickedness of Public Policy Problems: Approaches for Decision Making under Deep Uncertainty. Journal of Water Resources Planning and Management."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "10.08",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Monte Carlo Methods",
+    "input_description": "Probabilistic simulation",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "discrete_monte_carlo"
+    ],
+    "guard": "seeded categorical simulation, not a risk guarantee",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+    "plain_definition": "Monte Carlo methods estimate the distribution of an outcome by repeatedly drawing random samples from a specified probabilistic model and summarizing the results. They turn a probabilistic simulation into approximate numerical answers, not a guarantee about the real world.",
+    "formal_form": "Given input distribution P(x) and deterministic or stochastic model f, draw x_i ~ P, compute y_i = f(x_i) for i = 1..N, and estimate E[g(Y)] ≈ (1/N) Σ g(y_i), with Monte Carlo error O(N^{-1/2}).",
+    "family": "Probabilistic",
+    "lineage": [
+      "Stanislaw Ulam and John von Neumann developed Monte Carlo sampling for neutron diffusion at Los Alamos in the 1940s; Nicholas Metropolis coined the name in 1949.",
+      "Metropolis and Ulam, 'The Monte Carlo Method', Journal of the American Statistical Association, 1949.",
+      "Metropolis, Rosenbluth, Rosenbluth, Teller, and Teller, 'Equation of State Calculations by Fast Computing Machines', 1953, introduced Markov chain Monte Carlo.",
+      "Hastings, 'Monte Carlo Sampling Methods Using Markov Chains and Their Applications', 1970.",
+      "Robert and Casella, 'Monte Carlo Statistical Methods', 1999/2004, standard modern treatment."
+    ],
+    "conclusion_strength": "probable - results are approximate estimates with sampling error, conditional on the correctness of the input model and random-number generator.",
+    "use_when": "A paper needs to propagate uncertainty through a nonlinear or high-dimensional model, estimate a probability or expectation that lacks a closed form, or compare simulated outcome distributions under alternative assumptions.",
+    "do_not_use_when": "The input distribution is unknown or unjustified, the model is deterministic and analytically tractable, or the claim is a worst-case guarantee; use 10.06 Minimax, 10.07 Robust Decision Making, 11.06 Uncertainty Quantification, or 04.10 Sensitivity Analysis instead.",
+    "inputs_required": [
+      "A specified input probability distribution or sampling procedure",
+      "A model or function mapping sampled inputs to outcomes",
+      "A stated number of samples or convergence/stopping rule",
+      "A random seed or reproducibility statement",
+      "An uncertainty or error estimate for the reported quantity"
+    ],
+    "outputs": [
+      "Does the passage specify the input distribution being sampled?",
+      "Does it report a sample size or convergence criterion?",
+      "Does it report an uncertainty or confidence interval around the estimate?",
+      "Does it distinguish simulation output from a real-world risk guarantee?",
+      "Is the simulation reproducible via a seed or documented procedure?"
+    ],
+    "failure_modes": [
+      "Garbage-in: sampling from a misspecified or unjustified input distribution",
+      "Too few samples, producing noisy estimates with wide error bars",
+      "Ignoring dependence or correlation between inputs",
+      "Treating simulation output as a guarantee rather than an estimate",
+      "Unseeded or undocumented random draws, making results irreproducible",
+      "Confusing Monte Carlo sampling error with model or epistemic uncertainty"
+    ],
+    "related_fallacies": [
+      "Garbage-in-garbage-out / false precision",
+      "Appeal to probability",
+      "Misleading precision from simulation output",
+      "Reification of a model as reality"
+    ],
+    "detection_cues": [
+      "Monte Carlo simulation",
+      "random sampling",
+      "draws from a distribution",
+      "N = 10,000 samples",
+      "seeded simulation",
+      "sampling error",
+      "confidence interval from simulation",
+      "propagate uncertainty",
+      "stochastic simulation",
+      "categorical draw",
+      "replications",
+      "convergence of estimate"
+    ],
+    "checker_questions": [
+      "What input distribution is being sampled, and is it justified?",
+      "How many samples or replications were used, and is convergence or error reported?",
+      "Is the random seed or sampling procedure documented for reproducibility?",
+      "Does the passage treat the simulation as an estimate rather than a risk guarantee?",
+      "Are correlations or dependencies among inputs accounted for?"
+    ],
+    "pass_example": "We draw 100,000 samples from a lognormal cost distribution with seed 42, run the project model on each draw, and report the mean cost with a 95% simulation interval; the interval reflects sampling error only, not model misspecification.",
+    "fail_example": "We ran a Monte Carlo simulation and it shows the project will cost $2M, so the budget is guaranteed to be sufficient.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "10.01 Bayesian Decision Theory",
+        "11.06 Uncertainty Quantification"
+      ],
+      "generalizes": [],
+      "requires": [
+        "05.07 Information Theory"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis",
+        "04.12 Replication"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, Monte Carlo methods are not a proof method and cannot validate the axiom; they could only be used to explore uncertainty in empirical parameter estimates or model comparisons, and any such use must be clearly separated from the deductive Lean 4 argument.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Metropolis and Ulam, 'The Monte Carlo Method', JASA, 1949",
+      "Metropolis et al., 'Equation of State Calculations by Fast Computing Machines', 1953",
+      "Robert and Casella, 'Monte Carlo Statistical Methods'",
+      "SEP entry: 'Probability Interpretations' (for probabilistic background)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "10.09",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Information Gain",
+    "input_description": "Measuring uncertainty reduction",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "05.07"
+    ],
+    "guard": "entropy prerequisite; full conditional information gain not wired",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+    "plain_definition": "Information gain is the reduction in uncertainty about a target variable that results from observing another variable, measured as the difference between the target's prior entropy and its conditional entropy given the observation. In decision contexts it ranks which question, test, or feature would most reduce uncertainty before choosing.",
+    "formal_form": "IG(Y;X) = H(Y) - H(Y|X) = Σ_x P(x) Σ_y P(y|x) log2 [P(y|x)/P(y)] = H(Y) + H(X) - H(X,Y)",
+    "family": "Probabilistic",
+    "lineage": [
+      "Claude Shannon, 'A Mathematical Theory of Communication' (1948) — entropy and mutual information foundations",
+      "Ronald A. Fisher, 'On the Mathematical Foundations of Theoretical Statistics' (1922) — related Fisher-information notion of information in an experiment",
+      "J. Ross Quinlan, 'Induction of Decision Trees' (1986) — ID3 uses information gain for attribute selection",
+      "Thomas M. Cover & Joy A. Thomas, 'Elements of Information Theory' (1991/2006) — standard textbook formalization"
+    ],
+    "conclusion_strength": "probable — the quantity is exact given a probability model, but its use to rank evidence or questions is only as good as the assumed priors and likelihoods.",
+    "use_when": "A paper selects features, designs a test or question, or claims an observation 'reduces uncertainty' and should show the entropy reduction under an explicit probability model.",
+    "do_not_use_when": "When the goal is to value an action in utility terms (use 10.10 Value of Information or 10.01 Bayesian Decision Theory), when no probability model over the target exists (use qualitative 03.02 Induction or 02.12 Dempster–Shafer Theory), or when the claim is only about raw correlation without an entropy baseline.",
+    "inputs_required": [
+      "An explicit target variable Y whose uncertainty is being reduced",
+      "An explicit observed variable, test, question, or feature X",
+      "A probability distribution P(Y) (prior entropy H(Y))",
+      "Conditional distributions P(Y|X) or the joint P(X,Y)",
+      "Log base or units (bits/nats) if a numeric value is claimed"
+    ],
+    "outputs": [
+      "Does the passage identify a target variable whose uncertainty is reduced?",
+      "Does it specify the observation or test that provides the information?",
+      "Is a prior entropy and a conditional entropy (or joint distribution) given?",
+      "Is the claimed reduction computed or at least bounded, rather than asserted?",
+      "Is the ranking of candidate tests/features consistent with the computed gains?"
+    ],
+    "failure_modes": [
+      "Treating information gain as decision value, ignoring costs and utilities",
+      "Using unstated or subjective priors that drive the ranking",
+      "Confusing mutual information with correlation or with raw accuracy improvement",
+      "Overfitting feature selection to a small sample (gain estimated from noise)",
+      "Ignoring that gain is symmetric in X and Y, so it does not establish direction or causation",
+      "Reporting gain without units or baseline entropy, making the number uninterpretable"
+    ],
+    "related_fallies": [
+      "Base-rate neglect (ignoring P(Y) when interpreting a test)",
+      "Correlation-causation confusion (treating high IG as causal evidence)",
+      "Appeal to ignorance (claiming 'no information' without a model)",
+      "Texas sharpshooter (selecting the feature with highest gain post hoc)"
+    ],
+    "detection_cues": [
+      "entropy reduction",
+      "mutual information",
+      "H(Y) - H(Y|X)",
+      "bits of information",
+      "feature selection by information gain",
+      "expected uncertainty reduction",
+      "conditional entropy",
+      "KL divergence from prior to posterior",
+      "most informative test",
+      "splitting criterion in decision tree"
+    ],
+    "checker_questions": [
+      "What is the target variable Y, and what is the observation X?",
+      "Is a prior distribution P(Y) stated or derivable from the text?",
+      "Is the conditional distribution P(Y|X) or joint P(X,Y) given?",
+      "Is the claimed gain computed, bounded, or merely asserted?",
+      "Does the passage avoid conflating information gain with utility or causation?"
+    ],
+    "pass_example": "Before testing, a patient's disease probability is P(D)=0.2, so H(D)=0.72 bits. A test gives P(D|+)=0.8 and P(D|-)=0.05 with P(+)=0.25; then H(D|T)=0.25·0.72+0.75·0.29=0.40 bits, so IG=0.32 bits, and the test is preferred over a second test with IG=0.11 bits.",
+    "fail_example": "The passage says 'the survey gave us a lot of information about customer churn' without naming the target distribution, the observed variable, or any entropy values, and then ranks survey questions by 'informativeness' with no computation.",
+    "relations": {
+      "rival_of": [
+        "10.10 Value of Information",
+        "10.03 Multi-Criteria Decision Analysis"
+      ],
+      "specializes": [
+        "05.07 Information Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "05.07 Information Theory"
+      ],
+      "tested_by": [
+        "10.08 Monte Carlo Methods",
+        "11.06 Uncertainty Quantification"
+      ]
+    },
+    "framework_use": "In a physics-theology framework built on the single axiom 'God is' with Lean 4 proofs, information gain is not a proof rule and cannot discharge the axiom; it can only be used as a meta-level diagnostic — e.g., quantifying how much a proposed empirical or interpretive observation would reduce uncertainty among competing models consistent with the axiom, provided the competing models are given explicit priors. Without such a probability model over candidate interpretations, the framework should not invoke IG.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Shannon, C. E. (1948). A Mathematical Theory of Communication. Bell System Technical Journal.",
+      "Cover, T. M. & Thomas, J. A. (2006). Elements of Information Theory, 2nd ed.",
+      "Quinlan, J. R. (1986). Induction of Decision Trees. Machine Learning.",
+      "Stanford Encyclopedia of Philosophy: 'Information'"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "10.10",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Value of Information",
+    "input_description": "Determining what is worth investigating",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "evpi"
+    ],
+    "guard": "perfect information bound under stated utility model, not sample information",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+    "plain_definition": "Value of Information (VoI) quantifies how much an observation or experiment is worth by comparing the expected utility of the best decision after learning the information with the expected utility of the best decision made without it. The Expected Value of Perfect Information (EVPI) is the upper bound obtained when the information fully resolves the uncertainty.",
+    "formal_form": "EVPI = E_θ[max_a U(a, θ)] − max_a E_θ[U(a, θ)]; EVSI = E_X[max_a E_{θ|X} U(a, θ)] − max_a E_θ[U(a, θ)]; VoI = EVSI − cost(X)",
+    "family": "Probabilistic / Decision-theoretic",
+    "lineage": [
+      "Howard (1966), 'Information Value Theory', IEEE Transactions on Systems Science and Cybernetics — introduced value of information in decision analysis",
+      "Raiffa & Schlaifer (1961), Applied Statistical Decision Theory — foundational Bayesian decision-theoretic treatment of information",
+      "Gould (1974), 'Risk, Stochastic Preference, and the Value of Information', Journal of Economic Theory — formal properties of VoI",
+      "Hirshleifer & Riley (1979), The Analytics of Uncertainty and Information — systematic economic treatment"
+    ],
+    "conclusion_strength": "conditional — the bound is exact only relative to a stated utility model, prior, and action set; it is not a claim about real-world sample information or its cost.",
+    "use_when": "A paper must decide whether an investigation, measurement, or experiment is worth its cost, or must bound the maximum benefit any information could provide before committing resources.",
+    "do_not_use_when": "The question is about the value of a specific finite sample, sequential sampling design, or information acquisition with costs and constraints — use expected value of sample information (EVSI) or Bayesian experimental design instead; if the issue is merely how much a signal reduces entropy, use 10.09 Information Gain.",
+    "inputs_required": [
+      "A stated utility (or loss) function over actions and states",
+      "A prior probability distribution over the uncertain states",
+      "A defined set of available actions or decisions",
+      "For EVSI: a likelihood model for the proposed observation and its cost"
+    ],
+    "outputs": [
+      "Is the expected value of perfect information (EVPI) computed or bounded?",
+      "Does the analysis compare the value of information against its cost?",
+      "Is the information value tied to a specific decision problem rather than to information in the abstract?",
+      "Is the distinction between perfect and sample information respected?"
+    ],
+    "failure_modes": [
+      "Treating EVPI as an achievable value rather than an upper bound",
+      "Omitting the cost of acquiring information, so VoI is overstated",
+      "Using a utility model or prior that is not stated or is inconsistent with the decision context",
+      "Ignoring that information has value only if it can change the chosen action",
+      "Conflating entropy reduction (information gain) with decision-relevant value"
+    ],
+    "related_fallacies": [
+      "Appeal to ignorance (treating absence of information as evidence)",
+      "Sunk cost fallacy (continuing investigation past its value)",
+      "Overconfidence in the value of more data",
+      "Confusing information quantity with decision relevance"
+    ],
+    "detection_cues": [
+      "expected value of perfect information",
+      "EVPI",
+      "value of information",
+      "is it worth investigating",
+      "expected value of sample information",
+      "EVSI",
+      "value of a measurement",
+      "decision-relevant information",
+      "upper bound on information value",
+      "cost of information"
+    ],
+    "checker_questions": [
+      "Does the passage specify the utility function, prior, and action set used to compute information value?",
+      "Is EVPI presented as a bound rather than an achievable payoff?",
+      "Is the cost of acquiring the information subtracted or compared?",
+      "Does the passage distinguish perfect information from sample information?",
+      "Is the information value linked to a change in the optimal decision?"
+    ],
+    "pass_example": "Before running a costly assay, the team computes EVPI = 0.8M and EVSI = 0.3M against an assay cost of 0.5M; since EVSI < cost, they decline the assay. The bound is stated relative to their prior and utility model.",
+    "fail_example": "The report claims 'more data is always valuable' and cites an entropy reduction of 2 bits as justification for a $1M study, without a utility model, prior, action set, or cost comparison.",
+    "relations": {
+      "rival_of": [
+        "10.09 Information Gain"
+      ],
+      "specializes": [
+        "10.01 Bayesian Decision Theory",
+        "10.02 Expected Utility Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "10.01 Bayesian Decision Theory",
+        "10.02 Expected Utility Theory"
+      ],
+      "tested_by": [
+        "10.08 Monte Carlo Methods",
+        "04.10 Sensitivity Analysis"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, VoI is relevant only as a meta-level decision tool: it can bound whether further empirical or formal investigation (e.g., additional axioms, measurements, or proof obligations) is worth pursuing given a stated utility over framework outcomes. It cannot itself validate or invalidate the axiom, and Lean 4 proofs of deductive consequences do not supply the prior or utility model VoI requires.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Howard, R. A. (1966). Information Value Theory. IEEE Transactions on Systems Science and Cybernetics.",
+      "Raiffa, H. & Schlaifer, R. (1961). Applied Statistical Decision Theory.",
+      "Gould, J. P. (1974). Risk, Stochastic Preference, and the Value of Information. Journal of Economic Theory.",
+      "Hirshleifer, J. & Riley, J. G. (1979). The Analytics of Uncertainty and Information."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "10.11",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "OODA Loop",
+    "input_description": "Iterative observation and action",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "log observations, orientation assumptions, decisions and outcome feedback",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+    "plain_definition": "The OODA Loop is a cyclic decision-making model in which an agent Observes a situation, Orients by interpreting observations against prior assumptions and context, Decides on an action, and Acts, then feeds the outcome back into the next observation. It emphasizes speed and iterative adaptation under uncertainty rather than one-shot optimization.",
+    "formal_form": "S_{t+1} = f(O_t, A_t, F_t); O_t = observe(E_t); A_t = orient(O_t, B_t, C_t); D_t = decide(A_t, G_t); Act(D_t) -> E_{t+1}; F_t = feedback(E_{t+1})",
+    "family": "Cybernetic / Decision-theoretic (iterative feedback control)",
+    "lineage": [
+      "John R. Boyd, U.S. Air Force colonel, developed the OODA loop in the 1970s–1990s (e.g., 'Patterns of Conflict', 1986; 'The Essence of Winning and Losing', 1996)",
+      "Popularized in military strategy and business/management literature (e.g., Frans Osinga, 'Science, Strategy and War', 2007)",
+      "Related cybernetic feedback-control lineage: Norbert Wiener, Cybernetics (1948)"
+    ],
+    "conclusion_strength": "conditional - the loop yields adaptive, provisional decisions whose quality depends on observation fidelity, orientation accuracy, and feedback speed; it does not by itself guarantee optimality.",
+    "use_when": "A paper describes iterative sensing, interpretation, decision, and action under changing conditions, especially where speed of adaptation and feedback matter (e.g., adversarial, dynamic, or uncertain environments).",
+    "do_not_use_when": "The problem is a static one-shot optimization or formal expected-utility choice with fixed known states; use 10.01 Bayesian Decision Theory or 10.02 Expected Utility Theory instead. If the issue is causal attribution of outcomes, use 06.01 Pearl's Causal Calculus or 06.06 Root Cause Analysis.",
+    "inputs_required": [
+      "Explicit observation step (what is sensed/measured and how)",
+      "Orientation step (interpretation, assumptions, prior models, context)",
+      "Decision step (choice among options or commitment)",
+      "Action step (execution)",
+      "Feedback loop connecting outcomes back to subsequent observation"
+    ],
+    "outputs": [
+      "Does the passage describe a cyclic observe-orient-decide-act process?",
+      "Are orientation assumptions made explicit and revisable?",
+      "Is outcome feedback used to update the next cycle?",
+      "Is the loop distinguished from a one-shot decision procedure?"
+    ],
+    "failure_modes": [
+      "Orientation bias: prior assumptions filter observations so the loop reinforces existing beliefs",
+      "Observation starvation: acting before adequate sensing, or sensing without acting",
+      "Feedback delay or absence: outcomes never re-enter the loop, breaking adaptation",
+      "Speed trap: faster cycling without improved orientation degrades decision quality",
+      "Tunnel vision: ignoring slow-moving or systemic variables outside the immediate loop",
+      "Mislabeling a static decision analysis as an OODA loop"
+    ],
+    "related_fallacies": [
+      "Confirmation bias (orientation filtering observations)",
+      "Anchoring (fixating on initial orientation)",
+      "Oversimplification / single-cause attribution when feedback is ignored",
+      "Appeal to speed or action bias ('doing something' mistaken for adapting)"
+    ],
+    "detection_cues": [
+      "observe-orient-decide-act",
+      "feedback loop",
+      "iterative cycle",
+      "situational awareness",
+      "adapt to changing conditions",
+      "reorient after action",
+      "decision cycle",
+      "sense-make-respond",
+      "Boyd cycle",
+      "loop back to observation"
+    ],
+    "checker_questions": [
+      "Does the passage explicitly identify an observation step and what is observed?",
+      "Does it describe orientation—how observations are interpreted against assumptions or models?",
+      "Is there a decision and an action, and are they distinguished?",
+      "Does outcome feedback re-enter the next observation cycle?",
+      "Is the process presented as iterative rather than a single static choice?"
+    ],
+    "pass_example": "The drone continuously observes traffic (O), orients by matching sensor data to a map and updating its estimate of pedestrian intent (O), decides whether to brake or swerve (D), acts (A), and logs the outcome to refine its orientation model for the next cycle.",
+    "fail_example": "The team computed expected utilities over a fixed set of options and selected the maximum once; no observation, orientation, action, or feedback cycle is described.",
+    "relations": {
+      "rival_of": [
+        "10.01 Bayesian Decision Theory",
+        "10.02 Expected Utility Theory"
+      ],
+      "specializes": [
+        "09.02 Cybernetics",
+        "09.03 Control Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "02.11 Belief Revision Theory (AGM)"
+      ],
+      "tested_by": [
+        "11.10 Adversarial Testing",
+        "04.10 Sensitivity Analysis"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, the OODA loop is not a proof method and cannot validate the axiom. It can serve only as a meta-level research heuristic: observe empirical/theological data, orient against the axiom and formal proofs, decide which Lean formalization or hypothesis to test next, act (run proofs/checks), and feed results back—while keeping the axiom's status explicit rather than smuggling it in as a conclusion.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "John R. Boyd, 'Patterns of Conflict' (1986)",
+      "John R. Boyd, 'The Essence of Winning and Losing' (1996)",
+      "Frans P. B. Osinga, 'Science, Strategy and War: The Strategic Theory of John Boyd' (2007)",
+      "Norbert Wiener, 'Cybernetics: Or Control and Communication in the Animal and the Machine' (1948)"
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "10.12",
+    "folder": "10_Decision_Making_and_Uncertainty",
+    "entry": "Prospect Theory",
+    "input_description": "Understanding human decision biases",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify reference point, value function and probability weighting rather than substituting expected utility",
+    "github_map": "10_Decision_Making_and_Uncertainty/GITHUB.md",
+    "plain_definition": "Prospect Theory is a descriptive model of risky choice in which outcomes are evaluated as gains or losses relative to a reference point, with diminishing sensitivity and loss aversion in the value function, and with decision weights that overweight small probabilities and underweight moderate-to-high probabilities.",
+    "formal_form": "V = Σ_i π(p_i) v(x_i − r), where r is the reference point, v is an S-shaped value function with v(0)=0, v''(x)<0 for x>0, v''(x)>0 for x<0, and loss aversion v(−x) < −v(x) for x>0; π is a probability weighting function with π(0)=0, π(1)=1, overweighting of small p and underweighting of moderate/high p. Cumulative Prospect Theory applies π to cumulative probabilities separately for gains and losses.",
+    "family": "Probabilistic / Behavioral decision theory",
+    "lineage": [
+      "Daniel Kahneman and Amos Tversky, 'Prospect Theory: An Analysis of Decision under Risk', Econometrica, 1979",
+      "Amos Tversky and Daniel Kahneman, 'Advances in Prospect Theory: Cumulative Representation of Uncertainty', Journal of Risk and Uncertainty, 1992",
+      "Daniel Kahneman, 'Thinking, Fast and Slow', 2011 (popular synthesis)"
+    ],
+    "conclusion_strength": "probable - it is an empirically supported descriptive model of choice, not a normative derivation; predictions are probabilistic and context-dependent.",
+    "use_when": "A paper explains or predicts human choices under risk or uncertainty that deviate from expected utility, especially framing effects, loss aversion, reference dependence, the endowment effect, or probability weighting.",
+    "do_not_use_when": "The paper needs a normative criterion for rational choice or a decision rule for an agent that should maximize expected value; use Expected Utility Theory (10.02) or Bayesian Decision Theory (10.01) instead. Do not use it as a causal explanation of behavior without independent evidence.",
+    "inputs_required": [
+      "An explicit reference point r (status quo, aspiration, or frame)",
+      "A specification of the value function v over gains and losses, including loss aversion",
+      "A specification of the probability weighting function π or cumulative weighting",
+      "The outcome set and probabilities being evaluated",
+      "Evidence or argument that the choice is descriptive rather than normative"
+    ],
+    "outputs": [
+      "Does the passage specify a reference point rather than treating outcomes as absolute wealth?",
+      "Does the passage distinguish gains from losses and invoke loss aversion or diminishing sensitivity?",
+      "Does the passage use a probability weighting function rather than raw probabilities?",
+      "Does the passage avoid substituting expected utility for prospect-theoretic evaluation?",
+      "Is the model used descriptively rather than as a normative rationality criterion?"
+    ],
+    "failure_modes": [
+      "Treating expected utility as if it were prospect theory, or vice versa",
+      "Omitting the reference point, making gain/loss coding undefined",
+      "Applying loss aversion without evidence that losses are coded as losses in the case",
+      "Using prospect theory normatively to prescribe what a rational agent should choose",
+      "Ignoring that parameter values (λ, α, γ) are context- and population-dependent",
+      "Conflating probability weighting with misperception of probability or with ambiguity aversion"
+    ],
+    "related_fallacies": [
+      "Framing effect",
+      "Loss aversion / status quo bias",
+      "Sunk cost fallacy",
+      "Endowment effect",
+      "Overweighting of small probabilities (possibility effect)",
+      "Reference-point manipulation"
+    ],
+    "detection_cues": [
+      "reference point",
+      "gain/loss framing",
+      "loss aversion",
+      "diminishing sensitivity",
+      "probability weighting",
+      "S-shaped value function",
+      "endowment effect",
+      "status quo bias",
+      "cumulative prospect theory",
+      "Kahneman and Tversky",
+      "asymmetric valuation of gains and losses",
+      "overweighting small probabilities"
+    ],
+    "checker_questions": [
+      "What is the reference point, and is it stated explicitly?",
+      "Is the value function specified as gain/loss relative to that reference point, with loss aversion or diminishing sensitivity?",
+      "Is probability weighting used, and is it distinguished from raw probabilities?",
+      "Is the model being used descriptively to explain bias, or normatively to prescribe choice?",
+      "Are the parameters or functional forms justified for the population and context?"
+    ],
+    "pass_example": "A study asks subjects to choose between a sure $500 and a 50% chance of $1,100, with the status quo as reference point. It codes outcomes as gains, applies a concave value function with loss aversion λ≈2.25, and a weighting function that underweights the 0.5 probability, predicting the sure option more often than expected utility would. The paper explicitly notes this is descriptive, not normative.",
+    "fail_example": "A paper claims 'people are irrational because they do not maximize expected utility' and cites prospect theory, but never specifies a reference point, never distinguishes gains from losses, and uses raw probabilities with no weighting function. It also treats prospect theory as a normative standard for what agents ought to choose.",
+    "relations": {
+      "rival_of": [
+        "10.02 Expected Utility Theory"
+      ],
+      "specializes": [
+        "10.01 Bayesian Decision Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "11.02 Cognitive Bias Taxonomy"
+      ],
+      "tested_by": [
+        "10.08 Monte Carlo Methods"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, prospect theory is relevant only as a descriptive account of how human agents actually evaluate risky or uncertain inferences about the axiom's consequences; it cannot validate or invalidate the axiom itself. It should be used to model reference-dependent framing of theological claims (e.g., loss aversion around belief revision) and must not be substituted for the normative logical derivation in Lean 4.",
+    "formalizable_in": [
+      "Python",
+      "Bayesian"
+    ],
+    "sources": [
+      "Kahneman, D. and Tversky, A. (1979). 'Prospect Theory: An Analysis of Decision under Risk'. Econometrica 47(2): 263–291.",
+      "Tversky, A. and Kahneman, D. (1992). 'Advances in Prospect Theory: Cumulative Representation of Uncertainty'. Journal of Risk and Uncertainty 5(4): 297–323.",
+      "Kahneman, D. (2011). Thinking, Fast and Slow. Farrar, Straus and Giroux.",
+      "Stanford Encyclopedia of Philosophy, 'Decision Theory' (entry on descriptive vs normative decision theory)."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  }
+]

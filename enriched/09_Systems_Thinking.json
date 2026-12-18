@@ -1,0 +1,1416 @@
+[
+  {
+    "id": "09.01",
+    "folder": "09_Systems_Thinking",
+    "entry": "General Systems Theory",
+    "input_description": "Universal characteristics of systems",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "choose system boundary, inputs, outputs and measurable behavior",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "plain_definition": "General Systems Theory studies universal properties of systems—boundaries, inputs, outputs, components, interactions, feedback, and emergent behavior—treating wholes as more than the sum of their parts. It provides a vocabulary for describing any organized entity and for comparing systems across domains.",
+    "formal_form": "S = (C, R, B, I, O, f) where C = components, R = relations/interactions, B = boundary, I = inputs, O = outputs, f = transformation/behavior function; system behavior is characterized by measurable state trajectories and emergent properties not reducible to component properties alone.",
+    "family": "Systems / Structural",
+    "lineage": [
+      "Ludwig von Bertalanffy, 'General System Theory' (1968; foundational papers from the 1940s–1950s)",
+      "Kenneth Boulding, 'General Systems Theory: The Skeleton of Science' (1956)",
+      "Anatol Rapoport, 'Mathematical Aspects of General Systems Analysis' (1966)",
+      "George Klir, 'An Approach to General Systems Theory' (1969)",
+      "Peter Checkland, 'Systems Thinking, Systems Practice' (1981) — soft systems extension"
+    ],
+    "conclusion_strength": "conditional — GST yields structural/descriptive claims that hold only relative to a chosen boundary, level of description, and measurable behavior; it does not by itself establish causal or predictive conclusions.",
+    "use_when": "A paper analyzes an entity as a system with defined boundary, inputs, outputs, components, interactions, and feedback, and argues about emergent or holistic behavior, cross-domain analogies, or system-level properties.",
+    "do_not_use_when": "The paper needs quantitative dynamics or feedback control (use 09.03 Control Theory or 09.07 Dynamical Systems), causal identification (06.01 Pearl's Causal Calculus), or network-level structure (09.05 Network Science); GST is descriptive and can become unfalsifiable hand-waving.",
+    "inputs_required": [
+      "Explicit or inferable system boundary",
+      "List of components or subsystems",
+      "Inputs and outputs (or measurable behavior/state variables)",
+      "Relations or interactions among components",
+      "Claim about system-level (emergent/holistic) property"
+    ],
+    "outputs": [
+      "Is a system boundary specified?",
+      "Are inputs and outputs identified?",
+      "Are components and their interactions described?",
+      "Is a system-level or emergent property claimed and measurable?",
+      "Is the analysis distinguishable from mere metaphor?"
+    ],
+    "failure_modes": [
+      "Boundary is left implicit, making claims unfalsifiable",
+      "Holism invoked as a slogan without specifying interactions or measurements",
+      "Cross-domain analogy treated as evidence rather than heuristic",
+      "Confusing descriptive vocabulary with causal explanation",
+      "Ignoring scale/level-of-description ambiguity",
+      "Reification of 'the system' as an agent"
+    ],
+    "related_fallacies": [
+      "Fallacy of composition",
+      "Fallacy of division",
+      "Reification",
+      "False analogy",
+      "Unfalsifiability / vague holism"
+    ],
+    "detection_cues": [
+      "system boundary",
+      "inputs and outputs",
+      "emergent property",
+      "whole is more than the sum of parts",
+      "feedback loop",
+      "subsystem",
+      "open vs closed system",
+      "holistic behavior",
+      "system-level property",
+      "interaction among components"
+    ],
+    "checker_questions": [
+      "Does the passage specify a boundary and distinguish the system from its environment?",
+      "Are inputs, outputs, or measurable state variables identified?",
+      "Are components and their interactions described, not just named?",
+      "Is the claimed system-level property emergent and measurable, or merely asserted?",
+      "Could the claim be falsified by observations at the stated boundary?"
+    ],
+    "pass_example": "The thermostat–furnace–room assembly is modeled with boundary at the room walls, input = outdoor temperature and setpoint, output = room temperature, components = sensor, controller, actuator, and feedback relation; stability of room temperature is an emergent system-level property measurable over time.",
+    "fail_example": "The passage asserts that 'the organization is a system and therefore its culture emerges holistically' without specifying boundary, components, inputs, outputs, or any measurable behavior—holism functions as an unfalsifiable slogan.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [],
+      "generalizes": [
+        "09.02 Cybernetics",
+        "09.03 Control Theory",
+        "09.04 Complexity Theory",
+        "09.05 Network Science",
+        "09.07 Dynamical Systems",
+        "09.09 Agent-Based Modeling",
+        "09.11 Soft Systems Methodology",
+        "09.13 Viable System Model"
+      ],
+      "requires": [
+        "08.03 Mereology"
+      ],
+      "tested_by": [
+        "04.11 Robustness Analysis",
+        "04.10 Sensitivity Analysis"
+      ]
+    },
+    "framework_use": "For a physics-theology framework deriving from the single axiom 'God is' with Lean 4 proofs, GST is at most a descriptive lens: it can frame the axiom as specifying a boundary and system-level properties, but it cannot supply premises or proofs. Any system-level claim (e.g., emergence, holism) must be separately formalized and checked; GST should not be used to smuggle holistic assertions past Lean's proof obligations.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "SEP: 'Systems Theory' (if available) — verify",
+      "von Bertalanffy, General System Theory (1968)",
+      "Boulding, 'General Systems Theory: The Skeleton of Science' (1956)",
+      "Klir, An Approach to General Systems Theory (1969)",
+      "Checkland, Systems Thinking, Systems Practice (1981)"
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "09.02",
+    "folder": "09_Systems_Thinking",
+    "entry": "Cybernetics",
+    "input_description": "Regulation, feedback and control",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "specify measured state, controller, error signal and feedback",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "plain_definition": "Cybernetics is the study of regulation and control in systems through feedback: a controller compares a measured state with a goal and acts on the difference. It treats communication and control as the same phenomenon across machines, organisms, and organizations.",
+    "formal_form": "Given plant P, controller C, reference r, measured output y = H(x), error e = r − y, control u = C(e), and state update x_{t+1} = f(x_t, u_t, d_t), the loop is closed when u depends on y and y depends on u; stability requires the loop gain and delays to satisfy a stability condition (e.g., |C·P| < 1 in a simple negative-feedback loop).",
+    "family": "Systems / Cybernetic (regulatory feedback)",
+    "lineage": [
+      "Norbert Wiener, Cybernetics: Or Control and Communication in the Animal and the Machine (1948) — coined the modern field",
+      "Arturo Rosenblueth, Norbert Wiener, and Julian Bigelow, 'Behavior, Purpose and Teleology' (Philosophy of Science, 1943) — purposive feedback",
+      "W. Ross Ashby, An Introduction to Cybernetics (1956) — variety and the law of requisite variety",
+      "W. Ross Ashby, Design for a Brain (1952) — homeostasis and ultrastability",
+      "Stafford Beer, Brain of the Firm (1972) and The Heart of Enterprise (1979) — management cybernetics and the Viable System Model",
+      "Heinz von Foerster, 'On Constructing a Reality' (1973) — second-order cybernetics",
+      "Humberto Maturana and Francisco Varela, Autopoiesis and Cognition (1980) — self-producing systems"
+    ],
+    "conclusion_strength": "conditional — claims about regulation hold only relative to a specified measured state, controller, error signal, and feedback path; without those the claim is unfalsifiable.",
+    "use_when": "A paper describes a system that maintains a target or corrects deviations via measurement and feedback (thermostats, homeostasis, PID-like control, organizational steering, adaptive agents), and the author specifies what is measured, who/what controls, and how the error drives action.",
+    "do_not_use_when": "The system has no measurement or feedback path (use 09.03 Control Theory for formal controller design, 09.01 General Systems Theory for structural description, 06.11 System Dynamics for stock-flow modeling, or 09.13 Viable System Model for organizational cybernetics). Do not use it to explain open-loop causal effects (use 06.01 Pearl's Causal Calculus).",
+    "inputs_required": [
+      "A named measured state or observable (the variable being sensed)",
+      "A named controller or decision rule that acts on the measurement",
+      "An explicit error signal or discrepancy between measured state and reference/goal",
+      "A feedback path showing how the controller's action changes the measured state",
+      "A reference, set-point, or goal the loop is regulating toward"
+    ],
+    "outputs": [
+      "Does the passage specify a measured state, controller, error signal, and feedback path?",
+      "Is the loop negative (corrective) or positive (amplifying), and is that stated?",
+      "Is a stability or convergence condition given, or at least a delay/gain caveat?",
+      "Does the passage distinguish the controller from the plant it regulates?",
+      "Is the claim about regulation falsifiable given the specified loop?"
+    ],
+    "failure_modes": [
+      "Vague 'feedback' talk with no measured variable, controller, or error signal — unfalsifiable",
+      "Confusing negative feedback (stabilizing) with positive feedback (amplifying) or with mere information exchange",
+      "Ignoring delays and loop gain, leading to oscillation or instability claims that are not checked",
+      "Treating the observer as outside the system (first-order cybernetics) when the observer is part of the loop",
+      "Reifying 'the system' as an agent without specifying who measures and who acts",
+      "Circular explanation: 'it regulates because it is self-regulating'"
+    ],
+    "related_fallacies": [
+      "Circular reasoning / begging the question (self-regulation asserted without mechanism)",
+      "Reification of 'the system' as a purposive agent",
+      "Unfalsifiability (feedback claimed but no measurable error signal)",
+      "Confusing correlation in a loop with causation (guarded by 06.01 Pearl's Causal Calculus)"
+    ],
+    "detection_cues": [
+      "feedback loop",
+      "set-point",
+      "error signal",
+      "homeostasis",
+      "negative feedback",
+      "positive feedback",
+      "controller regulates",
+      "measured state",
+      "self-regulating",
+      "deviation correction",
+      "closed-loop",
+      "requisite variety",
+      "steering",
+      "cybernetic"
+    ],
+    "checker_questions": [
+      "What exactly is measured, and by what controller?",
+      "What is the error signal, and how is it computed from the reference and the measurement?",
+      "How does the controller's action feed back to change the measured state?",
+      "Is the loop negative or positive, and is stability or convergence addressed?",
+      "Could the regulation claim be false given the specified loop — i.e., is it falsifiable?"
+    ],
+    "pass_example": "A thermostat measures room temperature y, compares it to set-point r = 20°C, computes error e = r − y, and switches the heater on when e > 0 and off when e < 0; the heater changes y, closing a negative-feedback loop that holds temperature near 20°C within a stated dead-band.",
+    "fail_example": "The organization is self-regulating because it has feedback and adapts to its environment. (No measured state, no controller, no error signal, no feedback path — the claim cannot be checked or falsified.)",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "09.01 General Systems Theory"
+      ],
+      "generalizes": [],
+      "requires": [],
+      "tested_by": [
+        "09.03 Control Theory",
+        "09.07 Dynamical Systems"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, cybernetics is largely orthogonal: it can model a regulated universe or a feedback-structured relation between God and creation only if a measured state, controller, error signal, and feedback path are specified. It cannot by itself derive or test the axiom 'God is', and Lean 4 proofs of a formal feedback schema would establish only the schema's consistency, not its application to theology. Use it, if at all, as a modeling lens for providential regulation, not as evidence for the axiom.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Z3"
+    ],
+    "sources": [
+      "Norbert Wiener, Cybernetics: Or Control and Communication in the Animal and the Machine (1948)",
+      "W. Ross Ashby, An Introduction to Cybernetics (1956)",
+      "Stafford Beer, Brain of the Firm (1972)",
+      "Heinz von Foerster, 'On Constructing a Reality' (1973)",
+      "Humberto Maturana and Francisco Varela, Autopoiesis and Cognition (1980)",
+      "SEP entry: 'Cybernetics' (if available; verify before citing)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "09.03",
+    "folder": "09_Systems_Thinking",
+    "entry": "Control Theory",
+    "input_description": "Mathematical system regulation",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "scalar_dynamics"
+    ],
+    "guard": "one scalar discrete contraction test, not general control synthesis",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "plain_definition": "Control theory studies how to make a dynamical system behave as desired by choosing inputs based on measurements of its output, typically via feedback. Its core question is whether a controller can drive error to zero or keep a system stable despite disturbances and model uncertainty.",
+    "formal_form": "Plant: x_{t+1} = f(x_t, u_t, w_t), y_t = h(x_t, u_t); controller: u_t = k(y_t, r_t). Closed-loop error e_t = r_t - y_t. Scalar discrete contraction test: e_{t+1} = a e_t with |a| < 1, so e_t = a^t e_0 -> 0; equivalently a Lyapunov function V(e) with V(e_{t+1}) <= rho V(e_t), 0 <= rho < 1.",
+    "family": "Mathematical / Systems (normative engineering-mathematical)",
+    "lineage": [
+      "James Clerk Maxwell, 'On Governors' (1868) — first mathematical analysis of feedback stability",
+      "Edward Routh (1877) and Adolf Hurwitz (1895) — algebraic stability criteria",
+      "Harry Nyquist (1932) — frequency-domain stability criterion",
+      "Harold Black (1927) and Hendrik Bode (1940s) — negative feedback and loop-shaping in amplifiers",
+      "Norbert Wiener, Cybernetics (1948) — feedback and regulation as a general science",
+      "Rudolf Kalman (1960) — state-space controllability and observability, LQR",
+      "Aleksandr Lyapunov (1892) — stability via Lyapunov functions"
+    ],
+    "conclusion_strength": "conditional — stability and convergence claims hold only relative to the stated plant model, controller, and disturbance assumptions.",
+    "use_when": "A paper models a system with measurable state or error, specifies a control law or feedback loop, and claims convergence, stability, regulation, or disturbance rejection under stated dynamics.",
+    "do_not_use_when": "The system is not a dynamical regulation problem with inputs and feedback — e.g., qualitative system-level description (use 09.01 General Systems Theory), feedback-and-purpose framing without dynamics (09.02 Cybernetics), or long-run qualitative behavior of nonlinear systems without control design (09.07 Dynamical Systems).",
+    "inputs_required": [
+      "A stated plant or dynamical model (state, input, output, or error variable)",
+      "A control law or feedback rule mapping measurements to inputs",
+      "A stability or convergence claim (e.g., error -> 0, bounded response)",
+      "Assumptions on disturbances, noise, or model uncertainty",
+      "For the scoped test: a scalar contraction condition |a| < 1 or a Lyapunov inequality"
+    ],
+    "outputs": [
+      "Does the passage specify a plant model and a control law?",
+      "Is the stability/convergence claim supported by a stated condition (e.g., |a| < 1, Lyapunov decrease)?",
+      "Are disturbance and model-uncertainty assumptions stated?",
+      "Is the claim scoped to the tested scalar case rather than general synthesis?"
+    ],
+    "failure_modes": [
+      "Claiming stability from an open-loop or informal description with no dynamics",
+      "Ignoring disturbances, delays, saturation, or model mismatch that break the contraction condition",
+      "Confusing controllability with stability, or observability with regulation",
+      "Extrapolating a scalar contraction test to multivariable or nonlinear synthesis",
+      "Tuning a controller to a nominal model and reporting robustness without analysis"
+    ],
+    "related_fallacies": [
+      "Hasty generalization (scalar test treated as general control synthesis)",
+      "Appeal to complexity / obscurantism (stability asserted without a checkable condition)",
+      "False precision (gains quoted without model or uncertainty)",
+      "Circularity (assuming the closed-loop behavior one claims to prove)"
+    ],
+    "detection_cues": [
+      "feedback loop",
+      "closed-loop",
+      "setpoint",
+      "error signal",
+      "gain",
+      "stability",
+      "Lyapunov",
+      "contraction",
+      "disturbance rejection",
+      "transfer function",
+      "state-space",
+      "controller",
+      "proportional-integral",
+      "settling time",
+      "overshoot"
+    ],
+    "checker_questions": [
+      "What is the plant model and what is the control law?",
+      "What exact condition is offered for stability or convergence?",
+      "Are disturbances and model uncertainty acknowledged?",
+      "Does the claim stay within the scalar contraction test or overreach into general synthesis?",
+      "Is the measured output actually fed back into the input?"
+    ],
+    "pass_example": "A thermostat model: e_{t+1} = 0.5 e_t + w_t with |w_t| <= 0.1 and u_t = -k e_t, k = 0.5. Since |0.5| < 1, the error contracts geometrically and remains bounded under bounded disturbance; the passage states the plant, the control law, and the contraction condition.",
+    "fail_example": "'The organization uses feedback to stay on target, so it is stable.' No plant model, no control law, no convergence condition, and no disturbance assumptions — this is cybernetic metaphor (09.02), not control theory.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "09.02 Cybernetics"
+      ],
+      "generalizes": [],
+      "requires": [
+        "09.07 Dynamical Systems"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "10.08 Monte Carlo Methods"
+      ]
+    },
+    "framework_use": "Limited but real: a physics-theology framework arguing from 'God is' could use control-theoretic language only if it specifies a dynamical regulation model (state, input, error, feedback) and a checkable stability condition; otherwise the appeal is metaphorical and should be flagged as such rather than treated as a proof step. Lean 4 proofs of a scalar contraction lemma are feasible; general control synthesis is not.",
+    "formalizable_in": [
+      "Lean",
+      "Python",
+      "Z3"
+    ],
+    "sources": [
+      "SEP: 'Cybernetics' (related background)",
+      "Maxwell, 'On Governors', Proceedings of the Royal Society (1868)",
+      "Kalman, 'Contributions to the Theory of Optimal Control' (1960)",
+      "Lyapunov, 'The General Problem of the Stability of Motion' (1892)",
+      "Åström & Murray, Feedback Systems: An Introduction for Scientists and Engineers (2008)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "09.04",
+    "folder": "09_Systems_Thinking",
+    "entry": "Complexity Theory",
+    "input_description": "Emergent behavior",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "define emergence target and compare against simpler models",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "plain_definition": "Complexity theory studies how large numbers of interacting components can produce emergent, self-organizing, and often unpredictable behavior that is not reducible to any single component. It asks when macro-level patterns arise from local rules and how to distinguish genuine emergence from simpler aggregate explanations.",
+    "formal_form": "For a system S = (A, R, f) with agents/components A, interaction relation R, and local update f, macro-property M is emergent if M is not derivable from any proper subset of A under f, yet M is robustly realized by the collective dynamics; formally, M(S) ∧ ¬∃S' ⊂ S : M(S') under the same f, with M stable under perturbation.",
+    "family": "Systems / Complexity",
+    "lineage": [
+      "Warren Weaver, 'Science and Complexity' (1948), distinguished organized complexity from simplicity and disorganized complexity",
+      "Herbert Simon, 'The Architecture of Complexity' (1962), introduced near-decomposability and hierarchy",
+      "Ilya Prigogine, dissipative structures and self-organization (1970s)",
+      "John Holland, adaptation in natural and artificial systems (1975) and emergence (1998)",
+      "Stuart Kauffman, 'Antichaos and Adaptation' (1991) and NK fitness landscapes",
+      "Melanie Mitchell, 'Complexity: A Guided Tour' (2009), synthesis of emergence and computation"
+    ],
+    "conclusion_strength": "conditional - claims about emergence are only as strong as the specified model, target property, and comparison against simpler baselines.",
+    "use_when": "A paper explains macro-level patterns (flocking, market crashes, neural synchrony, ecosystem resilience) as arising from local interactions, and needs to argue that the pattern is not captured by a simpler aggregate or reductionist model.",
+    "do_not_use_when": "The phenomenon is adequately explained by a single causal factor or linear aggregate; use 06.01 Pearl's Causal Calculus or 09.01 General Systems Theory instead. If the question is about network topology specifically, use 09.05 Network Science; if about deterministic trajectories, use 09.07 Dynamical Systems.",
+    "inputs_required": [
+      "A defined target emergent property or macro-pattern",
+      "A specification of components and their local interaction rules",
+      "A comparison against at least one simpler model (aggregate, mean-field, or reductionist baseline)",
+      "Evidence that the pattern is robust or reproducible across runs/perturbations"
+    ],
+    "outputs": [
+      "Is the target property explicitly defined?",
+      "Are local interaction rules specified?",
+      "Is a simpler baseline model compared?",
+      "Is emergence claimed rather than assumed?",
+      "Is robustness or reproducibility addressed?"
+    ],
+    "failure_modes": [
+      "Defining emergence vaguely so it cannot be tested or falsified",
+      "Claiming emergence without comparing to a simpler aggregate model",
+      "Confusing complexity with mere complicatedness or many variables",
+      "Overfitting agent rules to reproduce a desired macro-pattern post hoc",
+      "Ignoring scale-dependence and boundary conditions of the model",
+      "Treating simulation output as evidence without sensitivity analysis"
+    ],
+    "related_fallacies": [
+      "Argument from ignorance (claiming emergence because no simple explanation is currently known)",
+      "Hasty generalization from a single simulation run",
+      "Reification of emergent properties as independent causes",
+      "Confusing correlation of macro-pattern with causal emergence"
+    ],
+    "detection_cues": [
+      "emergent behavior",
+      "self-organization",
+      "local interactions produce global patterns",
+      "non-reducible to components",
+      "macro-level property",
+      "agent-based simulation",
+      "phase transition",
+      "feedback loops",
+      "decentralized coordination",
+      "collective dynamics",
+      "robustness across perturbations",
+      "bottom-up rules",
+      "complex adaptive system",
+      "order parameter"
+    ],
+    "checker_questions": [
+      "What exactly is the emergent target property, and how is it measured?",
+      "What are the local rules or interactions, and are they specified precisely enough to simulate?",
+      "What simpler model (aggregate, mean-field, or single-factor) is compared against, and why does it fail?",
+      "Is the emergence claim robust to parameter changes, initial conditions, or perturbations?",
+      "Does the passage distinguish emergence from mere complexity or from an unexplained residual?"
+    ],
+    "pass_example": "A model specifies 200 agents with three local rules (separation, alignment, cohesion); the flocking order parameter (polarization) is measured; a mean-field model without local interaction predicts zero polarization; simulations across 50 random seeds show polarization > 0.8 robustly. Emergence is defined, modeled, and compared to a simpler baseline.",
+    "fail_example": "A paper asserts that 'market crashes are emergent' because markets have many participants, without specifying local rules, without defining the crash metric, and without comparing to a simple aggregate volatility model. The claim is unfalsifiable and does not meet the guard.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "09.01 General Systems Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "09.09 Agent-Based Modeling",
+        "09.07 Dynamical Systems"
+      ],
+      "tested_by": [
+        "10.08 Monte Carlo Methods",
+        "04.10 Sensitivity Analysis"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, complexity theory is largely orthogonal: the framework's deductive structure does not generate emergent phenomena from local agent rules. It could only bear on the framework if one modeled theological communities or interpretive traditions as complex adaptive systems, which would be a separate empirical layer, not a consequence of the axiom. Treat any appeal to emergence as a claim requiring its own model and baseline, not as support for the axiom.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Emergent Properties'",
+      "Melanie Mitchell, Complexity: A Guided Tour (2009)",
+      "John H. Holland, Emergence: From Chaos to Order (1998)",
+      "Herbert A. Simon, 'The Architecture of Complexity' (1962)",
+      "Warren Weaver, 'Science and Complexity' (1948)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "09.05",
+    "folder": "09_Systems_Thinking",
+    "entry": "Network Science",
+    "input_description": "Relationships and network structures",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "weak_components"
+    ],
+    "guard": "weak connectivity only; no dynamics inferred",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "plain_definition": "The study of graphs as models of relationships among entities, focusing on structural properties such as connectivity, components, centrality, clustering, and community structure. In this entry it is scoped to weak connectivity: whether nodes are linked when edge direction is ignored, with no claim about dynamics, influence, or causal flow.",
+    "formal_form": "G = (V, E), with E ⊆ V × V; weak connectivity: u ~_w v iff there is a path in the undirected graph (V, {{x,y} : (x,y) ∈ E}); components are equivalence classes of ~_w.",
+    "family": "Structural / Relational (formal graph-based analysis)",
+    "lineage": [
+      "Leonhard Euler, Seven Bridges of Königsberg (1736) — origin of graph-theoretic reasoning about connections",
+      "Duncan Watts and Steven Strogatz, 'Collective dynamics of small-world networks', Nature (1998) — small-world network models",
+      "Albert-László Barabási and Réka Albert, 'Emergence of scaling in random networks', Science (1999) — preferential attachment and scale-free networks",
+      "Mark Newman, 'Networks: An Introduction' (2010) — standard synthesis of network science",
+      "Stanley Wasserman and Katherine Faust, 'Social Network Analysis' (1994) — social-network methods and centrality measures"
+    ],
+    "conclusion_strength": "conditional — weak connectivity yields a definite yes/no about component membership given an explicit graph, but any inference beyond structure (dynamics, influence, causality) is not licensed.",
+    "use_when": "A paper represents entities and relationships as a graph and asks structural questions: are these nodes in the same weakly connected component, how many components exist, which nodes bridge components, or what is the degree/centrality/clustering profile.",
+    "do_not_use_when": "The question concerns directed reachability, causal influence, diffusion, or temporal change — use 06.03 Directed Acyclic Graphs for causal structure, 09.07 Dynamical Systems or 09.11 System Dynamics for dynamics, 09.06 Graph Theory for general graph-theoretic results beyond connectivity, or 08.05 Semantic Networks when the graph encodes meaning rather than measured relations.",
+    "inputs_required": [
+      "An explicit node set (entities) and edge set (relationships), or a description from which these can be extracted",
+      "Specification of whether edges are directed or undirected, and whether weights matter",
+      "The structural question being asked (component membership, component count, centrality, etc.)",
+      "For empirical claims: the data source and how edges were defined/measured"
+    ],
+    "outputs": [
+      "Are the specified nodes in the same weakly connected component?",
+      "How many weakly connected components does the graph have?",
+      "Which nodes or edges are bridges/cut vertices between components?",
+      "Is the graph connected, and if not, what is the component size distribution?",
+      "Are reported centrality or clustering values consistent with the stated graph?"
+    ],
+    "failure_modes": [
+      "Treating weak connectivity as evidence of influence, flow, or causal propagation",
+      "Ignoring edge direction when direction is substantively meaningful",
+      "Confusing correlation-derived edges with causal or mechanistic links",
+      "Over-interpreting centrality scores as importance without a validated mechanism",
+      "Failing to specify how edges were operationalized (thresholds, missing data)",
+      "Small-world or scale-free claims asserted without fitting or null-model comparison"
+    ],
+    "related_fallacies": [
+      "Reification of network metrics (treating centrality as intrinsic importance)",
+      "Correlation-as-causation when edges are read as influence",
+      "Appeal to network effects without specifying mechanism",
+      "Ecological fallacy when node-level claims are made from component-level structure"
+    ],
+    "detection_cues": [
+      "weakly connected component",
+      "connected component",
+      "node and edge",
+      "adjacency matrix",
+      "degree distribution",
+      "centrality",
+      "clustering coefficient",
+      "small-world",
+      "scale-free",
+      "preferential attachment",
+      "community detection",
+      "graph representation of relationships",
+      "network topology",
+      "hub nodes",
+      "path length"
+    ],
+    "checker_questions": [
+      "Does the passage specify the node set and edge set (or how they were derived)?",
+      "Is the claim limited to structure (connectivity, components, centrality), or does it infer dynamics or causation?",
+      "Are edge directions and weights handled consistently with the stated question?",
+      "If centrality or clustering is reported, is the metric named and justified?",
+      "Are null models or baselines used before claiming small-world or scale-free structure?"
+    ],
+    "pass_example": "We model 42 researchers as nodes and co-authorship as undirected edges. The graph has three weakly connected components; the largest contains 38 nodes, and two nodes are cut vertices whose removal disconnects the largest component. We make no claim about information flow.",
+    "fail_example": "We model 42 researchers as nodes and co-authorship as edges. Because the graph is connected, we conclude that ideas propagate rapidly through the community and that the highest-degree author caused the field's growth.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "09.06 Graph Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "09.06 Graph Theory"
+      ],
+      "tested_by": []
+    },
+    "framework_use": "Limited but usable: if a physics-theology framework models relations among axioms, lemmas, or proof dependencies as a graph, weak connectivity can check whether the proof dependency structure is a single component or splits into independent clusters. It cannot by itself support claims about derivational or causal dependence from the single axiom 'God is'; those require the proof-theoretic or logical entries (e.g., 05.05 Proof Theory, 01.06 Predicate Logic) and explicit dependency edges.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "Newman, Networks: An Introduction (Oxford University Press, 2010)",
+      "Watts & Strogatz, 'Collective dynamics of small-world networks', Nature 393 (1998)",
+      "Barabási & Albert, 'Emergence of scaling in random networks', Science 286 (1999)",
+      "Wasserman & Faust, Social Network Analysis (Cambridge University Press, 1994)",
+      "Stanford Encyclopedia of Philosophy: 'Models of Network Science' (if available) — verify before citing"
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "09.06",
+    "folder": "09_Systems_Thinking",
+    "entry": "Graph Theory",
+    "input_description": "Mathematical connectivity",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "09.05",
+      "06.03"
+    ],
+    "guard": "finite graph operations; share graph primitives",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "plain_definition": "Graph theory studies finite (or infinite) structures of vertices and edges, asking questions about connectivity, paths, cycles, degrees, colouring, and isomorphism. In a reasoning atlas it supplies the shared mathematical primitives for representing and checking relational structure.",
+    "formal_form": "G = (V, E), E ⊆ V × V (or E ⊆ { {u,v} : u,v ∈ V }); properties: connected(G) ≡ ∀u,v ∈ V ∃ path u→v; deg(v) = |{e ∈ E : v ∈ e}|; χ(G) = min k such that V partitions into k independent sets.",
+    "family": "Deductive",
+    "lineage": [
+      "Leonhard Euler, Seven Bridges of Königsberg (1736) — first graph-theoretic argument",
+      "Arthur Cayley, enumeration of trees (1857)",
+      "Dénes Kőnig, first textbook on graph theory (1936)",
+      "Frank Harary, Graph Theory (1969) — standard modern textbook",
+      "Béla Bollobás, Modern Graph Theory (1998)"
+    ],
+    "conclusion_strength": "certain - results are deductive theorems about a specified finite structure, conditional on the graph model being an accurate encoding of the target system.",
+    "use_when": "A paper encodes a system as vertices and edges (or directed/weighted/hyper-graphs) and reasons about connectivity, reachability, paths, cycles, centrality, colouring, or isomorphism; or when a claim about 'connectedness' or 'structure' needs a precise finite-graph formalization.",
+    "do_not_use_when": "The target is a statistical or empirical claim about real networks (use 09.05 Network Science), a causal claim about directed influence (use 06.03 Directed Acyclic Graphs), or a purely taxonomic/ontological classification (use 08.01 Taxonomy or 08.02 Ontology).",
+    "inputs_required": [
+      "Explicit vertex set V and edge set E (or a rule generating them)",
+      "Statement of whether the graph is directed, undirected, weighted, or hypergraph",
+      "The property being asserted (connectivity, path existence, degree, colouring, isomorphism)",
+      "Finite-graph assumption or a stated treatment of infinite graphs"
+    ],
+    "outputs": [
+      "Is the graph connected?",
+      "Does a path exist between u and v?",
+      "Is the graph acyclic (a tree/forest)?",
+      "Are two graphs isomorphic?",
+      "What is the chromatic number / maximum degree?"
+    ],
+    "failure_modes": [
+      "Treating a graph encoding as the phenomenon itself rather than a model of it",
+      "Ignoring directionality or edge weights when they matter",
+      "Confusing connectivity of the graph with causal or statistical dependence",
+      "Applying infinite-graph theorems to finite data without checking hypotheses",
+      "Silently dropping isolated vertices or multi-edges, changing the answer"
+    ],
+    "related_fallacies": [
+      "Reification of a model as the thing modelled",
+      "Equivocation on 'connected' (graph-theoretic vs causal vs statistical)",
+      "Hasty generalization from a single graph instance"
+    ],
+    "detection_cues": [
+      "vertices and edges",
+      "connected component",
+      "path between",
+      "adjacency matrix",
+      "degree of a node",
+      "spanning tree",
+      "chromatic number",
+      "isomorphism",
+      "directed acyclic graph",
+      "shortest path",
+      "graph G = (V, E)",
+      "bipartite",
+      "clique",
+      "cycle detection"
+    ],
+    "checker_questions": [
+      "Is the vertex set and edge set (or generation rule) explicitly given?",
+      "Is the graph directed or undirected, and is that choice justified?",
+      "Is the asserted property (connectivity, acyclicity, isomorphism) stated precisely?",
+      "Are finite-graph assumptions stated, and do the cited theorems require them?",
+      "Is the graph being used as a model of a system, with the modelling gap acknowledged?"
+    ],
+    "pass_example": "Let G = (V, E) with V = {a,b,c,d} and E = {{a,b},{b,c},{c,d}}. Since a path a–b–c–d exists, G is connected; it is a tree with 3 edges on 4 vertices, hence acyclic.",
+    "fail_example": "'The system is connected because the graph is connected' — no vertex or edge set is given, directionality is unspecified, and the inference from graph connectivity to system connectivity is unargued.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "09.05 Network Science"
+      ],
+      "generalizes": [],
+      "requires": [
+        "05.02 Set Theory"
+      ],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.09 Model Checking"
+      ]
+    },
+    "framework_use": "For a Lean 4 framework built on a single axiom 'God is', graph theory is a candidate shared primitive for any relational structure the framework introduces (e.g. dependence, derivation, or participation relations among entities). It contributes only conditional, deductive results: any connectivity or acyclicity claim must be stated over an explicitly defined finite graph, and the framework must separately justify that the graph faithfully encodes the theological relation. Graph theory cannot by itself derive anything from 'God is' without additional relational axioms.",
+    "formalizable_in": [
+      "Lean",
+      "Z3",
+      "Python"
+    ],
+    "sources": [
+      "Harary, Graph Theory (1969)",
+      "Bollobás, Modern Graph Theory (1998)",
+      "Diestel, Graph Theory (5th ed., 2017)",
+      "SEP entry: 'Graph Theory' (if present) — verify before citing"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "09.07",
+    "folder": "09_Systems_Thinking",
+    "entry": "Dynamical Systems",
+    "input_description": "Evolution of system states",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "scalar_dynamics"
+    ],
+    "guard": "scalar affine recurrence and stability condition",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "plain_definition": "The study of how a system's state changes over time under a specified update rule, including fixed points, cycles, and stability. In this entry it is scoped to scalar affine recurrences x_{t+1} = a x_t + b and the stability condition |a| < 1.",
+    "formal_form": "x_{t+1} = f(x_t); scalar affine case: x_{t+1} = a x_t + b, fixed point x* = b/(1-a) for a != 1, deviation e_t = x_t - x* evolves as e_{t+1} = a e_t, so convergence iff |a| < 1; divergence if |a| > 1; neutral/oscillatory if |a| = 1.",
+    "family": "Mathematical / Systems (dynamical modeling)",
+    "lineage": [
+      "Newton (1687, Principia) and Leibniz (1684) — calculus-based treatment of motion and change",
+      "Poincaré (1890s) — qualitative theory of dynamical systems, periodic orbits",
+      "Lyapunov (1892) — stability theory of motion",
+      "Birkhoff (1927, Dynamical Systems) — formalization of the field",
+      "Smale (1960s) — hyperbolic dynamics and structural stability",
+      "Strogatz (1994, Nonlinear Dynamics and Chaos) — standard modern textbook treatment"
+    ],
+    "conclusion_strength": "conditional — stability and long-run behavior follow deductively from the update rule and parameter values, but only for the specified model.",
+    "use_when": "A paper models a quantity evolving in discrete or continuous time via an explicit update rule and asks about fixed points, convergence, oscillation, or stability (e.g., feedback loops, iterative algorithms, population or resource dynamics).",
+    "do_not_use_when": "The system is a static constraint or equilibrium problem with no time evolution (use 09.03 Control Theory for designed feedback control, 09.06 Graph Theory for structure-only questions, or 06.11 System Dynamics for aggregate stock-flow simulation without stability analysis).",
+    "inputs_required": [
+      "An explicit state variable and update rule (e.g., x_{t+1} = a x_t + b) or differential equation",
+      "Parameter values or ranges, especially the multiplier/coefficient a",
+      "Initial condition or stated fixed point",
+      "Claim about long-run behavior (convergence, divergence, cycle, stability)"
+    ],
+    "outputs": [
+      "Is an explicit state-evolution rule stated?",
+      "Is the fixed point identified correctly?",
+      "Is the stability condition (e.g., |a| < 1) checked against the parameters?",
+      "Does the claimed long-run behavior follow from the rule?"
+    ],
+    "failure_modes": [
+      "Confusing a fixed point with a stable fixed point",
+      "Applying the |a| < 1 condition when the map is nonlinear or the coefficient is state-dependent",
+      "Ignoring boundary cases a = 1 (drift) and a = -1 (oscillation)",
+      "Extrapolating scalar stability results to multivariate systems without checking eigenvalues",
+      "Treating a fitted recurrence as a causal mechanism"
+    ],
+    "related_fallacies": [
+      "Hasty generalization (extrapolating stability from one parameter regime)",
+      "False precision (quoting a fixed point without checking stability)",
+      "Appeal to equilibrium (assuming a system settles because an equilibrium exists)"
+    ],
+    "detection_cues": [
+      "update rule",
+      "recurrence relation",
+      "x_{t+1} =",
+      "fixed point",
+      "stability condition",
+      "converges to",
+      "diverges",
+      "eigenvalue",
+      "attractor",
+      "steady state",
+      "|a| < 1",
+      "long-run behavior",
+      "phase portrait",
+      "trajectory"
+    ],
+    "checker_questions": [
+      "Is the state variable and update rule stated explicitly?",
+      "Is the fixed point computed and is it correct?",
+      "Is the stability condition checked against the actual parameter values?",
+      "Are boundary cases (|a| = 1) addressed?",
+      "Does the conclusion about long-run behavior match the stability analysis?"
+    ],
+    "pass_example": "Let x_{t+1} = 0.5 x_t + 3. The fixed point is x* = 3/(1 - 0.5) = 6. Since |a| = 0.5 < 1, deviations decay geometrically and x_t -> 6 from any initial condition.",
+    "fail_example": "Let x_{t+1} = 1.2 x_t + 3. The author claims the system converges to x* = 15, but |a| = 1.2 > 1, so the fixed point is unstable and trajectories diverge.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "09.01 General Systems Theory"
+      ],
+      "generalizes": [],
+      "requires": [],
+      "tested_by": [
+        "05.08 Formal Verification",
+        "05.09 Model Checking"
+      ]
+    },
+    "framework_use": "For a physics-theology framework built on a single axiom 'God is' with Lean 4 proofs, dynamical systems is largely orthogonal: it would only apply if the framework posits a time-evolving state (e.g., a creation or providence process) with an explicit update rule. A static axiom-and-proof structure has no state variable, so the scalar stability guard does not engage; if temporal evolution is modeled, the recurrence and |a| < 1 check should be formalized in Lean or Python rather than asserted.",
+    "formalizable_in": [
+      "Lean",
+      "Python"
+    ],
+    "sources": [
+      "Strogatz, Nonlinear Dynamics and Chaos (1994)",
+      "Birkhoff, Dynamical Systems (1927)",
+      "Lyapunov, The General Problem of the Stability of Motion (1892)",
+      "Stanford Encyclopedia of Philosophy: 'Chaos'"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "09.08",
+    "folder": "09_Systems_Thinking",
+    "entry": "Game Theory",
+    "input_description": "Strategic interactions",
+    "status": "scoped_python_or_shared_primitive",
+    "code_routes": [
+      "pure_nash"
+    ],
+    "guard": "pure equilibria on finite two-player matrix only; no mixed solver",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "plain_definition": "Game theory models strategic interactions among rational agents whose payoffs depend on the choices of others, and analyzes which strategy profiles are stable or optimal. In this entry it is scoped to finding pure-strategy Nash equilibria in finite two-player normal-form (matrix) games.",
+    "formal_form": "Let G = (N, {S_i}_{i∈N}, {u_i}_{i∈N}) with N = {1,2}, finite strategy sets S_1, S_2, and payoff functions u_i: S_1 × S_2 → ℝ. A pure-strategy profile (s_1*, s_2*) is a Nash equilibrium iff ∀s_1 ∈ S_1: u_1(s_1*, s_2*) ≥ u_1(s_1, s_2*) and ∀s_2 ∈ S_2: u_2(s_1*, s_2*) ≥ u_2(s_1*, s_2). Checker: enumerate all (s_1, s_2) ∈ S_1 × S_2 and test both inequalities; return the set of profiles satisfying them (possibly empty).",
+    "family": "Deductive (solution-concept analysis over a formal model of strategic interaction)",
+    "lineage": [
+      "Antoine Augustin Cournot, Recherches sur les principes mathématiques de la théorie des richesses (1838) — duopoly best-response analysis, a precursor of equilibrium reasoning",
+      "Émile Borel, 'La théorie du jeu et les équations intégrales à noyau symétrique' (1921) — early formal treatment of games and mixed strategies",
+      "John von Neumann, 'Zur Theorie der Gesellschaftsspiele' (1928) — minimax theorem for two-player zero-sum games",
+      "John von Neumann and Oskar Morgenstern, Theory of Games and Economic Behavior (1944) — axiomatic foundation of game theory and expected utility",
+      "John F. Nash, 'Equilibrium Points in N-Person Games' (1950) and 'Non-Cooperative Games' (1951) — definition and existence of Nash equilibrium",
+      "John Maynard Smith and George R. Price, 'The Logic of Animal Conflict' (1973) — evolutionarily stable strategies",
+      "Robert Aumann and others, 1970s–1980s — epistemic foundations of equilibrium and correlated equilibrium"
+    ],
+    "conclusion_strength": "conditional — a pure Nash equilibrium is a deductive consequence of the stated payoff matrix and the best-response definition, but existence is not guaranteed for pure strategies and the equilibrium concept rests on behavioral assumptions (rationality, common knowledge of the game).",
+    "use_when": "A paper analyzes a strategic interaction between two parties with explicitly specified options and payoffs (e.g., a coordination, prisoner's-dilemma, chicken, or bargaining matrix) and asks which outcome(s) are stable against unilateral deviation.",
+    "do_not_use_when": "Payoffs, players, or strategy sets are not specified, or the interaction is sequential with imperfect information, repeated, n-player, or requires mixed strategies — use extensive-form/backward induction, mixed-strategy solvers, or 10.01 Bayesian Decision Theory for single-agent choice under uncertainty. Also wrong when the question is about mechanism design or social choice rather than equilibrium prediction.",
+    "inputs_required": [
+      "Identification of exactly two players (row player and column player)",
+      "Finite strategy set for each player (rows and columns of the matrix)",
+      "Payoff for each player at every strategy profile (a 2×2 or larger bimatrix)",
+      "Statement that the analysis is restricted to pure strategies (no randomization)"
+    ],
+    "outputs": [
+      "Does the game have at least one pure-strategy Nash equilibrium?",
+      "Which strategy profile(s) are pure Nash equilibria?",
+      "Is the equilibrium unique or are there multiple equilibria?",
+      "Does any player have a strictly dominant strategy?"
+    ],
+    "failure_modes": [
+      "Assuming a pure equilibrium exists when the game has none (e.g., matching pennies)",
+      "Treating a Pareto-efficient or socially optimal outcome as an equilibrium without checking unilateral deviation",
+      "Ignoring multiple equilibria and reporting one as 'the' prediction without a selection criterion",
+      "Mis-specifying payoffs or ordinal vs. cardinal utility",
+      "Applying the concept to a one-shot matrix when the real interaction is repeated or sequential",
+      "Confusing Nash equilibrium with dominant-strategy equilibrium or with maximin"
+    ],
+    "related_fallacies": [
+      "False dilemma / false dichotomy (treating a strategic choice set as exhaustive when it is not)",
+      "Appeal to popularity (treating a commonly played outcome as an equilibrium)",
+      "Cherry-picking (reporting one equilibrium among several as the unique prediction)",
+      "Naturalistic fallacy (inferring 'ought' from an equilibrium 'is')"
+    ],
+    "detection_cues": [
+      "payoff matrix",
+      "row player",
+      "column player",
+      "best response",
+      "dominant strategy",
+      "Nash equilibrium",
+      "prisoner's dilemma",
+      "zero-sum game",
+      "strategy profile",
+      "unilateral deviation",
+      "bimatrix",
+      "coordination game"
+    ],
+    "checker_questions": [
+      "Are the players, their strategy sets, and payoffs explicitly given as a finite two-player matrix?",
+      "Is the analysis restricted to pure strategies, with no mixed-strategy claims?",
+      "For each candidate profile, does the checker verify that neither player can improve by unilateral deviation?",
+      "If no pure equilibrium is found, does the text acknowledge that rather than asserting one?",
+      "If multiple equilibria exist, does the text note multiplicity and any selection rationale?"
+    ],
+    "pass_example": "In the 2×2 coordination game with payoffs (2,2) for (Up,Left), (0,0) for (Up,Right), (0,0) for (Down,Left), and (1,1) for (Down,Right), enumerating all four profiles shows (Up,Left) and (Down,Right) are pure Nash equilibria: at each, neither player gains by switching. The text reports both equilibria and notes that (Up,Left) is payoff-dominant.",
+    "fail_example": "The text asserts that 'the firms will collude because collusion maximizes joint profit' in a one-shot prisoner's-dilemma matrix, without checking that each firm can profit by defecting. (Defect, Defect) is the unique pure Nash equilibrium; the claim confuses Pareto efficiency with equilibrium and fails the unilateral-deviation test.",
+    "relations": {
+      "rival_of": [
+        "10.01 Bayesian Decision Theory",
+        "10.06 Minimax"
+      ],
+      "specializes": [
+        "09.01 General Systems Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "01.05 Propositional Logic",
+        "05.02 Set Theory"
+      ],
+      "tested_by": [
+        "10.06 Minimax",
+        "09.09 Agent-Based Modeling"
+      ]
+    },
+    "framework_use": "Limited but usable as a consistency check on the framework's strategic claims: if the framework asserts that agents (e.g., theological or physical 'players') choose among options with stated payoffs, the pure-Nash checker can verify whether the asserted outcome is stable against unilateral deviation. It cannot validate the single axiom 'God is' or Lean 4 proofs, since game theory presupposes a specified payoff structure that the axiom does not supply; any application would require the framework to state players, strategies, and payoffs explicitly, and the checker would then only test equilibrium, not truth.",
+    "formalizable_in": [
+      "Python",
+      "Lean",
+      "Z3"
+    ],
+    "sources": [
+      "Stanford Encyclopedia of Philosophy, 'Game Theory'",
+      "Stanford Encyclopedia of Philosophy, 'Nash Equilibrium'",
+      "von Neumann & Morgenstern, Theory of Games and Economic Behavior (1944)",
+      "Nash, 'Non-Cooperative Games', Annals of Mathematics (1951)",
+      "Osborne & Rubinstein, A Course in Game Theory (1994)",
+      "Fudenberg & Tirole, Game Theory (1991)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "09.09",
+    "folder": "09_Systems_Thinking",
+    "entry": "Agent-Based Modeling",
+    "input_description": "Behavior emerging from interacting agents",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "pin update schedule, seed and agent rules; validate simulation separately",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "plain_definition": "Agent-based modeling (ABM) simulates a system by specifying heterogeneous agents with local rules and interaction protocols, then observing the macro-level patterns that emerge from their repeated interactions. The model's output is a computational experiment, not a deductive proof.",
+    "formal_form": "M = ⟨A, S, R, E, T, U⟩ where A = set of agents, S = agent state space, R = local decision/update rules, E = environment and interaction topology, T = update schedule (synchronous/asynchronous), U = stochastic seed; macro state X(t+1) = F(X(t), {r_i}, E, U).",
+    "family": "Simulation / Generative (complex-systems methodology)",
+    "lineage": [
+      "John von Neumann and Stanislaw Ulam, cellular automata (1940s–1950s)",
+      "Thomas Schelling, 'Models of Segregation', Journal of Mathematical Sociology (1971)",
+      "Robert Axelrod, The Evolution of Cooperation (1984)",
+      "Joshua Epstein and Robert Axtell, Growing Artificial Societies (1996)",
+      "Robert Axelrod, The Complexity of Cooperation (1997)",
+      "Nigel Gilbert, Agent-Based Models (SAGE, 2008)",
+      "Uri Wilensky and William Rand, An Introduction to Agent-Based Modeling (MIT Press, 2015)"
+    ],
+    "conclusion_strength": "conditional — results hold only relative to the specified agent rules, update schedule, topology, and random seed; they are existence/possibility demonstrations, not universal claims.",
+    "use_when": "A paper explains macro-level patterns (segregation, contagion, market dynamics, cooperation, opinion clustering) as emergent from heterogeneous local interactions, or tests whether micro-level rules are sufficient to generate an observed macro pattern.",
+    "do_not_use_when": "The claim is about a single equilibrium, a closed-form causal effect, or a deterministic aggregate law; use 09.08 Game Theory for strategic equilibrium analysis, 06.02 Structural Causal Models for causal identification, 09.07 Dynamical Systems for continuous aggregate dynamics, or 09.11 Soft Systems Methodology for stakeholder framing.",
+    "inputs_required": [
+      "Explicit agent types and their state variables",
+      "Local decision/update rules for each agent type",
+      "Interaction topology or environment specification",
+      "Update schedule (synchronous vs asynchronous, order of activation)",
+      "Random seed(s) and number of replications",
+      "Initial conditions and parameter ranges",
+      "Validation/calibration procedure against independent data or stylized facts"
+    ],
+    "outputs": [
+      "Does the passage specify agent rules and interaction structure?",
+      "Is the update schedule and stochastic seed pinned?",
+      "Are simulation results validated separately from the model's construction?",
+      "Does the passage distinguish emergent macro patterns from agent-level assumptions?",
+      "Are sensitivity analyses or replications reported?"
+    ],
+    "failure_modes": [
+      "Unpinned random seed or update order making results non-reproducible",
+      "Overfitting agent rules to the target macro pattern (circular calibration)",
+      "Treating one simulation run as a general law rather than a possibility result",
+      "Ignoring sensitivity to topology, parameter ranges, and initial conditions",
+      "Confusing simulation output with empirical evidence or causal identification",
+      "No independent validation against data or stylized facts"
+    ],
+    "related_fallacies": [
+      "Ecological fallacy (inferring agent-level rules from macro patterns)",
+      "Reification of emergent patterns as intentional design",
+      "Hasty generalization from a single simulation run",
+      "Circular reasoning when rules are tuned to reproduce the conclusion"
+    ],
+    "detection_cues": [
+      "agents with local rules",
+      "emergent macro behavior",
+      "simulation run / Monte Carlo replications",
+      "update schedule / synchronous / asynchronous",
+      "random seed",
+      "interaction topology / network",
+      "heterogeneous agents",
+      "stylized facts reproduced",
+      "sensitivity analysis over parameters",
+      "agent-based model / ABM"
+    ],
+    "checker_questions": [
+      "Are agent rules, state variables, and interaction topology explicitly specified?",
+      "Is the update schedule (and activation order) pinned, and is the random seed reported?",
+      "Is there a separate validation step against data or stylized facts, distinct from model construction?",
+      "Are results reported across replications and parameter sensitivity ranges rather than a single run?",
+      "Does the passage avoid claiming causal or universal conclusions from simulation output alone?"
+    ],
+    "pass_example": "Schelling's segregation model: agents of two types on a grid, each with a tolerance threshold; agents move if the fraction of same-type neighbors falls below threshold. With a pinned asynchronous update schedule, fixed seed, and 100 replications across thresholds, the model reproduces strong segregation from mild preferences; sensitivity analysis shows the threshold range where segregation emerges.",
+    "fail_example": "A paper claims 'markets always crash because agents panic' after running one simulation with unspecified agent rules, no seed, no update schedule, and no validation against market data; the macro outcome is read as a general law rather than a possibility result of the chosen rules.",
+    "relations": {
+      "rival_of": [
+        "09.08 Game Theory",
+        "09.07 Dynamical Systems"
+      ],
+      "specializes": [
+        "09.04 Complexity Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "09.05 Network Science",
+        "10.08 Monte Carlo Methods"
+      ],
+      "tested_by": [
+        "04.10 Sensitivity Analysis",
+        "04.11 Robustness Analysis",
+        "04.12 Replication"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, ABM is not a proof method and cannot discharge the axiom; it could at most serve as an illustrative generative model of how macro-level order might emerge from stipulated micro-level rules, but any such simulation would be conditional on those stipulations and would need separate validation. It should not be presented as evidence for the axiom.",
+    "formalizable_in": [
+      "Python"
+    ],
+    "sources": [
+      "Schelling, T. C. (1971). Models of Segregation. Journal of Mathematical Sociology.",
+      "Epstein, J. M. & Axtell, R. (1996). Growing Artificial Societies.",
+      "Gilbert, N. (2008). Agent-Based Models. SAGE.",
+      "Wilensky, U. & Rand, W. (2015). An Introduction to Agent-Based Modeling. MIT Press.",
+      "Stanford Encyclopedia of Philosophy: 'Models in Science' (for simulation methodology context)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "09.10",
+    "folder": "09_Systems_Thinking",
+    "entry": "Theory of Constraints",
+    "input_description": "Identification of limiting factors",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "measure bottleneck capacity and test whether it shifts after intervention",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "plain_definition": "The Theory of Constraints holds that any system's throughput is limited by at least one bottleneck, and that improving the system requires identifying, exploiting, and then elevating that constraint rather than optimizing non-constraints. It is a diagnostic and improvement method for finding the limiting factor in a process and testing whether it actually governs performance.",
+    "formal_form": "Let T = throughput, C = capacity of candidate constraint i, and D = demand. A constraint i* satisfies C_{i*} = min_i C_i and T ≈ C_{i*} when C_{i*} < D. Intervention I is validated if T increases after I and the identity of i* changes or C_{i*} rises; otherwise the constraint was misidentified.",
+    "family": "Causal / Systems",
+    "lineage": [
+      "Eliyahu M. Goldratt, The Goal (1984) — popularized the five focusing steps and the idea of the bottleneck as system constraint",
+      "Goldratt, Theory of Constraints (1990) — formalized the thinking processes and constraint management",
+      "Goldratt, Critical Chain (1997) — extended TOC to project scheduling and buffer management",
+      "Vicky Mabin and Balasubramanian Balderstone, 'The World of the Theory of Constraints' (2000) — systematic review of TOC applications"
+    ],
+    "conclusion_strength": "conditional — the claim that a given factor is the binding constraint holds only if measured capacity and post-intervention throughput confirm it.",
+    "use_when": "A paper diagnoses why a process, organization, or model is underperforming and proposes a targeted intervention at a suspected bottleneck, or evaluates whether an intervention actually shifted the limiting factor.",
+    "do_not_use_when": "The system has no measurable throughput or capacity, or the question is about causal attribution among multiple interacting causes rather than a single binding limit; use Root Cause Analysis (06.06), System Dynamics (06.11), or Pearl's Causal Calculus (06.01) instead.",
+    "inputs_required": [
+      "A defined system boundary and measurable throughput or output",
+      "Candidate limiting factors with capacity or rate estimates",
+      "Evidence identifying which factor is binding (utilization, queueing, starvation)",
+      "A proposed intervention and a post-intervention measurement or test"
+    ],
+    "outputs": [
+      "Is a specific limiting factor identified and named?",
+      "Is the constraint's capacity measured or estimated relative to demand?",
+      "Is there a test of whether throughput improves after the intervention?",
+      "Does the analysis check whether the constraint shifted after intervention?"
+    ],
+    "failure_modes": [
+      "Treating a symptom (e.g., long queues) as the constraint without measuring capacity",
+      "Optimizing a non-constraint and reporting local efficiency gains as system improvement",
+      "Assuming the constraint is static and failing to re-identify it after intervention",
+      "Confusing a policy or behavioral constraint with a physical capacity constraint without evidence",
+      "Ignoring demand: a capacity limit only binds when demand exceeds it"
+    ],
+    "related_fallacies": [
+      "Local optimization fallacy (optimizing a part rather than the system)",
+      "Single-cause fallacy (attributing system behavior to one factor without testing)",
+      "Survivorship or selection bias when only successful interventions are reported"
+    ],
+    "detection_cues": [
+      "bottleneck",
+      "limiting factor",
+      "constraint",
+      "throughput",
+      "capacity",
+      "binding constraint",
+      "five focusing steps",
+      "exploit, subordinate, elevate",
+      "drum-buffer-rope",
+      "critical chain",
+      "constraint shifted",
+      "rate-limiting step"
+    ],
+    "checker_questions": [
+      "Does the passage name a specific limiting factor and give evidence it is binding?",
+      "Is capacity or throughput measured or estimated for that factor?",
+      "Is there a test showing whether throughput changed after the intervention?",
+      "Does the passage check whether the constraint moved to a different factor after intervention?",
+      "Is demand considered, so that the capacity limit actually binds?"
+    ],
+    "pass_example": "In a clinic, patient intake is capped at 12/hour while triage can handle 30/hour and treatment 20/hour. Intake is identified as the constraint; adding a second intake clerk raises throughput to 19/hour, and the new constraint becomes treatment. The passage measures capacity, intervenes, and confirms the constraint shifted.",
+    "fail_example": "The report claims 'staff motivation is the bottleneck' and recommends a training program, but provides no capacity measurement, no throughput baseline, and no post-intervention throughput data. The constraint is asserted rather than identified or tested.",
+    "relations": {
+      "rival_of": [
+        "06.06 Root Cause Analysis",
+        "06.11 System Dynamics"
+      ],
+      "specializes": [
+        "09.01 General Systems Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "09.03 Control Theory"
+      ],
+      "tested_by": [
+        "04.07 Randomized Controlled Trials",
+        "04.10 Sensitivity Analysis"
+      ]
+    },
+    "framework_use": "In a physics-theology framework arguing from the single axiom 'God is' with Lean 4 proofs, TOC is at most a heuristic for identifying which premise or inference step is the binding constraint on the argument's derivational throughput; it cannot validate the axiom itself and should not be presented as a proof method. It could structure a diagnostic of where the formal argument stalls (e.g., a missing bridge premise), but the Lean 4 proof remains the arbiter.",
+    "formalizable_in": [
+      "Python",
+      "Lean"
+    ],
+    "sources": [
+      "Goldratt, E. M. (1984). The Goal: A Process of Ongoing Improvement.",
+      "Goldratt, E. M. (1990). Theory of Constraints.",
+      "Mabin, V. J., & Balderstone, S. J. (2000). The World of the Theory of Constraints: A Review of the International Literature.",
+      "Goldratt, E. M. (1997). Critical Chain."
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "09.11",
+    "folder": "09_Systems_Thinking",
+    "entry": "Soft Systems Methodology",
+    "input_description": "Analysis of poorly defined problems",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "separate stakeholders’ perspectives, system definitions and feasible changes",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "plain_definition": "Soft Systems Methodology is an action-research approach for messy, ill-defined situations in which stakeholders disagree about what the problem is. It compares multiple explicit system models (root definitions and conceptual models) with perceived reality to surface assumptions and negotiate feasible, desirable changes.",
+    "formal_form": "Compare(CM_i, Reality) → debate → {feasible, desirable, culturally viable} changes; where CM_i = conceptual model derived from RootDefinition(CATWOE: C, A, T, W, O, E)",
+    "family": "Systems / Action-research (interpretive, dialectical)",
+    "lineage": [
+      "Peter Checkland, Lancaster University, developed SSM from the 1970s; foundational book 'Systems Thinking, Systems Practice' (1981)",
+      "Checkland & Scholes, 'Soft Systems Methodology in Action' (1990)",
+      "Brian Wilson, 'Systems: Concepts, Methodologies and Applications' (1984) — parallel soft-systems work",
+      "Peter Checkland & Jim Scholes, 'Soft Systems Methodology in Action' (1990); Checkland & Poulter, 'Learning for Action' (2006)"
+    ],
+    "conclusion_strength": "plausible - SSM yields defensible, negotiated action proposals rather than deductive or statistical conclusions; its outputs are conditional on stakeholder agreement and the models chosen.",
+    "use_when": "A paper addresses a poorly defined, multi-stakeholder problem where goals, boundaries, and success criteria are contested (e.g., organizational change, policy design, healthcare or environmental management), and the analyst needs to compare explicit system definitions against perceived reality.",
+    "do_not_use_when": "The problem is well-defined and quantifiable with agreed objectives — use optimization, decision analysis (10.03 MCDA), or causal/statistical methods (06.01 Pearl's Causal Calculus) instead. Also wrong when the analyst cannot engage stakeholders or when a purely technical fix is sought.",
+    "inputs_required": [
+      "Description of a messy, ill-defined problem situation",
+      "Identification of stakeholders and their differing perspectives (Weltanschauungen)",
+      "At least one explicit root definition using CATWOE (Customers, Actors, Transformation, Weltanschauung, Owner, Environment)",
+      "Conceptual model(s) derived from the root definition(s)",
+      "Comparison of conceptual models with perceived reality",
+      "Debate about feasible and desirable changes"
+    ],
+    "outputs": [
+      "Are multiple stakeholder perspectives explicitly separated?",
+      "Is at least one system definition (root definition) made explicit?",
+      "Are conceptual models compared against perceived reality?",
+      "Are proposed changes checked for feasibility, desirability, and cultural viability?",
+      "Is the analysis framed as learning/negotiation rather than a single objective solution?"
+    ],
+    "failure_modes": [
+      "Treating SSM as a rigid 7-stage recipe rather than a flexible learning cycle",
+      "Collapsing stakeholder perspectives into a single 'objective' problem statement",
+      "Building conceptual models without a CATWOE root definition, so assumptions stay hidden",
+      "Skipping the comparison/debate stage and jumping to recommendations",
+      "Using SSM where a hard, quantitative systems method is appropriate (or vice versa)",
+      "Analyst bias: imposing their own Weltanschauung as the only legitimate one"
+    ],
+    "related_fallacies": [
+      "False consensus / premature closure on problem definition",
+      "Single-perspective bias (assuming one stakeholder's framing is the problem)",
+      "Reification of the system boundary",
+      "Appeal to the analyst's authority in defining the problem"
+    ],
+    "detection_cues": [
+      "root definition",
+      "CATWOE",
+      "conceptual model",
+      "rich picture",
+      "Weltanschauung",
+      "stakeholder perspectives",
+      "messy problem",
+      "feasible and desirable changes",
+      "comparison of model with reality",
+      "human activity system",
+      "soft systems",
+      "learning cycle",
+      "problem situation",
+      "debate and accommodation"
+    ],
+    "checker_questions": [
+      "Does the passage explicitly separate multiple stakeholders' perspectives or Weltanschauungen?",
+      "Is there an explicit system definition (e.g., CATWOE root definition) rather than an implicit one?",
+      "Are conceptual models compared against perceived reality, or are recommendations asserted directly?",
+      "Are proposed changes evaluated for feasibility, desirability, and cultural viability?",
+      "Is the problem treated as ill-defined and negotiated, rather than as a fixed objective?"
+    ],
+    "pass_example": "In a hospital waiting-time study, the team drew a rich picture, wrote three CATWOE root definitions (patient-as-customer, clinician-as-actor, manager-as-owner), built conceptual models for each, compared them with observed practice, and debated changes that were feasible, desirable, and culturally acceptable — producing a negotiated redesign rather than a single 'optimal' fix.",
+    "fail_example": "A report states 'the problem is inefficient scheduling' and proposes an algorithm, without identifying stakeholders, without any explicit system definition, and without comparing models to reality — this is a hard-systems optimization, not SSM.",
+    "relations": {
+      "rival_of": [
+        "09.10 Theory of Constraints",
+        "10.03 Multi-Criteria Decision Analysis"
+      ],
+      "specializes": [
+        "09.01 General Systems Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "02.09 Social Epistemology",
+        "03.07 Dialectical Method"
+      ],
+      "tested_by": [
+        "04.13 Triangulation",
+        "04.14 Adversarial Collaboration"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, SSM is largely orthogonal: the axiom-and-proof core is deductive and formal, whereas SSM addresses contested, ill-defined human situations. SSM could be used only at the meta-level — e.g., to surface and compare different stakeholders' interpretations of what 'God is' means and what the framework is for — but it cannot validate or replace the Lean proofs. It should not be used to derive the axiom or to adjudicate formal correctness.",
+    "formalizable_in": [
+      "none"
+    ],
+    "sources": [
+      "Checkland, P. (1981). Systems Thinking, Systems Practice. Wiley.",
+      "Checkland, P. & Scholes, J. (1990). Soft Systems Methodology in Action. Wiley.",
+      "Checkland, P. & Poulter, J. (2006). Learning for Action: A Short Definitive Account of Soft Systems Methodology. Wiley.",
+      "Wilson, B. (1984). Systems: Concepts, Methodologies and Applications. Wiley.",
+      "SEP entry: 'Systems Theory' (for broader systems context)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "09.12",
+    "folder": "09_Systems_Thinking",
+    "entry": "TRIZ",
+    "input_description": "Structured resolution of inventive contradictions",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "formulate engineering contradiction and independently test the proposed change",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "plain_definition": "TRIZ is a structured problem-solving methodology that formulates an engineering contradiction (improving one parameter worsens another) and resolves it by applying inventive principles, often drawn from a 40-principle matrix and patterns of technical evolution.",
+    "formal_form": "Contradiction: improve parameter P_i while worsening P_j; resolve via inventive principle k: (P_i ↑, P_j ↓) → (P_i ↑, P_j ↑) under transformed system S'.",
+    "family": "Heuristic / Dialectical",
+    "lineage": [
+      "Genrich Altshuller, Soviet inventor and engineer, developed TRIZ from 1946 onward while analyzing patent literature",
+      "Altshuller, 'Creativity as an Exact Science' (1984 English translation) presented the contradiction matrix and 40 inventive principles",
+      "Altshuller, 'And Suddenly the Inventor Appeared' (1986/1996) popularized TRIZ for problem solving",
+      "Darrell Mann, 'Hands-On Systematic Innovation' (2002), extended TRIZ with updated matrices and business applications"
+    ],
+    "conclusion_strength": "plausible - TRIZ generates candidate resolutions to contradictions but does not prove that a proposed change works; empirical testing is required.",
+    "use_when": "A paper is analyzing an engineering or design problem where improving one performance parameter degrades another, and it needs a structured way to generate and evaluate candidate inventive resolutions.",
+    "do_not_use_when": "The problem is not an engineering contradiction, or when the goal is causal identification, statistical inference, or formal proof; use Root Cause Analysis (06.06), Fault Tree Analysis (06.08), or First-Principles Reasoning (03.05) instead.",
+    "inputs_required": [
+      "A stated engineering contradiction: at least one parameter to improve and one parameter that worsens",
+      "Identification of the system and its components",
+      "A proposed inventive change or principle applied to resolve the contradiction",
+      "An independent test or evaluation of the proposed change"
+    ],
+    "outputs": [
+      "Is the engineering contradiction explicitly formulated?",
+      "Is the proposed change independently tested or evaluated?",
+      "Does the resolution address both sides of the contradiction?"
+    ],
+    "failure_modes": [
+      "Treating the contradiction matrix as an oracle without testing the proposed change",
+      "Misidentifying the contradiction or parameters, leading to irrelevant principles",
+      "Applying inventive principles mechanically without domain knowledge",
+      "Ignoring physical constraints or safety requirements in the proposed resolution",
+      "Confusing TRIZ heuristics with proof of correctness"
+    ],
+    "related_fallacies": [
+      "False dilemma (assuming only one parameter can improve)",
+      "Appeal to authority (treating TRIZ principles as guaranteed)",
+      "Confirmation bias (selecting only principles that fit a preferred solution)"
+    ],
+    "detection_cues": [
+      "engineering contradiction",
+      "inventive principle",
+      "contradiction matrix",
+      "improving parameter worsens",
+      "TRIZ",
+      "technical contradiction",
+      "physical contradiction",
+      "40 principles",
+      "ideal final result",
+      "system evolution"
+    ],
+    "checker_questions": [
+      "Does the passage explicitly state an engineering contradiction with an improving and a worsening parameter?",
+      "Does it identify a specific inventive principle or change proposed to resolve the contradiction?",
+      "Is the proposed change independently tested or evaluated rather than merely asserted?",
+      "Are both sides of the contradiction addressed in the resolution?",
+      "Does the passage avoid treating TRIZ output as proof of correctness?"
+    ],
+    "pass_example": "The design team formulated a contradiction: increasing battery capacity improves runtime but worsens weight. Applying TRIZ principle 35 (parameter change) and principle 40 (composite materials), they proposed a carbon-fiber casing and tested it in a prototype, finding a 12% weight reduction with no capacity loss.",
+    "fail_example": "The team cited TRIZ principle 1 (segmentation) and declared the contradiction resolved, but provided no prototype, simulation, or independent test of the proposed change.",
+    "relations": {
+      "rival_of": [
+        "09.10 Theory of Constraints",
+        "09.11 Soft Systems Methodology"
+      ],
+      "specializes": [
+        "03.07 Dialectical Method"
+      ],
+      "generalizes": [],
+      "requires": [
+        "04.01 Scientific Method"
+      ],
+      "tested_by": [
+        "04.12 Replication",
+        "11.10 Adversarial Testing"
+      ]
+    },
+    "framework_use": "Limited: TRIZ addresses engineering contradictions, not theological axioms. In a physics-theology framework arguing from 'God is' with Lean 4 proofs, TRIZ could at most structure design contradictions in formalization tooling (e.g., expressiveness vs. proof tractability), but it cannot validate the axiom or its theological interpretation.",
+    "formalizable_in": [
+      "Python"
+    ],
+    "sources": [
+      "Altshuller, G. S. (1984). Creativity as an Exact Science. Gordon and Breach.",
+      "Altshuller, G. S. (1996). And Suddenly the Inventor Appeared. Technical Innovation Center.",
+      "Mann, D. (2002). Hands-On Systematic Innovation. CREAX Press.",
+      "Savransky, S. D. (2000). Engineering of Creativity: Introduction to TRIZ Methodology of Inventive Problem Solving. CRC Press."
+    ],
+    "confidence": "medium",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  },
+  {
+    "id": "09.13",
+    "folder": "09_Systems_Thinking",
+    "entry": "Viable System Model",
+    "input_description": "Organizational adaptability and regulation",
+    "status": "mapped_not_implemented",
+    "code_routes": [],
+    "guard": "map governance and feedback roles and verify them with organizational evidence",
+    "github_map": "09_Systems_Thinking/GITHUB.md",
+    "plain_definition": "The Viable System Model is a cybernetic model of organizational viability that specifies five interacting systems—operations, coordination, control, intelligence, and policy—plus recursive embedding and requisite variety, so that an organization can regulate itself and adapt to its environment.",
+    "formal_form": "VSM ≃ (S1 operations, S2 coordination, S3 control, S3* audit, S4 intelligence/adaptation, S5 policy/identity) with recursive embedding and requisite variety: V(regulator) ≥ V(environment) in the relevant dimensions.",
+    "family": "Systems / Cybernetic",
+    "lineage": [
+      "Stafford Beer, Brain of the Firm (1972) and The Heart of Enterprise (1979), developed the Viable System Model",
+      "Stafford Beer, Diagnosing the System for Organizations (1985), operationalized VSM diagnosis",
+      "Stafford Beer, 'The Viable System Model: Its Provenance, Development, Methodology and Pathology', Journal of the Operational Research Society (1984)",
+      "Espejo and Harnden (eds.), The Viable System Model: Interpretations and Applications of Stafford Beer's VSM (1989)",
+      "Hoverstadt, The Fractal Organization (2008), extended VSM to organizational design"
+    ],
+    "conclusion_strength": "conditional - VSM diagnoses viability only relative to a specified organizational boundary, environment, and evidence of the five systems and requisite variety.",
+    "use_when": "A paper analyzes organizational adaptability, regulation, governance, or feedback structure and needs to check whether operations, coordination, control, intelligence, and policy roles are present and adequately varied.",
+    "do_not_use_when": "The task is causal attribution of a specific outcome (use 06.01 Pearl's Causal Calculus or 06.02 Structural Causal Models), or pure feedback-loop dynamics without organizational roles (use 09.03 Control Theory or 09.02 Cybernetics), or soft problem structuring with stakeholders (use 09.11 Soft Systems Methodology).",
+    "inputs_required": [
+      "A defined organizational boundary and its relevant environment",
+      "Identification of operational units (System 1)",
+      "Evidence of coordination mechanisms (System 2)",
+      "Evidence of control/resource allocation (System 3) and audit (System 3*)",
+      "Evidence of intelligence/adaptation (System 4) and policy/identity (System 5)",
+      "Evidence of requisite variety or variety-handling mechanisms",
+      "Evidence of recursive embedding of viable systems"
+    ],
+    "outputs": [
+      "Are all five VSM systems present and distinguishable?",
+      "Is requisite variety between regulator and environment evidenced?",
+      "Are feedback and governance roles mapped to actual organizational actors?",
+      "Is the organization recursively embedded as viable subsystems within a viable whole?",
+      "Are System 3 and System 4 balanced (control vs. adaptation)?"
+    ],
+    "failure_modes": [
+      "Treating the five systems as a checklist of departments rather than functional roles",
+      "Ignoring requisite variety and claiming viability without variety evidence",
+      "Conflating System 3 control with System 4 intelligence",
+      "Omitting System 2 coordination or System 3* audit",
+      "Applying VSM without a defined boundary or environment",
+      "Using VSM descriptively without organizational evidence"
+    ],
+    "related_fallacies": [
+      "Reification of organizational functions as fixed departments",
+      "False consensus from unverified governance roles",
+      "Oversimplification by omitting requisite variety",
+      "Appeal to cybernetic authority without evidence"
+    ],
+    "detection_cues": [
+      "five systems",
+      "System 1 operations",
+      "System 2 coordination",
+      "System 3 control",
+      "System 3* audit",
+      "System 4 intelligence",
+      "System 5 policy",
+      "requisite variety",
+      "recursive embedding",
+      "viable system",
+      "organizational viability",
+      "feedback and governance roles",
+      "environmental variety",
+      "Beer's VSM",
+      "cybernetic diagnosis"
+    ],
+    "checker_questions": [
+      "Does the passage define the organizational boundary and its environment?",
+      "Are Systems 1–5 each identified with concrete organizational roles or evidence?",
+      "Is requisite variety between regulator and environment explicitly evidenced?",
+      "Is recursive embedding of viable subsystems addressed?",
+      "Are System 3 control and System 4 adaptation distinguished and balanced?"
+    ],
+    "pass_example": "A hospital trust is analyzed with a defined boundary (the trust) and environment (patients, regulators, funders). System 1 comprises clinical units; System 2 is scheduling and standards coordination; System 3 is resource allocation and performance control; System 3* is clinical audit; System 4 is strategy and external intelligence; System 5 is board policy and identity. Requisite variety is evidenced by escalation and exception-handling mechanisms, and each clinical unit is itself modeled as a viable subsystem.",
+    "fail_example": "A report claims the organization is 'viable per VSM' because it has an operations department, a management team, and a board, without defining the environment, without identifying System 2 coordination or System 3* audit, without evidence of requisite variety, and without addressing recursive embedding.",
+    "relations": {
+      "rival_of": [],
+      "specializes": [
+        "09.02 Cybernetics",
+        "09.01 General Systems Theory"
+      ],
+      "generalizes": [],
+      "requires": [
+        "09.02 Cybernetics",
+        "09.03 Control Theory"
+      ],
+      "tested_by": [
+        "04.13 Triangulation",
+        "06.10 Process Tracing"
+      ]
+    },
+    "framework_use": "For a physics-theology framework arguing from a single axiom 'God is' with Lean 4 proofs, VSM is not a proof method and does not bear on the axiom's truth; it could only serve as an optional meta-level model for how a research program's governance, feedback, and adaptation roles are organized, and any such use would require separate organizational evidence rather than Lean proofs.",
+    "formalizable_in": [
+      "Python"
+    ],
+    "sources": [
+      "Stafford Beer, Brain of the Firm (1972)",
+      "Stafford Beer, The Heart of Enterprise (1979)",
+      "Stafford Beer, Diagnosing the System for Organizations (1985)",
+      "Stafford Beer, 'The Viable System Model: Its Provenance, Development, Methodology and Pathology', Journal of the Operational Research Society (1984)",
+      "Espejo and Harnden (eds.), The Viable System Model: Interpretations and Applications of Stafford Beer's VSM (1989)",
+      "Hoverstadt, The Fractal Organization (2008)"
+    ],
+    "confidence": "high",
+    "enrich": {
+      "model": "deepseek-chat",
+      "when": "2026-12-17 18:28",
+      "status": "generated_unreviewed"
+    }
+  }
+]
